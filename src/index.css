@@ -1,0 +1,184 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/outfit";
+
+/*
+ * Design tokens — fonte: variáveis e estilos do arquivo Figma "desigm-system"
+ * (frame 01- home). Os namespaces padrão do Tailwind são zerados para que só
+ * existam utilitários baseados nestes tokens.
+ *
+ * Convenção de espaçamento: a classe usa o valor em px, igual ao nome da
+ * variável no Figma (space/16 → p-16 = 16px, gap-24 = 24px).
+ */
+@theme {
+  /* ---------- Cores ---------- */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f4f4f5;
+  --color-neutral-200: #e4e4e7;
+  --color-neutral-400: #a1a1aa;
+  --color-neutral-500: #71717a;
+  --color-neutral-700: #3f3f46;
+  --color-neutral-900: #18181b;
+
+  --color-primary-50: #efeffc;
+  --color-primary-100: #dedef8;
+  --color-primary-400: #7c7ce0;
+  --color-primary-500: #5b5bd6;
+  --color-primary-600: #4848b8;
+
+  --color-green-500: #16a34a;
+  --color-green-700: #15803d;
+  --color-yellow-700: #b45309;
+  --color-mint-200: #c7f0dd;
+  --color-peach-200: #ffd3b8;
+
+  /* ---------- Tipografia ---------- */
+  --font-*: initial;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit Variable", "Outfit", ui-sans-serif, system-ui, sans-serif;
+
+  --text-*: initial;
+  /* Caption 12 */
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  /* Body/sm 14 */
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 20px;
+  /* Label 14 */
+  --text-label: 14px;
+  --text-label--line-height: 20px;
+  --text-label--font-weight: 500;
+  /* Body/md 16 */
+  --text-body-md: 16px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--font-weight: 600;
+  /* Logo ✦ Fitcheck */
+  --text-logo: 20px;
+  --text-logo--line-height: 24px;
+  /* Título de documento (nome no currículo do mockup) */
+  --text-title: 24px;
+  --text-title--line-height: 32px;
+  /* H2 32 */
+  --text-h2: 36px;
+  --text-h2--line-height: 40px;
+  /* Preço dos planos */
+  --text-price: 40px;
+  --text-price--line-height: 48px;
+
+  --tracking-*: initial;
+  --tracking-logo: -0.024em;
+  --tracking-eyebrow: 0.08em;
+
+  /* ---------- Espaçamentos e dimensões ---------- */
+  --spacing: initial;
+  --spacing-*: initial;
+  --spacing-0: 0px;
+  --spacing-px: 1px;
+  --spacing-2: 2px;
+  --spacing-4: 4px;
+  --spacing-6: 6px;
+  --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-36: 36px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-56: 56px;
+  --spacing-64: 64px;
+  --spacing-72: 72px;
+  --spacing-80: 80px;
+  --spacing-96: 96px;
+  --spacing-100: 100px;
+  --spacing-140: 140px;
+  --spacing-160: 160px;
+  --spacing-200: 200px;
+  /* Hero */
+  --spacing-hero: 820px; /* altura do fundo (vídeo) */
+  --spacing-hero-fade: 280px; /* degradê branco no fim do hero */
+  --spacing-hero-offset: 367px; /* topo do título no desktop */
+  /* Tela do app dentro do mockup (desenhada em escala real e reduzida) */
+  --spacing-app-height: 900px;
+
+  --container-*: initial;
+  --container-title: 664px;
+  --container-prompt: 720px;
+  --container-card: 382px;
+  --container-bubble: 560px;
+  --container-sheet: 600px;
+  --container-header: 1200px;
+  --container-mockup: 1200px;
+  --container-page: 1208px;
+  --container-app: 1440px;
+
+  /* ---------- Raios ---------- */
+  --radius-*: initial;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px; /* radius/xl */
+  --radius-2xl: 24px; /* radius/2xl */
+  --radius-full: 999px; /* radius/full */
+
+  /* ---------- Sombras ---------- */
+  --shadow-*: initial;
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1); /* shadow/sm */
+  --shadow-md: 0 4px 12px 0 rgb(0 0 0 / 0.12); /* shadow/md */
+  --shadow-lg: 0 12px 32px 0 rgb(0 0 0 / 0.16); /* shadow/lg */
+
+  --blur-*: initial;
+  --blur-glass: 12px;
+
+  /* ---------- Proporções ---------- */
+  --aspect-mockup: 30 / 19; /* moldura 1200 × 760 */
+  --aspect-app: 8 / 5; /* tela 1440 × 900 */
+
+  /* ---------- Movimento ---------- */
+  --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-fade-up: fade-up 400ms var(--ease-apple) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    @apply bg-neutral-0 font-sans text-neutral-900 antialiased;
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /*
+   * Ícones iconsax (Linear) são desenhados num grid 24px com traço 1.5.
+   * No Figma eles aparecem em 16px mantendo traço 1.5px, então compensamos
+   * a escala: 1.5 × 24 / 16 = 2.25.
+   */
+  .icon path {
+    stroke-width: 2.25;
+  }
+}
