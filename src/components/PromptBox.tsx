@@ -13,6 +13,10 @@ type PromptBoxProps = {
   placeholder: string
   label?: string
   defaultValue?: string
+  /** `hero`: caixa da Home (168px). `chat`: caixa compacta do chat, Enter envia. */
+  variante?: 'hero' | 'chat'
+  /** Bloqueia o envio (ex.: enquanto a resposta está sendo escrita). */
+  ocupado?: boolean
   /** Mensagem exibida abaixo da caixa ao tentar enviar com o campo vazio. */
   emptyError?: string
   onSubmit?: (submission: PromptSubmission) => void
@@ -23,6 +27,8 @@ export function PromptBox({
   placeholder,
   label = placeholder,
   defaultValue = '',
+  variante = 'hero',
+  ocupado = false,
   emptyError,
   onSubmit,
   className,
@@ -37,15 +43,18 @@ export function PromptBox({
 
   const hasText = text.trim().length > 0
   const errorVisible = showError && Boolean(emptyError)
+  const chat = variante === 'chat'
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!hasText) {
-      setShowError(true)
+      if (emptyError) setShowError(true)
       textareaRef.current?.focus()
       return
     }
+    if (ocupado) return
     onSubmit?.({ text: text.trim(), file })
+    if (chat) setText('')
   }
 
   return (
@@ -54,7 +63,8 @@ export function PromptBox({
         noValidate
         onSubmit={handleSubmit}
         className={cn(
-          'flex w-full flex-col gap-20 rounded-2xl bg-neutral-0 p-20 shadow-md',
+          'flex w-full flex-col rounded-2xl bg-neutral-0 p-20 shadow-md',
+          chat ? 'gap-0' : 'gap-20',
           'transition-shadow duration-300 ease-apple focus-within:shadow-lg',
         )}
       >
@@ -70,14 +80,20 @@ export function PromptBox({
             if (showError) setShowError(false)
           }}
           onKeyDown={(event) => {
-            if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) {
+            if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
+            const enviar = chat ? !event.shiftKey : event.metaKey || event.ctrlKey
+            if (enviar) {
+              event.preventDefault()
               event.currentTarget.form?.requestSubmit()
             }
           }}
           placeholder={placeholder}
           aria-invalid={errorVisible || undefined}
           aria-describedby={errorVisible ? errorId : undefined}
-          className="h-72 w-full resize-none bg-transparent text-body-md text-neutral-900 outline-none placeholder:text-neutral-400"
+          className={cn(
+            'h-72 w-full resize-none bg-transparent text-body-md text-neutral-900 outline-none placeholder:text-neutral-400',
+            chat && 'font-normal',
+          )}
         />
 
         <div className="flex items-center justify-between gap-8">
@@ -100,7 +116,7 @@ export function PromptBox({
               <Icon icon={Paperclip2} className="text-neutral-700" />
               <span className="truncate">{file ? file.name : 'Anexar currículo'}</span>
             </Button>
-            <Button variant="outline" size="sm" className="border-neutral-100">
+            <Button variant="subtle" size="sm">
               <Icon icon={Add} className="text-neutral-700" />
               <span className="max-sm:sr-only">Complementar currículo</span>
             </Button>
@@ -108,12 +124,13 @@ export function PromptBox({
 
           <button
             type="submit"
-            aria-label="Analisar currículo"
+            aria-label={chat ? 'Enviar mensagem' : 'Analisar currículo'}
+            aria-disabled={ocupado || undefined}
             className={cn(
               'flex size-36 shrink-0 cursor-pointer items-center justify-center rounded-full text-neutral-0',
               'transition-colors duration-200 ease-apple',
               'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400',
-              hasText ? 'bg-primary-500 hover:bg-primary-600' : 'bg-primary-400',
+              hasText && !ocupado ? 'bg-primary-500 hover:bg-primary-600' : 'bg-primary-400',
             )}
           >
             <Icon icon={ArrowUp} />
