@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState, type ReactNode } from 'react'
+import { vagaAnalisada } from '../data/analise'
 import { VagaContext } from './vaga-context'
 
 const STORAGE_KEY = 'fitcheck:vaga'
@@ -24,7 +25,11 @@ export function VagaProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
-  const value = useMemo(() => ({ vaga, setVaga }), [vaga, setVaga])
+  // A identificação de cargo e empresa ainda é simulada com os dados de exemplo.
+  const value = useMemo(
+    () => ({ vaga, setVaga, cargo: vagaAnalisada.cargo, empresa: vagaAnalisada.empresa }),
+    [vaga, setVaga],
+  )
 
   return <VagaContext.Provider value={value}>{children}</VagaContext.Provider>
 }

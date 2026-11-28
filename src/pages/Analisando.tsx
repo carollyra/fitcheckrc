@@ -3,7 +3,7 @@ import { Navigate, useNavigate } from 'react-router'
 import { BarraProgresso } from '../components/BarraProgresso'
 import { EtapaAnalise, type StatusEtapa } from '../components/EtapaAnalise'
 import { TopoApp } from '../components/TopoApp'
-import { etapasAnalise, vagaAnalisada } from '../data/analise'
+import { etapasAnalise } from '../data/analise'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useVaga } from '../state/useVaga'
 
@@ -20,6 +20,7 @@ export function Analisando() {
 }
 
 function AnalisandoConteudo() {
+  const { cargo, empresa } = useVaga()
   useDocumentTitle('Analisando seu currículo · Fitcheck')
   const navigate = useNavigate()
   const tituloRef = useRef<HTMLHeadingElement>(null)
@@ -49,7 +50,7 @@ function AnalisandoConteudo() {
 
   return (
     <div className="flex min-h-dvh flex-col gap-10 bg-neutral-0">
-      <TopoApp cargo={vagaAnalisada.cargo} empresa={vagaAnalisada.empresa} />
+      <TopoApp cargo={cargo} empresa={empresa} />
 
       <main className="flex flex-1 flex-col items-center justify-center gap-32 px-20 pb-64">
         <div className="flex flex-col items-center gap-12 text-center">

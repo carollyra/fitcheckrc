@@ -4,10 +4,12 @@ import { LinhaCriterio } from '../components/LinhaCriterio'
 import { Nota } from '../components/Nota'
 import { TopoApp } from '../components/TopoApp'
 import { Button } from '../components/ui/Button'
-import { resultadoAnalise, vagaAnalisada } from '../data/analise'
+import { resultadoAnalise } from '../data/analise'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { useVaga } from '../state/useVaga'
 
 export function Analise() {
+  const { cargo, empresa } = useVaga()
   useDocumentTitle('Resultado da análise · Fitcheck')
   const tituloRef = useRef<HTMLHeadingElement>(null)
 
@@ -17,11 +19,11 @@ export function Analise() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-neutral-0">
-      <TopoApp cargo={vagaAnalisada.cargo} empresa={vagaAnalisada.empresa} />
+      <TopoApp cargo={cargo} empresa={empresa} />
 
       <main className="flex flex-1 flex-col items-center px-20 pt-120 pb-80 max-sm:pt-64">
         <h1 ref={tituloRef} tabIndex={-1} className="sr-only">
-          Resultado da análise para {vagaAnalisada.cargo} · {vagaAnalisada.empresa}
+          Resultado da análise para {cargo} · {empresa}
         </h1>
 
         <Nota valor={resultadoAnalise.nota} rotulo={resultadoAnalise.rotulo} tom="success" />
