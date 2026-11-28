@@ -31,11 +31,18 @@
   --color-primary-500: #5b5bd6;
   --color-primary-600: #4848b8;
 
+  --color-green-100: #dcfce7;
   --color-green-500: #16a34a;
   --color-green-700: #15803d;
+  --color-yellow-100: #fef3e2;
+  --color-yellow-500: #eab308;
   --color-yellow-700: #b45309;
+  --color-red-100: #fee2e2;
+  --color-red-500: #dc2626;
+  --color-red-700: #b91c1c;
   --color-mint-200: #c7f0dd;
   --color-peach-200: #ffd3b8;
+  --color-pink-200: #f6c6ea;
 
   /* ---------- Tipografia ---------- */
   --font-*: initial;
@@ -60,7 +67,7 @@
   /* Logo ✦ Fitcheck */
   --text-logo: 20px;
   --text-logo--line-height: 24px;
-  /* Título de documento (nome no currículo do mockup) */
+  /* H3 24 */
   --text-title: 24px;
   --text-title--line-height: 32px;
   /* H2 32 */
@@ -69,6 +76,14 @@
   /* Preço dos planos */
   --text-price: 40px;
   --text-price--line-height: 48px;
+  /* Nota principal da tela Análise */
+  --text-score: 52px;
+  --text-score--line-height: 56px;
+  --text-score--font-weight: 500;
+  /* Símbolo ✦ grande da tela Analisando */
+  --text-sparkle: 40px;
+  --text-sparkle--line-height: 24px;
+  --text-sparkle--font-weight: 500;
 
   --tracking-*: initial;
   --tracking-logo: -0.024em;
@@ -98,17 +113,24 @@
   --spacing-80: 80px;
   --spacing-96: 96px;
   --spacing-100: 100px;
+  --spacing-112: 112px;
+  --spacing-120: 120px;
   --spacing-140: 140px;
   --spacing-160: 160px;
   --spacing-200: 200px;
+  --spacing-240: 240px;
   /* Hero */
   --spacing-hero: 820px; /* altura do fundo (vídeo) */
   --spacing-hero-fade: 280px; /* degradê branco no fim do hero */
   --spacing-hero-offset: 367px; /* topo do título no desktop */
+  /* Largura do componente de marca "✦ Fitcheck" */
+  --spacing-logo: 97px;
   /* Tela do app dentro do mockup (desenhada em escala real e reduzida) */
   --spacing-app-height: 900px;
 
   --container-*: initial;
+  --container-steps: 408px;
+  --container-criteria: 540px;
   --container-title: 664px;
   --container-prompt: 720px;
   --container-card: 382px;
@@ -124,6 +146,7 @@
   --radius-xs: 4px;
   --radius-sm: 6px;
   --radius-md: 10px;
+  --radius-item: 12px; /* itens de lista e etapas (space/12) */
   --radius-lg: 16px;
   --radius-xl: 20px; /* radius/xl */
   --radius-2xl: 24px; /* radius/2xl */
@@ -145,6 +168,18 @@
   /* ---------- Movimento ---------- */
   --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
   --animate-fade-up: fade-up 400ms var(--ease-apple) both;
+  --animate-pop-in: pop-in 320ms var(--ease-apple) both;
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
 
   @keyframes fade-up {
     from {
@@ -168,6 +203,14 @@
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
     }
   }
 }
