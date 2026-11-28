@@ -1,0 +1,97 @@
+import { useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { cn } from '../../lib/cn'
+
+export type SegmentOption<T extends string> = {
+  value: T
+  label: string
+  /** Conteúdo extra ao lado do rótulo (ex.: "−20%"). */
+  badge?: ReactNode
+}
+
+type SegmentedControlProps<T extends string> = {
+  options: SegmentOption<T>[]
+  value: T
+  onChange: (value: T) => void
+  label: string
+  className?: string
+}
+
+export function SegmentedControl<T extends string>({
+  options,
+  value,
+  onChange,
+  label,
+  className,
+}: SegmentedControlProps<T>) {
+  const itemRefs = useRef<Array<HTMLButtonElement | null>>([])
+  const [thumb, setThumb] = useState<{ left: number; width: number } | null>(null)
+  const activeIndex = Math.max(
+    0,
+    options.findIndex((option) => option.value === value),
+  )
+
+  // Mede o segmento ativo para posicionar o indicador deslizante.
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = itemRefs.current[activeIndex]
+      if (el) setThumb({ left: el.offsetLeft, width: el.offsetWidth })
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    document.fonts?.ready.then(measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [activeIndex])
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
+    if (!step) return
+    event.preventDefault()
+    const next = (activeIndex + step + options.length) % options.length
+    onChange(options[next].value)
+    itemRefs.current[next]?.focus()
+  }
+
+  return (
+    <div
+      role="radiogroup"
+      aria-label={label}
+      onKeyDown={handleKeyDown}
+      className={cn('relative inline-flex items-center rounded-full bg-neutral-100 p-4', className)}
+    >
+      {thumb && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-y-4 left-0 rounded-full bg-neutral-0 shadow-sm transition-[translate,width] duration-300 ease-apple"
+          style={{ width: thumb.width, translate: `${thumb.left}px 0` }}
+        />
+      )}
+      {options.map((option, index) => {
+        const isActive = index === activeIndex
+        return (
+          <button
+            key={option.value}
+            ref={(el) => {
+              itemRefs.current[index] = el
+            }}
+            type="button"
+            role="radio"
+            aria-checked={isActive}
+            tabIndex={isActive ? 0 : -1}
+            onClick={() => onChange(option.value)}
+            className={cn(
+              'relative z-10 flex h-36 cursor-pointer items-center justify-center gap-6 whitespace-nowrap rounded-full text-label',
+              // No Figma o segmento com selo tem largura fixa e o conteúdo avança sobre o respiro.
+              option.badge ? 'px-12' : 'px-16',
+              'transition-colors duration-200 ease-apple',
+              'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400',
+              isActive ? 'text-neutral-900' : 'text-neutral-500 hover:text-neutral-700',
+            )}
+          >
+            {option.label}
+            {option.badge}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
