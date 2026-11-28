@@ -1,27 +1,37 @@
-import { Footer } from './components/Footer'
-import { Header } from './components/Header'
-import { Hero } from './sections/Hero'
-import { HowItWorks } from './sections/HowItWorks'
-import { Pricing } from './sections/Pricing'
+import { createBrowserRouter, Navigate, Outlet, ScrollRestoration } from 'react-router'
+import { RouterProvider } from 'react-router/dom'
+import { EmBreve } from './pages/EmBreve'
+import { Home } from './pages/Home'
+
+function Layout() {
+  return (
+    <>
+      <ScrollRestoration />
+      <Outlet />
+    </>
+  )
+}
+
+const router = createBrowserRouter([
+  {
+    element: <Layout />,
+    children: [
+      { path: '/', element: <Home /> },
+      {
+        path: '/chat',
+        element: (
+          <EmBreve
+            titulo="Edite o currículo conversando"
+            descricao="Estamos construindo o chat. Logo você vai poder pedir mudanças e ver o currículo mudar ao lado."
+            voltar={{ label: 'Voltar para a análise', to: '/analise' }}
+          />
+        ),
+      },
+      { path: '*', element: <Navigate to="/" replace /> },
+    ],
+  },
+])
 
 export default function App() {
-  return (
-    <div className="relative overflow-x-clip">
-      <Header />
-      <main>
-        <Hero />
-        <div className="px-20 pt-100">
-          <div className="mx-auto flex max-w-page flex-col gap-100">
-            <HowItWorks />
-            <Pricing />
-          </div>
-        </div>
-      </main>
-      <div className="mt-200 px-20">
-        <div className="mx-auto max-w-page">
-          <Footer />
-        </div>
-      </div>
-    </div>
-  )
+  return <RouterProvider router={router} />
 }
