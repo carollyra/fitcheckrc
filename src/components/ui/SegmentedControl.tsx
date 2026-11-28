@@ -13,6 +13,10 @@ type SegmentedControlProps<T extends string> = {
   value: T
   onChange: (value: T) => void
   label: string
+  /** `radio` (padrão) para escolher um valor; `tabs` para alternar painéis. */
+  semantica?: 'radio' | 'tabs'
+  /** Com `semantica="tabs"`: ids de cada aba e do painel que ela controla. */
+  ids?: Record<T, { aba: string; painel: string }>
   className?: string
 }
 
@@ -21,8 +25,11 @@ export function SegmentedControl<T extends string>({
   value,
   onChange,
   label,
+  semantica = 'radio',
+  ids,
   className,
 }: SegmentedControlProps<T>) {
+  const abas = semantica === 'tabs'
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([])
   const [thumb, setThumb] = useState<{ left: number; width: number } | null>(null)
   const activeIndex = Math.max(
@@ -53,7 +60,7 @@ export function SegmentedControl<T extends string>({
 
   return (
     <div
-      role="radiogroup"
+      role={abas ? 'tablist' : 'radiogroup'}
       aria-label={label}
       onKeyDown={handleKeyDown}
       className={cn('relative inline-flex items-center rounded-full bg-neutral-100 p-4', className)}
@@ -74,8 +81,11 @@ export function SegmentedControl<T extends string>({
               itemRefs.current[index] = el
             }}
             type="button"
-            role="radio"
-            aria-checked={isActive}
+            role={abas ? 'tab' : 'radio'}
+            aria-checked={abas ? undefined : isActive}
+            aria-selected={abas ? isActive : undefined}
+            id={ids?.[option.value].aba}
+            aria-controls={ids?.[option.value].painel}
             tabIndex={isActive ? 0 : -1}
             onClick={() => onChange(option.value)}
             className={cn(
