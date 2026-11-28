@@ -1,8 +1,8 @@
 import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 
-type Variant = 'primary' | 'secondary' | 'outline' | 'glass' | 'frosted'
-type Size = 'sm' | 'md'
+type Variant = 'primary' | 'secondary' | 'outline' | 'glass' | 'frosted' | 'elevated'
+type Size = 'sm' | 'md' | 'lg'
 
 const variants: Record<Variant, string> = {
   /* Fundo escuro — "Criar conta" no card recomendado, "Aplicar" no mockup */
@@ -17,11 +17,14 @@ const variants: Record<Variant, string> = {
   /* Botão branco com borda translúcida — "Baixar currículo" */
   frosted:
     'border border-neutral-0/60 bg-neutral-0 text-neutral-700 shadow-sm backdrop-blur-glass hover:bg-neutral-50',
+  /* Botão branco flutuante — CTA da tela de análise */
+  elevated: 'bg-neutral-0 text-neutral-900 shadow-md hover:shadow-lg',
 }
 
 const sizes: Record<Size, string> = {
-  sm: 'h-32 gap-4 px-12',
-  md: 'h-40 gap-6 px-16',
+  sm: 'h-32 gap-4 px-12 text-label',
+  md: 'h-40 gap-6 px-16 text-label',
+  lg: 'h-40 gap-12 px-24 text-body-md font-medium',
 }
 
 type ButtonProps<T extends ElementType> = {
@@ -49,8 +52,8 @@ export function Button<T extends ElementType = 'button'>({
       {...(isNativeButton ? { type: 'button' } : null)}
       {...props}
       className={cn(
-        'inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full text-label',
-        'transition-colors duration-200 ease-apple',
+        'inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full',
+        'transition-[color,background-color,box-shadow] duration-200 ease-apple',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400',
         variants[variant],
         sizes[size],
