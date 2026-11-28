@@ -2,11 +2,10 @@ import type { Icon as IconsaxIcon } from 'iconsax-react'
 import { Add, ArrowSwapVertical, DocumentDownload, Edit2 } from 'iconsax-react'
 import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { cn } from '../lib/cn'
-import { Logo } from './Logo'
 import { PromptBox } from './PromptBox'
+import { TopoApp } from './TopoApp'
 import { Button } from './ui/Button'
 import { Icon } from './ui/Icon'
-import { Pill } from './ui/Pill'
 
 /**
  * Mockup da tela de chat do Fitcheck.
@@ -36,7 +35,7 @@ export function ChatPreview() {
           className="flex h-app-height w-app origin-top-left flex-col select-none"
           style={{ transform: `scale(${scale})` }}
         >
-          <AppTopBar />
+          <TopoApp responsivo={false} />
           <div className="flex min-h-0 flex-1">
             <ChatPanel />
             <ResumePanel />
@@ -61,31 +60,6 @@ function useScaleToFit(ref: RefObject<HTMLElement | null>, baseWidth: number) {
   }, [ref, baseWidth])
 
   return scale
-}
-
-/* ------------------------------------------------------------------ */
-/* Topo do app                                                         */
-/* ------------------------------------------------------------------ */
-
-function AppTopBar() {
-  return (
-    <div className="flex h-64 shrink-0 items-center justify-between border-b border-neutral-100 px-24">
-      <div className="flex items-center gap-16">
-        <Logo />
-        <span className="h-20 w-px bg-neutral-200" />
-        <div className="flex flex-col">
-          <span className="text-label text-neutral-900">Product Designer Pleno</span>
-          <span className="text-caption text-neutral-500">Nubank</span>
-        </div>
-      </div>
-      <div className="flex items-center gap-16">
-        <Pill variant="plain">2 de 3 análises hoje</Pill>
-        <span className="flex size-32 items-center justify-center rounded-full bg-neutral-100 font-display text-label text-neutral-700">
-          A
-        </span>
-      </div>
-    </div>
-  )
 }
 
 /* ------------------------------------------------------------------ */
