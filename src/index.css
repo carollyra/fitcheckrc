@@ -100,6 +100,7 @@
   --spacing-8: 8px;
   --spacing-10: 10px;
   --spacing-12: 12px;
+  --spacing-14: 14px;
   --spacing-16: 16px;
   --spacing-20: 20px;
   --spacing-24: 24px;
@@ -125,6 +126,8 @@
   --spacing-hero-offset: 367px; /* topo do título no desktop */
   /* Largura do componente de marca "✦ Fitcheck" */
   --spacing-logo: 97px;
+  /* Altura mínima da folha do currículo */
+  --spacing-folha: 1000px;
   /* Tela do app dentro do mockup (desenhada em escala real e reduzida) */
   --spacing-app-height: 900px;
 
@@ -135,6 +138,7 @@
   --container-prompt: 720px;
   --container-card: 382px;
   --container-bubble: 560px;
+  --container-chat: 750px; /* painel do chat no desktop */
   --container-sheet: 600px;
   --container-header: 1200px;
   --container-mockup: 1200px;
@@ -169,6 +173,14 @@
   --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
   --animate-fade-up: fade-up 400ms var(--ease-apple) both;
   --animate-pop-in: pop-in 320ms var(--ease-apple) both;
+  --animate-destaque: destaque 600ms var(--ease-apple) both;
+
+  @keyframes destaque {
+    from {
+      background-color: transparent;
+      opacity: 0.4;
+    }
+  }
 
   @keyframes pop-in {
     from {
@@ -212,6 +224,12 @@
       animation-iteration-count: 1 !important;
       transition-duration: 1ms !important;
     }
+  }
+}
+
+@media print {
+  @page {
+    margin: 16mm;
   }
 }
 
