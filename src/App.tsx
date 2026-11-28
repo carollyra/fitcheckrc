@@ -1,5 +1,6 @@
 import { createBrowserRouter, Navigate, Outlet, ScrollRestoration } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
+import { Analise } from './pages/Analise'
 import { Analisando } from './pages/Analisando'
 import { EmBreve } from './pages/EmBreve'
 import { Home } from './pages/Home'
@@ -20,6 +21,7 @@ const router = createBrowserRouter([
     children: [
       { path: '/', element: <Home /> },
       { path: '/analisando', element: <Analisando /> },
+      { path: '/analise', element: <Analise /> },
       {
         path: '/chat',
         element: (

@@ -16,3 +16,35 @@ export const etapasAnalise: Etapa[] = [
   },
   { titulo: 'Calculando a nota', detalhe: 'Leva só alguns segundos' },
 ]
+
+export type ResultadoCriterio = {
+  titulo: string
+  descricao: string
+  nota: number
+  status: 'atende' | 'parcial' | 'nao-atende'
+}
+
+export const resultadoAnalise = {
+  nota: 78,
+  rotulo: 'Boa aderência',
+  criterios: [
+    {
+      titulo: 'Experiência',
+      descricao: '3 anos em produto digital',
+      nota: 85,
+      status: 'atende',
+    },
+    {
+      titulo: 'Ferramentas',
+      descricao: 'A vaga pede Figma avançado',
+      nota: 64,
+      status: 'parcial',
+    },
+    {
+      titulo: 'Resultados',
+      descricao: 'Destaque conquistas com números',
+      nota: 32,
+      status: 'nao-atende',
+    },
+  ] satisfies ResultadoCriterio[],
+}
