@@ -1,7 +1,12 @@
 import { useEffect, useRef } from 'react'
+import { useNavigate } from 'react-router'
 import { PromptBox } from '../components/PromptBox'
+import { useVaga } from '../state/useVaga'
 
 export function Hero() {
+  const navigate = useNavigate()
+  const { vaga, setVaga } = useVaga()
+
   return (
     <section aria-labelledby="hero-title" className="relative isolate px-20 pt-160 pb-140 md:pt-hero-offset">
       <HeroBackground />
@@ -17,7 +22,16 @@ export function Hero() {
         </div>
 
         <div className="flex w-full flex-col items-center gap-16">
-          <PromptBox placeholder="Cole aqui a descrição da vaga" label="Descrição da vaga" />
+          <PromptBox
+            placeholder="Cole aqui a descrição da vaga"
+            label="Descrição da vaga"
+            defaultValue={vaga}
+            emptyError="Cole a descrição da vaga para continuar."
+            onSubmit={({ text }) => {
+              setVaga(text)
+              navigate('/analisando')
+            }}
+          />
           <p className="text-center text-body-sm text-neutral-700">
             Dados pessoais removidos antes do envio · Sem cadastro · 3 análises grátis por dia
           </p>

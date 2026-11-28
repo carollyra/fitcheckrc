@@ -2,6 +2,7 @@ import { createBrowserRouter, Navigate, Outlet, ScrollRestoration } from 'react-
 import { RouterProvider } from 'react-router/dom'
 import { EmBreve } from './pages/EmBreve'
 import { Home } from './pages/Home'
+import { VagaProvider } from './state/VagaProvider'
 
 function Layout() {
   return (
@@ -33,5 +34,9 @@ const router = createBrowserRouter([
 ])
 
 export default function App() {
-  return <RouterProvider router={router} />
+  return (
+    <VagaProvider>
+      <RouterProvider router={router} />
+    </VagaProvider>
+  )
 }
