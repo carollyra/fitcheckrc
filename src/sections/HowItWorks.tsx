@@ -1,16 +1,24 @@
-import { ChatPreview } from '../components/ChatPreview'
-import { SectionHeading } from '../components/SectionHeading'
+import { lazy, Suspense } from 'react'
+
+// O carrossel traz as telas do app e a biblioteca de animação: carrega à parte.
+const CarrosselProduto = lazy(() =>
+  import('../components/carrossel/CarrosselProduto').then((m) => ({ default: m.CarrosselProduto })),
+)
 
 export function HowItWorks() {
   return (
-    <section aria-labelledby="como-funciona-title" className="flex flex-col items-center gap-48">
-      <SectionHeading
-        id="como-funciona-title"
-        eyebrow="Como funciona"
-        title="Ajuste o currículo conversando"
-        description="Peça mudanças no chat e veja o currículo mudar ao lado"
-      />
-      <ChatPreview />
-    </section>
+    <Suspense fallback={<EspacoCarrossel />}>
+      <CarrosselProduto />
+    </Suspense>
+  )
+}
+
+/** Reserva a altura do carrossel enquanto ele carrega, para a página não pular. */
+function EspacoCarrossel() {
+  return (
+    <div aria-hidden="true" className="flex w-full flex-col items-center gap-48">
+      <div className="h-120" />
+      <div className="aspect-mockup w-full max-w-mockup rounded-2xl bg-neutral-50 md:w-4/5" />
+    </div>
   )
 }

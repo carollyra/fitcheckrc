@@ -20,7 +20,7 @@ export function LinhaCriterio({ titulo, descricao, nota, status: chave }: Criter
   const { rotulo, tom } = status[chave]
 
   return (
-    <li className="flex items-center gap-16 rounded-item border-b border-neutral-50 px-8 py-12 last:border-b-0">
+    <li className="flex items-center gap-16 rounded-item border-b border-neutral-50 px-8 py-12 transition-colors duration-200 ease-apple last:border-b-0 hover:bg-neutral-50">
       <MiniAnel valor={nota} tom={tom} />
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <span className="text-body-md font-medium text-neutral-900">
