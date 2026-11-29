@@ -1,9 +1,5 @@
 import { createBrowserRouter, Navigate, Outlet, ScrollRestoration } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
-import { Analise } from './pages/Analise'
-import { Analisando } from './pages/Analisando'
-import { Chat } from './pages/Chat'
-import { Historico } from './pages/Historico'
 import { Home } from './pages/Home'
 import { VagaProvider } from './state/VagaProvider'
 
@@ -20,12 +16,15 @@ function Layout() {
 const router = createBrowserRouter([
   {
     element: <Layout />,
+    // Enquanto uma tela carregada sob demanda chega no primeiro acesso.
+    hydrateFallbackElement: <div className="min-h-dvh bg-neutral-0" />,
     children: [
       { path: '/', element: <Home /> },
-      { path: '/analisando', element: <Analisando /> },
-      { path: '/analise', element: <Analise /> },
-      { path: '/chat', element: <Chat /> },
-      { path: '/historico', element: <Historico /> },
+      // As telas do app carregam sob demanda.
+      { path: '/analisando', lazy: async () => ({ Component: (await import('./pages/Analisando')).Analisando }) },
+      { path: '/analise', lazy: async () => ({ Component: (await import('./pages/Analise')).Analise }) },
+      { path: '/chat', lazy: async () => ({ Component: (await import('./pages/Chat')).Chat }) },
+      { path: '/historico', lazy: async () => ({ Component: (await import('./pages/Historico')).Historico }) },
       { path: '*', element: <Navigate to="/" replace /> },
     ],
   },
