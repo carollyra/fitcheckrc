@@ -26,7 +26,7 @@ type ListaSugestoesProps = {
 
 export function ListaSugestoes({ sugestoes, status, onAplicar, onDescartar, onDesfazer }: ListaSugestoesProps) {
   return (
-    <div className="pl-24 max-sm:pl-0">
+    <div className="pl-24 @max-tela-sm:pl-0">
       <ul aria-label="Sugestões de ajuste" className="overflow-hidden rounded-2xl border border-neutral-100">
         {sugestoes.map((sugestao) => (
           <LinhaSugestao
@@ -58,7 +58,7 @@ function LinhaSugestao({ sugestao, status, onAplicar, onDescartar, onDesfazer }:
   const aplicado = status === 'aplicado'
 
   return (
-    <li className="flex w-full max-w-sheet items-center gap-16 border-b border-neutral-100 px-20 py-16 last:border-b-0 max-sm:flex-wrap max-sm:gap-12 max-sm:px-16">
+    <li className="flex w-full max-w-sheet items-center gap-16 border-b border-neutral-100 px-20 py-16 last:border-b-0 @max-tela-sm:flex-wrap @max-tela-sm:gap-12 @max-tela-sm:px-16">
       <span
         className={cn(
           'flex shrink-0 items-center justify-center rounded-full p-10 transition-opacity duration-300 ease-apple',
@@ -97,7 +97,7 @@ function LinhaSugestao({ sugestao, status, onAplicar, onDescartar, onDesfazer }:
       )}
 
       {status === 'padrao' && (
-        <div className="flex shrink-0 items-center gap-4 max-sm:basis-full max-sm:justify-end">
+        <div className="flex shrink-0 items-center gap-4 @max-tela-sm:basis-full @max-tela-sm:justify-end">
           {onDescartar && (
           <button
             type="button"

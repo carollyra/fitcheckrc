@@ -118,7 +118,7 @@ export function PromptBox({
             </Button>
             <Button variant="subtle" size="sm">
               <Icon icon={Add} className="text-neutral-700" />
-              <span className="max-sm:sr-only">Complementar currículo</span>
+              <span className="@max-tela-sm:sr-only">Complementar currículo</span>
             </Button>
           </div>
 

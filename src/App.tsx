@@ -7,11 +7,12 @@ import { Home } from './pages/Home'
 import { VagaProvider } from './state/VagaProvider'
 
 function Layout() {
+  // `@container`: as telas respondem à largura do container (no carrossel, à tela reduzida).
   return (
-    <>
+    <div className="@container">
       <ScrollRestoration />
       <Outlet />
-    </>
+    </div>
   )
 }
 

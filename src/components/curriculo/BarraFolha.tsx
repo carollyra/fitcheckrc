@@ -32,7 +32,7 @@ export function BarraFolha({ arquivo, modo, onModoChange, onBaixar, className }:
       )}
       <Button variant="frosted" size="xs" onClick={onBaixar}>
         <Icon icon={DocumentDownload} className="text-neutral-700" />
-        <span className={cn(onBaixar && 'max-sm:sr-only')}>Baixar currículo</span>
+        <span className={cn(onBaixar && '@max-tela-sm:sr-only')}>Baixar currículo</span>
       </Button>
     </div>
   )

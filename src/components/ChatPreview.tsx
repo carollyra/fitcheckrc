@@ -37,7 +37,7 @@ export function ChatPreview() {
           className="flex h-app-height w-app origin-top-left flex-col select-none"
           style={{ transform: `scale(${scale})` }}
         >
-          <TopoApp responsivo={false} />
+          <TopoApp cargo={vagaAnalisada.cargo} empresa={vagaAnalisada.empresa} />
           <div className="flex min-h-0 flex-1">
             <div className="flex min-w-chat flex-1 flex-col gap-24 border-r border-neutral-100 px-40 pt-32 pb-24">
               <div className="flex min-h-0 flex-1 flex-col gap-24 overflow-hidden p-10">
