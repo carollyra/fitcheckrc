@@ -3,6 +3,7 @@ import { RouterProvider } from 'react-router/dom'
 import { Analise } from './pages/Analise'
 import { Analisando } from './pages/Analisando'
 import { Chat } from './pages/Chat'
+import { Historico } from './pages/Historico'
 import { Home } from './pages/Home'
 import { VagaProvider } from './state/VagaProvider'
 
@@ -24,6 +25,7 @@ const router = createBrowserRouter([
       { path: '/analisando', element: <Analisando /> },
       { path: '/analise', element: <Analise /> },
       { path: '/chat', element: <Chat /> },
+      { path: '/historico', element: <Historico /> },
       { path: '*', element: <Navigate to="/" replace /> },
     ],
   },
