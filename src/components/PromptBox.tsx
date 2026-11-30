@@ -1,8 +1,9 @@
-import { Add, ArrowUp, InfoCircle, Paperclip2 } from 'iconsax-react'
+import { Add, ArrowUp, Paperclip2 } from 'iconsax-react'
 import { useId, useRef, useState, type FormEvent } from 'react'
 import { cn } from '../lib/cn'
 import { Button } from './ui/Button'
 import { Icon } from './ui/Icon'
+import { MensagemErro } from './ui/MensagemErro'
 
 export type PromptSubmission = {
   text: string
@@ -138,21 +139,9 @@ export function PromptBox({
         </div>
       </form>
 
-      <p
-        id={errorId}
-        role="alert"
-        className={cn(
-          'flex items-center justify-center gap-6 text-body-sm text-yellow-700',
-          errorVisible ? 'animate-fade-up' : 'sr-only',
-        )}
-      >
-        {errorVisible && (
-          <>
-            <Icon icon={InfoCircle} />
-            {emptyError}
-          </>
-        )}
-      </p>
+      <MensagemErro id={errorId} visivel={errorVisible} className="justify-center">
+        {emptyError}
+      </MensagemErro>
     </div>
   )
 }
