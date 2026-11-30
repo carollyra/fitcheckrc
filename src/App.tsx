@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate, Outlet, ScrollRestoration } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { Home } from './pages/Home'
+import { AuthProvider } from './state/AuthProvider'
 import { LimiteProvider } from './state/LimiteProvider'
 import { VagaProvider } from './state/VagaProvider'
 
@@ -25,6 +26,7 @@ const router = createBrowserRouter([
       { path: '/analisando', lazy: async () => ({ Component: (await import('./pages/Analisando')).Analisando }) },
       { path: '/analise', lazy: async () => ({ Component: (await import('./pages/Analise')).Analise }) },
       { path: '/chat', lazy: async () => ({ Component: (await import('./pages/Chat')).Chat }) },
+      { path: '/login', lazy: async () => ({ Component: (await import('./pages/Login')).Login }) },
       { path: '/historico', lazy: async () => ({ Component: (await import('./pages/Historico')).Historico }) },
       { path: '*', element: <Navigate to="/" replace /> },
     ],
@@ -33,10 +35,12 @@ const router = createBrowserRouter([
 
 export default function App() {
   return (
-    <VagaProvider>
-      <LimiteProvider>
-        <RouterProvider router={router} />
-      </LimiteProvider>
-    </VagaProvider>
+    <AuthProvider>
+      <VagaProvider>
+        <LimiteProvider>
+          <RouterProvider router={router} />
+        </LimiteProvider>
+      </VagaProvider>
+    </AuthProvider>
   )
 }

@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { Logo } from './Logo'
 import { Button } from './ui/Button'
 
@@ -15,10 +16,10 @@ export function Header() {
           <a href="#planos" className={navLink}>
             Planos
           </a>
-          <a href="#entrar" className={navLink}>
+          <Link to="/login" className={navLink}>
             Entrar
-          </a>
-          <Button as="a" href="#criar-conta" variant="glass">
+          </Link>
+          <Button as={Link} to="/login" variant="glass">
             Criar conta
           </Button>
         </nav>

@@ -165,6 +165,12 @@
   --container-historico: 704px;
   --container-palco: 1360px; /* palco do carrossel da Home */
   --container-modal: 360px;
+  /* Login */
+  --container-formulario: 360px;
+  --container-coluna-login: 440px; /* largura mínima da coluna do formulário */
+  --container-painel-login: 744px;
+  --container-chamada: 520px; /* título do painel de login */
+  --container-cartao-vidro: 460px;
   /* Larguras para container queries (@tela-sm … @tela-xl): as telas do app
      respondem à largura do próprio container, não da janela. */
   --container-tela-sm: 640px;
@@ -359,6 +365,24 @@
     .moldura-carrossel {
       --respiro-lateral: var(--spacing-160);
     }
+  }
+
+  /*
+   * Painel visual do login: degradê lavanda → azul gelo → menta com elipses
+   * desfocadas em lilás.
+   */
+  .painel-login {
+    background-color: var(--color-primary-100);
+    background-image:
+      radial-gradient(52% 48% at 13% 66%, var(--color-primary-400) 0%, color-mix(in srgb, var(--color-primary-400) 55%, transparent) 42%, transparent 100%),
+      radial-gradient(44% 36% at 44% 36%, color-mix(in srgb, var(--color-primary-400) 65%, transparent) 0%, transparent 100%),
+      radial-gradient(46% 36% at 64% 76%, color-mix(in srgb, var(--color-primary-400) 36%, transparent) 0%, transparent 100%),
+      linear-gradient(
+        120deg,
+        var(--color-primary-100) 0%,
+        color-mix(in srgb, var(--color-ice-100), var(--color-mint-200) 20%) 65%,
+        var(--color-mint-200) 100%
+      );
   }
 
   /* Brilho branco atrás da moldura do mockup, para dar profundidade. */

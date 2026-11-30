@@ -1,0 +1,112 @@
+import { useRef, useState, type FormEvent } from 'react'
+import { Link, useNavigate } from 'react-router'
+import logoApple from '../assets/logos/apple.svg'
+import logoGoogle from '../assets/logos/google.svg'
+import logoLinkedin from '../assets/logos/linkedin.svg'
+import { BotaoSocial } from '../components/login/BotaoSocial'
+import { PainelLogin } from '../components/login/PainelLogin'
+import { Logo } from '../components/Logo'
+import { Button } from '../components/ui/Button'
+import { CampoTexto } from '../components/ui/CampoTexto'
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import type { Provedor, Usuario } from '../state/auth-context'
+import { useAuth } from '../state/useAuth'
+
+const EMAIL_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+
+const sociais: Array<{ provedor: Exclude<Provedor, 'email'>; nome: string; logo: string }> = [
+  { provedor: 'google', nome: 'Google', logo: logoGoogle },
+  { provedor: 'apple', nome: 'Apple', logo: logoApple },
+  { provedor: 'linkedin', nome: 'LinkedIn', logo: logoLinkedin },
+]
+
+export function Login() {
+  useDocumentTitle('Entrar · Fitcheck')
+  const navigate = useNavigate()
+  const { entrar } = useAuth()
+  const campoRef = useRef<HTMLInputElement>(null)
+  const [email, setEmail] = useState('')
+  const [erro, setErro] = useState('')
+
+  // O acesso ainda é simulado: guarda a sessão e segue para o chat.
+  const concluir = (usuario: Usuario) => {
+    entrar(usuario)
+    navigate('/chat')
+  }
+
+  const enviar = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const valor = email.trim()
+    const mensagem = !valor ? 'Digite seu e-mail.' : !EMAIL_VALIDO.test(valor) ? 'Esse e-mail não parece válido.' : ''
+    if (mensagem) {
+      setErro(mensagem)
+      campoRef.current?.focus()
+      return
+    }
+    concluir({ provedor: 'email', email: valor })
+  }
+
+  return (
+    <div className="flex min-h-dvh bg-neutral-0 lg:p-16">
+      <PainelLogin className="hidden lg:flex" />
+
+      <main className="flex flex-1 flex-col lg:min-w-coluna-login">
+        <div className="px-20 pt-24 lg:hidden">
+          <Link
+            to="/"
+            aria-label="Fitcheck, página inicial"
+            className="inline-flex rounded-xs focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-400"
+          >
+            <Logo />
+          </Link>
+        </div>
+
+        <div className="flex flex-1 items-center justify-center px-20 py-40 lg:py-0 lg:pb-40">
+          <div className="flex w-full max-w-formulario flex-col gap-24">
+            <div className="flex flex-col gap-4">
+              <h1 className="font-display text-title font-semibold text-neutral-900">Entre na sua conta</h1>
+              <p className="text-body-sm text-neutral-500">Seus currículos e análises ficam salvos.</p>
+            </div>
+
+            <div className="grid grid-cols-3 gap-12">
+              {sociais.map(({ provedor, nome, logo }) => (
+                <BotaoSocial key={provedor} nome={nome} logo={logo} onClick={() => concluir({ provedor, email: null })} />
+              ))}
+            </div>
+
+            <div className="flex items-center gap-16" role="separator" aria-label="ou">
+              <span aria-hidden="true" className="h-px flex-1 bg-neutral-100" />
+              <span aria-hidden="true" className="text-caption text-neutral-400">
+                ou
+              </span>
+              <span aria-hidden="true" className="h-px flex-1 bg-neutral-100" />
+            </div>
+
+            <form noValidate onSubmit={enviar} className="flex flex-col gap-24">
+              <CampoTexto
+                ref={campoRef}
+                rotulo="E-mail"
+                type="email"
+                name="email"
+                autoComplete="email"
+                inputMode="email"
+                placeholder="seu@email.com"
+                value={email}
+                erro={erro}
+                onChange={(event) => {
+                  setEmail(event.target.value)
+                  if (erro) setErro('')
+                }}
+              />
+              <Button type="submit" fullWidth>
+                Continuar
+              </Button>
+            </form>
+
+            <p className="text-center text-caption text-neutral-400">Vamos enviar um link de acesso para o seu e-mail.</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  )
+}

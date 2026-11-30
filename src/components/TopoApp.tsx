@@ -1,4 +1,5 @@
 import { cn } from '../lib/cn'
+import { useAuth } from '../state/useAuth'
 import { useLimite } from '../state/useLimite'
 import { LinkApp } from './LinkApp'
 import { Logo } from './Logo'
@@ -18,10 +19,12 @@ const foco = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visib
 export function TopoApp({
   cargo,
   empresa,
-  inicial = 'A',
+  inicial,
   className,
 }: TopoAppProps) {
   const { usadas, limite } = useLimite()
+  const { usuario } = useAuth()
+  const letra = inicial ?? usuario?.email?.[0]?.toUpperCase() ?? 'A'
   return (
     <header
       className={cn(
@@ -55,7 +58,7 @@ export function TopoApp({
             foco,
           )}
         >
-          <span aria-hidden="true">{inicial}</span>
+          <span aria-hidden="true">{letra}</span>
         </LinkApp>
       </div>
     </header>
