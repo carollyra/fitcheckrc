@@ -154,6 +154,7 @@
   --container-sheet: 600px;
   --container-header: 1200px;
   --container-mockup: 1200px;
+  --container-moldura: 1080px; /* moldura das telas no carrossel */
   --container-page: 1208px;
   --container-app: 1440px;
   --container-historico: 704px;
@@ -294,6 +295,28 @@
   .palco-historico {
     --palco-base: var(--color-yellow-100);
     --palco-toque: var(--color-pink-100);
+  }
+
+  /*
+   * Moldura das telas no carrossel (16:10): no máximo 1080px, até 75% da
+   * altura da janela, deixando nas laterais espaço para as setas e para uma
+   * parte dos slides vizinhos.
+   */
+  .moldura-carrossel {
+    --respiro-lateral: 0px;
+    width: min(var(--container-moldura), 100% - 2 * var(--respiro-lateral), 75dvh * 16 / 10);
+  }
+
+  @variant md {
+    .moldura-carrossel {
+      --respiro-lateral: var(--spacing-112);
+    }
+  }
+
+  @variant lg {
+    .moldura-carrossel {
+      --respiro-lateral: var(--spacing-160);
+    }
   }
 
   /* Brilho branco atrás da moldura do mockup, para dar profundidade. */

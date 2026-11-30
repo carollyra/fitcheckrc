@@ -5,26 +5,21 @@ import { ModoDemoContext } from '../../state/modo-demo-context'
 const LARGURA_TELA = 1440
 
 /**
- * Moldura de janela com uma tela do app em escala real (1440 × 900),
- * reduzida para caber. A tela é um container próprio (@container), então
- * mostra sempre o layout de desktop, e roda no modo demonstração.
+ * Moldura 16:10 com uma tela do app em tamanho real (1440 × 900), reduzida
+ * para caber exatamente na largura da moldura. A tela é um container próprio
+ * (@container), então mostra sempre o layout de desktop, e roda no modo demonstração.
  */
 export function TelaEmEscala({ children }: { children: ReactNode }) {
-  const telaRef = useRef<HTMLDivElement>(null)
-  const escala = useScaleToFit(telaRef, LARGURA_TELA)
+  const molduraRef = useRef<HTMLDivElement>(null)
+  const escala = useScaleToFit(molduraRef, LARGURA_TELA)
 
   return (
-    <div className="relative aspect-mockup w-full">
+    <div ref={molduraRef} className="relative aspect-app w-full overflow-hidden rounded-lg bg-neutral-0 shadow-lg">
       <div
-        ref={telaRef}
-        className="absolute top-1/16 left-1/20 aspect-app w-9/10 overflow-hidden rounded-lg bg-neutral-0 shadow-lg"
+        className="@container absolute top-0 left-0 h-app-height w-app origin-top-left"
+        style={{ transform: `scale(${escala})` }}
       >
-        <div
-          className="@container h-app-height w-app origin-top-left"
-          style={{ transform: `scale(${escala})` }}
-        >
-          <ModoDemoContext.Provider value>{children}</ModoDemoContext.Provider>
-        </div>
+        <ModoDemoContext.Provider value>{children}</ModoDemoContext.Provider>
       </div>
     </div>
   )
