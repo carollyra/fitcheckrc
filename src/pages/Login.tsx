@@ -7,6 +7,7 @@ import { BotaoSocial } from '../components/login/BotaoSocial'
 import { PainelLogin } from '../components/login/PainelLogin'
 import { Logo } from '../components/Logo'
 import { Button } from '../components/ui/Button'
+import { verificarCredenciais } from '../data/contaTeste'
 import { CampoTexto } from '../components/ui/CampoTexto'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import type { Provedor, Usuario } from '../state/auth-context'
@@ -24,9 +25,12 @@ export function Login() {
   useDocumentTitle('Entrar · Fitcheck')
   const navigate = useNavigate()
   const { entrar } = useAuth()
-  const campoRef = useRef<HTMLInputElement>(null)
+  const emailRef = useRef<HTMLInputElement>(null)
+  const senhaRef = useRef<HTMLInputElement>(null)
   const [email, setEmail] = useState('')
-  const [erro, setErro] = useState('')
+  const [senha, setSenha] = useState('')
+  const [erroEmail, setErroEmail] = useState('')
+  const [erroSenha, setErroSenha] = useState('')
 
   // O acesso ainda é simulado: guarda a sessão e segue para o chat.
   const concluir = (usuario: Usuario) => {
@@ -37,13 +41,22 @@ export function Login() {
   const enviar = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const valor = email.trim()
-    const mensagem = !valor ? 'Digite seu e-mail.' : !EMAIL_VALIDO.test(valor) ? 'Esse e-mail não parece válido.' : ''
-    if (mensagem) {
-      setErro(mensagem)
-      campoRef.current?.focus()
+    const problemaEmail = !valor ? 'Digite seu e-mail.' : !EMAIL_VALIDO.test(valor) ? 'Esse e-mail não parece válido.' : ''
+    const problemaSenha = senha ? '' : 'Digite sua senha.'
+    setErroEmail(problemaEmail)
+    setErroSenha(problemaSenha)
+    if (problemaEmail || problemaSenha) {
+      ;(problemaEmail ? emailRef : senhaRef).current?.focus()
       return
     }
-    concluir({ provedor: 'email', email: valor })
+
+    const usuario = verificarCredenciais(valor, senha)
+    if (!usuario) {
+      setErroSenha('E-mail ou senha incorretos.')
+      senhaRef.current?.select()
+      return
+    }
+    concluir(usuario)
   }
 
   return (
@@ -84,7 +97,7 @@ export function Login() {
 
             <form noValidate onSubmit={enviar} className="flex flex-col gap-24">
               <CampoTexto
-                ref={campoRef}
+                ref={emailRef}
                 rotulo="E-mail"
                 type="email"
                 name="email"
@@ -92,18 +105,30 @@ export function Login() {
                 inputMode="email"
                 placeholder="seu@email.com"
                 value={email}
-                erro={erro}
+                erro={erroEmail}
                 onChange={(event) => {
                   setEmail(event.target.value)
-                  if (erro) setErro('')
+                  if (erroEmail) setErroEmail('')
+                }}
+              />
+              <CampoTexto
+                ref={senhaRef}
+                rotulo="Senha"
+                type="password"
+                name="senha"
+                autoComplete="current-password"
+                placeholder="Sua senha"
+                value={senha}
+                erro={erroSenha}
+                onChange={(event) => {
+                  setSenha(event.target.value)
+                  if (erroSenha) setErroSenha('')
                 }}
               />
               <Button type="submit" fullWidth>
-                Continuar
+                Entrar
               </Button>
             </form>
-
-            <p className="text-center text-caption text-neutral-400">Vamos enviar um link de acesso para o seu e-mail.</p>
           </div>
         </div>
       </main>

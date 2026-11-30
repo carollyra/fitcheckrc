@@ -6,6 +6,7 @@ export type Usuario = {
   provedor: Provedor
   /** Só existe quando a pessoa entra pelo e-mail. */
   email: string | null
+  nome?: string
 }
 
 export type AuthContextValue = {

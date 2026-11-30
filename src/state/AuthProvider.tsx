@@ -8,7 +8,11 @@ function lerUsuario(): Usuario | null {
   try {
     const salvo = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as Partial<Usuario> | null
     if (salvo && PROVEDORES.includes(salvo.provedor ?? '')) {
-      return { provedor: salvo.provedor as Usuario['provedor'], email: salvo.email ?? null }
+      return {
+        provedor: salvo.provedor as Usuario['provedor'],
+        email: salvo.email ?? null,
+        ...(typeof salvo.nome === 'string' ? { nome: salvo.nome } : null),
+      }
     }
   } catch {
     // Valor ilegível ou armazenamento bloqueado: segue sem sessão.

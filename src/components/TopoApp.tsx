@@ -24,7 +24,7 @@ export function TopoApp({
 }: TopoAppProps) {
   const { usadas, limite } = useLimite()
   const { usuario } = useAuth()
-  const letra = inicial ?? usuario?.email?.[0]?.toUpperCase() ?? 'A'
+  const letra = inicial ?? (usuario?.nome ?? usuario?.email)?.[0]?.toUpperCase() ?? 'A'
   return (
     <header
       className={cn(
