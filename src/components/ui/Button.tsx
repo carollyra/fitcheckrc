@@ -10,7 +10,7 @@ type Variant =
   | 'glass'
   | 'frosted'
   | 'elevated'
-type Size = 'xs' | 'sm' | 'chip' | 'md' | 'lg'
+type Size = 'xs' | 'sm' | 'chip' | 'md' | 'lg' | 'cta'
 
 const variants: Record<Variant, string> = {
   /* Fundo escuro — "Criar conta" no card recomendado, "Aplicar" no mockup */
@@ -39,6 +39,8 @@ const sizes: Record<Size, string> = {
   chip: 'h-36 gap-6 px-16 text-body-sm',
   md: 'h-40 gap-6 px-16 text-label',
   lg: 'h-40 gap-12 px-24 text-body-md font-medium',
+  /* Botão de largura cheia dos modais — "Conhecer o Pro" */
+  cta: 'h-44 gap-6 px-16 text-label',
 }
 
 type ButtonProps<T extends ElementType> = {

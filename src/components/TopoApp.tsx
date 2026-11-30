@@ -1,4 +1,5 @@
 import { cn } from '../lib/cn'
+import { useLimite } from '../state/useLimite'
 import { LinkApp } from './LinkApp'
 import { Logo } from './Logo'
 import { Pill } from './ui/Pill'
@@ -7,7 +8,6 @@ type TopoAppProps = {
   /** Sem cargo, o topo mostra só a marca (ex.: histórico). */
   cargo?: string
   empresa?: string
-  contador?: string
   inicial?: string
   className?: string
 }
@@ -18,10 +18,10 @@ const foco = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visib
 export function TopoApp({
   cargo,
   empresa,
-  contador = '2 de 3 análises hoje',
   inicial = 'A',
   className,
 }: TopoAppProps) {
+  const { usadas, limite } = useLimite()
   return (
     <header
       className={cn(
@@ -45,7 +45,7 @@ export function TopoApp({
       </div>
       <div className="flex shrink-0 items-center gap-16">
         <Pill variant="plain" className="@max-tela-md:hidden">
-          {contador}
+          {usadas} de {limite} análises hoje
         </Pill>
         <LinkApp
           to="/historico"

@@ -79,6 +79,10 @@
   /* Logo ✦ Fitcheck */
   --text-logo: 20px;
   --text-logo--line-height: 24px;
+  /* Título do modal 18 */
+  --text-subtitle: 18px;
+  --text-subtitle--line-height: 28px;
+  --text-subtitle--font-weight: 500;
   /* H3 24 */
   --text-title: 24px;
   --text-title--line-height: 32px;
@@ -119,6 +123,7 @@
   --spacing-32: 32px;
   --spacing-36: 36px;
   --spacing-40: 40px;
+  --spacing-44: 44px;
   --spacing-48: 48px;
   --spacing-56: 56px;
   --spacing-64: 64px;
@@ -159,6 +164,7 @@
   --container-app: 1440px;
   --container-historico: 704px;
   --container-palco: 1360px; /* palco do carrossel da Home */
+  --container-modal: 360px;
   /* Larguras para container queries (@tela-sm … @tela-xl): as telas do app
      respondem à largura do próprio container, não da janela. */
   --container-tela-sm: 640px;
@@ -186,6 +192,7 @@
 
   --blur-*: initial;
   --blur-glass: 12px;
+  --blur-overlay: 6px; /* fundo escurecido atrás dos modais */
 
   /* ---------- Proporções ---------- */
   --aspect-mockup: 30 / 19; /* moldura 1200 × 760 */
@@ -197,6 +204,36 @@
   --animate-fade-up: fade-up 400ms var(--ease-apple) both;
   --animate-pop-in: pop-in 320ms var(--ease-apple) both;
   --animate-destaque: destaque 600ms var(--ease-apple) both;
+  --animate-fade-in: fade-in 240ms var(--ease-apple) both;
+  --animate-fade-out: fade-out 180ms var(--ease-apple) both;
+  --animate-modal-in: modal-in 320ms var(--ease-apple) both;
+  --animate-modal-out: modal-out 180ms var(--ease-apple) both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.96);
+    }
+  }
+
+  @keyframes modal-out {
+    to {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
 
   @keyframes destaque {
     from {
@@ -264,6 +301,11 @@
    */
   .icon path {
     stroke-width: 2.25;
+  }
+
+  /* Em 20px: 1.5 × 24 / 20 = 1.8. */
+  .icon-20 path {
+    stroke-width: 1.8;
   }
 
   /*

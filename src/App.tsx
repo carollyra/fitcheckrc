@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate, Outlet, ScrollRestoration } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { Home } from './pages/Home'
+import { LimiteProvider } from './state/LimiteProvider'
 import { VagaProvider } from './state/VagaProvider'
 
 function Layout() {
@@ -33,7 +34,9 @@ const router = createBrowserRouter([
 export default function App() {
   return (
     <VagaProvider>
-      <RouterProvider router={router} />
+      <LimiteProvider>
+        <RouterProvider router={router} />
+      </LimiteProvider>
     </VagaProvider>
   )
 }

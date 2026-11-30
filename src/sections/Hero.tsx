@@ -1,11 +1,15 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
+import { ModalLimite } from '../components/ModalLimite'
 import { PromptBox } from '../components/PromptBox'
+import { useLimite } from '../state/useLimite'
 import { useVaga } from '../state/useVaga'
 
 export function Hero() {
   const navigate = useNavigate()
   const { vaga, setVaga } = useVaga()
+  const { registrarAnalise } = useLimite()
+  const [limiteAberto, setLimiteAberto] = useState(false)
 
   return (
     <section aria-labelledby="hero-title" className="relative isolate px-20 pt-160 pb-140 md:pt-hero-offset">
@@ -29,7 +33,8 @@ export function Hero() {
             emptyError="Cole a descrição da vaga para continuar."
             onSubmit={({ text }) => {
               setVaga(text)
-              navigate('/analisando')
+              if (registrarAnalise()) navigate('/analisando')
+              else setLimiteAberto(true)
             }}
           />
           <p className="text-center text-body-sm text-neutral-700">
@@ -37,6 +42,8 @@ export function Hero() {
           </p>
         </div>
       </div>
+
+      <ModalLimite aberto={limiteAberto} onFechar={() => setLimiteAberto(false)} />
     </section>
   )
 }
