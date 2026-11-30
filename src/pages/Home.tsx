@@ -10,9 +10,9 @@ export function Home() {
       <Header />
       <main>
         <Hero />
-        <div className="px-20 pt-100">
-          <div className="mx-auto flex max-w-page flex-col gap-100">
-            <HowItWorks />
+        <div className="flex flex-col gap-100 px-20 pt-100">
+          <HowItWorks />
+          <div className="mx-auto w-full max-w-page">
             <Pricing />
           </div>
         </div>

@@ -14,7 +14,7 @@ export function TelaEmEscala({ children }: { children: ReactNode }) {
   const escala = useScaleToFit(telaRef, LARGURA_TELA)
 
   return (
-    <div className="relative aspect-mockup w-full overflow-hidden rounded-2xl bg-neutral-50">
+    <div className="relative aspect-mockup w-full overflow-hidden rounded-2xl bg-neutral-0/40 ring-1 ring-neutral-0/70 ring-inset">
       <div
         ref={telaRef}
         className="absolute top-1/16 left-1/20 aspect-app w-9/10 overflow-hidden rounded-lg bg-neutral-0 shadow-lg"

@@ -16,9 +16,15 @@ export function HowItWorks() {
 /** Reserva a altura do carrossel enquanto ele carrega, para a página não pular. */
 function EspacoCarrossel() {
   return (
-    <div aria-hidden="true" className="flex w-full flex-col items-center gap-48">
-      <div className="h-120" />
-      <div className="aspect-mockup w-full max-w-mockup rounded-2xl bg-neutral-50 md:w-4/5" />
+    <div
+      aria-hidden="true"
+      className="palco-mesh palco-analisando mx-auto flex w-full max-w-palco flex-col items-center gap-40 rounded-2xl px-16 py-48 md:gap-48 md:rounded-3xl md:px-0 md:py-80"
+    >
+      <div className="h-80" />
+      <div className="flex w-full flex-col items-center gap-32">
+        <div className="aspect-mockup w-full max-w-mockup md:w-3/4" />
+        <div className="box-content h-36 py-4" />
+      </div>
     </div>
   )
 }

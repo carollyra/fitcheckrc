@@ -11,6 +11,7 @@ import { TelaHistorico } from '../../screens/TelaHistorico'
 import { Icon } from '../ui/Icon'
 import { Pill } from '../ui/Pill'
 import { SegmentedControl } from '../ui/SegmentedControl'
+import { FundoPalco } from './FundoPalco'
 import { TelaEmEscala } from './TelaEmEscala'
 
 type IdSlide = 'analisando' | 'analise' | 'chat' | 'historico'
@@ -65,6 +66,7 @@ const semMovimento = { duration: 0 }
 
 export function CarrosselProduto() {
   const [atual, setAtual] = useState(0)
+  const [anterior, setAnterior] = useState(0)
   const [emVista, setEmVista] = useState(false)
   const [ativacoes, setAtivacoes] = useState<number[]>(() => slides.map(() => 0))
   const telaLarga = useMediaQuery('(min-width: 768px)')
@@ -73,6 +75,7 @@ export function CarrosselProduto() {
   const irPara = (indice: number) => {
     const destino = (indice + TOTAL) % TOTAL
     if (destino === atual) return
+    setAnterior(atual)
     setAtual(destino)
     setAtivacoes((lista) => lista.map((n, i) => (i === destino ? n + 1 : n)))
   }
@@ -103,9 +106,14 @@ export function CarrosselProduto() {
       onViewportEnter={aoEntrarNaTela}
       onViewportLeave={() => setEmVista(false)}
       viewport={{ amount: 0.4 }}
-      className="flex w-full flex-col items-center gap-48"
+      className={cn(
+        'relative isolate mx-auto flex w-full max-w-palco flex-col items-center gap-40 overflow-hidden',
+        'rounded-2xl py-48 md:gap-48 md:rounded-3xl md:py-80',
+      )}
     >
-      <div className="flex flex-col items-center gap-12 text-center">
+      <FundoPalco atual={slides[atual].id} anterior={slides[anterior].id} />
+
+      <div className="flex flex-col items-center gap-12 px-24 text-center">
         <span id="como-funciona-titulo">
           <Pill>Como funciona</Pill>
         </span>
@@ -125,7 +133,7 @@ export function CarrosselProduto() {
         </div>
       </div>
 
-      <div className="flex w-full flex-col items-center gap-32">
+      <div className="flex w-full flex-col items-center gap-32 px-16 md:px-0">
         <motion.div
           className="relative w-full"
           style={{ touchAction: 'pan-y' }}
@@ -135,7 +143,7 @@ export function CarrosselProduto() {
             else if (info.offset.x > 48) irPara(atual - 1)
           }}
         >
-          <div aria-hidden="true" className="mx-auto aspect-mockup w-full max-w-mockup md:w-4/5" />
+          <div aria-hidden="true" className="mx-auto aspect-mockup w-full max-w-mockup md:w-3/4" />
 
           {slides.map((slide, indice) => {
             const pos = posicao(indice, atual)
@@ -160,7 +168,7 @@ export function CarrosselProduto() {
                 }}
                 transition={reduzirMovimento ? semMovimento : transicaoSlide}
                 className={cn(
-                  'absolute top-0 left-1/2 w-full max-w-mockup md:w-4/5',
+                  'absolute top-0 left-1/2 w-full max-w-mockup md:w-3/4',
                   ehAtual ? 'z-20' : pos === -2 ? 'z-0' : 'z-10',
                   !visivel && 'pointer-events-none',
                 )}
@@ -188,6 +196,7 @@ export function CarrosselProduto() {
         </motion.div>
 
         <SegmentedControl
+          variante="translucido"
           semantica="tabs"
           label="Telas do produto"
           options={opcoesRotulo}
@@ -211,7 +220,7 @@ function BotaoSeta({ direcao, onClick }: { direcao: 'anterior' | 'proxima'; onCl
         'absolute top-1/2 z-30 flex size-48 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-neutral-0 text-neutral-900 shadow-md',
         'transition-shadow duration-200 ease-apple hover:shadow-lg',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400',
-        anterior ? 'left-8 md:left-1/10 md:-translate-x-1/2' : 'right-8 md:right-1/10 md:translate-x-1/2',
+        anterior ? 'left-8 md:left-1/8 md:-translate-x-1/2' : 'right-8 md:right-1/8 md:translate-x-1/2',
       )}
     >
       <Icon icon={anterior ? ArrowLeft2 : ArrowRight2} />

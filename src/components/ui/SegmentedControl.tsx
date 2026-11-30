@@ -17,6 +17,8 @@ type SegmentedControlProps<T extends string> = {
   semantica?: 'radio' | 'tabs'
   /** Com `semantica="tabs"`: ids de cada aba e do painel que ela controla. */
   ids?: Record<T, { aba: string; painel: string }>
+  /** `translucido`: trilho de vidro branco, para usar sobre fundos coloridos. */
+  variante?: 'padrao' | 'translucido'
   className?: string
 }
 
@@ -27,8 +29,10 @@ export function SegmentedControl<T extends string>({
   label,
   semantica = 'radio',
   ids,
+  variante = 'padrao',
   className,
 }: SegmentedControlProps<T>) {
+  const translucido = variante === 'translucido'
   const abas = semantica === 'tabs'
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([])
   const [thumb, setThumb] = useState<{ left: number; width: number } | null>(null)
@@ -63,7 +67,11 @@ export function SegmentedControl<T extends string>({
       role={abas ? 'tablist' : 'radiogroup'}
       aria-label={label}
       onKeyDown={handleKeyDown}
-      className={cn('relative inline-flex items-center rounded-full bg-neutral-100 p-4', className)}
+      className={cn(
+        'relative inline-flex items-center rounded-full p-4',
+        translucido ? 'bg-neutral-0/55 backdrop-blur-glass' : 'bg-neutral-100',
+        className,
+      )}
     >
       {thumb && (
         <span
@@ -92,9 +100,11 @@ export function SegmentedControl<T extends string>({
               'relative z-10 flex h-36 cursor-pointer items-center justify-center gap-6 whitespace-nowrap rounded-full text-label',
               // No Figma o segmento com selo tem largura fixa e o conteúdo avança sobre o respiro.
               option.badge ? 'px-12' : 'px-16',
+              translucido && 'max-sm:px-12',
               'transition-colors duration-200 ease-apple',
               'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400',
-              isActive ? 'text-neutral-900' : 'text-neutral-500 hover:text-neutral-700',
+              isActive && 'text-neutral-900',
+              !isActive && (translucido ? 'text-neutral-700 hover:text-neutral-900' : 'text-neutral-500 hover:text-neutral-700'),
             )}
           >
             {option.label}

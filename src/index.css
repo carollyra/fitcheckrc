@@ -50,6 +50,11 @@
   --color-mint-200: #c7f0dd;
   --color-peach-200: #ffd3b8;
   --color-pink-200: #f6c6ea;
+  /* Palco do carrossel da Home */
+  --color-pink-100: #fde8f3;
+  --color-lavender-100: #e6e4fb;
+  --color-ice-100: #e3eefb;
+  --color-sage-100: #dcf2e3;
 
   /* ---------- Tipografia ---------- */
   --font-*: initial;
@@ -152,6 +157,7 @@
   --container-page: 1208px;
   --container-app: 1440px;
   --container-historico: 704px;
+  --container-palco: 1360px; /* palco do carrossel da Home */
   /* Larguras para container queries (@tela-sm … @tela-xl): as telas do app
      respondem à largura do próprio container, não da janela. */
   --container-tela-sm: 640px;
@@ -168,6 +174,7 @@
   --radius-lg: 16px;
   --radius-xl: 20px; /* radius/xl */
   --radius-2xl: 24px; /* radius/2xl */
+  --radius-3xl: 32px; /* palco do carrossel */
   --radius-full: 999px; /* radius/full */
 
   /* ---------- Sombras ---------- */
@@ -256,5 +263,52 @@
    */
   .icon path {
     stroke-width: 2.25;
+  }
+
+  /*
+   * Palco do carrossel: degradê suave (mesh) com a cor-base de cada slide e
+   * um toque de outra cor nos cantos.
+   */
+  .palco-mesh {
+    background-color: var(--palco-base);
+    background-image:
+      radial-gradient(60% 75% at 0% 0%, var(--palco-toque) 0%, transparent 70%),
+      radial-gradient(55% 70% at 100% 100%, var(--palco-toque) 0%, transparent 70%);
+  }
+
+  .palco-analisando {
+    --palco-base: var(--color-lavender-100);
+    --palco-toque: var(--color-ice-100);
+  }
+
+  .palco-analise {
+    --palco-base: var(--color-sage-100);
+    --palco-toque: var(--color-mint-200);
+  }
+
+  .palco-chat {
+    --palco-base: var(--color-ice-100);
+    --palco-toque: var(--color-lavender-100);
+  }
+
+  .palco-historico {
+    --palco-base: var(--color-yellow-100);
+    --palco-toque: var(--color-pink-100);
+  }
+
+  /* Brilho branco atrás da moldura do mockup, para dar profundidade. */
+  .palco-brilho {
+    background-image: radial-gradient(
+      58% 50% at 50% 55%,
+      color-mix(in srgb, var(--color-neutral-0) 90%, transparent) 0%,
+      color-mix(in srgb, var(--color-neutral-0) 45%, transparent) 50%,
+      transparent 100%
+    );
+  }
+
+  /* Ruído finíssimo (2%) por cima do degradê, para evitar banding. */
+  .palco-ruido {
+    opacity: 0.02;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E");
   }
 }
