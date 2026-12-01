@@ -32,7 +32,17 @@ const novoId = () => ++proximoId
 
 const ehSugestao = (id: IdMudanca): id is IdSugestao => id !== 'resumoCurto'
 
-function estadoInicial({ cargo, nota }: { cargo: string; nota: number }): Estado {
+function estadoInicial({ cargo, nota, nova }: { cargo: string; nota: number; nova: boolean }): Estado {
+  if (nova) {
+    return {
+      mensagens: [{ id: 1, autor: 'fitcheck', texto: 'Cole a descrição da vaga e anexe seu currículo para eu analisar.' }],
+      status: { figma: 'padrao', resumo: 'padrao', experiencia: 'padrao' },
+      conversa: [],
+      digitando: false,
+      modo: 'editado',
+      aviso: '',
+    }
+  }
   return {
     mensagens: [
       {
@@ -114,8 +124,9 @@ function reducer(estado: Estado, acao: Acao): Estado {
 
 const ATRASO_RESPOSTA_MS = 900
 
-export function useChat(cargo: string, nota: number) {
-  const [estado, dispatch] = useReducer(reducer, { cargo, nota }, estadoInicial)
+/** `nova`: começa só com o pedido da vaga e do currículo, sem a conversa de exemplo. */
+export function useChat(cargo: string, nota: number, nova = false) {
+  const [estado, dispatch] = useReducer(reducer, { cargo, nota, nova }, estadoInicial)
   const timers = useRef<number[]>([])
 
   useEffect(() => {

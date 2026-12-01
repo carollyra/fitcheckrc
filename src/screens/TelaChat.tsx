@@ -33,17 +33,19 @@ const tituloDa = (id: IdSugestao) => sugestoes.find((s) => s.id === id)?.titulo 
 type TelaChatProps = {
   /** Vaga aberta pelo histórico; sem ela, a vaga da análise atual. */
   vaga?: { cargo: string; empresa: string; nota: number }
+  /** Conversa vazia, à espera da vaga e do currículo. */
+  novaConversa?: boolean
   className?: string
 }
 
-export function TelaChat({ vaga, className }: TelaChatProps) {
+export function TelaChat({ vaga, novaConversa = false, className }: TelaChatProps) {
   const atual = useVaga()
   const cargo = vaga?.cargo ?? atual.cargo
   const empresa = vaga?.empresa ?? atual.empresa
   const demo = useModoDemo()
   const raizRef = useRef<HTMLDivElement>(null)
   const Titulo = demo ? 'h3' : 'h1'
-  const { mensagens, status, digitando, modo, aviso, aplicadas, enviar, dispatch } = useChat(cargo, vaga?.nota ?? resultadoAnalise.nota)
+  const { mensagens, status, digitando, modo, aviso, aplicadas, enviar, dispatch } = useChat(cargo, vaga?.nota ?? resultadoAnalise.nota, novaConversa)
   const reduzirMovimento = usePrefersReducedMotion()
   // As abas aparecem quando a própria tela tem menos de 1024px (container query).
   const telaLarga = useLarguraElemento(raizRef) >= 1024
@@ -62,7 +64,11 @@ export function TelaChat({ vaga, className }: TelaChatProps) {
 
   return (
     <div ref={raizRef} className={cn('flex flex-col bg-neutral-0 print:block print:h-auto', className)}>
-      <TopoApp cargo={cargo} empresa={empresa} className="print:hidden" />
+      <TopoApp
+        cargo={novaConversa ? undefined : cargo}
+        empresa={novaConversa ? undefined : empresa}
+        className="print:hidden"
+      />
       <Titulo className="sr-only">Editar currículo com o Fitcheck</Titulo>
 
       <div className="flex shrink-0 justify-center border-b border-neutral-100 py-12 @tela-lg:hidden print:hidden">
@@ -136,6 +142,7 @@ export function TelaChat({ vaga, className }: TelaChatProps) {
               placeholder="Peça uma mudança no currículo…"
               label="Mensagem para o Fitcheck"
               ocupado={digitando}
+              focarAoAbrir={novaConversa}
               onSubmit={({ text }) => enviar(text)}
             />
           </div>

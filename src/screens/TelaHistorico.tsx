@@ -11,7 +11,11 @@ import { tomDaNota } from '../lib/nota'
 import { cn } from '../lib/cn'
 import { quandoFoi } from '../lib/tempo'
 import { useAuth } from '../state/useAuth'
+import type { EstadoNavegacao } from '../state/navegacao'
 import { useModoDemo } from '../state/useModoDemo'
+
+/** "Nova análise" abre o chat com uma conversa vazia. */
+const novaAnalise: EstadoNavegacao = { de: '/historico', novaConversa: true }
 
 export function TelaHistorico({ className }: { className?: string }) {
   const demo = useModoDemo()
@@ -50,7 +54,7 @@ export function TelaHistorico({ className }: { className?: string }) {
                   Envie seu currículo e a vaga. Em 10 segundos você vê o que ajustar.
                 </p>
               </div>
-              <Button as={LinkApp} to="/" state={{ focarPrompt: true }}>
+              <Button as={LinkApp} to="/chat" state={novaAnalise}>
                 <Icon icon={Add} />
                 Nova análise
               </Button>
@@ -59,8 +63,8 @@ export function TelaHistorico({ className }: { className?: string }) {
             <ul className="grid w-full max-w-historico grid-cols-3 gap-40 @max-tela-md:grid-cols-2 @max-tela-sm:grid-cols-1">
               <li>
                 <CartaoAnalise
-                  to="/"
-                  state={{ focarPrompt: true }}
+                  to="/chat"
+                  state={novaAnalise}
                   titulo="Nova análise"
                   descricao="Currículo + vaga em 10 segundos"
                 />

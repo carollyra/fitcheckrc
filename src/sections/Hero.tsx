@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router'
+import { useNavigate } from 'react-router'
 import { ModalLimite } from '../components/ModalLimite'
 import { PromptBox } from '../components/PromptBox'
 import { resultadoAnalise } from '../data/analise'
-import type { EstadoNavegacao } from '../state/navegacao'
 import { useAuth } from '../state/useAuth'
 import { useLimite } from '../state/useLimite'
 import { useVaga } from '../state/useVaga'
@@ -12,19 +11,11 @@ export function Hero() {
   const navigate = useNavigate()
   const { vaga, setVaga, cargo, empresa } = useVaga()
   const { usuario, atualizar } = useAuth()
-  const location = useLocation()
-  const secaoRef = useRef<HTMLElement>(null)
-  const focarPrompt = (location.state as EstadoNavegacao)?.focarPrompt
-
-  // "Nova análise" (histórico) chega aqui pedindo o foco no campo da vaga.
-  useEffect(() => {
-    if (focarPrompt) secaoRef.current?.querySelector('textarea')?.focus()
-  }, [focarPrompt, location.key])
   const { registrarAnalise } = useLimite()
   const [limiteAberto, setLimiteAberto] = useState(false)
 
   return (
-    <section ref={secaoRef} aria-labelledby="hero-title" className="relative isolate px-20 pt-160 pb-140 md:pt-hero-offset">
+    <section aria-labelledby="hero-title" className="relative isolate px-20 pt-160 pb-140 md:pt-hero-offset">
       <HeroBackground />
 
       <div className="mx-auto flex max-w-prompt flex-col items-center gap-80">

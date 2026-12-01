@@ -1,5 +1,5 @@
 import { Add, ArrowUp, Paperclip2 } from 'iconsax-react'
-import { useId, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { cn } from '../lib/cn'
 import { CardComplementar, type Complemento } from './complementar/CardComplementar'
 import { Button } from './ui/Button'
@@ -23,6 +23,8 @@ type PromptBoxProps = {
   ocupado?: boolean
   /** Mensagem exibida abaixo da caixa ao tentar enviar com o campo vazio. */
   emptyError?: string
+  /** Coloca o foco no campo assim que a caixa aparece. */
+  focarAoAbrir?: boolean
   onSubmit?: (submission: PromptSubmission) => void
   className?: string
 }
@@ -34,6 +36,7 @@ export function PromptBox({
   variante = 'hero',
   ocupado = false,
   emptyError,
+  focarAoAbrir = false,
   onSubmit,
   className,
 }: PromptBoxProps) {
@@ -49,6 +52,10 @@ export function PromptBox({
   const [text, setText] = useState(defaultValue)
   const [file, setFile] = useState<File | null>(null)
   const [showError, setShowError] = useState(false)
+
+  useEffect(() => {
+    if (focarAoAbrir) textareaRef.current?.focus()
+  }, [focarAoAbrir])
 
   const hasText = text.trim().length > 0
   const errorVisible = showError && Boolean(emptyError)
