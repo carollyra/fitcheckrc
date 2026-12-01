@@ -79,9 +79,10 @@
   --text-body-md: 16px;
   --text-body-md--line-height: 24px;
   --text-body-md--font-weight: 600;
-  /* Logo ✦ Fitcheck */
+  /* Logo ✦ Fitcheck (Outfit SemiBold) */
   --text-logo: 20px;
   --text-logo--line-height: 24px;
+  --text-logo--font-weight: 600;
   /* Título do modal 18 */
   --text-subtitle: 18px;
   --text-subtitle--line-height: 28px;
@@ -89,23 +90,22 @@
   /* Body/LG 18 */
   --text-body-lg: 18px;
   --text-body-lg--line-height: 28px;
-  /* H3 24 */
+  /* H3 24 (Outfit SemiBold) */
   --text-title: 24px;
   --text-title--line-height: 32px;
-  /* H2 32 */
+  --text-title--font-weight: 600;
+  /* H2 32 (Outfit SemiBold, 36/40) */
   --text-h2: 36px;
   --text-h2--line-height: 40px;
-  /* H1 40 (Inter Bold) */
+  --text-h2--font-weight: 600;
+  /* H1 40 (Outfit SemiBold) — também o preço dos planos */
   --text-h1: 40px;
   --text-h1--line-height: 48px;
-  --text-h1--font-weight: 700;
-  /* Display 56 (Inter Bold) */
+  --text-h1--font-weight: 600;
+  /* Display 56 (Outfit SemiBold) */
   --text-display: 56px;
   --text-display--line-height: 64px;
-  --text-display--font-weight: 700;
-  /* Preço dos planos */
-  --text-price: 40px;
-  --text-price--line-height: 48px;
+  --text-display--font-weight: 600;
   /* Nota principal da tela Análise */
   --text-score: 52px;
   --text-score--line-height: 56px;
@@ -179,8 +179,6 @@
   --container-app: 1440px;
   --container-historico: 704px;
   --container-historico-vazio: 880px; /* cartão do histórico vazio */
-  --container-passo: 440px; /* texto do item de passo aberto */
-  --container-sugestao: 360px; /* card de sugestão */
   --container-palco: 1360px; /* palco do carrossel da Home */
   --container-modal: 360px;
   --container-conta: 480px; /* coluna da página Conta */
@@ -220,7 +218,6 @@
   --blur-overlay: 6px; /* fundo escurecido atrás dos modais */
   --blur-elipse: 90px; /* elipses do painel de login */
   --blur-elipse-lg: 100px;
-  --blur-sugestao: 20px; /* brilho do card de sugestão */
 
   /* ---------- Proporções ---------- */
   --aspect-mockup: 30 / 19; /* moldura 1200 × 760 */
@@ -449,29 +446,6 @@
     height: 360px;
     background-color: var(--color-primary-300);
     opacity: 0.5;
-  }
-
-  /* gradient/aurora do Figma */
-  .gradiente-aurora {
-    background-image: linear-gradient(
-      90deg,
-      var(--color-primary-300) 0%,
-      var(--color-pink-200) 26.44%,
-      var(--color-peach-200) 60%,
-      var(--color-mint-200) 100%
-    );
-  }
-
-  /* Brilho colorido que vaza pela borda de cima do card de sugestão. */
-  .brilho-sugestao {
-    position: absolute;
-    top: -70px;
-    left: 40px;
-    width: 280px;
-    height: 140px;
-    border-radius: var(--radius-full);
-    filter: blur(var(--blur-sugestao));
-    pointer-events: none;
   }
 
   /* Brilho branco atrás da moldura do mockup, para dar profundidade. */

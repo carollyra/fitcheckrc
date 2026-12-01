@@ -7,6 +7,7 @@ import { Button } from '../components/ui/Button'
 import { Icon } from '../components/ui/Icon'
 import { analisesSalvas, tomDaNota } from '../data/historico'
 import { cn } from '../lib/cn'
+import { quandoFoi } from '../lib/tempo'
 import { useAuth } from '../state/useAuth'
 import { useModoDemo } from '../state/useModoDemo'
 
@@ -14,8 +15,8 @@ export function TelaHistorico({ className }: { className?: string }) {
   const demo = useModoDemo()
   const Titulo = demo ? 'h3' : 'h1'
   const { usuario } = useAuth()
-  // Sem conta, nada fica salvo: o histórico aparece vazio (a demonstração sempre mostra as pastas).
-  const analises = demo || usuario ? analisesSalvas : []
+  // Na demonstração da Home mostra as pastas de exemplo; no app, as análises da conta.
+  const analises = demo ? analisesSalvas : (usuario?.analises ?? [])
   const total = analises.length
 
   return (
@@ -25,7 +26,7 @@ export function TelaHistorico({ className }: { className?: string }) {
       <main className="flex-1 bg-neutral-50 px-20 pt-64 pb-80 @max-tela-sm:pt-40">
         <div className={cn('mx-auto flex w-full flex-col items-center', total ? 'gap-48' : 'gap-96')}>
           <div className="flex w-full max-w-historico flex-col gap-4">
-            <Titulo className="font-display text-h2 font-semibold text-neutral-900">Suas análises</Titulo>
+            <Titulo className="font-display text-h2 text-neutral-900">Suas análises</Titulo>
             <p className="text-body-md text-neutral-500">
               {total === 0
                 ? 'Nenhuma análise ainda'
@@ -37,12 +38,12 @@ export function TelaHistorico({ className }: { className?: string }) {
             <div className="flex w-full max-w-historico-vazio flex-col items-center gap-32 rounded-2xl pt-40 pb-48 text-center">
               <PastaAnalise ilustracao className="w-96" />
               <div className="flex flex-col items-center gap-8">
-                <h2 className="font-display text-title font-semibold text-neutral-900">Sua primeira análise aparece aqui</h2>
+                <h2 className="font-display text-title text-neutral-900">Sua primeira análise aparece aqui</h2>
                 <p className="text-body-sm text-neutral-500">
                   Envie seu currículo e a vaga. Em 10 segundos você vê o que ajustar.
                 </p>
               </div>
-              <Button as={LinkApp} to="/" variant="dark">
+              <Button as={LinkApp} to="/">
                 <Icon icon={Add} />
                 Nova análise
               </Button>
@@ -57,7 +58,7 @@ export function TelaHistorico({ className }: { className?: string }) {
                   <CartaoAnalise
                     to="/analise"
                     titulo={analise.cargo}
-                    descricao={`${analise.empresa} · ${analise.quando}`}
+                    descricao={`${analise.empresa} · ${analise.quando ?? quandoFoi(analise.criadaEm ?? '')}`}
                     nota={analise.nota}
                     tom={tomDaNota(analise.nota)}
                   />

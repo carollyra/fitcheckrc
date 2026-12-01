@@ -24,3 +24,17 @@ export function dataRenovacao(inicioIso: string | undefined, agora = new Date())
   const proxima = new Date(base.getFullYear(), base.getMonth() + 1, base.getDate())
   return formatoDiaMes.format(proxima)
 }
+
+const meses = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
+
+/** Há quanto tempo algo aconteceu, no estilo do histórico: "agora", "há 2 horas", "ontem", "28 out". */
+export function quandoFoi(iso: string, agora = new Date()) {
+  const data = new Date(iso)
+  if (Number.isNaN(data.getTime())) return ''
+  const horas = Math.floor((agora.getTime() - data.getTime()) / 3_600_000)
+  if (horas < 1) return 'agora'
+  if (horas < 24 && hojeLocal(data) === hojeLocal(agora)) return horas === 1 ? 'há 1 hora' : `há ${horas} horas`
+  const ontem = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() - 1)
+  if (hojeLocal(data) === hojeLocal(ontem)) return 'ontem'
+  return `${data.getDate()} ${meses[data.getMonth()]}`
+}

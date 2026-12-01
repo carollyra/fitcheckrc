@@ -11,9 +11,6 @@ type Variant =
   | 'frosted'
   | 'elevated'
   | 'danger'
-  | 'brand'
-  | 'neutral'
-  | 'dark'
 type Size = 'xs' | 'sm' | 'chip' | 'md' | 'lg' | 'cta'
 
 const variants: Record<Variant, string> = {
@@ -38,12 +35,6 @@ const variants: Record<Variant, string> = {
   elevated: 'rounded-full bg-neutral-0 text-neutral-900 shadow-md hover:shadow-lg',
   /* Ação destrutiva — "Excluir" */
   danger: 'rounded-full bg-red-500 text-neutral-0 shadow-sm hover:bg-red-700',
-  /* button type=primary (Figma): lilás forte, cantos de 10px */
-  brand: 'rounded-md bg-primary-600 text-neutral-0 shadow-sm hover:bg-primary-700',
-  /* button type=secondary (Figma): branco com borda, cantos de 10px */
-  neutral: 'rounded-md border border-neutral-200 bg-neutral-0 text-neutral-900 shadow-sm hover:bg-neutral-50',
-  /* Escuro com cantos de 10px — "Nova análise" no histórico vazio, CTA do Pro */
-  dark: 'rounded-md bg-neutral-900 text-neutral-0 shadow-sm hover:bg-neutral-700',
 }
 
 const sizes: Record<Size, string> = {
@@ -82,7 +73,6 @@ export function Button<T extends ElementType = 'button'>({
       {...props}
       className={cn(
         'inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap',
-        'disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:cursor-not-allowed aria-disabled:opacity-40',
         'transition-[color,background-color,box-shadow] duration-200 ease-apple',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400',
         variants[variant],

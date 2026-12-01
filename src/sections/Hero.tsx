@@ -2,12 +2,15 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { ModalLimite } from '../components/ModalLimite'
 import { PromptBox } from '../components/PromptBox'
+import { resultadoAnalise } from '../data/analise'
+import { useAuth } from '../state/useAuth'
 import { useLimite } from '../state/useLimite'
 import { useVaga } from '../state/useVaga'
 
 export function Hero() {
   const navigate = useNavigate()
-  const { vaga, setVaga } = useVaga()
+  const { vaga, setVaga, cargo, empresa } = useVaga()
+  const { usuario, atualizar } = useAuth()
   const { registrarAnalise } = useLimite()
   const [limiteAberto, setLimiteAberto] = useState(false)
 
@@ -17,7 +20,7 @@ export function Hero() {
 
       <div className="mx-auto flex max-w-prompt flex-col items-center gap-80">
         <div className="flex max-w-title flex-col items-center gap-12 text-center">
-          <h1 id="hero-title" className="font-display text-h2 font-medium text-neutral-900">
+          <h1 id="hero-title" className="font-display text-h2 text-neutral-900">
             Veja como seu currículo se sai nessa vaga
           </h1>
           <p className="text-body-md text-neutral-500">
@@ -33,8 +36,16 @@ export function Hero() {
             emptyError="Cole a descrição da vaga para continuar."
             onSubmit={({ text }) => {
               setVaga(text)
-              if (registrarAnalise()) navigate('/analisando')
-              else setLimiteAberto(true)
+              if (!registrarAnalise()) {
+                setLimiteAberto(true)
+                return
+              }
+              // Logado, a análise fica salva no histórico da conta.
+              if (usuario) {
+                const nova = { id: `analise-${Date.now()}`, cargo, empresa, nota: resultadoAnalise.nota, criadaEm: new Date().toISOString() }
+                atualizar({ analises: [nova, ...usuario.analises] })
+              }
+              navigate('/analisando')
             }}
           />
           <p className="text-center text-body-sm text-neutral-700">

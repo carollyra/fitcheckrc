@@ -32,7 +32,7 @@ export function PainelLogin({ className }: { className?: string }) {
       <div className="flex flex-col gap-24">
         <div className="flex flex-col gap-8">
           <p className="text-label text-primary-50">Para cada vaga, um currículo</p>
-          <p className="max-w-chamada font-display text-h2 font-semibold text-primary-50">
+          <p className="max-w-chamada font-display text-h2 text-primary-50">
             Seu currículo, ajustado para a vaga que você quer
           </p>
         </div>

@@ -89,7 +89,7 @@ export function CardComplementar({ id, onFechar, onAdicionar, className }: CardC
             <span className="sr-only"> (voltar)</span>
           </button>
           <CampoTexto ref={campoRef} rotulo={opcao.titulo} rotuloOculto placeholder={opcao.exemplo} name="complemento" />
-          <Button type="submit" variant="brand" className="self-end">
+          <Button type="submit" className="self-end">
             Adicionar
           </Button>
         </form>

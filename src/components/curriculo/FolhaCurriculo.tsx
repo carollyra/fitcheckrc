@@ -47,7 +47,7 @@ export function FolhaCurriculo({ aplicadas, destacar, id, className }: FolhaCurr
       className={cn('flex w-full max-w-sheet flex-col gap-32 rounded-xs bg-neutral-0 p-56 @max-tela-sm:p-24', className)}
     >
       <header className="flex flex-col gap-4">
-        <h2 className="font-display text-title font-medium text-neutral-900">{curriculoBase.nome}</h2>
+        <h2 className="font-display text-title text-neutral-900">{curriculoBase.nome}</h2>
         <p className="text-caption text-neutral-500">{curriculoBase.contato}</p>
       </header>
 

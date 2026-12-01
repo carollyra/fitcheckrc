@@ -77,7 +77,7 @@ export function Login() {
         <div className="flex flex-1 items-center justify-center px-20 py-40 lg:py-0 lg:pb-64">
           <div className="flex w-full max-w-formulario flex-col gap-24">
             <div className="flex flex-col gap-8">
-              <h1 className="font-display text-title font-semibold text-neutral-900">Entre na sua conta</h1>
+              <h1 className="font-display text-title text-neutral-900">Entre na sua conta</h1>
               <p className="text-body-sm text-neutral-500">Seus currículos e análises ficam salvos.</p>
             </div>
 

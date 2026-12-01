@@ -13,7 +13,7 @@ export function SectionHeading({ eyebrow, title, description, id }: SectionHeadi
   return (
     <div className="flex flex-col items-center gap-12 text-center">
       <Pill>{eyebrow}</Pill>
-      <h2 id={id} className="font-display text-h2 font-semibold text-neutral-900">
+      <h2 id={id} className="font-display text-h2 text-neutral-900">
         {title}
       </h2>
       <p className="text-body-md text-neutral-500">{description}</p>

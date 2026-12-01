@@ -8,24 +8,22 @@ type DestaqueProps = {
   formato?: 'tag' | 'texto'
 }
 
-/** Marca um trecho alterado na folha (texto: verde suave com ✦; etiqueta: menta). Some na impressão. */
+/** Marca um trecho alterado na folha: fundo verde suave com ✦. Some na impressão. */
 export function Destaque({ ativo, children, formato = 'texto' }: DestaqueProps) {
   if (!ativo) return <>{children}</>
 
   return (
     <span
       className={cn(
-        'animate-destaque rounded-sm print:bg-transparent print:p-0',
+        'animate-destaque rounded-sm bg-green-100 print:bg-transparent print:p-0',
         formato === 'tag'
-          ? 'inline-flex items-center px-8 py-2 text-label text-green-700 bg-mint-200 print:text-neutral-700'
-          : 'box-decoration-clone bg-green-100 px-4 py-2',
+          ? 'inline-flex items-center gap-4 px-8 py-2 text-label text-green-700 print:text-neutral-700'
+          : 'box-decoration-clone px-4 py-2',
       )}
     >
-      {formato === 'texto' && (
-        <span aria-hidden="true" className="text-primary-500 print:hidden">
-          ✦{' '}
-        </span>
-      )}
+      <span aria-hidden="true" className="text-primary-500 print:hidden">
+        ✦{formato === 'texto' ? ' ' : ''}
+      </span>
       {children}
       <span className="sr-only"> (alteração aplicada)</span>
     </span>

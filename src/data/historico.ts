@@ -4,8 +4,11 @@ export type AnaliseSalva = {
   id: string
   cargo: string
   empresa: string
-  quando: string
   nota: number
+  /** Rótulo fixo das análises de exemplo (ex.: "ontem"). */
+  quando?: string
+  /** Data (ISO) das análises feitas no app; o rótulo é calculado na hora. */
+  criadaEm?: string
 }
 
 export const analisesSalvas: AnaliseSalva[] = [

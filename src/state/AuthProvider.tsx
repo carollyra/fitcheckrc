@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState, type ReactNode } from 'react'
+import type { AnaliseSalva } from '../data/historico'
 import { AuthContext, type NovoUsuario, type Usuario } from './auth-context'
 
 const STORAGE_KEY = 'fitcheck:usuario'
@@ -14,12 +15,18 @@ function lerUsuario(): Usuario | null {
         ...(typeof salvo.nome === 'string' ? { nome: salvo.nome } : null),
         plano: salvo.plano === 'pro' ? 'pro' : 'gratis',
         ...(typeof salvo.proDesde === 'string' ? { proDesde: salvo.proDesde } : null),
+        analises: Array.isArray(salvo.analises) ? salvo.analises.filter(ehAnalise) : [],
       }
     }
   } catch {
     // Valor ilegível ou armazenamento bloqueado: segue sem sessão.
   }
   return null
+}
+
+function ehAnalise(item: unknown): item is AnaliseSalva {
+  const a = item as Partial<AnaliseSalva> | null
+  return !!a && typeof a.id === 'string' && typeof a.cargo === 'string' && typeof a.empresa === 'string' && typeof a.nota === 'number'
 }
 
 function salvar(usuario: Usuario | null) {
@@ -36,7 +43,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [usuario, setUsuario] = useState(lerUsuario)
 
   const entrar = useCallback((novo: NovoUsuario) => {
-    const proximo: Usuario = { ...novo, plano: 'gratis' }
+    const proximo: Usuario = { ...novo, plano: 'gratis', analises: novo.analises ?? [] }
     setUsuario(proximo)
     salvar(proximo)
   }, [])
