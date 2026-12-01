@@ -7,7 +7,7 @@ type AtalhosProps = {
 
 export function Atalhos({ itens, onEscolher }: AtalhosProps) {
   return (
-    <ul aria-label="Sugestões de pedido" className="flex animate-fade-up flex-wrap gap-8 pl-24">
+    <ul aria-label="Sugestões de pedido" className="flex animate-fade-up flex-wrap gap-8 pl-28">
       {itens.map((texto) => (
         <li key={texto}>
           <Button variant="shortcut" size="chip" onClick={() => onEscolher?.(texto)}>

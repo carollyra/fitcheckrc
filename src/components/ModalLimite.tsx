@@ -21,7 +21,7 @@ export function ModalLimite({ aberto, onFechar }: ModalLimiteProps) {
   return (
     <Modal aberto={aberto} onFechar={onFechar} tituloId={tituloId} descricaoId={descricaoId} className="max-w-modal">
       <div className="flex flex-col items-center gap-16 rounded-2xl bg-neutral-0 p-32 text-center shadow-lg">
-        <span aria-hidden="true" className="flex size-40 items-center justify-center rounded-full bg-neutral-50 text-neutral-900">
+        <span aria-hidden="true" className="flex size-40 items-center justify-center rounded-full bg-neutral-50 text-neutral-700">
           <Icon icon={Clock} tamanho={20} />
         </span>
         <div className="flex flex-col gap-8">

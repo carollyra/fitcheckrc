@@ -19,7 +19,7 @@ export function LinhaConfig({ rotulo, valor, onClick, icone = ArrowRight, recuo 
   const conteudo = (
     <>
       <span className="text-body-sm text-neutral-900">{rotulo}</span>
-      <span className="flex min-w-0 items-center gap-12">
+      <span className="flex min-w-0 items-center gap-8">
         {valor !== undefined && <span className="truncate text-body-sm text-neutral-500">{valor}</span>}
         {onClick && <Icon icon={icone} className="text-neutral-400" />}
       </span>
