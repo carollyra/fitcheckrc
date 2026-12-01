@@ -1,43 +1,70 @@
+import { Add } from 'iconsax-react'
 import { CartaoAnalise } from '../components/historico/CartaoAnalise'
+import { PastaAnalise } from '../components/historico/PastaAnalise'
+import { LinkApp } from '../components/LinkApp'
 import { TopoApp } from '../components/TopoApp'
+import { Button } from '../components/ui/Button'
+import { Icon } from '../components/ui/Icon'
 import { analisesSalvas, tomDaNota } from '../data/historico'
 import { cn } from '../lib/cn'
+import { useAuth } from '../state/useAuth'
 import { useModoDemo } from '../state/useModoDemo'
 
 export function TelaHistorico({ className }: { className?: string }) {
   const demo = useModoDemo()
   const Titulo = demo ? 'h3' : 'h1'
-  const total = analisesSalvas.length
+  const { usuario } = useAuth()
+  // Sem conta, nada fica salvo: o histórico aparece vazio (a demonstração sempre mostra as pastas).
+  const analises = demo || usuario ? analisesSalvas : []
+  const total = analises.length
 
   return (
     <div className={cn('flex flex-col gap-10 bg-neutral-0', className)}>
       <TopoApp />
 
       <main className="flex-1 bg-neutral-50 px-20 pt-64 pb-80 @max-tela-sm:pt-40">
-        <div className="mx-auto flex w-full max-w-historico flex-col gap-48">
-          <div className="flex flex-col gap-4">
+        <div className={cn('mx-auto flex w-full flex-col items-center', total ? 'gap-48' : 'gap-96')}>
+          <div className="flex w-full max-w-historico flex-col gap-4">
             <Titulo className="font-display text-h2 font-semibold text-neutral-900">Suas análises</Titulo>
             <p className="text-body-md text-neutral-500">
-              {total} {total === 1 ? 'currículo ajustado' : 'currículos ajustados'}
+              {total === 0
+                ? 'Nenhuma análise ainda'
+                : `${total} ${total === 1 ? 'currículo ajustado' : 'currículos ajustados'}`}
             </p>
           </div>
 
-          <ul className="grid grid-cols-3 gap-40 @max-tela-md:grid-cols-2 @max-tela-sm:grid-cols-1">
-            <li>
-              <CartaoAnalise to="/" titulo="Nova análise" descricao="Currículo + vaga em 10 segundos" />
-            </li>
-            {analisesSalvas.map((analise) => (
-              <li key={analise.id}>
-                <CartaoAnalise
-                  to="/analise"
-                  titulo={analise.cargo}
-                  descricao={`${analise.empresa} · ${analise.quando}`}
-                  nota={analise.nota}
-                  tom={tomDaNota(analise.nota)}
-                />
+          {total === 0 ? (
+            <div className="flex w-full max-w-historico-vazio flex-col items-center gap-32 rounded-2xl pt-40 pb-48 text-center">
+              <PastaAnalise ilustracao className="w-96" />
+              <div className="flex flex-col items-center gap-8">
+                <h2 className="font-display text-title font-semibold text-neutral-900">Sua primeira análise aparece aqui</h2>
+                <p className="text-body-sm text-neutral-500">
+                  Envie seu currículo e a vaga. Em 10 segundos você vê o que ajustar.
+                </p>
+              </div>
+              <Button as={LinkApp} to="/" variant="dark">
+                <Icon icon={Add} />
+                Nova análise
+              </Button>
+            </div>
+          ) : (
+            <ul className="grid w-full max-w-historico grid-cols-3 gap-40 @max-tela-md:grid-cols-2 @max-tela-sm:grid-cols-1">
+              <li>
+                <CartaoAnalise to="/" titulo="Nova análise" descricao="Currículo + vaga em 10 segundos" />
               </li>
-            ))}
-          </ul>
+              {analises.map((analise) => (
+                <li key={analise.id}>
+                  <CartaoAnalise
+                    to="/analise"
+                    titulo={analise.cargo}
+                    descricao={`${analise.empresa} · ${analise.quando}`}
+                    nota={analise.nota}
+                    tom={tomDaNota(analise.nota)}
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </main>
     </div>
