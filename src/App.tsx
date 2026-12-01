@@ -24,8 +24,8 @@ const router = createBrowserRouter([
       { path: '/', element: <Home /> },
       // As telas do app carregam sob demanda.
       { path: '/analisando', lazy: async () => ({ Component: (await import('./pages/Analisando')).Analisando }) },
-      { path: '/analise', lazy: async () => ({ Component: (await import('./pages/Analise')).Analise }) },
-      { path: '/chat', lazy: async () => ({ Component: (await import('./pages/Chat')).Chat }) },
+      { path: '/analise/:id?', lazy: async () => ({ Component: (await import('./pages/Analise')).Analise }) },
+      { path: '/chat/:id?', lazy: async () => ({ Component: (await import('./pages/Chat')).Chat }) },
       { path: '/login', lazy: async () => ({ Component: (await import('./pages/Login')).Login }) },
       { path: '/conta', lazy: async () => ({ Component: (await import('./pages/Conta')).Conta }) },
       { path: '/historico', lazy: async () => ({ Component: (await import('./pages/Historico')).Historico }) },

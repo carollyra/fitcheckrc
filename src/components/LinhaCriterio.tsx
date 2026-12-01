@@ -1,23 +1,11 @@
-import { MiniAnel, type TomStatus } from './MiniAnel'
+import type { Criterio } from '../data/analise'
+import { seloDaNota } from '../lib/nota'
+import { MiniAnel } from './MiniAnel'
 import { Pill } from './ui/Pill'
 
-export type StatusCriterio = 'atende' | 'parcial' | 'nao-atende'
-
-const status: Record<StatusCriterio, { rotulo: string; tom: TomStatus }> = {
-  atende: { rotulo: 'Atende', tom: 'success' },
-  parcial: { rotulo: 'Parcial', tom: 'warning' },
-  'nao-atende': { rotulo: 'Não atende', tom: 'danger' },
-}
-
-export type Criterio = {
-  titulo: string
-  descricao: string
-  nota: number
-  status: StatusCriterio
-}
-
-export function LinhaCriterio({ titulo, descricao, nota, status: chave }: Criterio) {
-  const { rotulo, tom } = status[chave]
+/** Critério avaliado: anel e selo seguem a faixa da nota do critério. */
+export function LinhaCriterio({ titulo, descricao, nota }: Criterio) {
+  const { rotulo, tom } = seloDaNota(nota)
 
   return (
     <li className="flex items-center gap-12 rounded-16 border-b border-neutral-50 px-16 py-12 transition-colors duration-200 ease-apple last:border-b-0 hover:bg-neutral-50">

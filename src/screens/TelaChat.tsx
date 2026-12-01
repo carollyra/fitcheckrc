@@ -7,6 +7,7 @@ import { FolhaCurriculo } from '../components/curriculo/FolhaCurriculo'
 import { PromptBox } from '../components/PromptBox'
 import { TopoApp } from '../components/TopoApp'
 import { SegmentedControl } from '../components/ui/SegmentedControl'
+import { resultadoAnalise } from '../data/analise'
 import { curriculoBase, sugestoes, type IdSugestao } from '../data/curriculo'
 import { useLarguraElemento } from '../hooks/useLarguraElemento'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
@@ -29,12 +30,20 @@ const idsAba = {
 
 const tituloDa = (id: IdSugestao) => sugestoes.find((s) => s.id === id)?.titulo ?? ''
 
-export function TelaChat({ className }: { className?: string }) {
-  const { cargo, empresa } = useVaga()
+type TelaChatProps = {
+  /** Vaga aberta pelo histórico; sem ela, a vaga da análise atual. */
+  vaga?: { cargo: string; empresa: string; nota: number }
+  className?: string
+}
+
+export function TelaChat({ vaga, className }: TelaChatProps) {
+  const atual = useVaga()
+  const cargo = vaga?.cargo ?? atual.cargo
+  const empresa = vaga?.empresa ?? atual.empresa
   const demo = useModoDemo()
   const raizRef = useRef<HTMLDivElement>(null)
   const Titulo = demo ? 'h3' : 'h1'
-  const { mensagens, status, digitando, modo, aviso, aplicadas, enviar, dispatch } = useChat(cargo)
+  const { mensagens, status, digitando, modo, aviso, aplicadas, enviar, dispatch } = useChat(cargo, vaga?.nota ?? resultadoAnalise.nota)
   const reduzirMovimento = usePrefersReducedMotion()
   // As abas aparecem quando a própria tela tem menos de 1024px (container query).
   const telaLarga = useLarguraElemento(raizRef) >= 1024

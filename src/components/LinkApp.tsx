@@ -4,13 +4,15 @@ import { useModoDemo } from '../state/useModoDemo'
 
 type LinkAppProps = {
   to: string
+  /** Estado da navegação (ex.: de onde a pessoa veio). */
+  state?: unknown
   children: ReactNode
   className?: string
   'aria-label'?: string
 }
 
 /** Link interno que, no modo demonstração, vira um elemento estático. */
-export function LinkApp({ to, children, className, 'aria-label': ariaLabel }: LinkAppProps) {
+export function LinkApp({ to, state, children, className, 'aria-label': ariaLabel }: LinkAppProps) {
   const demo = useModoDemo()
 
   if (demo) {
@@ -22,7 +24,7 @@ export function LinkApp({ to, children, className, 'aria-label': ariaLabel }: Li
   }
 
   return (
-    <Link to={to} className={className} aria-label={ariaLabel}>
+    <Link to={to} state={state} className={className} aria-label={ariaLabel}>
       {children}
     </Link>
   )

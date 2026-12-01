@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react'
-import { resultadoAnalise } from '../data/analise'
 import { statusInicial, type IdMudanca, type IdSugestao, type ModoFolha, type StatusSugestao } from '../data/curriculo'
 import { responder } from '../data/respostas'
 
@@ -33,13 +32,13 @@ const novoId = () => ++proximoId
 
 const ehSugestao = (id: IdMudanca): id is IdSugestao => id !== 'resumoCurto'
 
-function estadoInicial(cargo: string): Estado {
+function estadoInicial({ cargo, nota }: { cargo: string; nota: number }): Estado {
   return {
     mensagens: [
       {
         id: 1,
         autor: 'fitcheck',
-        texto: `Analisei seu currículo para a vaga de ${cargo}. Sua nota é ${resultadoAnalise.nota}. Separei 3 ajustes que podem subir essa nota.`,
+        texto: `Analisei seu currículo para a vaga de ${cargo}. Sua nota é ${nota}. Separei 3 ajustes que podem subir essa nota.`,
       },
       { id: 2, autor: 'fitcheck', sugestoes: true },
       { id: 3, autor: 'usuario', texto: 'Pode deixar o resumo mais curto?' },
@@ -115,8 +114,8 @@ function reducer(estado: Estado, acao: Acao): Estado {
 
 const ATRASO_RESPOSTA_MS = 900
 
-export function useChat(cargo: string) {
-  const [estado, dispatch] = useReducer(reducer, cargo, estadoInicial)
+export function useChat(cargo: string, nota: number) {
+  const [estado, dispatch] = useReducer(reducer, { cargo, nota }, estadoInicial)
   const timers = useRef<number[]>([])
 
   useEffect(() => {

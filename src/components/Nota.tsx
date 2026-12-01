@@ -1,21 +1,24 @@
 import { useCountUp } from '../hooks/useCountUp'
+import { cn } from '../lib/cn'
 import type { TomStatus } from './MiniAnel'
 import { Pill } from './ui/Pill'
 
 /*
- * Medidor em semicírculo (240 × 120): faixas 0–50, 50–75 e 75–100.
- * Cada faixa recua 6° nas divisões internas e 4° nas pontas, com terminação
- * arredondada, como no Figma.
+ * Medidor em semicírculo (240 × 120): trilho cinza e o arco até a nota na cor
+ * da faixa (alta verde, média amarela, baixa vermelha). As pontas recuam 4° e
+ * têm terminação arredondada.
  */
 const CENTRO = 120
 const RAIO = 112
-const FAIXAS = [
-  { de: 0, ate: 50, cor: 'stroke-pink-200' },
-  { de: 50, ate: 75, cor: 'stroke-peach-200' },
-  { de: 75, ate: 100, cor: 'stroke-mint-200' },
-] as const
-const RECUO_INTERNO = 6
 const RECUO_PONTA = 4
+const INICIO = 180 - RECUO_PONTA
+const FIM = RECUO_PONTA
+
+const corDoArco: Record<TomStatus, string> = {
+  success: 'stroke-green-500',
+  warning: 'stroke-yellow-500',
+  danger: 'stroke-red-500',
+}
 
 const anguloDe = (valor: number) => 180 - valor * 1.8
 
@@ -47,18 +50,15 @@ export function Nota({ valor, rotulo, tom }: NotaProps) {
       </p>
       <div aria-hidden="true" className="relative h-120 w-240">
         <svg viewBox="0 0 240 120" fill="none" className="absolute inset-0 size-full overflow-visible">
-          {FAIXAS.map((faixa) => (
+          <path d={arco(INICIO, FIM)} strokeWidth="16" strokeLinecap="round" className="stroke-neutral-100" />
+          {animado > 0 && (
             <path
-              key={faixa.de}
-              d={arco(
-                anguloDe(faixa.de) - (faixa.de === 0 ? RECUO_PONTA : RECUO_INTERNO),
-                anguloDe(faixa.ate) + (faixa.ate === 100 ? RECUO_PONTA : RECUO_INTERNO),
-              )}
+              d={arco(INICIO, Math.min(INICIO, Math.max(FIM, anguloDe(animado))))}
               strokeWidth="16"
               strokeLinecap="round"
-              className={faixa.cor}
+              className={cn('transition-colors duration-300 ease-apple', corDoArco[tom])}
             />
-          ))}
+          )}
           <circle
             cx={marcador.x}
             cy={marcador.y}

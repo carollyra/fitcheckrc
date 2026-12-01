@@ -5,16 +5,18 @@ import { PastaAnalise } from './PastaAnalise'
 
 type CartaoAnaliseProps = {
   to: string
+  state?: unknown
   titulo: string
   descricao: string
   nota?: number
   tom?: TomStatus
 }
 
-export function CartaoAnalise({ to, titulo, descricao, nota, tom }: CartaoAnaliseProps) {
+export function CartaoAnalise({ to, state, titulo, descricao, nota, tom }: CartaoAnaliseProps) {
   return (
     <LinkApp
       to={to}
+      state={state}
       className={cn(
         'group flex flex-col gap-12 rounded-lg',
         'focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-primary-400',

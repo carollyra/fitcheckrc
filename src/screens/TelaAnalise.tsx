@@ -1,17 +1,30 @@
 import { useEffect, useRef } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { LinhaCriterio } from '../components/LinhaCriterio'
 import { Nota } from '../components/Nota'
 import { TopoApp } from '../components/TopoApp'
 import { Button } from '../components/ui/Button'
-import { aderenciaDaNota, resultadoAnalise } from '../data/analise'
+import { resultadoAnalise, type Criterio } from '../data/analise'
+import { aderenciaDaNota } from '../lib/nota'
 import { cn } from '../lib/cn'
 import { useModoDemo } from '../state/useModoDemo'
 import { useVaga } from '../state/useVaga'
 
-export function TelaAnalise({ className }: { className?: string }) {
-  const { cargo, empresa } = useVaga()
+type TelaAnaliseProps = {
+  /** Análise aberta pelo histórico; sem ela, o resultado da análise atual. */
+  analise?: { id: string; cargo: string; empresa: string; nota: number; criterios: Criterio[] }
+  className?: string
+}
+
+export function TelaAnalise({ analise, className }: TelaAnaliseProps) {
+  const atual = useVaga()
+  const cargo = analise?.cargo ?? atual.cargo
+  const empresa = analise?.empresa ?? atual.empresa
+  const nota = analise?.nota ?? resultadoAnalise.nota
+  const criterios = analise?.criterios ?? resultadoAnalise.criterios
+  const destinoChat = analise ? `/chat/${analise.id}` : '/chat'
   const demo = useModoDemo()
+  const location = useLocation()
   const tituloRef = useRef<HTMLHeadingElement>(null)
   const Titulo = demo ? 'h3' : 'h1'
 
@@ -37,11 +50,11 @@ export function TelaAnalise({ className }: { className?: string }) {
           Resultado da análise para {cargo} · {empresa}
         </Titulo>
 
-        <Nota valor={resultadoAnalise.nota} {...aderenciaDaNota(resultadoAnalise.nota)} />
+        <Nota key={nota} valor={nota} {...aderenciaDaNota(nota)} />
 
         <section aria-label="Critérios avaliados" className="mt-64 w-full max-w-criteria">
           <ul className="flex flex-col gap-16">
-            {resultadoAnalise.criterios.map((criterio) => (
+            {criterios.map((criterio) => (
               <LinhaCriterio key={criterio.titulo} {...criterio} />
             ))}
           </ul>
@@ -54,7 +67,7 @@ export function TelaAnalise({ className }: { className?: string }) {
               {conteudoBotao}
             </Button>
           ) : (
-            <Button as={Link} to="/chat" variant="elevated" size="lg">
+            <Button as={Link} to={destinoChat} state={{ de: location.pathname }} variant="elevated" size="lg">
               {conteudoBotao}
             </Button>
           )}
