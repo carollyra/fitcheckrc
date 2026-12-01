@@ -7,7 +7,7 @@ import { FolhaCurriculo } from '../components/curriculo/FolhaCurriculo'
 import { PromptBox } from '../components/PromptBox'
 import { TopoApp } from '../components/TopoApp'
 import { SegmentedControl } from '../components/ui/SegmentedControl'
-import { curriculoBase, sugestoes, type IdMudanca } from '../data/curriculo'
+import { curriculoBase, sugestoes, type IdSugestao } from '../data/curriculo'
 import { useLarguraElemento } from '../hooks/useLarguraElemento'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { cn } from '../lib/cn'
@@ -27,7 +27,7 @@ const idsAba = {
   curriculo: { aba: 'aba-curriculo', painel: 'painel-curriculo' },
 }
 
-const tituloDa = (id: IdMudanca) => sugestoes.find((s) => s.id === id)?.titulo ?? ''
+const tituloDa = (id: IdSugestao) => sugestoes.find((s) => s.id === id)?.titulo ?? ''
 
 export function TelaChat({ className }: { className?: string }) {
   const { cargo, empresa } = useVaga()
@@ -152,7 +152,6 @@ export function TelaChat({ className }: { className?: string }) {
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto px-10 pt-16 pb-40 print:overflow-visible print:p-0">
             <FolhaCurriculo
-              key={modo}
               id="folha-curriculo"
               aplicadas={modo === 'editado' ? aplicadas : new Set()}
               destacar={modo === 'editado'}

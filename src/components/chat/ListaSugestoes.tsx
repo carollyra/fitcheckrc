@@ -1,5 +1,5 @@
 import { CloseCircle } from 'iconsax-react'
-import type { IdMudanca, StatusSugestao, Sugestao } from '../../data/curriculo'
+import type { IdSugestao, StatusSugestao, Sugestao } from '../../data/curriculo'
 import { cn } from '../../lib/cn'
 import { Button } from '../ui/Button'
 import { Icon } from '../ui/Icon'
@@ -18,10 +18,10 @@ const descricaoStatus: Record<StatusSugestao, string> = {
 
 type ListaSugestoesProps = {
   sugestoes: Sugestao[]
-  status: Record<IdMudanca, StatusSugestao>
-  onAplicar?: (id: IdMudanca) => void
-  onDescartar?: (id: IdMudanca) => void
-  onDesfazer?: (id: IdMudanca) => void
+  status: Record<IdSugestao, StatusSugestao>
+  onAplicar?: (id: IdSugestao) => void
+  onDescartar?: (id: IdSugestao) => void
+  onDesfazer?: (id: IdSugestao) => void
 }
 
 export function ListaSugestoes({ sugestoes, status, onAplicar, onDescartar, onDesfazer }: ListaSugestoesProps) {
@@ -82,19 +82,13 @@ function LinhaSugestao({ sugestao, status, onAplicar, onDescartar, onDesfazer }:
       </div>
 
       {aplicado && (
-        <span className="animate-fade-up whitespace-nowrap text-label text-green-700">✓ Aplicado</span>
+        <div className="flex shrink-0 animate-fade-up items-center gap-12 @max-tela-sm:basis-full @max-tela-sm:justify-end">
+          <span className="whitespace-nowrap text-label text-green-700">✓ Aplicado</span>
+          <BotaoDesfazer titulo={titulo} rotulo="Desfazer mudança" onClick={onDesfazer} />
+        </div>
       )}
 
-      {descartado && (
-        <button
-          type="button"
-          onClick={onDesfazer}
-          aria-label={`Desfazer descarte: ${titulo}`}
-          className="cursor-pointer whitespace-nowrap rounded-xs font-display text-label text-neutral-500 transition-colors duration-200 ease-apple hover:text-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-400"
-        >
-          Desfazer
-        </button>
-      )}
+      {descartado && <BotaoDesfazer titulo={titulo} rotulo="Desfazer descarte" onClick={onDesfazer} />}
 
       {status === 'padrao' && (
         <div className="flex shrink-0 items-center gap-4 @max-tela-sm:basis-full @max-tela-sm:justify-end">
@@ -114,5 +108,18 @@ function LinhaSugestao({ sugestao, status, onAplicar, onDescartar, onDesfazer }:
         </div>
       )}
     </li>
+  )
+}
+
+function BotaoDesfazer({ titulo, rotulo, onClick }: { titulo: string; rotulo: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={`${rotulo}: ${titulo}`}
+      className="cursor-pointer whitespace-nowrap rounded-xs font-display text-label text-neutral-500 transition-colors duration-200 ease-apple hover:text-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-400"
+    >
+      Desfazer
+    </button>
   )
 }

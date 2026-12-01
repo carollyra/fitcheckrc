@@ -1,10 +1,14 @@
-import type { ReactNode } from 'react'
+import { motion } from 'framer-motion'
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { conteudoMudancas, curriculoBase, type IdMudanca, type ItemCurriculo } from '../../data/curriculo'
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { cn } from '../../lib/cn'
 import { Destaque } from './Destaque'
 
+const transicaoSecao = { duration: 0.45, ease: [0.32, 0.72, 0, 1] as const }
+
 type FolhaCurriculoProps = {
-  /** Mudanças aplicadas que entram no texto. Vazio = currículo original. */
+  /** Mudanças aplicadas que entram no texto. Vazio = currículo original (como foi enviado). */
   aplicadas: ReadonlySet<IdMudanca>
   /** Mostra o destaque verde nos trechos alterados. */
   destacar: boolean
@@ -13,23 +17,37 @@ type FolhaCurriculoProps = {
 }
 
 export function FolhaCurriculo({ aplicadas, destacar, id, className }: FolhaCurriculoProps) {
+  const reduzirMovimento = usePrefersReducedMotion()
+  const transicao = reduzirMovimento ? { duration: 0 } : transicaoSecao
   const tem = (mudanca: IdMudanca) => aplicadas.has(mudanca)
   const marcar = (mudanca: IdMudanca) => destacar && tem(mudanca)
 
+  // "Reescrever resumo" vale mais que o resumo encurtado pela conversa.
+  const textoResumo = tem('resumo')
+    ? conteudoMudancas.resumo
+    : tem('resumoCurto')
+      ? conteudoMudancas.resumoCurto
+      : curriculoBase.resumo
+  const resumoMudou = textoResumo !== curriculoBase.resumo
+
   const resumo = (
-    <SecaoCurriculo key="resumo" titulo="Resumo">
-      <p className="text-body-sm text-neutral-900">
-        {tem('resumo') ? (
-          <Destaque ativo={marcar('resumo')}>{conteudoMudancas.resumo}</Destaque>
-        ) : (
-          curriculoBase.resumo
-        )}
-      </p>
+    <SecaoCurriculo key="resumo" titulo="Resumo" transicao={transicao}>
+      <AlturaSuave>
+        <p className="text-body-sm text-neutral-900">
+          {resumoMudou ? (
+            <Destaque key={textoResumo} ativo={destacar}>
+              {textoResumo}
+            </Destaque>
+          ) : (
+            textoResumo
+          )}
+        </p>
+      </AlturaSuave>
     </SecaoCurriculo>
   )
 
   const experiencia = (
-    <SecaoCurriculo key="experiencia" titulo="Experiência" destacada={marcar('experiencia')}>
+    <SecaoCurriculo key="experiencia" titulo="Experiência" destacada={marcar('experiencia')} transicao={transicao}>
       <div className="flex flex-col gap-16">
         {curriculoBase.experiencias.map((item) => (
           <ItemDaFolha key={item.titulo} {...item} />
@@ -55,13 +73,13 @@ export function FolhaCurriculo({ aplicadas, destacar, id, className }: FolhaCurr
 
       {secoesIniciais}
 
-      <SecaoCurriculo titulo="Formação">
+      <SecaoCurriculo titulo="Formação" transicao={transicao}>
         {curriculoBase.formacao.map((item) => (
           <ItemDaFolha key={item.titulo} {...item} />
         ))}
       </SecaoCurriculo>
 
-      <SecaoCurriculo titulo="Habilidades">
+      <SecaoCurriculo titulo="Habilidades" transicao={transicao}>
         <p className="flex flex-wrap items-center gap-8 text-body-sm text-neutral-700">
           <span>{curriculoBase.habilidades}</span>
           {tem('figma') &&
@@ -86,14 +104,18 @@ export function FolhaCurriculo({ aplicadas, destacar, id, className }: FolhaCurr
 function SecaoCurriculo({
   titulo,
   destacada = false,
+  transicao,
   children,
 }: {
   titulo: string
   destacada?: boolean
+  transicao: object
   children: ReactNode
 }) {
   return (
-    <section
+    <motion.section
+      layout="position"
+      transition={transicao}
       className={cn(
         'flex flex-col gap-8',
         destacada && 'animate-destaque -m-8 rounded-lg bg-green-100 p-8 print:m-0 print:bg-transparent print:p-0',
@@ -109,7 +131,29 @@ function SecaoCurriculo({
         {destacada && <span className="sr-only"> (seção movida para cima)</span>}
       </h3>
       {children}
-    </section>
+    </motion.section>
+  )
+}
+
+/** Acompanha a altura do conteúdo com uma transição suave quando o texto muda. */
+function AlturaSuave({ children }: { children: ReactNode }) {
+  const conteudoRef = useRef<HTMLDivElement>(null)
+  const [altura, setAltura] = useState<number>()
+
+  useLayoutEffect(() => {
+    const el = conteudoRef.current
+    if (!el) return
+    const medir = () => setAltura(el.offsetHeight)
+    medir()
+    const observer = new ResizeObserver(medir)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div style={{ height: altura }} className="overflow-hidden transition-[height] duration-300 ease-apple print:h-auto!">
+      <div ref={conteudoRef}>{children}</div>
+    </div>
   )
 }
 

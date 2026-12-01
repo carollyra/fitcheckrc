@@ -42,7 +42,7 @@ export function responder(texto: string): Resposta {
   if (/encurt|curt/.test(t)) {
     return {
       texto: 'Encurtei para 2 linhas, mantendo os números. A mudança já está no currículo ao lado.',
-      aplicar: 'resumo',
+      aplicar: 'resumoCurto',
     }
   }
   if (/adapt/.test(t)) {

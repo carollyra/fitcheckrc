@@ -1,7 +1,10 @@
 import type { Icon } from 'iconsax-react'
 import { Add, ArrowSwapVertical, Edit2 } from 'iconsax-react'
 
-export type IdMudanca = 'figma' | 'resumo' | 'experiencia'
+/** Sugestões da lista do chat. */
+export type IdSugestao = 'figma' | 'resumo' | 'experiencia'
+/** Tudo o que pode mudar na folha: as sugestões e o resumo encurtado pela conversa. */
+export type IdMudanca = IdSugestao | 'resumoCurto'
 export type StatusSugestao = 'padrao' | 'aplicado' | 'descartado'
 export type ModoFolha = 'original' | 'editado'
 
@@ -32,15 +35,19 @@ export const curriculoBase = {
   habilidades: 'Pesquisa com usuários · Prototipação · Design system',
 }
 
-/** Conteúdo novo que entra na folha quando cada sugestão é aplicada. */
+/** Conteúdo novo que entra na folha quando cada mudança é aplicada. */
 export const conteudoMudancas = {
+  /* "Pode deixar o resumo mais curto?" → "Encurtei para 2 linhas" */
+  resumoCurto:
+    'Product designer com 3 anos em produtos digitais. Reduzi em 32% o abandono no cadastro de um app de agendamento.',
+  /* Sugestão "Reescrever resumo" (vale mais que o resumo curto quando as duas estão aplicadas) */
   resumo:
-    'Designer com 3 anos em produtos digitais. Conduzi pesquisas com 40 usuários e criei o design system de um produto.',
+    'Product designer com 3 anos em produtos digitais. Reduzi em 32% o abandono no cadastro e conduzi pesquisas com 40 usuários.',
   figma: 'Figma',
 }
 
 export type Sugestao = {
-  id: IdMudanca
+  id: IdSugestao
   icone: Icon
   tom: 'mint' | 'primary' | 'peach'
   titulo: string
@@ -71,7 +78,7 @@ export const sugestoes: Sugestao[] = [
   },
 ]
 
-export const statusInicial: Record<IdMudanca, StatusSugestao> = {
+export const statusInicial: Record<IdSugestao, StatusSugestao> = {
   figma: 'aplicado',
   resumo: 'padrao',
   experiencia: 'padrao',

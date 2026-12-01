@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react'
 import { resultadoAnalise } from '../data/analise'
-import { statusInicial, type IdMudanca, type ModoFolha, type StatusSugestao } from '../data/curriculo'
+import { statusInicial, type IdMudanca, type IdSugestao, type ModoFolha, type StatusSugestao } from '../data/curriculo'
 import { responder } from '../data/respostas'
 
 /** `nova`: chegou durante a conversa (entra com animação). */
@@ -11,7 +11,9 @@ export type Mensagem =
 
 type Estado = {
   mensagens: Mensagem[]
-  status: Record<IdMudanca, StatusSugestao>
+  status: Record<IdSugestao, StatusSugestao>
+  /** Mudanças feitas pela conversa (fora da lista de sugestões). */
+  conversa: IdMudanca[]
   digitando: boolean
   modo: ModoFolha
   /** Texto curto para leitores de tela sobre a última ação nas sugestões. */
@@ -21,13 +23,15 @@ type Estado = {
 type Acao =
   | { tipo: 'enviar'; texto: string }
   | { tipo: 'responder'; texto: string; atalhos?: string[]; aplicar?: IdMudanca }
-  | { tipo: 'aplicar'; id: IdMudanca; titulo: string }
-  | { tipo: 'descartar'; id: IdMudanca; titulo: string }
-  | { tipo: 'desfazer'; id: IdMudanca; titulo: string }
+  | { tipo: 'aplicar'; id: IdSugestao; titulo: string }
+  | { tipo: 'descartar'; id: IdSugestao; titulo: string }
+  | { tipo: 'desfazer'; id: IdSugestao; titulo: string }
   | { tipo: 'modo'; modo: ModoFolha }
 
 let proximoId = 100
 const novoId = () => ++proximoId
+
+const ehSugestao = (id: IdMudanca): id is IdSugestao => id !== 'resumoCurto'
 
 function estadoInicial(cargo: string): Estado {
   return {
@@ -46,6 +50,8 @@ function estadoInicial(cargo: string): Estado {
       },
     ],
     status: statusInicial,
+    // O resumo já foi encurtado na conversa de exemplo acima.
+    conversa: ['resumoCurto'],
     digitando: false,
     modo: 'editado',
     aviso: '',
@@ -72,7 +78,11 @@ function reducer(estado: Estado, acao: Acao): Estado {
         ...estado,
         digitando: false,
         mensagens: [...estado.mensagens, mensagem],
-        status: acao.aplicar ? { ...estado.status, [acao.aplicar]: 'aplicado' } : estado.status,
+        status: acao.aplicar && ehSugestao(acao.aplicar) ? { ...estado.status, [acao.aplicar]: 'aplicado' } : estado.status,
+        conversa:
+          acao.aplicar && !ehSugestao(acao.aplicar) && !estado.conversa.includes(acao.aplicar)
+            ? [...estado.conversa, acao.aplicar]
+            : estado.conversa,
         modo: acao.aplicar ? 'editado' : estado.modo,
       }
     }
@@ -93,7 +103,10 @@ function reducer(estado: Estado, acao: Acao): Estado {
       return {
         ...estado,
         status: { ...estado.status, [acao.id]: 'padrao' },
-        aviso: `Sugestão restaurada: ${acao.titulo}.`,
+        aviso:
+          estado.status[acao.id] === 'aplicado'
+            ? `Mudança desfeita: ${acao.titulo}. Ela saiu da versão editada.`
+            : `Sugestão restaurada: ${acao.titulo}.`,
       }
     case 'modo':
       return { ...estado, modo: acao.modo }
@@ -126,12 +139,13 @@ export function useChat(cargo: string) {
 
   const aplicadas = useMemo(
     () =>
-      new Set(
-        (Object.entries(estado.status) as Array<[IdMudanca, StatusSugestao]>)
+      new Set<IdMudanca>([
+        ...(Object.entries(estado.status) as Array<[IdSugestao, StatusSugestao]>)
           .filter(([, status]) => status === 'aplicado')
           .map(([id]) => id),
-      ),
-    [estado.status],
+        ...estado.conversa,
+      ]),
+    [estado.status, estado.conversa],
   )
 
   return { ...estado, aplicadas, enviar, dispatch }
