@@ -1,3 +1,4 @@
+import { navegarComSetas } from '../../lib/lista'
 import { Button } from '../ui/Button'
 
 type AtalhosProps = {
@@ -7,10 +8,10 @@ type AtalhosProps = {
 
 export function Atalhos({ itens, onEscolher }: AtalhosProps) {
   return (
-    <ul aria-label="Sugestões de pedido" className="flex animate-fade-up flex-wrap gap-8 pl-28">
+    <ul aria-label="Sugestões de pedido" className="flex animate-fade-up flex-wrap gap-8 pl-28" onKeyDown={(event) => navegarComSetas(event, 'ambos')}>
       {itens.map((texto) => (
         <li key={texto}>
-          <Button variant="shortcut" size="chip" onClick={() => onEscolher?.(texto)}>
+          <Button data-item variant="shortcut" size="chip" onClick={() => onEscolher?.(texto)}>
             {texto}
           </Button>
         </li>

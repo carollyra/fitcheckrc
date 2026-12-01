@@ -7,7 +7,7 @@ export type Plan = {
   name: string
   price: number
   description: string
-  cta: { label: string; href: string }
+  cta: { label: string; onClick: () => void }
   features: string[]
   featured?: boolean
 }
@@ -38,7 +38,7 @@ export function PlanCard({ plan, className }: PlanCardProps) {
         <p className="text-body-sm text-neutral-500">{description}</p>
       </div>
 
-      <Button as="a" href={cta.href} variant={featured ? 'primary' : 'secondary'} fullWidth>
+      <Button onClick={cta.onClick} variant={featured ? 'primary' : 'secondary'} fullWidth>
         {cta.label}
       </Button>
 

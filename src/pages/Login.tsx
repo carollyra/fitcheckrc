@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import logoApple from '../assets/logos/apple.svg'
 import logoGoogle from '../assets/logos/google.svg'
 import logoLinkedin from '../assets/logos/linkedin.svg'
@@ -11,6 +11,7 @@ import { perfilSimulado, verificarCredenciais } from '../data/contaTeste'
 import { CampoTexto } from '../components/ui/CampoTexto'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import type { NovoUsuario, Provedor } from '../state/auth-context'
+import type { EstadoNavegacao } from '../state/navegacao'
 import { useAuth } from '../state/useAuth'
 
 const EMAIL_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -24,7 +25,9 @@ const sociais: Array<{ provedor: Exclude<Provedor, 'email'>; nome: string; logo:
 export function Login() {
   useDocumentTitle('Entrar · Fitcheck')
   const navigate = useNavigate()
-  const { entrar } = useAuth()
+  const { entrar, atualizar } = useAuth()
+  const location = useLocation()
+  const assinarDepois = (location.state as EstadoNavegacao)?.depois === 'assinar-pro'
   const emailRef = useRef<HTMLInputElement>(null)
   const senhaRef = useRef<HTMLInputElement>(null)
   const [email, setEmail] = useState('')
@@ -35,6 +38,12 @@ export function Login() {
   // O acesso ainda é simulado: guarda a sessão e segue para o chat.
   const concluir = (usuario: NovoUsuario) => {
     entrar(usuario)
+    // Veio do "Assinar o Pro" da Home: sem o modal de assinatura, o plano vira Pro e abre a conta.
+    if (assinarDepois) {
+      atualizar({ plano: 'pro', proDesde: new Date().toISOString() })
+      navigate('/conta', { replace: true })
+      return
+    }
     navigate('/chat')
   }
 

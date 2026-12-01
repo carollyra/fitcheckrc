@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { cn } from '../../lib/cn'
+import { itemLista, navegarComSetas, setaItemLista } from '../../lib/lista'
 import { Button } from '../ui/Button'
 import { CampoTexto } from '../ui/CampoTexto'
 
@@ -22,6 +23,8 @@ const opcoes: Array<{
 
 type CardComplementarProps = {
   id: string
+  /** Aberto pelo teclado: o foco vai para o primeiro item (pelo mouse, nenhum item fica destacado). */
+  pelaTecla?: boolean
   onFechar: () => void
   onAdicionar: (complemento: Complemento) => void
   className?: string
@@ -31,8 +34,9 @@ type CardComplementarProps = {
  * Menu do chip "Complementar currículo": escolhe o que falta no currículo
  * (habilidades, certificados, experiências) e abre um campo para escrever.
  */
-export function CardComplementar({ id, onFechar, onAdicionar, className }: CardComplementarProps) {
+export function CardComplementar({ id, pelaTecla = false, onFechar, onAdicionar, className }: CardComplementarProps) {
   const [tipo, setTipo] = useState<TipoComplemento | null>(null)
+  const [focoTeclado, setFocoTeclado] = useState(pelaTecla)
   const raizRef = useRef<HTMLDivElement>(null)
   const campoRef = useRef<HTMLInputElement>(null)
   const opcao = opcoes.find((item) => item.tipo === tipo)
@@ -56,8 +60,9 @@ export function CardComplementar({ id, onFechar, onAdicionar, className }: CardC
 
   useEffect(() => {
     if (tipo) campoRef.current?.focus()
-    else raizRef.current?.querySelector<HTMLButtonElement>('button')?.focus()
-  }, [tipo])
+    else if (focoTeclado) raizRef.current?.querySelector<HTMLElement>('[data-item]')?.focus()
+    else raizRef.current?.focus()
+  }, [tipo, focoTeclado])
 
   const adicionar = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -75,13 +80,17 @@ export function CardComplementar({ id, onFechar, onAdicionar, className }: CardC
       id={id}
       role="dialog"
       aria-label="Complementar currículo"
-      className={cn('w-full max-w-modal animate-fade-up rounded-xl bg-neutral-0 p-20 shadow-lg', className)}
+      tabIndex={-1}
+      className={cn('w-full max-w-modal animate-fade-up rounded-xl bg-neutral-0 p-20 shadow-lg outline-none', className)}
     >
       {opcao ? (
         <form noValidate onSubmit={adicionar} className="flex flex-col gap-16">
           <button
             type="button"
-            onClick={() => setTipo(null)}
+            onClick={(event) => {
+              setFocoTeclado(event.detail === 0)
+              setTipo(null)
+            }}
             className="cursor-pointer self-start rounded-xs text-body-md font-medium text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-400"
           >
             <span aria-hidden="true">← </span>
@@ -97,13 +106,14 @@ export function CardComplementar({ id, onFechar, onAdicionar, className }: CardC
         <div className="flex flex-col gap-8">
           <p className="text-label text-neutral-900">O que não está no seu currículo?</p>
           <p className="text-caption text-neutral-500">Isso ajuda a análise a ser mais precisa.</p>
-          <ul className="flex flex-col gap-8">
+          <ul className="flex flex-col gap-8" onKeyDown={(event) => navegarComSetas(event)}>
             {opcoes.map((item) => (
               <li key={item.tipo}>
                 <button
                   type="button"
+                  data-item
                   onClick={() => setTipo(item.tipo)}
-                  className="flex w-full cursor-pointer items-center gap-12 rounded-lg p-8 text-left transition-colors duration-200 ease-apple hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-primary-400"
+                  className={cn('group flex w-full cursor-pointer items-center gap-12 rounded-lg border-transparent p-8 text-left', itemLista)}
                 >
                   <span aria-hidden="true" className={cn('flex size-36 shrink-0 items-center justify-center rounded-full text-label', item.cor)}>
                     {item.simbolo}
@@ -112,8 +122,8 @@ export function CardComplementar({ id, onFechar, onAdicionar, className }: CardC
                     <span className="text-label text-neutral-900">{item.titulo}</span>
                     <span className="text-caption text-neutral-500">{item.descricao}</span>
                   </span>
-                  <span aria-hidden="true" className="flex-1 text-right text-body-md text-neutral-400">
-                    ›
+                  <span aria-hidden="true" className="flex flex-1 justify-end text-body-md text-neutral-400">
+                    <span className={setaItemLista}>›</span>
                   </span>
                 </button>
               </li>

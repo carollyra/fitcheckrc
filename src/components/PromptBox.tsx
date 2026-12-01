@@ -42,6 +42,7 @@ export function PromptBox({
   const complementarId = useId()
   const complementarRef = useRef<HTMLButtonElement>(null)
   const [complementarAberto, setComplementarAberto] = useState(false)
+  const [complementarPelaTecla, setComplementarPelaTecla] = useState(false)
   const [complementos, setComplementos] = useState<Complemento[]>([])
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -70,6 +71,7 @@ export function PromptBox({
       {complementarAberto && (
         <CardComplementar
           id={complementarId}
+          pelaTecla={complementarPelaTecla}
           className="absolute bottom-full left-0 z-30 mb-8"
           onFechar={() => {
             setComplementarAberto(false)
@@ -145,7 +147,10 @@ export function PromptBox({
               aria-haspopup="dialog"
               aria-expanded={complementarAberto}
               aria-controls={complementarId}
-              onClick={() => setComplementarAberto((aberto) => !aberto)}
+              onClick={(event) => {
+                setComplementarPelaTecla(event.detail === 0)
+                setComplementarAberto((aberto) => !aberto)
+              }}
             >
               <Icon icon={Add} className="icon-fino text-neutral-700" />
               <span className="@max-tela-sm:sr-only">Complementar currículo</span>

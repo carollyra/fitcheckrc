@@ -1,6 +1,7 @@
 import { CloseCircle } from 'iconsax-react'
 import type { IdSugestao, StatusSugestao, Sugestao } from '../../data/curriculo'
 import { cn } from '../../lib/cn'
+import { navegarComSetas } from '../../lib/lista'
 import { Button } from '../ui/Button'
 import { Icon } from '../ui/Icon'
 
@@ -27,7 +28,11 @@ type ListaSugestoesProps = {
 export function ListaSugestoes({ sugestoes, status, onAplicar, onDescartar, onDesfazer }: ListaSugestoesProps) {
   return (
     <div className="pl-24 @max-tela-sm:pl-0">
-      <ul aria-label="Sugestões de ajuste" className="overflow-hidden rounded-2xl border border-neutral-100">
+      <ul
+        aria-label="Sugestões de ajuste"
+        onKeyDown={(event) => navegarComSetas(event)}
+        className="overflow-hidden rounded-2xl border border-neutral-100"
+      >
         {sugestoes.map((sugestao) => (
           <LinhaSugestao
             key={sugestao.id}
@@ -58,7 +63,13 @@ function LinhaSugestao({ sugestao, status, onAplicar, onDescartar, onDesfazer }:
   const aplicado = status === 'aplicado'
 
   return (
-    <li className="flex w-full max-w-sheet items-center gap-16 border-b border-neutral-100 px-20 py-16 last:border-b-0 @max-tela-sm:flex-wrap @max-tela-sm:gap-12 @max-tela-sm:px-16">
+    <li
+      className={cn(
+        'flex w-full max-w-sheet items-center gap-16 border-b border-neutral-100 px-20 py-16 last:border-b-0 @max-tela-sm:flex-wrap @max-tela-sm:gap-12 @max-tela-sm:px-16',
+        // Mesmo destaque das listas: fundo neutral-50 e contorno lilás translúcido (hover ou foco por teclado).
+        'transition-[background-color,box-shadow] duration-180 ease-out hover:bg-neutral-50 hover:ring-1 hover:ring-primary-500/25 hover:ring-inset has-focus-visible:bg-neutral-50 has-focus-visible:ring-1 has-focus-visible:ring-primary-500/25 has-focus-visible:ring-inset',
+      )}
+    >
       <span
         className={cn(
           'flex shrink-0 items-center justify-center rounded-full p-10 transition-opacity duration-300 ease-apple',
@@ -102,7 +113,7 @@ function LinhaSugestao({ sugestao, status, onAplicar, onDescartar, onDesfazer }:
             <Icon icon={CloseCircle} />
           </button>
           )}
-          <Button size="xs" onClick={onAplicar} aria-label={`Aplicar sugestão: ${titulo}`}>
+          <Button data-item size="xs" onClick={onAplicar} aria-label={`Aplicar sugestão: ${titulo}`}>
             Aplicar
           </Button>
         </div>
@@ -115,6 +126,7 @@ function BotaoDesfazer({ titulo, rotulo, onClick }: { titulo: string; rotulo: st
   return (
     <button
       type="button"
+      data-item
       onClick={onClick}
       aria-label={`${rotulo}: ${titulo}`}
       className="cursor-pointer whitespace-nowrap rounded-xs font-display text-label text-neutral-500 transition-colors duration-200 ease-apple hover:text-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-400"

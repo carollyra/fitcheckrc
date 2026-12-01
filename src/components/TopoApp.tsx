@@ -1,8 +1,10 @@
 import { cn } from '../lib/cn'
 import { useAuth } from '../state/useAuth'
 import { useLimite } from '../state/useLimite'
+import { useModoDemo } from '../state/useModoDemo'
 import { LinkApp } from './LinkApp'
 import { Logo } from './Logo'
+import { MenuConta } from './MenuConta'
 import { Pill } from './ui/Pill'
 
 type TopoAppProps = {
@@ -24,6 +26,7 @@ export function TopoApp({
 }: TopoAppProps) {
   const { usadas, limite, ilimitado } = useLimite()
   const { usuario } = useAuth()
+  const demo = useModoDemo()
   const letra = inicial ?? (usuario?.nome ?? usuario?.email)?.[0]?.toUpperCase() ?? 'A'
   return (
     <header
@@ -59,16 +62,16 @@ export function TopoApp({
             `${usadas} de ${limite} análises hoje`
           )}
         </Pill>
-        <LinkApp
-          to="/conta"
-          aria-label="Sua conta"
-          className={cn(
-            'flex size-32 items-center justify-center rounded-full bg-neutral-100 font-display text-label text-neutral-700 transition-colors duration-200 ease-apple hover:bg-neutral-200',
-            foco,
-          )}
-        >
-          <span aria-hidden="true">{letra}</span>
-        </LinkApp>
+        {demo ? (
+          <span
+            aria-hidden="true"
+            className="flex size-32 items-center justify-center rounded-full bg-neutral-100 font-display text-label text-neutral-700"
+          >
+            {letra}
+          </span>
+        ) : (
+          <MenuConta letra={letra} />
+        )}
       </div>
     </header>
   )

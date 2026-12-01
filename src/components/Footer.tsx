@@ -1,8 +1,8 @@
 import { Logo } from './Logo'
 
 const links = [
-  { label: 'GitHub', href: '#' },
-  { label: 'LinkedIn', href: '#' },
+  { label: 'GitHub', href: 'https://github.com/carollyra/fitcheckrc' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
 ]
 
 export function Footer() {
@@ -17,6 +17,9 @@ export function Footer() {
           <li key={link.label}>
             <a
               href={link.href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${link.label} (abre em nova aba)`}
               className="rounded-xs text-label text-neutral-500 transition-colors duration-200 ease-apple hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-400"
             >
               {link.label}

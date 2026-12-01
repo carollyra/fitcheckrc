@@ -9,9 +9,9 @@ export function Header() {
   return (
     <header className="absolute inset-x-0 top-24 z-20 px-20">
       <div className="mx-auto flex h-40 w-full max-w-header items-center justify-between">
-        <a href="/" aria-label="Fitcheck, página inicial" className="rounded-xs focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-400">
+        <Link to="/" aria-label="Fitcheck, página inicial" className="rounded-xs focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-400">
           <Logo />
-        </a>
+        </Link>
         <nav aria-label="Principal" className="flex items-center gap-24">
           <a href="#planos" className={navLink}>
             Planos

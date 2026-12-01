@@ -1,5 +1,6 @@
 import type { ComponentPropsWithRef, ElementType, ReactNode } from 'react'
 import { cn } from '../../lib/cn'
+import { itemLista } from '../../lib/lista'
 
 type Variant =
   | 'primary'
@@ -23,8 +24,7 @@ const variants: Record<Variant, string> = {
   /* Chip com borda mais leve — "Complementar currículo" */
   subtle: 'rounded-full border border-neutral-100 bg-neutral-0 text-neutral-700 hover:bg-neutral-50',
   /* Atalhos de mensagem no chat */
-  shortcut:
-    'rounded-full border border-neutral-100 bg-neutral-0 text-neutral-900 hover:border-neutral-200 hover:bg-neutral-50',
+  shortcut: 'rounded-full border-neutral-100 bg-neutral-0 text-neutral-900',
   /* Botão translúcido do header sobre o vídeo */
   glass:
     'rounded-md border border-neutral-0/40 bg-neutral-0/40 text-neutral-900 backdrop-blur-glass hover:bg-neutral-0/60',
@@ -73,8 +73,10 @@ export function Button<T extends ElementType = 'button'>({
       {...props}
       className={cn(
         'inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap',
-        'transition-[color,background-color,box-shadow] duration-200 ease-apple',
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400',
+        // Atalhos seguem o padrão das listas (hover e foco translúcidos); os demais, o anel de foco padrão.
+        variant === 'shortcut'
+          ? itemLista
+          : 'transition-[color,background-color,box-shadow] duration-200 ease-apple focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400',
         variants[variant],
         sizes[size],
         fullWidth && 'w-full',
