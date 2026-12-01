@@ -12,6 +12,8 @@ type Variant =
   | 'frosted'
   | 'elevated'
   | 'danger'
+  | 'muted'
+  | 'ghost'
 type Size = 'xs' | 'sm' | 'chip' | 'md' | 'lg' | 'cta'
 
 const variants: Record<Variant, string> = {
@@ -35,6 +37,10 @@ const variants: Record<Variant, string> = {
   elevated: 'rounded-full bg-neutral-0 text-neutral-900 shadow-md hover:shadow-lg',
   /* Ação destrutiva — "Excluir" */
   danger: 'rounded-full bg-red-500 text-neutral-0 shadow-sm hover:bg-red-700',
+  /* Cinza claro ao lado do "Aplicar" — "Descartar" no antes e depois da Home */
+  muted: 'rounded-full bg-neutral-100 text-neutral-900 shadow-sm hover:bg-neutral-200',
+  /* Só texto, discreto — "Ver de novo" */
+  ghost: 'rounded-full text-neutral-500 hover:bg-neutral-50 hover:text-neutral-900',
 }
 
 const sizes: Record<Size, string> = {

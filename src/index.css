@@ -23,6 +23,7 @@
   --color-neutral-300: #d4d4d8;
   --color-neutral-400: #a1a1aa;
   --color-neutral-500: #71717a;
+  --color-neutral-600: #52525b;
   --color-neutral-700: #3f3f46;
   --color-neutral-900: #18181b;
 
@@ -165,6 +166,8 @@
   --spacing-folha: 1000px;
   /* Tela do app dentro do mockup (desenhada em escala real e reduzida) */
   --spacing-app-height: 900px;
+  /* Altura dos cards da seção "Por que o Fitcheck" */
+  --spacing-bento: 440px;
 
   --container-*: initial;
   --container-steps: 408px;
@@ -183,6 +186,8 @@
   --container-historico: 704px;
   --container-historico-vazio: 880px; /* cartão do histórico vazio */
   --container-palco: 1360px; /* palco do carrossel da Home */
+  --container-porque: 1080px; /* seção "Por que o Fitcheck" */
+  --container-apoio: 440px; /* texto de apoio ao lado do título da seção */
   --container-modal: 360px;
   --container-conta: 480px; /* coluna da página Conta */
   /* Login */
@@ -459,6 +464,35 @@
       color-mix(in srgb, var(--color-neutral-0) 45%, transparent) 50%,
       transparent 100%
     );
+  }
+
+  /* Bento "Por que o Fitcheck": foto (480) e antes e depois (588) lado a lado a partir do tablet. */
+  @variant md {
+    .grade-porque {
+      grid-template-columns: minmax(0, 480fr) minmax(0, 588fr);
+    }
+  }
+
+  /* Degradê branco atrás da legenda da foto. */
+  .degrade-legenda {
+    background-image: linear-gradient(
+      222deg,
+      transparent 13.6%,
+      color-mix(in srgb, var(--color-neutral-0) 90%, transparent) 83.3%
+    );
+  }
+
+  /*
+   * Risco do texto antigo: uma linha de 1px desenhada como fundo do trecho.
+   * Partido em linhas (slice), o fundo corre linha por linha quando a largura cresce.
+   */
+  .risco {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 58%;
+    background-size: 0% 1px;
+    box-decoration-break: slice;
+    -webkit-box-decoration-break: slice;
   }
 
   /* Ruído finíssimo (2%) por cima do degradê, para evitar banding. */
