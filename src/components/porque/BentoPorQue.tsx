@@ -1,23 +1,20 @@
 import { useState } from 'react'
-import { porque } from '../../data/porque'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
-import { CardAntesDepois } from './CardAntesDepois'
+import { CardAntesDepois, type StatusSugestao } from './CardAntesDepois'
 import { CardFoto } from './CardFoto'
 
-/** Bento da seção "Por que o Fitcheck": foto com a nota e o antes e depois do resumo. */
+/**
+ * Bento da seção "Por que o Fitcheck". O status da sugestão fica aqui, para o chip
+ * de nota da foto reagir ao Aplicar, ao Descartar e ao "Ver de novo" do outro card.
+ */
 export function BentoPorQue() {
   const reduzirMovimento = usePrefersReducedMotion()
-  // Conta as aplicações: cada uma refaz a animação do anel de 78 para 86.
-  const [aplicacoes, setAplicacoes] = useState(0)
+  const [status, setStatus] = useState<StatusSugestao>('inicial')
 
   return (
     <div className="grade-porque grid gap-12">
-      <CardFoto aplicacoes={aplicacoes} reduzirMovimento={reduzirMovimento} />
-      <CardAntesDepois
-        reduzirMovimento={reduzirMovimento}
-        onAplicar={() => setAplicacoes((n) => n + 1)}
-        nota={porque.nota}
-      />
+      <CardFoto status={status} reduzirMovimento={reduzirMovimento} />
+      <CardAntesDepois status={status} onStatusChange={setStatus} reduzirMovimento={reduzirMovimento} />
     </div>
   )
 }

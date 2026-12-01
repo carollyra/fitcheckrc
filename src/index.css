@@ -237,7 +237,7 @@
   --animate-fade-up: fade-up 400ms var(--ease-apple) both;
   --animate-pop-in: pop-in 320ms var(--ease-apple) both;
   --animate-destaque: destaque 600ms var(--ease-apple) both;
-  --animate-arco: arco 700ms var(--ease-apple) both;
+  --animate-arco: arco 700ms var(--ease-apple) backwards;
   --animate-fade-in: fade-in 240ms var(--ease-apple) both;
 
   /* Arco dos anéis: começa vazio (--arco-inicio = circunferência) e cresce até a nota. */

@@ -1,15 +1,19 @@
 import { Refresh, TickCircle } from 'iconsax-react'
 import { motion, type Transition, type Variants } from 'framer-motion'
 import { Fragment, useId, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { porque } from '../../data/porque'
 import { Button } from '../ui/Button'
 import { Icon } from '../ui/Icon'
+
+/** Status da sugestão, compartilhado com o chip de nota do card da foto. */
+export type StatusSugestao = 'inicial' | 'aplicado' | 'descartado'
 
 /**
  * `inicio`: só o texto antigo. `sequencia`: risco, divisor, texto novo e botões, em ordem.
  * `aplicado` e `descartado`: a escolha feita depois da sequência.
  */
-type Fase = 'inicio' | 'sequencia' | 'aplicado' | 'descartado'
+type Fase = 'inicio' | 'sequencia' | Exclude<StatusSugestao, 'inicial'>
 
 /** Momento (em segundos) em que cada passo da sequência começa. */
 const TEMPO = {
@@ -25,18 +29,21 @@ const TEMPO = {
 const ease = 'easeOut' as const
 
 type CardAntesDepoisProps = {
-  nota: { antes: number; depois: number }
+  status: StatusSugestao
+  onStatusChange: (status: StatusSugestao) => void
   reduzirMovimento: boolean
-  onAplicar: () => void
 }
 
-export function CardAntesDepois({ nota, reduzirMovimento, onAplicar }: CardAntesDepoisProps) {
+export function CardAntesDepois({ status, onStatusChange, reduzirMovimento }: CardAntesDepoisProps) {
   const { antes, depois, titulo, texto } = porque.antesDepois
+  const { nota } = porque
   const tituloId = useId()
   const cardRef = useRef<HTMLElement>(null)
-  const verDeNovoRef = useRef<HTMLButtonElement>(null)
-  // Com movimento reduzido, o card já começa no estado final da sequência.
-  const [fase, setFase] = useState<Fase>(reduzirMovimento ? 'sequencia' : 'inicio')
+  const aplicarRef = useRef<HTMLButtonElement>(null)
+  const descartarRef = useRef<HTMLButtonElement>(null)
+  // A sequência roda quando o card entra na tela; com movimento reduzido, já começa no estado final.
+  const [tocando, setTocando] = useState(reduzirMovimento)
+  const fase: Fase = status === 'inicial' ? (tocando ? 'sequencia' : 'inicio') : status
   const [rodada, setRodada] = useState(0)
   const [pronto, setPronto] = useState(false)
   const [aviso, setAviso] = useState('')
@@ -51,13 +58,13 @@ export function CardAntesDepois({ nota, reduzirMovimento, onAplicar }: CardAntes
     risco: {
       inicio: { backgroundSize: '0% 1px' },
       sequencia: { backgroundSize: '100% 1px', transition: t({ delay: TEMPO.risco, duration: 0.8, ease }) },
-      aplicado: { backgroundSize: '100% 1px' },
+      aplicado: { backgroundSize: '100% 1px', transition: t({ duration: 0.4, ease }) },
       descartado: { backgroundSize: '0% 1px', transition: t({ duration: 0.4, ease }) },
     },
     textoAntes: {
       inicio: { color: 'var(--color-neutral-700)' },
       sequencia: { color: 'var(--color-neutral-400)', transition: t({ delay: TEMPO.risco, duration: 0.8, ease }) },
-      aplicado: { color: 'var(--color-neutral-400)' },
+      aplicado: { color: 'var(--color-neutral-400)', transition: t({ duration: 0.4, ease }) },
       descartado: { color: 'var(--color-neutral-700)', transition: t({ duration: 0.4, ease }) },
     },
     blocoAntes: { inicio: aberto, sequencia: aberto, aplicado: recolher, descartado: aberto },
@@ -108,7 +115,20 @@ export function CardAntesDepois({ nota, reduzirMovimento, onAplicar }: CardAntes
     escolha: {
       inicio: { opacity: 0 },
       sequencia: { opacity: 1, transition: t({ delay: TEMPO.botoes, duration: 0.4, ease }) },
+      aplicado: { opacity: 1 },
+      descartado: { opacity: 1 },
+    },
+    // Depois de escolher, some só o botão da escolha feita: dá para mudar de ideia.
+    aplicar: {
+      inicio: { opacity: 1 },
+      sequencia: { opacity: 1 },
       aplicado: { opacity: 0, transition: t({ duration: 0.25, ease }) },
+      descartado: { opacity: 1, transition: t({ duration: 0.25, ease }) },
+    },
+    descartar: {
+      inicio: { opacity: 1 },
+      sequencia: { opacity: 1 },
+      aplicado: { opacity: 1, transition: t({ duration: 0.25, ease }) },
       descartado: { opacity: 0, transition: t({ duration: 0.25, ease }) },
     },
     verDeNovo: {
@@ -120,22 +140,28 @@ export function CardAntesDepois({ nota, reduzirMovimento, onAplicar }: CardAntes
   } satisfies Record<string, Variants>
 
   const decidir = (escolha: 'aplicado' | 'descartado') => {
-    setFase(escolha)
+    const estavaAplicada = status === 'aplicado'
+    // Renderiza a escolha antes de mover o foco: o botão que recebe o foco deixa de estar inerte.
+    flushSync(() => onStatusChange(escolha))
     if (escolha === 'aplicado') {
-      onAplicar()
-      setAviso(`Sugestão aplicada. A aderência subiu de ${nota.antes} para ${nota.depois}.`)
+      setAviso(`Sugestão aplicada. A aderência subiu de ${nota.inicial.valor} para ${nota.aplicada.valor}.`)
+      descartarRef.current?.focus()
     } else {
-      setAviso('Sugestão descartada. O resumo voltou ao texto original.')
+      setAviso(
+        estavaAplicada
+          ? `Sugestão descartada. O resumo voltou ao texto original e a aderência, para ${nota.inicial.valor}.`
+          : 'Sugestão descartada. O resumo voltou ao texto original.',
+      )
+      aplicarRef.current?.focus()
     }
-    // Os botões de escolha somem; o foco fica no "Ver de novo".
-    verDeNovoRef.current?.focus()
   }
 
   const verDeNovo = () => {
     setRodada((n) => n + 1)
     setPronto(false)
     setAviso('')
-    setFase('sequencia')
+    setTocando(true)
+    onStatusChange('inicial')
     cardRef.current?.focus()
   }
 
@@ -144,7 +170,7 @@ export function CardAntesDepois({ nota, reduzirMovimento, onAplicar }: CardAntes
       ref={cardRef}
       tabIndex={-1}
       aria-labelledby={tituloId}
-      onViewportEnter={() => setFase((atual) => (atual === 'inicio' ? 'sequencia' : atual))}
+      onViewportEnter={() => setTocando(true)}
       viewport={{ once: true, amount: 0.5 }}
       className="flex flex-col justify-between gap-32 rounded-2xl border border-neutral-100 bg-neutral-0 p-24 outline-none md:p-32"
     >
@@ -203,16 +229,22 @@ export function CardAntesDepois({ nota, reduzirMovimento, onAplicar }: CardAntes
             onAnimationComplete={(definicao) => {
               if (definicao === 'sequencia') setPronto(true)
             }}
-            inert={!pronto || fase !== 'sequencia'}
+            inert={!pronto}
             className="flex items-center gap-8"
           >
-            <Button onClick={() => decidir('aplicado')}>Aplicar</Button>
-            <Button variant="muted" onClick={() => decidir('descartado')}>
-              Descartar
-            </Button>
+            <motion.div variants={v.aplicar} inert={status === 'aplicado'}>
+              <Button ref={aplicarRef} onClick={() => decidir('aplicado')}>
+                Aplicar
+              </Button>
+            </motion.div>
+            <motion.div variants={v.descartar} inert={status === 'descartado'}>
+              <Button ref={descartarRef} variant="muted" onClick={() => decidir('descartado')}>
+                Descartar
+              </Button>
+            </motion.div>
           </motion.div>
           <motion.div variants={v.verDeNovo} inert={!pronto} className="ml-auto">
-            <Button ref={verDeNovoRef} variant="ghost" size="sm" onClick={verDeNovo}>
+            <Button variant="ghost" size="sm" onClick={verDeNovo}>
               <Icon icon={Refresh} />
               Ver de novo
             </Button>

@@ -13,7 +13,11 @@ export const porque = {
     titulo: 'Feito para a vaga, não genérico',
     texto: 'Cada análise compara seu currículo com uma vaga real.',
   },
-  nota: { antes: 78, depois: 86 },
+  /** Chip da foto: a nota sobe quando a sugestão é aplicada. */
+  nota: {
+    inicial: { valor: 64, apoio: 'média' },
+    aplicada: { valor: 72, apoio: '+8 · Resultados' },
+  },
   antesDepois: {
     antes: curriculoBase.resumo,
     depois: 'Product designer com 3 anos em produtos digitais. Reduzi em 32% o abandono no cadastro de um app.',

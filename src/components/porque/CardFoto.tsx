@@ -2,16 +2,18 @@ import { motion, type Variants } from 'framer-motion'
 import { porque } from '../../data/porque'
 import { tomDaNota } from '../../lib/nota'
 import { MiniAnel } from '../MiniAnel'
+import type { StatusSugestao } from './CardAntesDepois'
 
 type CardFotoProps = {
-  /** Quantas vezes a sugestão foi aplicada: cada vez, o anel anima de 78 para 86. */
-  aplicacoes: number
+  /** Com a sugestão aplicada, a nota do chip sobe de 64 para 72. */
+  status: StatusSugestao
   reduzirMovimento: boolean
 }
 
 /** Card da foto: sobe com fade ao entrar na tela e o chip da nota chega logo depois. */
-export function CardFoto({ aplicacoes, reduzirMovimento }: CardFotoProps) {
-  const { foto, nota } = porque
+export function CardFoto({ status, reduzirMovimento }: CardFotoProps) {
+  const { foto } = porque
+  const nota = status === 'aplicado' ? porque.nota.aplicada : porque.nota.inicial
   const semMovimento = { duration: 0 }
 
   const cartao: Variants = {
@@ -50,18 +52,15 @@ export function CardFoto({ aplicacoes, reduzirMovimento }: CardFotoProps) {
         variants={chip}
         className="absolute top-24 right-16 flex items-center gap-10 rounded-xl border border-neutral-0 bg-neutral-0/50 px-14 py-10 backdrop-blur-glass"
       >
-        <MiniAnel
-          key={aplicacoes}
-          valor={nota.depois}
-          de={aplicacoes > 0 ? nota.antes : undefined}
-          tom={tomDaNota(nota.depois)}
-        />
+        <MiniAnel valor={nota.valor} tom={tomDaNota(nota.valor)} />
         <span aria-hidden="true" className="flex flex-col">
           <span className="text-label text-neutral-900">Aderência</span>
-          <span className="text-caption text-neutral-500">era {nota.antes}</span>
+          <span key={nota.apoio} className="animate-fade-in text-caption text-neutral-500">
+            {nota.apoio}
+          </span>
         </span>
         <span className="sr-only">
-          Aderência {nota.depois}, era {nota.antes}
+          Aderência {nota.valor}, {nota.apoio}
         </span>
       </motion.div>
 
