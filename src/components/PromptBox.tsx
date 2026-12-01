@@ -1,6 +1,7 @@
 import { Add, ArrowUp, Paperclip2 } from 'iconsax-react'
 import { useId, useRef, useState, type FormEvent } from 'react'
 import { cn } from '../lib/cn'
+import { CardComplementar, type Complemento } from './complementar/CardComplementar'
 import { Button } from './ui/Button'
 import { Icon } from './ui/Icon'
 import { MensagemErro } from './ui/MensagemErro'
@@ -8,6 +9,8 @@ import { MensagemErro } from './ui/MensagemErro'
 export type PromptSubmission = {
   text: string
   file: File | null
+  /** O que a pessoa acrescentou pelo menu "Complementar currículo". */
+  complementos: Complemento[]
 }
 
 type PromptBoxProps = {
@@ -36,6 +39,10 @@ export function PromptBox({
 }: PromptBoxProps) {
   const inputId = useId()
   const errorId = useId()
+  const complementarId = useId()
+  const complementarRef = useRef<HTMLButtonElement>(null)
+  const [complementarAberto, setComplementarAberto] = useState(false)
+  const [complementos, setComplementos] = useState<Complemento[]>([])
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [text, setText] = useState(defaultValue)
@@ -54,18 +61,32 @@ export function PromptBox({
       return
     }
     if (ocupado) return
-    onSubmit?.({ text: text.trim(), file })
+    onSubmit?.({ text: text.trim(), file, complementos })
     if (chat) setText('')
   }
 
   return (
-    <div className={cn('flex w-full flex-col gap-8', className)}>
+    <div className={cn('relative flex w-full flex-col gap-8', className)}>
+      {complementarAberto && (
+        <CardComplementar
+          id={complementarId}
+          className="absolute bottom-full left-0 z-30 mb-8"
+          onFechar={() => {
+            setComplementarAberto(false)
+            complementarRef.current?.focus()
+          }}
+          onAdicionar={(complemento) => {
+            setComplementos((lista) => [...lista, complemento])
+            setComplementarAberto(false)
+            complementarRef.current?.focus()
+          }}
+        />
+      )}
       <form
         noValidate
         onSubmit={handleSubmit}
         className={cn(
-          'flex w-full flex-col rounded-2xl bg-neutral-0 p-20 shadow-md',
-          chat ? 'gap-0' : 'gap-20',
+          'flex w-full flex-col gap-20 rounded-2xl bg-neutral-0 p-20 shadow-md',
           'transition-shadow duration-300 ease-apple focus-within:shadow-lg',
         )}
       >
@@ -109,17 +130,31 @@ export function PromptBox({
               onChange={(event) => setFile(event.target.files?.[0] ?? null)}
             />
             <Button
-              variant="outline"
+              variant="subtle"
               size="sm"
               onClick={() => fileInputRef.current?.click()}
               className="min-w-0"
             >
-              <Icon icon={Paperclip2} className="text-neutral-700" />
+              <Icon icon={Paperclip2} className="icon-fino text-neutral-700" />
               <span className="truncate">{file ? file.name : 'Anexar currículo'}</span>
             </Button>
-            <Button variant="subtle" size="sm">
-              <Icon icon={Add} className="text-neutral-700" />
+            <Button
+              ref={complementarRef}
+              variant="subtle"
+              size="sm"
+              aria-haspopup="dialog"
+              aria-expanded={complementarAberto}
+              aria-controls={complementarId}
+              onClick={() => setComplementarAberto((aberto) => !aberto)}
+            >
+              <Icon icon={Add} className="icon-fino text-neutral-700" />
               <span className="@max-tela-sm:sr-only">Complementar currículo</span>
+              {complementos.length > 0 && (
+                <span className="text-neutral-500">
+                  ({complementos.length}
+                  <span className="sr-only"> {complementos.length === 1 ? 'item adicionado' : 'itens adicionados'}</span>)
+                </span>
+              )}
             </Button>
           </div>
 
