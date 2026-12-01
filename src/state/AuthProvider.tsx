@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState, type ReactNode } from 'react'
-import { AuthContext, type Usuario } from './auth-context'
+import { AuthContext, type NovoUsuario, type Usuario } from './auth-context'
 
 const STORAGE_KEY = 'fitcheck:usuario'
 const PROVEDORES = ['email', 'google', 'apple', 'linkedin']
@@ -12,6 +12,8 @@ function lerUsuario(): Usuario | null {
         provedor: salvo.provedor as Usuario['provedor'],
         email: salvo.email ?? null,
         ...(typeof salvo.nome === 'string' ? { nome: salvo.nome } : null),
+        plano: salvo.plano === 'pro' ? 'pro' : 'gratis',
+        ...(typeof salvo.proDesde === 'string' ? { proDesde: salvo.proDesde } : null),
       }
     }
   } catch {
@@ -20,29 +22,40 @@ function lerUsuario(): Usuario | null {
   return null
 }
 
-/** Sessão simulada: guarda quem entrou no estado e no localStorage. */
+function salvar(usuario: Usuario | null) {
+  try {
+    if (usuario) localStorage.setItem(STORAGE_KEY, JSON.stringify(usuario))
+    else localStorage.removeItem(STORAGE_KEY)
+  } catch {
+    // Sem armazenamento: a sessão vale só enquanto a página estiver aberta.
+  }
+}
+
+/** Sessão simulada: guarda quem entrou (e o plano) no estado e no localStorage. */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [usuario, setUsuario] = useState(lerUsuario)
 
-  const entrar = useCallback((proximo: Usuario) => {
+  const entrar = useCallback((novo: NovoUsuario) => {
+    const proximo: Usuario = { ...novo, plano: 'gratis' }
     setUsuario(proximo)
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(proximo))
-    } catch {
-      // Sem armazenamento: a sessão vale só enquanto a página estiver aberta.
-    }
+    salvar(proximo)
+  }, [])
+
+  const atualizar = useCallback((mudancas: Partial<Omit<Usuario, 'provedor'>>) => {
+    setUsuario((atual) => {
+      if (!atual) return atual
+      const proximo = { ...atual, ...mudancas }
+      salvar(proximo)
+      return proximo
+    })
   }, [])
 
   const sair = useCallback(() => {
     setUsuario(null)
-    try {
-      localStorage.removeItem(STORAGE_KEY)
-    } catch {
-      // Nada a limpar.
-    }
+    salvar(null)
   }, [])
 
-  const value = useMemo(() => ({ usuario, entrar, sair }), [usuario, entrar, sair])
+  const value = useMemo(() => ({ usuario, entrar, atualizar, sair }), [usuario, entrar, atualizar, sair])
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

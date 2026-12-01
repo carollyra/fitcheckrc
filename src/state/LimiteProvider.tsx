@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState, type ReactNode } from 'react'
 import { hojeLocal } from '../lib/tempo'
+import { useAuth } from './useAuth'
 import { LIMITE_DIARIO, LimiteContext } from './limite-context'
 
 const STORAGE_KEY = 'fitcheck:analises'
@@ -30,8 +31,10 @@ function salvarRegistro(registro: Registro) {
 export function LimiteProvider({ children }: { children: ReactNode }) {
   const [registro, setRegistro] = useState(lerRegistro)
   const usadas = registro.data === hojeLocal() ? registro.usadas : 0
+  const ilimitado = useAuth().usuario?.plano === 'pro'
 
   const registrarAnalise = useCallback(() => {
+    if (ilimitado) return true
     const atual = lerRegistro()
     const hoje = hojeLocal()
     const usadasHoje = atual.data === hoje ? atual.usadas : 0
@@ -43,11 +46,20 @@ export function LimiteProvider({ children }: { children: ReactNode }) {
     salvarRegistro(proximo)
     setRegistro(proximo)
     return true
+  }, [ilimitado])
+
+  const zerar = useCallback(() => {
+    setRegistro({ data: hojeLocal(), usadas: 0 })
+    try {
+      localStorage.removeItem(STORAGE_KEY)
+    } catch {
+      // Nada a limpar.
+    }
   }, [])
 
   const value = useMemo(
-    () => ({ usadas, limite: LIMITE_DIARIO, registrarAnalise }),
-    [usadas, registrarAnalise],
+    () => ({ usadas, limite: LIMITE_DIARIO, ilimitado, registrarAnalise, zerar }),
+    [usadas, ilimitado, registrarAnalise, zerar],
   )
 
   return <LimiteContext.Provider value={value}>{children}</LimiteContext.Provider>

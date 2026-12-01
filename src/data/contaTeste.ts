@@ -1,5 +1,8 @@
-import type { Usuario } from '../state/auth-context'
+import type { NovoUsuario } from '../state/auth-context'
 import { curriculoBase } from './curriculo'
+
+/** Perfil usado nos logins simulados com Google, Apple e LinkedIn. */
+export const perfilSimulado = { nome: curriculoBase.nome, email: 'ana@email.com' }
 
 /**
  * Cliente fictício para testar o app logado. Ainda não há servidor: o login
@@ -8,11 +11,11 @@ import { curriculoBase } from './curriculo'
 const contaTeste = {
   email: 'cliente@fitcheck.test',
   senha: 'fitcheck123',
-  usuario: { provedor: 'email', email: 'cliente@fitcheck.test', nome: curriculoBase.nome } satisfies Usuario,
+  usuario: { provedor: 'email', email: 'cliente@fitcheck.test', nome: curriculoBase.nome } satisfies NovoUsuario,
 }
 
 /** Devolve o usuário quando e-mail e senha conferem; senão, `null`. */
-export function verificarCredenciais(email: string, senha: string): Usuario | null {
+export function verificarCredenciais(email: string, senha: string): NovoUsuario | null {
   const confere = email.trim().toLowerCase() === contaTeste.email && senha === contaTeste.senha
   return confere ? contaTeste.usuario : null
 }

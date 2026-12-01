@@ -7,10 +7,10 @@ import { BotaoSocial } from '../components/login/BotaoSocial'
 import { PainelLogin } from '../components/login/PainelLogin'
 import { Logo } from '../components/Logo'
 import { Button } from '../components/ui/Button'
-import { verificarCredenciais } from '../data/contaTeste'
+import { perfilSimulado, verificarCredenciais } from '../data/contaTeste'
 import { CampoTexto } from '../components/ui/CampoTexto'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
-import type { Provedor, Usuario } from '../state/auth-context'
+import type { NovoUsuario, Provedor } from '../state/auth-context'
 import { useAuth } from '../state/useAuth'
 
 const EMAIL_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -33,7 +33,7 @@ export function Login() {
   const [erroSenha, setErroSenha] = useState('')
 
   // O acesso ainda é simulado: guarda a sessão e segue para o chat.
-  const concluir = (usuario: Usuario) => {
+  const concluir = (usuario: NovoUsuario) => {
     entrar(usuario)
     navigate('/chat')
   }
@@ -83,7 +83,7 @@ export function Login() {
 
             <div className="grid grid-cols-3 gap-12">
               {sociais.map(({ provedor, nome, logo }) => (
-                <BotaoSocial key={provedor} nome={nome} logo={logo} onClick={() => concluir({ provedor, email: null })} />
+                <BotaoSocial key={provedor} nome={nome} logo={logo} onClick={() => concluir({ provedor, ...perfilSimulado })} />
               ))}
             </div>
 
