@@ -7,27 +7,21 @@ import { cn } from '../../lib/cn'
 import { Icon } from '../ui/Icon'
 
 const INTERVALO_MS = 6000
-/** Recorte no canto inferior direito, onde ficam as setas (8 + 40 + 8 + 40 × 8 + 40). */
-const RECORTE = { largura: 96, altura: 48 }
 const RAIO = 16
 
 /**
- * Contorno do cartão: retângulo arredondado com o canto inferior direito
- * recortado. `a` recua o contorno para dentro (usado na borda de 1px).
+ * Contorno do cartão (Figma): retângulo de cantos 16 com um recorte no canto
+ * inferior direito, onde ficam as setas. O recorte é um retângulo arredondado
+ * de 104 × 56 que passa 8px das bordas, por isso encontra o cartão em quina.
  */
-function contorno(w: number, h: number, a = 0) {
-  const { largura: rw, altura: rh } = RECORTE
+function contorno(w: number, h: number) {
   const r = RAIO
-  const convexo = r - a
-  const concavo = r + a
   return [
-    `M ${r} ${a}`,
-    `H ${w - r} A ${convexo} ${convexo} 0 0 1 ${w - a} ${r}`,
-    `V ${h - rh - r} A ${convexo} ${convexo} 0 0 1 ${w - r} ${h - rh - a}`,
-    `H ${w - rw + r} A ${concavo} ${concavo} 0 0 0 ${w - rw - a} ${h - rh + r}`,
-    `V ${h - r} A ${convexo} ${convexo} 0 0 1 ${w - rw - r} ${h - a}`,
-    `H ${r} A ${convexo} ${convexo} 0 0 1 ${a} ${h - r}`,
-    `V ${r} A ${convexo} ${convexo} 0 0 1 ${r} ${a} Z`,
+    `M ${r} 0 H ${w - r} A ${r} ${r} 0 0 1 ${w} ${r}`,
+    `V ${h - 45.86} A ${r} ${r} 0 0 0 ${w - 8} ${h - 48}`,
+    `H ${w - 80} A ${r} ${r} 0 0 0 ${w - 96} ${h - 32}`,
+    `V ${h - 8} A ${r} ${r} 0 0 0 ${w - 93.86} ${h}`,
+    `H ${r} A ${r} ${r} 0 0 1 0 ${h - r} V ${r} A ${r} ${r} 0 0 1 ${r} 0 Z`,
   ].join(' ')
 }
 
@@ -81,7 +75,7 @@ export function CartaoVidro({ mensagens, className }: CartaoVidroProps) {
     >
       <div
         ref={cartaoRef}
-        className={cn('relative h-140 bg-neutral-0/30 px-20 pt-20 backdrop-blur-glass', !pronto && 'rounded-lg')}
+        className={cn('relative h-140 bg-neutral-0/40 px-20 pt-20 backdrop-blur-glass', !pronto && 'rounded-16')}
         style={pronto ? { clipPath: `path('${contorno(tamanho.w, tamanho.h)}')` } : undefined}
       >
         {pronto && (
@@ -91,7 +85,8 @@ export function CartaoVidro({ mensagens, className }: CartaoVidroProps) {
             width={tamanho.w}
             height={tamanho.h}
           >
-            <path d={contorno(tamanho.w, tamanho.h, 0.5)} fill="none" stroke="currentColor" />
+            {/* Traço de 2px recortado pelo próprio contorno: sobra 1px por dentro. */}
+            <path d={contorno(tamanho.w, tamanho.h)} fill="none" stroke="currentColor" strokeWidth="2" />
           </svg>
         )}
 
@@ -137,7 +132,7 @@ function BotaoSeta({ rotulo, icone, onClick }: { rotulo: string; icone: typeof A
       aria-label={rotulo}
       onClick={onClick}
       className={cn(
-        'flex size-40 cursor-pointer items-center justify-center rounded-full border border-neutral-0/80 bg-neutral-0/60 text-neutral-900 backdrop-blur-glass',
+        'flex size-40 cursor-pointer items-center justify-center rounded-full border border-neutral-0/70 bg-neutral-0/60 text-neutral-700 backdrop-blur-glass',
         'transition-colors duration-200 ease-apple hover:bg-neutral-0/90',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400',
       )}

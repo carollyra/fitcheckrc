@@ -56,7 +56,7 @@ export function Conta() {
     <div className="flex min-h-dvh flex-col bg-neutral-50">
       <TopoApp />
 
-      <main className="flex-1 px-20 pt-64 pb-80 @max-tela-sm:pt-40">
+      <main className="flex-1 px-20 pt-64 pb-96 @max-tela-sm:pt-40">
         <div className="mx-auto flex w-full max-w-conta flex-col gap-40">
           <div className="flex flex-col items-center gap-12 text-center">
             <span
@@ -73,14 +73,14 @@ export function Conta() {
 
           <div className="flex flex-col gap-24">
             <GrupoConfig titulo="Plano" className={cn('border border-neutral-100 px-24 pt-24', pro ? 'pb-8' : 'pb-24')}>
-              <div className="flex items-start justify-between gap-16">
-                <div className="flex flex-col">
+              <div className="flex items-center justify-between gap-16">
+                <div className="flex flex-col gap-2">
                   <h3 className="text-label text-neutral-900">{pro ? 'Pro' : 'Grátis'}</h3>
-                  <p className="text-apoio text-neutral-500">
+                  <p className="text-caption text-neutral-500">
                     {pro ? `Renova em ${dataRenovacao(usuario.proDesde)}` : 'Renova à meia-noite'}
                   </p>
                 </div>
-                <Pill className="mt-4">Plano atual</Pill>
+                <Pill>Plano atual</Pill>
               </div>
 
               {pro ? (
@@ -90,28 +90,28 @@ export function Conta() {
                 </div>
               ) : (
                 <>
-                  <div className="mt-20 flex flex-col gap-6">
+                  <div className="mt-20 flex flex-col gap-8">
                     <div aria-hidden="true" className="flex gap-6">
                       {Array.from({ length: limite }, (_, i) => (
                         <span key={i} className={cn('h-8 w-28 rounded-full', i < usadas ? 'bg-neutral-900' : 'bg-neutral-200')} />
                       ))}
                     </div>
-                    <p className="text-apoio text-neutral-500">
+                    <p className="text-caption text-neutral-500">
                       {Math.min(usadas, limite)} de {limite} análises usadas hoje
                     </p>
                   </div>
 
                   <div className="mt-20 flex items-center justify-between gap-16 rounded-lg bg-primary-50 p-16">
-                    <div className="flex flex-col">
+                    <div className="flex flex-col gap-2">
                       <p className="flex items-center gap-4 text-label text-neutral-900">
                         <span aria-hidden="true" className="text-primary-500">
                           ✦
                         </span>
                         Fitcheck Pro
                       </p>
-                      <p className="text-apoio text-primary-600">Análises ilimitadas, todo dia</p>
+                      <p className="text-caption text-primary-600">Análises ilimitadas, todo dia</p>
                     </div>
-                    <Button size="sm" onClick={() => atualizar({ plano: 'pro', proDesde: new Date().toISOString() })}>
+                    <Button size="xs" className="font-display font-normal" onClick={() => atualizar({ plano: 'pro', proDesde: new Date().toISOString() })}>
                       Assinar Pro
                     </Button>
                   </div>
