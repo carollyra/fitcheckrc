@@ -22,7 +22,7 @@ export function TopoApp({
   inicial,
   className,
 }: TopoAppProps) {
-  const { usadas, limite } = useLimite()
+  const { usadas, limite, ilimitado } = useLimite()
   const { usuario } = useAuth()
   const letra = inicial ?? (usuario?.nome ?? usuario?.email)?.[0]?.toUpperCase() ?? 'A'
   return (
@@ -47,12 +47,21 @@ export function TopoApp({
         )}
       </div>
       <div className="flex shrink-0 items-center gap-16">
-        <Pill variant="plain" className="@max-tela-md:hidden">
-          {usadas} de {limite} análises hoje
+        <Pill variant="plain" className="gap-4 @max-tela-md:hidden">
+          {ilimitado ? (
+            <>
+              <span aria-hidden="true" className="text-primary-500">
+                ✦
+              </span>
+              Pro
+            </>
+          ) : (
+            `${usadas} de ${limite} análises hoje`
+          )}
         </Pill>
         <LinkApp
-          to="/historico"
-          aria-label="Suas análises"
+          to="/conta"
+          aria-label="Sua conta"
           className={cn(
             'flex size-32 items-center justify-center rounded-full bg-neutral-100 font-display text-label text-neutral-700 transition-colors duration-200 ease-apple hover:bg-neutral-200',
             foco,

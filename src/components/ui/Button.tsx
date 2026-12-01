@@ -10,6 +10,7 @@ type Variant =
   | 'glass'
   | 'frosted'
   | 'elevated'
+  | 'danger'
 type Size = 'xs' | 'sm' | 'chip' | 'md' | 'lg' | 'cta'
 
 const variants: Record<Variant, string> = {
@@ -31,6 +32,8 @@ const variants: Record<Variant, string> = {
     'border border-neutral-0/60 bg-neutral-0 text-neutral-700 shadow-sm backdrop-blur-glass hover:bg-neutral-50',
   /* Botão branco flutuante — CTA da tela de análise */
   elevated: 'bg-neutral-0 text-neutral-900 shadow-md hover:shadow-lg',
+  /* Ação destrutiva — "Excluir" */
+  danger: 'bg-red-500 text-neutral-0 shadow-sm hover:bg-red-700',
 }
 
 const sizes: Record<Size, string> = {

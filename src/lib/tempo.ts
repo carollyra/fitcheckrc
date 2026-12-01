@@ -14,3 +14,13 @@ export function tempoAteAmanha(agora = new Date()) {
   if (!horas) return `${resto}min`
   return resto ? `${horas}h ${resto}min` : `${horas}h`
 }
+
+const formatoDiaMes = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long' })
+
+/** Próxima renovação mensal a partir da data de início, no formato "18 de dezembro". */
+export function dataRenovacao(inicioIso: string | undefined, agora = new Date()) {
+  const inicio = inicioIso ? new Date(inicioIso) : agora
+  const base = Number.isNaN(inicio.getTime()) ? agora : inicio
+  const proxima = new Date(base.getFullYear(), base.getMonth() + 1, base.getDate())
+  return formatoDiaMes.format(proxima)
+}

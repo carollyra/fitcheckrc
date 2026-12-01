@@ -27,6 +27,7 @@ const router = createBrowserRouter([
       { path: '/analise', lazy: async () => ({ Component: (await import('./pages/Analise')).Analise }) },
       { path: '/chat', lazy: async () => ({ Component: (await import('./pages/Chat')).Chat }) },
       { path: '/login', lazy: async () => ({ Component: (await import('./pages/Login')).Login }) },
+      { path: '/conta', lazy: async () => ({ Component: (await import('./pages/Conta')).Conta }) },
       { path: '/historico', lazy: async () => ({ Component: (await import('./pages/Historico')).Historico }) },
       { path: '*', element: <Navigate to="/" replace /> },
     ],

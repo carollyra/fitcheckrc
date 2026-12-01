@@ -65,6 +65,9 @@
   /* Caption 12 */
   --text-caption: 12px;
   --text-caption--line-height: 16px;
+  /* Texto de apoio 12 com mais respiro (cartão do plano) */
+  --text-apoio: 12px;
+  --text-apoio--line-height: 18px;
   /* Body/sm 14 */
   --text-body-sm: 14px;
   --text-body-sm--line-height: 20px;
@@ -120,6 +123,7 @@
   --spacing-16: 16px;
   --spacing-20: 20px;
   --spacing-24: 24px;
+  --spacing-28: 28px; /* pílulas de uso da conta */
   --spacing-32: 32px;
   --spacing-36: 36px;
   --spacing-40: 40px;
@@ -165,6 +169,7 @@
   --container-historico: 704px;
   --container-palco: 1360px; /* palco do carrossel da Home */
   --container-modal: 360px;
+  --container-conta: 480px; /* coluna da página Conta */
   /* Login */
   --container-formulario: 360px;
   --container-coluna-login: 440px; /* largura mínima da coluna do formulário */
