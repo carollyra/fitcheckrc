@@ -41,7 +41,7 @@ export function Nota({ valor, rotulo, tom }: NotaProps) {
   const marcador = ponto(anguloDe(animado))
 
   return (
-    <div className="flex flex-col items-center gap-24">
+    <div className="flex flex-col items-center gap-20">
       <p className="sr-only">
         Nota {valor} de 100: {rotulo}
       </p>
@@ -64,10 +64,10 @@ export function Nota({ valor, rotulo, tom }: NotaProps) {
             cy={marcador.y}
             r="8.5"
             strokeWidth="4"
-            className="fill-neutral-0 stroke-neutral-700"
+            className="fill-neutral-0 stroke-neutral-900"
           />
         </svg>
-        <div className="absolute inset-x-0 top-40 flex flex-col items-center gap-2 pt-2">
+        <div className="absolute inset-x-0 top-40 flex flex-col items-center">
           <span className="text-score text-neutral-900 tabular-nums">{Math.round(animado)}</span>
           <span className="text-body-md font-normal text-neutral-500">de 100</span>
         </div>

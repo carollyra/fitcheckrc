@@ -4,7 +4,7 @@ import { LinhaCriterio } from '../components/LinhaCriterio'
 import { Nota } from '../components/Nota'
 import { TopoApp } from '../components/TopoApp'
 import { Button } from '../components/ui/Button'
-import { resultadoAnalise } from '../data/analise'
+import { aderenciaDaNota, resultadoAnalise } from '../data/analise'
 import { cn } from '../lib/cn'
 import { useModoDemo } from '../state/useModoDemo'
 import { useVaga } from '../state/useVaga'
@@ -37,7 +37,7 @@ export function TelaAnalise({ className }: { className?: string }) {
           Resultado da análise para {cargo} · {empresa}
         </Titulo>
 
-        <Nota valor={resultadoAnalise.nota} rotulo={resultadoAnalise.rotulo} tom="success" />
+        <Nota valor={resultadoAnalise.nota} {...aderenciaDaNota(resultadoAnalise.nota)} />
 
         <section aria-label="Critérios avaliados" className="mt-64 w-full max-w-criteria">
           <ul className="flex flex-col gap-16">
@@ -50,7 +50,7 @@ export function TelaAnalise({ className }: { className?: string }) {
         {/* Na demonstração a tela já cabe inteira; o sticky prenderia o botão à moldura reduzida. */}
         <div className={cn('mt-112', !demo && 'sticky bottom-24')}>
           {demo ? (
-            <Button variant="elevated" size="lg" aria-disabled="true" className="cursor-default">
+            <Button as="span" variant="elevated" size="lg" className="cursor-default">
               {conteudoBotao}
             </Button>
           ) : (

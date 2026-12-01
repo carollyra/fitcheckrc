@@ -22,7 +22,7 @@ export function EtapaAnalise({ titulo, detalhe, status }: EtapaAnaliseProps) {
   return (
     <li
       className={cn(
-        'flex items-center gap-12 rounded-item p-12 transition-colors duration-300 ease-apple',
+        'flex items-center gap-12 rounded-lg p-12 transition-colors duration-300 ease-apple',
         status === 'concluida' && 'bg-neutral-50',
       )}
     >
@@ -41,8 +41,7 @@ export function EtapaAnalise({ titulo, detalhe, status }: EtapaAnaliseProps) {
         </span>
         <span
           className={cn(
-            'truncate text-caption transition-colors duration-300 ease-apple',
-            pendente ? 'text-neutral-400' : 'text-neutral-500',
+            'truncate text-caption text-neutral-400',
           )}
         >
           {detalhe}

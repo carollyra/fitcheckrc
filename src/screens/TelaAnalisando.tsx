@@ -80,7 +80,7 @@ export function TelaAnalisando({ ativo = true, onConcluir, className }: TelaAnal
 
           <div className="flex flex-col items-center gap-8 px-12 pt-16">
             <BarraProgresso atual={concluidas} total={total} label="Progresso da análise" />
-            <p aria-hidden="true" className="text-caption text-neutral-500">
+            <p aria-hidden="true" className="text-caption text-neutral-400">
               {concluidas} de {total} etapas
             </p>
           </div>

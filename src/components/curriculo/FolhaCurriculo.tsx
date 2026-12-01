@@ -96,7 +96,7 @@ function SecaoCurriculo({
     <section
       className={cn(
         'flex flex-col gap-8',
-        destacada && 'animate-destaque -m-8 rounded-item bg-green-100 p-8 print:m-0 print:bg-transparent print:p-0',
+        destacada && 'animate-destaque -m-8 rounded-lg bg-green-100 p-8 print:m-0 print:bg-transparent print:p-0',
       )}
     >
       <h3 className="flex items-center gap-6 text-caption font-medium tracking-eyebrow text-neutral-400 uppercase">

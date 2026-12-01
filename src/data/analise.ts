@@ -1,3 +1,4 @@
+import type { TomStatus } from '../components/MiniAnel'
 export const vagaAnalisada = {
   cargo: 'Product Designer Pleno',
   empresa: 'Nubank',
@@ -26,7 +27,6 @@ export type ResultadoCriterio = {
 
 export const resultadoAnalise = {
   nota: 78,
-  rotulo: 'Boa aderência',
   criterios: [
     {
       titulo: 'Experiência',
@@ -47,4 +47,11 @@ export const resultadoAnalise = {
       status: 'nao-atende',
     },
   ] satisfies ResultadoCriterio[],
+}
+
+/** Faixas do medidor: 75+ boa, 50–74 média, abaixo de 50 baixa aderência. */
+export function aderenciaDaNota(nota: number): { rotulo: string; tom: TomStatus } {
+  if (nota >= 75) return { rotulo: 'Boa aderência', tom: 'success' }
+  if (nota >= 50) return { rotulo: 'Média aderência', tom: 'warning' }
+  return { rotulo: 'Baixa aderência', tom: 'danger' }
 }

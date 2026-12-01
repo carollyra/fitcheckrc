@@ -66,7 +66,7 @@ function LinhaSugestao({ sugestao, status, onAplicar, onDescartar, onDesfazer }:
           descartado && 'opacity-50',
         )}
       >
-        <Icon icon={icone} />
+        <Icon icon={icone} className="icon-fino" />
       </span>
       <div
         className={cn(
@@ -74,7 +74,7 @@ function LinhaSugestao({ sugestao, status, onAplicar, onDescartar, onDesfazer }:
           descartado && 'opacity-50',
         )}
       >
-        <span className={cn('text-body-md font-medium', aplicado ? 'text-neutral-500' : 'text-neutral-900')}>
+        <span className={cn('text-body-md font-medium', aplicado || descartado ? 'text-neutral-500' : 'text-neutral-900')}>
           {titulo}
           <span className="sr-only">{descricaoStatus[status]}</span>
         </span>
@@ -90,7 +90,7 @@ function LinhaSugestao({ sugestao, status, onAplicar, onDescartar, onDesfazer }:
           type="button"
           onClick={onDesfazer}
           aria-label={`Desfazer descarte: ${titulo}`}
-          className="cursor-pointer whitespace-nowrap rounded-xs text-label text-neutral-700 underline-offset-4 transition-colors duration-200 ease-apple hover:text-neutral-900 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-400"
+          className="cursor-pointer whitespace-nowrap rounded-xs font-display text-label text-neutral-500 transition-colors duration-200 ease-apple hover:text-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-400"
         >
           Desfazer
         </button>
