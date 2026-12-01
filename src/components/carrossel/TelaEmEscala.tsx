@@ -14,7 +14,10 @@ export function TelaEmEscala({ children }: { children: ReactNode }) {
   const escala = useScaleToFit(molduraRef, LARGURA_TELA)
 
   return (
-    <div ref={molduraRef} className="relative aspect-app w-full overflow-hidden rounded-lg bg-neutral-0 shadow-lg">
+    <div
+      ref={molduraRef}
+      className="relative aspect-app w-full overflow-hidden rounded-lg border border-neutral-0/60 bg-neutral-0"
+    >
       <div
         className="@container absolute top-0 left-0 h-app-height w-app origin-top-left"
         style={{ transform: `scale(${escala})` }}

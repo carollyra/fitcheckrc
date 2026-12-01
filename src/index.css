@@ -58,6 +58,9 @@
   --color-lavender-100: #e6e4fb;
   --color-ice-100: #e3eefb;
   --color-sage-100: #dcf2e3;
+  /* Texto da pílula "Como funciona" sobre o palco (contraste de 4,5:1 ou mais) */
+  --color-ice-700: #2f5fa8;
+  --color-yellow-800: #9a5a12;
 
   /* ---------- Tipografia ---------- */
   --font-*: initial;

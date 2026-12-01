@@ -52,6 +52,14 @@ const slides: Slide[] = [
   },
 ]
 
+/** Cores da pílula "Como funciona", combinando com o degradê de cada slide. */
+const corPilula: Record<IdSlide, string> = {
+  analisando: 'bg-primary-50 text-primary-600',
+  analise: 'bg-green-100 text-green-700',
+  chat: 'bg-ice-100 text-ice-700',
+  historico: 'bg-yellow-100 text-yellow-800',
+}
+
 const TOTAL = slides.length
 const opcoesRotulo = slides.map(({ id, rotulo }) => ({ value: id, label: rotulo }))
 const idsRotulo = Object.fromEntries(
@@ -122,7 +130,9 @@ export function CarrosselProduto() {
       <FundoPalco atual={slides[atual].id} anterior={slides[anterior].id} />
 
       <div className="flex flex-col items-center gap-12 px-24 text-center">
-        <Pill>Como funciona</Pill>
+        <Pill variant="palco" className={corPilula[slides[atual].id]}>
+          Como funciona
+        </Pill>
         <h2 id="como-funciona-titulo" className="font-display text-h2 text-neutral-900">
           Do currículo à vaga, em poucos passos
         </h2>
