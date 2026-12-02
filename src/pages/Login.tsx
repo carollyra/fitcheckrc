@@ -25,7 +25,7 @@ const sociais: Array<{ provedor: Exclude<Provedor, 'email'>; nome: string; logo:
 export function Login() {
   useDocumentTitle('Entrar · Fitcheck')
   const navigate = useNavigate()
-  const { entrar, atualizar } = useAuth()
+  const { entrar } = useAuth()
   const location = useLocation()
   const assinarDepois = (location.state as EstadoNavegacao)?.depois === 'assinar-pro'
   const emailRef = useRef<HTMLInputElement>(null)
@@ -38,10 +38,9 @@ export function Login() {
   // O acesso ainda é simulado: guarda a sessão e segue para o chat.
   const concluir = (usuario: NovoUsuario) => {
     entrar(usuario)
-    // Veio do "Assinar o Pro" da Home: sem o modal de assinatura, o plano vira Pro e abre a conta.
+    // Veio do "Assinar o Pro" da Home: volta aos Planos com o modal do Pro aberto.
     if (assinarDepois) {
-      atualizar({ plano: 'pro', proDesde: new Date().toISOString() })
-      navigate('/conta', { replace: true })
+      navigate({ pathname: '/', hash: 'planos' }, { replace: true, state: { depois: 'assinar-pro' } })
       return
     }
     navigate('/chat')
