@@ -46,11 +46,10 @@ export function CardFoto({ status, reduzirMovimento }: CardFotoProps) {
         decoding="async"
         className="absolute inset-0 -z-10 size-full object-cover object-top md:object-center"
       />
-      <div aria-hidden="true" className="degrade-legenda absolute inset-x-0 bottom-0 -z-10 h-160" />
 
       <motion.div
         variants={chip}
-        className="absolute top-24 right-16 flex items-center gap-10 rounded-xl border border-neutral-0 bg-neutral-0/50 px-14 py-10 backdrop-blur-glass"
+        className="vidro absolute top-24 right-16 flex items-center gap-10 rounded-xl px-14 py-10"
       >
         <MiniAnel valor={nota.valor} tom={tomDaNota(nota.valor)} />
         <span aria-hidden="true" className="flex flex-col">
@@ -64,9 +63,11 @@ export function CardFoto({ status, reduzirMovimento }: CardFotoProps) {
         </span>
       </motion.div>
 
-      <figcaption className="absolute inset-x-24 bottom-24 flex flex-col gap-4">
+      {/* Card de vidro sobre a base da foto: largura da foto no celular e no tablet, do texto no desktop.
+          O apoio fica em neutral-700 para manter 4,5:1 sobre as partes mais escuras da foto. */}
+      <figcaption className="vidro absolute inset-x-16 bottom-16 flex flex-col gap-4 rounded-xl px-14 py-10 lg:right-auto lg:bottom-24 lg:left-24">
         <h3 className="font-display text-title text-neutral-900">{foto.titulo}</h3>
-        <p className="text-body-sm text-neutral-600">{foto.texto}</p>
+        <p className="text-body-sm text-neutral-700">{foto.texto}</p>
       </figcaption>
     </motion.figure>
   )
