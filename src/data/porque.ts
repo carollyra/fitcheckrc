@@ -1,27 +1,31 @@
-import { curriculoBase } from './curriculo'
+/** Conteúdo do bloco "Por que o Fitcheck" da Home. */
+export type IdEtapaPorque = 'analisa' | 'ajusta' | 'organiza'
 
-/** Conteúdo da seção "Por que o Fitcheck" da Home. */
 export const porque = {
   rotulo: '✦ Por que o Fitcheck',
-  titulo: ['O currículo certo', 'para cada vaga'],
-  apoio:
-    'Você não precisa reescrever tudo a cada candidatura. O Fitcheck mostra o que a vaga pede e ajusta só o necessário, com você aprovando cada mudança.',
+  titulo: ['Do currículo genérico', 'ao currículo da vaga'],
+  cta: 'Fazer uma análise grátis',
+  etapas: [
+    { id: 'analisa', titulo: 'Analisa', detalhe: 'Sua nota para a vaga em 10 s' },
+    { id: 'ajusta', titulo: 'Ajusta com você', detalhe: 'Você aprova cada mudança' },
+    { id: 'organiza', titulo: 'Organiza', detalhe: 'Cada vaga na sua pasta' },
+  ] satisfies Array<{ id: IdEtapaPorque; titulo: string; detalhe: string }>,
+  nota: { inicial: 64, ajustada: 72 },
+  mensagens: {
+    analise:
+      'Analisei seu currículo para a vaga de Product Designer Pleno. Sua nota é 64. Separei 3 ajustes que podem subir essa nota.',
+    pastas: 'Pronto! Guardei esta análise na pasta da vaga, junto com as outras.',
+  },
+  /** Pastas da etapa "Organiza": a primeira é a vaga ajustada, em destaque. */
+  pastas: [
+    { cargo: 'Product Designer Pleno', empresa: 'Nubank', nota: 72 },
+    { cargo: 'UX Designer', empresa: 'iFood', nota: 64 },
+    { cargo: 'UI Designer', empresa: 'Itaú', nota: 42 },
+  ],
   foto: {
-    src: '/por-que-fitcheck.webp',
-    largura: 960,
-    altura: 1200,
-    titulo: 'Feito para a vaga, não genérico',
-    texto: 'Cada análise compara seu currículo com uma vaga real.',
-  },
-  /** Chip da foto: a nota sobe quando a sugestão é aplicada. */
-  nota: {
-    inicial: { valor: 64, apoio: 'média' },
-    aplicada: { valor: 72, apoio: '+8 · Resultados' },
-  },
-  antesDepois: {
-    antes: curriculoBase.resumo,
-    depois: 'Product designer com 3 anos em produtos digitais. Reduzi em 32% o abandono no cadastro de um app.',
-    titulo: 'Você decide o que muda',
-    texto: 'Veja o antes e o depois de cada trecho e aprove só o que fizer sentido.',
+    src: '/por-que-foto.webp',
+    largura: 880,
+    altura: 1120,
+    alt: 'Profissional sorrindo enquanto lê o currículo',
   },
 }

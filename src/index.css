@@ -30,8 +30,10 @@
   --color-primary-100: #dedef8;
   --color-primary-200: #bebef1;
   --color-primary-300: #9d9de9;
+  --color-primary-350: #8b8be8; /* degradê do bloco "Por que o Fitcheck" */
   --color-primary-400: #7c7ce0;
   --color-primary-500: #5b5bd6;
+  --color-primary-550: #4a4ac4; /* degradê do bloco "Por que o Fitcheck" */
   --color-primary-600: #4848b8;
   --color-primary-700: #383894;
 
@@ -165,8 +167,6 @@
   --spacing-folha: 1000px;
   /* Tela do app dentro do mockup (desenhada em escala real e reduzida) */
   --spacing-app-height: 900px;
-  /* Altura dos cards da seção "Por que o Fitcheck" */
-  --spacing-bento: 440px;
 
   --container-*: initial;
   --container-steps: 408px;
@@ -186,7 +186,7 @@
   --container-historico-vazio: 880px; /* cartão do histórico vazio */
   --container-palco: 1360px; /* palco do carrossel da Home */
   --container-porque: 1080px; /* seção "Por que o Fitcheck" */
-  --container-apoio: 440px; /* texto de apoio ao lado do título da seção */
+  --container-etapas: 400px; /* card de etapas do "Por que o Fitcheck" */
   --container-modal: 360px;
   --container-conta: 480px; /* coluna da página Conta */
   /* Login */
@@ -219,9 +219,11 @@
   --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1); /* shadow/sm */
   --shadow-md: 0 4px 12px 0 rgb(0 0 0 / 0.12); /* shadow/md */
   --shadow-lg: 0 12px 32px 0 rgb(0 0 0 / 0.16); /* shadow/lg */
+  --shadow-etapa: 0 4px 16px 0 rgb(0 0 0 / 0.08); /* etapa ativa do "Por que o Fitcheck" */
 
   --blur-*: initial;
   --blur-glass: 12px;
+  --blur-etapas: 24px; /* card de etapas do "Por que o Fitcheck" */
   --blur-overlay: 6px; /* fundo escurecido atrás dos modais */
   --blur-elipse: 90px; /* elipses do painel de login */
   --blur-elipse-lg: 100px;
@@ -465,16 +467,9 @@
     );
   }
 
-  /* Bento "Por que o Fitcheck": foto (480) e antes e depois (588) lado a lado a partir do tablet. */
-  @variant md {
-    .grade-porque {
-      grid-template-columns: minmax(0, 480fr) minmax(0, 588fr);
-    }
-  }
-
   /*
-   * Vidro do card da foto (chip de nota e legenda): branco a 50% com desfoque e borda
-   * branca. Sem suporte a backdrop-filter, o fundo fica branco a 85% para o texto ler bem.
+   * Vidro do chip de aderência: branco a 50% com desfoque e borda branca.
+   * Sem suporte a backdrop-filter, o fundo fica branco a 85% para o texto ler bem.
    */
   .vidro {
     border: 1px solid var(--color-neutral-0);
@@ -490,16 +485,145 @@
   }
 
   /*
-   * Risco do texto antigo: uma linha de 1px desenhada como fundo do trecho.
-   * Partido em linhas (slice), o fundo corre linha por linha quando a largura cresce.
+   * Bloco "Por que o Fitcheck". No desktop (1024+) as peças ficam em posições fixas
+   * dentro de 1080 × 560 e o painel sai pelas bordas; abaixo disso, o conteúdo
+   * empilha, o painel ocupa a largura e a foto fica no canto inferior direito.
    */
-  .risco {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-repeat: no-repeat;
-    background-position: 0 58%;
-    background-size: 0% 1px;
-    box-decoration-break: slice;
-    -webkit-box-decoration-break: slice;
+  .porque-bloco {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-32);
+    overflow: hidden;
+    border-radius: var(--radius-3xl);
+    padding: var(--spacing-24) var(--spacing-24) 112px;
+    background-image: radial-gradient(
+      farthest-corner at 100% 0%,
+      var(--color-primary-550) 0%,
+      var(--color-primary-500) 35%,
+      var(--color-primary-350) 75%,
+      var(--color-primary-100) 100%
+    );
+  }
+
+  /* Pontinhos brancos que somem do canto superior direito para o inferior esquerdo. */
+  .porque-halftone {
+    background-image: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--color-neutral-0) 12%, transparent) 0.75px,
+      transparent 1.25px
+    );
+    background-size: 10px 10px;
+    -webkit-mask-image: linear-gradient(to bottom left, #000 0%, transparent 75%);
+    mask-image: linear-gradient(to bottom left, #000 0%, transparent 75%);
+  }
+
+  .porque-painel {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 480px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: var(--radius-2xl);
+    background-color: var(--color-neutral-0);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .porque-coluna-chat {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--spacing-12);
+    padding: var(--spacing-16);
+  }
+
+  .porque-coluna-curriculo {
+    display: none;
+    min-width: 0;
+    flex: 1;
+    padding: var(--spacing-24);
+  }
+
+  .porque-foto {
+    position: absolute;
+    right: var(--spacing-16);
+    bottom: var(--spacing-24);
+    width: 140px;
+    height: 178px;
+  }
+
+  /* Chip menor que o original (≈128px), preso ao canto inferior esquerdo da foto. */
+  .porque-chip {
+    position: absolute;
+    left: calc(-1 * var(--spacing-16));
+    bottom: var(--spacing-8);
+    /* `scale` (e não `transform`) para não brigar com a animação de entrada. */
+    scale: 0.8;
+    transform-origin: bottom left;
+  }
+
+  @variant md {
+    .porque-bloco {
+      padding: var(--spacing-48) var(--spacing-48) 150px;
+    }
+
+    .porque-coluna-chat {
+      width: 340px;
+      flex: none;
+      padding: var(--spacing-24);
+    }
+
+    .porque-coluna-curriculo {
+      display: block;
+    }
+
+    .porque-foto {
+      right: var(--spacing-32);
+      bottom: var(--spacing-32);
+      width: 180px;
+      height: 229px;
+    }
+
+    .porque-chip {
+      left: calc(-1 * var(--spacing-24));
+      bottom: var(--spacing-12);
+      scale: 0.85;
+    }
+  }
+
+  @variant lg {
+    .porque-bloco {
+      display: block;
+      height: 560px;
+      padding: 0;
+    }
+
+    .porque-esquerda {
+      position: absolute;
+      top: var(--spacing-48);
+      left: var(--spacing-48);
+      width: var(--container-etapas);
+    }
+
+    .porque-painel {
+      position: absolute;
+      top: var(--spacing-96);
+      left: 500px;
+      width: 720px;
+      height: 620px;
+    }
+
+    .porque-foto {
+      top: 240px;
+      right: auto;
+      bottom: auto;
+      left: 830px;
+      width: 220px;
+      height: 280px;
+    }
   }
 
   /* Ruído finíssimo (2%) por cima do degradê, para evitar banding. */

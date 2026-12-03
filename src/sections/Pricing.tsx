@@ -5,6 +5,7 @@ import { PlanCard, type Plan } from '../components/PlanCard'
 import { SectionHeading } from '../components/SectionHeading'
 import { SegmentedControl, type SegmentOption } from '../components/ui/SegmentedControl'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
+import { focarCampoDaVaga } from '../lib/prompt'
 import type { EstadoNavegacao } from '../state/navegacao'
 import { useAuth } from '../state/useAuth'
 
@@ -78,11 +79,7 @@ export function Pricing() {
 
   const acoes: Acoes = {
     // Visitante: volta ao campo da vaga no topo da página.
-    comecar: () => {
-      const campo = document.querySelector<HTMLTextAreaElement>('section[aria-labelledby="hero-title"] textarea')
-      campo?.scrollIntoView({ behavior: reduzirMovimento ? 'auto' : 'smooth', block: 'center' })
-      campo?.focus({ preventScroll: true })
-    },
+    comecar: () => focarCampoDaVaga(reduzirMovimento),
     // Grátis: cria a conta no login; quem já tem conta vai direto para as análises salvas.
     criarConta: () => navigate(usuario ? '/historico' : '/login', { state: { de: '/' } }),
     // Pro: sem login, passa pelo login antes; logada, abre o modal (quem já é Pro vê a conta).
