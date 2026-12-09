@@ -1,27 +1,25 @@
-/** Conteúdo do bloco "Por que o Fitcheck" da Home. */
-export type IdEtapaPorque = 'analisa' | 'ajusta' | 'organiza'
-
+/** Conteúdo da seção "Por que o Fitcheck" da Home. */
 export const porque = {
-  rotulo: '✦ Por que o Fitcheck',
   titulo: ['Do currículo genérico', 'ao currículo da vaga'],
-  cta: 'Fazer uma análise grátis',
-  etapas: [
-    { id: 'analisa', titulo: 'Analisa', detalhe: 'Sua nota para a vaga em 10 s' },
-    { id: 'ajusta', titulo: 'Ajusta com você', detalhe: 'Você aprova cada mudança' },
-    { id: 'organiza', titulo: 'Organiza', detalhe: 'Cada vaga na sua pasta' },
-  ] satisfies Array<{ id: IdEtapaPorque; titulo: string; detalhe: string }>,
-  nota: { inicial: 64, ajustada: 72 },
-  mensagens: {
-    analise:
-      'Analisei seu currículo para a vaga de Product Designer Pleno. Sua nota é 64. Separei 3 ajustes que podem subir essa nota.',
-    pastas: 'Pronto! Guardei esta análise na pasta da vaga, junto com as outras.',
+  descricao: 'Analisa, sugere, ajusta e organiza. Você aprova cada mudança e o currículo fica com a cara da vaga.',
+  ajuste: {
+    titulo: 'Ajuste sob medida',
+    apoio: 'Cada sugestão vem da vaga e só entra quando você aprova.',
+    resumoAntigo: 'Designer com 3 anos de experiência em produtos digitais.',
+    resumoNovo: 'Product Designer com 3 anos em produtos digitais. Reduzi em 32% o abandono no cadastro de um app.',
+    nota: { antes: 64, depois: 72 },
   },
-  /** Pastas da etapa "Organiza": a primeira é a vaga ajustada, em destaque. */
-  pastas: [
-    { cargo: 'Product Designer Pleno', empresa: 'Nubank', nota: 72 },
-    { cargo: 'UX Designer', empresa: 'iFood', nota: 64 },
-    { cargo: 'UI Designer', empresa: 'Itaú', nota: 42 },
-  ],
+  pastas: {
+    titulo: 'Cada vaga na sua pasta',
+    apoio: 'Nota e versão salvas para você voltar quando quiser.',
+    /** A pasta em destaque é a da vaga ajustada; as outras aparecem apagadas atrás dela. */
+    itens: [
+      { empresa: 'iFood', cargo: 'UX Designer', nota: 58, destaque: false, apagada: true },
+      { empresa: 'Nubank', cargo: 'Product Designer', nota: 72, destaque: true, apagada: false },
+      { empresa: 'Stone', cargo: 'UI Designer', nota: 41, destaque: false, apagada: true },
+      { empresa: 'XP', cargo: 'UX Researcher', nota: 81, destaque: false, apagada: false },
+    ],
+  },
   foto: {
     src: '/por-que-foto.webp',
     largura: 880,

@@ -12,11 +12,16 @@ type FolhaCurriculoProps = {
   aplicadas: ReadonlySet<IdMudanca>
   /** Mostra o destaque verde nos trechos alterados. */
   destacar: boolean
+  /**
+   * Conteúdo que entra no lugar do texto do Resumo, marcado com ✦; as outras seções
+   * ficam apagadas (ex.: o antes e depois do resumo no "Por que o Fitcheck").
+   */
+  resumoEmFoco?: ReactNode
   id?: string
   className?: string
 }
 
-export function FolhaCurriculo({ aplicadas, destacar, id, className }: FolhaCurriculoProps) {
+export function FolhaCurriculo({ aplicadas, destacar, resumoEmFoco, id, className }: FolhaCurriculoProps) {
   const reduzirMovimento = usePrefersReducedMotion()
   const transicao = reduzirMovimento ? { duration: 0 } : transicaoSecao
   const tem = (mudanca: IdMudanca) => aplicadas.has(mudanca)
@@ -29,8 +34,13 @@ export function FolhaCurriculo({ aplicadas, destacar, id, className }: FolhaCurr
       ? conteudoMudancas.resumoCurto
       : curriculoBase.resumo
   const resumoMudou = textoResumo !== curriculoBase.resumo
+  const apagada = resumoEmFoco !== undefined
 
-  const resumo = (
+  const resumo = resumoEmFoco ? (
+    <SecaoCurriculo key="resumo" titulo="Resumo" marcada transicao={transicao}>
+      {resumoEmFoco}
+    </SecaoCurriculo>
+  ) : (
     <SecaoCurriculo key="resumo" titulo="Resumo" transicao={transicao}>
       <AlturaSuave>
         <p className="text-body-sm text-neutral-900">
@@ -47,7 +57,13 @@ export function FolhaCurriculo({ aplicadas, destacar, id, className }: FolhaCurr
   )
 
   const experiencia = (
-    <SecaoCurriculo key="experiencia" titulo="Experiência" destacada={marcar('experiencia')} transicao={transicao}>
+    <SecaoCurriculo
+      key="experiencia"
+      titulo="Experiência"
+      destacada={marcar('experiencia')}
+      apagada={apagada}
+      transicao={transicao}
+    >
       <div className="flex flex-col gap-16">
         {curriculoBase.experiencias.map((item) => (
           <ItemDaFolha key={item.titulo} {...item} />
@@ -73,13 +89,13 @@ export function FolhaCurriculo({ aplicadas, destacar, id, className }: FolhaCurr
 
       {secoesIniciais}
 
-      <SecaoCurriculo titulo="Formação" transicao={transicao}>
+      <SecaoCurriculo titulo="Formação" apagada={apagada} transicao={transicao}>
         {curriculoBase.formacao.map((item) => (
           <ItemDaFolha key={item.titulo} {...item} />
         ))}
       </SecaoCurriculo>
 
-      <SecaoCurriculo titulo="Habilidades" transicao={transicao}>
+      <SecaoCurriculo titulo="Habilidades" apagada={apagada} transicao={transicao}>
         <p className="flex flex-wrap items-center gap-8 text-body-sm text-neutral-700">
           <span>{curriculoBase.habilidades}</span>
           {tem('figma') &&
@@ -104,11 +120,17 @@ export function FolhaCurriculo({ aplicadas, destacar, id, className }: FolhaCurr
 function SecaoCurriculo({
   titulo,
   destacada = false,
+  marcada = destacada,
+  apagada = false,
   transicao,
   children,
 }: {
   titulo: string
+  /** Seção que a sugestão moveu para cima: fundo verde e ✦ no título. */
   destacada?: boolean
+  /** Só o ✦ no título. */
+  marcada?: boolean
+  apagada?: boolean
   transicao: object
   children: ReactNode
 }) {
@@ -118,11 +140,12 @@ function SecaoCurriculo({
       transition={transicao}
       className={cn(
         'flex flex-col gap-8',
+        apagada && 'opacity-35',
         destacada && 'animate-destaque -m-8 rounded-lg bg-green-100 p-8 print:m-0 print:bg-transparent print:p-0',
       )}
     >
       <h3 className="flex items-center gap-6 text-caption font-medium tracking-eyebrow text-neutral-400 uppercase">
-        {destacada && (
+        {marcada && (
           <span aria-hidden="true" className="text-primary-500 normal-case print:hidden">
             ✦
           </span>

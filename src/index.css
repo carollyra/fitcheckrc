@@ -19,6 +19,7 @@
   --color-neutral-0: #ffffff;
   --color-neutral-50: #fafafa;
   --color-neutral-100: #f4f4f5;
+  --color-neutral-150: #f2f2f5; /* card das pastas do "Por que o Fitcheck" */
   --color-neutral-200: #e4e4e7;
   --color-neutral-300: #d4d4d8;
   --color-neutral-400: #a1a1aa;
@@ -30,10 +31,10 @@
   --color-primary-100: #dedef8;
   --color-primary-200: #bebef1;
   --color-primary-300: #9d9de9;
-  --color-primary-350: #8b8be8; /* degradê do bloco "Por que o Fitcheck" */
+  --color-primary-350: #8b8be8; /* degradê do card "Ajuste sob medida" */
   --color-primary-400: #7c7ce0;
   --color-primary-500: #5b5bd6;
-  --color-primary-550: #4a4ac4; /* degradê do bloco "Por que o Fitcheck" */
+  --color-primary-550: #4a4ac4; /* degradê do card "Ajuste sob medida" */
   --color-primary-600: #4848b8;
   --color-primary-700: #383894;
 
@@ -185,8 +186,11 @@
   --container-historico: 704px;
   --container-historico-vazio: 880px; /* cartão do histórico vazio */
   --container-palco: 1360px; /* palco do carrossel da Home */
-  --container-porque: 1080px; /* seção "Por que o Fitcheck" */
-  --container-etapas: 400px; /* card de etapas do "Por que o Fitcheck" */
+  --container-porque-texto: 380px; /* parágrafo do cabeçalho do "Por que o Fitcheck" */
+  --container-folha-porque: 420px; /* folha do card "Ajuste sob medida" */
+  --container-pastas: 400px; /* card "Cada vaga na sua pasta" */
+  --container-folha-real: 548px; /* folha do chat em tamanho real, reduzida para caber no card */
+  --container-folha-real-sm: 400px; /* a mesma folha no celular */
   --container-modal: 360px;
   --container-conta: 480px; /* coluna da página Conta */
   /* Login */
@@ -219,11 +223,9 @@
   --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1); /* shadow/sm */
   --shadow-md: 0 4px 12px 0 rgb(0 0 0 / 0.12); /* shadow/md */
   --shadow-lg: 0 12px 32px 0 rgb(0 0 0 / 0.16); /* shadow/lg */
-  --shadow-etapa: 0 4px 16px 0 rgb(0 0 0 / 0.08); /* etapa ativa do "Por que o Fitcheck" */
 
   --blur-*: initial;
   --blur-glass: 12px;
-  --blur-etapas: 24px; /* card de etapas do "Por que o Fitcheck" */
   --blur-overlay: 6px; /* fundo escurecido atrás dos modais */
   --blur-elipse: 90px; /* elipses do painel de login */
   --blur-elipse-lg: 100px;
@@ -348,6 +350,11 @@
   /* Em 20px: 1.5 × 24 / 20 = 1.8. */
   .icon-20 path {
     stroke-width: 1.8;
+  }
+
+  /* Em 24px (tamanho original do iconsax), o traço fica em 1.5. */
+  .icon-24 path {
+    stroke-width: 1.5;
   }
 
   /* Traço de 1.25px em 16px (ícones dos chips do prompt): 1.25 × 24 / 16. */
@@ -485,19 +492,16 @@
   }
 
   /*
-   * Bloco "Por que o Fitcheck". No desktop (1024+) as peças ficam em posições fixas
-   * dentro de 1080 × 560 e o painel sai pelas bordas; abaixo disso, o conteúdo
-   * empilha, o painel ocupa a largura e a foto fica no canto inferior direito.
+   * Seção "Por que o Fitcheck": dois cards com peças em posições fixas, como no Figma.
+   * No celular a foto fica em cima à esquerda e a folha abaixo dela, sumindo antes da legenda;
+   * a partir de 768px as peças ficam nas posições do desktop.
    */
-  .porque-bloco {
+  .porque-card-ajuste {
     position: relative;
     isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-32);
+    height: 600px;
     overflow: hidden;
     border-radius: var(--radius-3xl);
-    padding: var(--spacing-24) var(--spacing-24) 112px;
     background-image: radial-gradient(
       farthest-corner at 100% 0%,
       var(--color-primary-550) 0%,
@@ -507,122 +511,148 @@
     );
   }
 
-  /* Pontinhos brancos que somem do canto superior direito para o inferior esquerdo. */
-  .porque-halftone {
-    background-image: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--color-neutral-0) 12%, transparent) 0.75px,
-      transparent 1.25px
-    );
-    background-size: 10px 10px;
-    -webkit-mask-image: linear-gradient(to bottom left, #000 0%, transparent 75%);
-    mask-image: linear-gradient(to bottom left, #000 0%, transparent 75%);
-  }
-
-  .porque-painel {
+  .porque-card-pastas {
     position: relative;
-    display: flex;
-    width: 100%;
-    height: 480px;
-    flex-shrink: 0;
+    isolation: isolate;
+    height: 440px;
     overflow: hidden;
-    border-radius: var(--radius-2xl);
-    background-color: var(--color-neutral-0);
-    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius-3xl);
+    background-color: var(--color-neutral-150);
   }
 
-  .porque-coluna-chat {
-    display: flex;
-    min-width: 0;
-    flex: 1;
-    flex-direction: column;
-    gap: var(--spacing-12);
-    padding: var(--spacing-16);
-  }
-
-  .porque-coluna-curriculo {
-    display: none;
-    min-width: 0;
-    flex: 1;
-    padding: var(--spacing-24);
+  /* Área da folha: a perspectiva gira a folha a partir da borda direita. */
+  .porque-folha {
+    position: absolute;
+    top: 232px;
+    right: var(--spacing-24);
+    bottom: 136px;
+    left: var(--spacing-24);
+    transform: perspective(1200px) rotateY(-14deg) rotateX(4deg);
+    transform-origin: right;
+    -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
+    mask-image: linear-gradient(to bottom, #000 80%, transparent);
   }
 
   .porque-foto {
     position: absolute;
-    right: var(--spacing-16);
-    bottom: var(--spacing-24);
-    width: 140px;
-    height: 178px;
+    top: var(--spacing-24);
+    left: var(--spacing-24);
+    width: 200px;
+    height: 190px;
   }
 
-  /* Chip menor que o original (≈128px), preso ao canto inferior esquerdo da foto. */
   .porque-chip {
     position: absolute;
-    left: calc(-1 * var(--spacing-16));
-    bottom: var(--spacing-8);
+    top: 160px;
+    left: 140px;
     /* `scale` (e não `transform`) para não brigar com a animação de entrada. */
-    scale: 0.8;
-    transform-origin: bottom left;
+    scale: 0.9;
+    transform-origin: top left;
+  }
+
+  .porque-legenda {
+    position: absolute;
+    right: var(--spacing-24);
+    bottom: var(--spacing-32);
+    left: var(--spacing-24);
+  }
+
+  .porque-lista {
+    position: absolute;
+    top: var(--spacing-32);
+    right: var(--spacing-24);
+    left: var(--spacing-24);
+  }
+
+  /* Risco desenhado por cima do texto (a largura anima de 0 a 100%). */
+  .risco-desenhado {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 55%;
+    background-size: 100% 1px;
+  }
+
+  /* Fade sobre as pastas: transparente no topo e sólido a partir de 55%. */
+  .porque-fade {
+    position: absolute;
+    inset: 160px 0 0;
+    background-image: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-neutral-150) 0%, transparent) 0%,
+      var(--color-neutral-150) 55%,
+      var(--color-neutral-150) 100%
+    );
   }
 
   @variant md {
-    .porque-bloco {
-      padding: var(--spacing-48) var(--spacing-48) 150px;
+    .porque-card-ajuste {
+      height: 560px;
     }
 
-    .porque-coluna-chat {
-      width: 340px;
-      flex: none;
-      padding: var(--spacing-24);
+    .porque-card-pastas {
+      height: 520px;
     }
 
-    .porque-coluna-curriculo {
-      display: block;
+    .porque-folha {
+      top: var(--spacing-48);
+      bottom: 0;
+      left: auto;
+      right: var(--spacing-32);
+      width: var(--container-folha-porque);
+      -webkit-mask-image: none;
+      mask-image: none;
     }
 
     .porque-foto {
-      right: var(--spacing-32);
-      bottom: var(--spacing-32);
-      width: 180px;
-      height: 229px;
+      top: var(--spacing-28);
+      left: var(--spacing-56);
+      width: 300px;
+      height: 280px;
     }
 
     .porque-chip {
-      left: calc(-1 * var(--spacing-24));
-      bottom: var(--spacing-12);
-      scale: 0.85;
+      top: 268px;
+      left: var(--spacing-32);
+      scale: none;
+    }
+
+    .porque-legenda {
+      right: auto;
+      left: var(--spacing-32);
+      width: 280px;
+    }
+
+    .porque-legenda-larga {
+      width: 336px;
+    }
+
+    .porque-lista {
+      top: var(--spacing-72);
+      right: auto;
+      left: var(--spacing-32);
+      width: 336px;
+    }
+
+    .porque-fade {
+      top: 300px;
     }
   }
 
   @variant lg {
-    .porque-bloco {
-      display: block;
-      height: 560px;
-      padding: 0;
+    .porque-card-ajuste {
+      height: 520px;
+      min-width: 0;
+      flex: 1;
     }
 
-    .porque-esquerda {
-      position: absolute;
-      top: var(--spacing-48);
-      left: var(--spacing-48);
-      width: var(--container-etapas);
+    .porque-card-pastas {
+      width: var(--container-pastas);
+      flex: none;
     }
 
-    .porque-painel {
-      position: absolute;
-      top: var(--spacing-96);
-      left: 500px;
-      width: 720px;
-      height: 620px;
-    }
-
-    .porque-foto {
-      top: 240px;
-      right: auto;
+    .porque-legenda {
+      top: 400px;
       bottom: auto;
-      left: 830px;
-      width: 220px;
-      height: 280px;
     }
   }
 

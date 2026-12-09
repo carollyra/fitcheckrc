@@ -23,13 +23,11 @@ type ListaSugestoesProps = {
   onAplicar?: (id: IdSugestao) => void
   onDescartar?: (id: IdSugestao) => void
   onDesfazer?: (id: IdSugestao) => void
-  /** Versão estreita (Home): títulos e textos em 1 linha e sem o "Desfazer". */
-  compacta?: boolean
 }
 
-export function ListaSugestoes({ sugestoes, status, onAplicar, onDescartar, onDesfazer, compacta = false }: ListaSugestoesProps) {
+export function ListaSugestoes({ sugestoes, status, onAplicar, onDescartar, onDesfazer }: ListaSugestoesProps) {
   return (
-    <div className={compacta ? undefined : 'pl-24 @max-tela-sm:pl-0'}>
+    <div className="pl-24 @max-tela-sm:pl-0">
       <ul
         aria-label="Sugestões de ajuste"
         onKeyDown={(event) => navegarComSetas(event)}
@@ -43,7 +41,6 @@ export function ListaSugestoes({ sugestoes, status, onAplicar, onDescartar, onDe
             onAplicar={() => onAplicar?.(sugestao.id)}
             onDescartar={onDescartar && (() => onDescartar(sugestao.id))}
             onDesfazer={() => onDesfazer?.(sugestao.id)}
-            compacta={compacta}
           />
         ))}
       </ul>
@@ -58,10 +55,9 @@ type LinhaSugestaoProps = {
   /** Sem esta função a linha não mostra o botão de descartar (ex.: mockup estático). */
   onDescartar?: () => void
   onDesfazer: () => void
-  compacta: boolean
 }
 
-function LinhaSugestao({ sugestao, status, onAplicar, onDescartar, onDesfazer, compacta }: LinhaSugestaoProps) {
+function LinhaSugestao({ sugestao, status, onAplicar, onDescartar, onDesfazer }: LinhaSugestaoProps) {
   const { icone, tom, titulo, descricao } = sugestao
   const descartado = status === 'descartado'
   const aplicado = status === 'aplicado'
@@ -69,10 +65,7 @@ function LinhaSugestao({ sugestao, status, onAplicar, onDescartar, onDesfazer, c
   return (
     <li
       className={cn(
-        'flex w-full items-center border-b border-neutral-100 last:border-b-0',
-        compacta
-          ? 'gap-12 px-16 py-12'
-          : 'max-w-sheet gap-16 px-20 py-16 @max-tela-sm:flex-wrap @max-tela-sm:gap-12 @max-tela-sm:px-16',
+        'flex w-full max-w-sheet items-center gap-16 border-b border-neutral-100 px-20 py-16 last:border-b-0 @max-tela-sm:flex-wrap @max-tela-sm:gap-12 @max-tela-sm:px-16',
         // Mesmo destaque das listas: fundo neutral-50 e contorno lilás translúcido (hover ou foco por teclado).
         'transition-[background-color,box-shadow] duration-180 ease-out hover:bg-neutral-50 hover:ring-1 hover:ring-primary-500/25 hover:ring-inset has-focus-visible:bg-neutral-50 has-focus-visible:ring-1 has-focus-visible:ring-primary-500/25 has-focus-visible:ring-inset',
       )}
@@ -92,37 +85,24 @@ function LinhaSugestao({ sugestao, status, onAplicar, onDescartar, onDesfazer, c
           descartado && 'opacity-50',
         )}
       >
-        <span
-          className={cn(
-            'text-body-md font-medium',
-            aplicado || descartado ? 'text-neutral-500' : 'text-neutral-900',
-            compacta && 'truncate',
-          )}
-        >
+        <span className={cn('text-body-md font-medium', aplicado || descartado ? 'text-neutral-500' : 'text-neutral-900')}>
           {titulo}
           <span className="sr-only">{descricaoStatus[status]}</span>
         </span>
-        <span className={cn('text-body-sm text-neutral-500', compacta && 'truncate')}>{descricao}</span>
+        <span className="text-body-sm text-neutral-500">{descricao}</span>
       </div>
 
       {aplicado && (
-        <div
-          className={cn(
-            'flex shrink-0 animate-fade-up items-center gap-12',
-            !compacta && '@max-tela-sm:basis-full @max-tela-sm:justify-end',
-          )}
-        >
+        <div className="flex shrink-0 animate-fade-up items-center gap-12 @max-tela-sm:basis-full @max-tela-sm:justify-end">
           <span className="whitespace-nowrap text-label text-green-700">✓ Aplicado</span>
-          {!compacta && <BotaoDesfazer titulo={titulo} rotulo="Desfazer mudança" onClick={onDesfazer} />}
+          <BotaoDesfazer titulo={titulo} rotulo="Desfazer mudança" onClick={onDesfazer} />
         </div>
       )}
 
       {descartado && <BotaoDesfazer titulo={titulo} rotulo="Desfazer descarte" onClick={onDesfazer} />}
 
       {status === 'padrao' && (
-        <div
-          className={cn('flex shrink-0 items-center gap-4', !compacta && '@max-tela-sm:basis-full @max-tela-sm:justify-end')}
-        >
+        <div className="flex shrink-0 items-center gap-4 @max-tela-sm:basis-full @max-tela-sm:justify-end">
           {onDescartar && (
           <button
             type="button"

@@ -1,212 +1,193 @@
-import { AnimatePresence, LayoutGroup, motion, useInView, type Transition, type Variants } from 'framer-motion'
-import { useEffect, useRef, useState, type FocusEvent } from 'react'
-import { sugestoes, type IdMudanca, type IdSugestao, type StatusSugestao } from '../../data/curriculo'
+import { motion, type Transition, type Variants } from 'framer-motion'
+import { memo, useCallback, useMemo, useRef, useState } from 'react'
 import { porque } from '../../data/porque'
+import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
+import { useScaleToFit } from '../../hooks/useScaleToFit'
 import { cn } from '../../lib/cn'
-import { tomDaNota } from '../../lib/nota'
-import { focarCampoDaVaga } from '../../lib/prompt'
 import { ChipAderencia } from '../ChipAderencia'
-import { ListaSugestoes } from '../chat/ListaSugestoes'
-import { MensagemAssistente } from '../chat/Mensagens'
 import { FolhaCurriculo } from '../curriculo/FolhaCurriculo'
-import { EtapaAnalise, type StatusEtapa } from '../EtapaAnalise'
-import { PastaAnalise } from '../historico/PastaAnalise'
-import { Button } from '../ui/Button'
-import { Pill } from '../ui/Pill'
+import { ItemPasta } from '../historico/ItemPasta'
+import { classesCabecalho, classesGrade, classesSecao } from './layout'
 
-/** Tempo de cada etapa no avanço automático. */
-const INTERVALO_MS = 4000
-const TOTAL = porque.etapas.length
+/** Largura real da folha antes de reduzir (tokens `folha-real` e `folha-real-sm`). */
+const FOLHA_REAL = { tela: 548, celular: 400 }
+const semMudancas = new Set<never>()
 const ease = 'easeOut' as const
+const viewport = { once: true, amount: 0.3 }
 
-const semMudancas: ReadonlySet<IdMudanca> = new Set()
-const comFigma: ReadonlySet<IdMudanca> = new Set(['figma'])
+type Entrada = Record<
+  'cabecalho' | 'cardAjuste' | 'cardPastas' | 'folha' | 'foto' | 'chip' | 'antigo' | 'risco' | 'novo',
+  Variants
+>
 
 /**
- * "Por que o Fitcheck": as etapas avançam sozinhas a cada 4 s (ou pelo clique) e o
- * painel, a nota do chip e as pastas mostram o que acontece em cada uma.
+ * Sequência de entrada (uma vez, ao aparecer na tela): cabeçalho, cards, folha, foto, chip,
+ * texto antigo, risco da esquerda para a direita e texto novo. Com movimento reduzido tudo
+ * já aparece no estado final.
  */
+function criarEntrada(reduzir: boolean): Entrada {
+  const t = (transicao: Transition): Transition => (reduzir ? { duration: 0 } : transicao)
+  const subir = (y: number, transicao: Transition): Variants => ({
+    oculto: { opacity: 0, y },
+    visivel: { opacity: 1, y: 0, transition: t({ ease, ...transicao }) },
+  })
+
+  return {
+    cabecalho: subir(24, { duration: 0.6 }),
+    cardAjuste: subir(32, { duration: 0.6 }),
+    cardPastas: subir(32, { duration: 0.6, delay: 0.15 }),
+    folha: subir(40, { duration: 0.7, delay: 0.3 }),
+    foto: subir(24, { duration: 0.6, delay: 0.55 }),
+    chip: subir(8, { duration: 0.5, delay: 0.8 }),
+    antigo: {
+      oculto: { opacity: 0 },
+      visivel: { opacity: 1, transition: t({ duration: 0.3, delay: 1.1, ease }) },
+    },
+    risco: {
+      oculto: { backgroundSize: '0% 1px' },
+      visivel: { backgroundSize: '100% 1px', transition: t({ duration: 0.6, delay: 1.4, ease: 'easeInOut' }) },
+    },
+    novo: subir(6, { duration: 0.4, delay: 2 }),
+  }
+}
+
 export function BlocoPorQue() {
   const reduzirMovimento = usePrefersReducedMotion()
-  const blocoRef = useRef<HTMLElement>(null)
-  const emVista = useInView(blocoRef, { amount: 0.4 })
-  const [atual, setAtual] = useState(0)
-  const [mouseEmCima, setMouseEmCima] = useState(false)
-  const [focoPeloTeclado, setFocoPeloTeclado] = useState(false)
-  const etapa = porque.etapas[atual].id
-  // Com movimento reduzido não há avanço automático: só o clique troca a etapa.
-  const pausado = reduzirMovimento || mouseEmCima || focoPeloTeclado || !emVista
-
-  useEffect(() => {
-    if (pausado) return
-    const timer = window.setTimeout(() => setAtual((indice) => (indice + 1) % TOTAL), INTERVALO_MS)
-    return () => window.clearTimeout(timer)
-  }, [atual, pausado])
-
-  const ajustada = etapa !== 'analisa'
-  const nota = ajustada ? porque.nota.ajustada : porque.nota.inicial
-  const statusSugestoes: Record<IdSugestao, StatusSugestao> = {
-    figma: ajustada ? 'aplicado' : 'padrao',
-    resumo: 'padrao',
-    experiencia: 'padrao',
-  }
-
-  const t = (transicao: Transition): Transition => (reduzirMovimento ? { duration: 0 } : transicao)
-  const entrada = {
-    esquerda: {
-      oculto: { opacity: 0, y: 24 },
-      visivel: { opacity: 1, y: 0, transition: t({ duration: 0.6, ease }) },
-    },
-    painel: {
-      oculto: { opacity: 0, x: 48 },
-      visivel: { opacity: 1, x: 0, transition: t({ duration: 0.7, delay: 0.15, ease }) },
-    },
-    foto: {
-      oculto: { opacity: 0, y: 24 },
-      visivel: { opacity: 1, y: 0, transition: t({ duration: 0.6, delay: 0.4, ease }) },
-    },
-    chip: {
-      oculto: { opacity: 0, y: 8 },
-      visivel: { opacity: 1, y: 0, transition: t({ duration: 0.5, delay: 0.65, ease }) },
-    },
-  } satisfies Record<string, Variants>
-  const troca = t({ duration: 0.25, ease })
-
-  const statusDa = (indice: number): StatusEtapa =>
-    indice < atual ? 'concluida' : indice === atual ? 'ativa' : 'pendente'
-
-  const aoFocar = (event: FocusEvent<HTMLElement>) => {
-    if (event.target.matches(':focus-visible')) setFocoPeloTeclado(true)
-  }
-  const aoSairDoFoco = (event: FocusEvent<HTMLElement>) => {
-    if (!event.currentTarget.contains(event.relatedTarget)) setFocoPeloTeclado(false)
-  }
-
+  const entrada = useMemo(() => criarEntrada(reduzirMovimento), [reduzirMovimento])
+  const inicial = reduzirMovimento ? false : 'oculto'
+  // O chip começa na nota antiga e conta até a nova quando o resumo novo aparece.
+  const [nota, setNota] = useState(reduzirMovimento ? porque.ajuste.nota.depois : porque.ajuste.nota.antes)
+  const mostrarNotaNova = useCallback(() => setNota(porque.ajuste.nota.depois), [])
   const [linha1, linha2] = porque.titulo
 
   return (
-    <motion.section
-      ref={blocoRef}
-      aria-labelledby="porque-titulo"
-      initial={reduzirMovimento ? false : 'oculto'}
-      whileInView="visivel"
-      viewport={{ once: true, amount: 0.3 }}
-      onMouseEnter={() => setMouseEmCima(true)}
-      onMouseLeave={() => setMouseEmCima(false)}
-      onFocus={aoFocar}
-      onBlur={aoSairDoFoco}
-      className="porque-bloco mx-auto w-full max-w-porque"
-    >
-      <div aria-hidden="true" className="porque-halftone pointer-events-none absolute inset-0 -z-10" />
-
-      <motion.div variants={entrada.esquerda} className="porque-esquerda flex flex-col gap-32">
-        <div className="flex flex-col items-start gap-16">
-          <Pill variant="vidro">{porque.rotulo}</Pill>
-          <h2 id="porque-titulo" className="font-display text-h2 text-neutral-0">
-            {linha1} <br className="max-md:hidden" />
-            {linha2}
-          </h2>
-        </div>
-
-        <div className="w-full max-w-etapas rounded-xl border border-neutral-0/35 bg-neutral-0/16 p-8 backdrop-blur-etapas">
-          <LayoutGroup id="porque-etapas">
-            <ol aria-label="Como o Fitcheck funciona" className="flex flex-col gap-4">
-              {porque.etapas.map((item, indice) => (
-                <EtapaAnalise
-                  key={item.id}
-                  variante="vidro"
-                  titulo={item.titulo}
-                  detalhe={item.detalhe}
-                  status={statusDa(indice)}
-                  onClick={() => setAtual(indice)}
-                  fundo={
-                    indice === atual && (
-                      <motion.span
-                        layoutId="porque-etapa-ativa"
-                        transition={t({ type: 'spring', bounce: 0.15, duration: 0.5 })}
-                        className="absolute inset-0 rounded-lg border border-primary-500 bg-neutral-0 shadow-etapa"
-                      />
-                    )
-                  }
-                />
-              ))}
-            </ol>
-          </LayoutGroup>
-        </div>
-
-        <Button variant="branco" className="self-start" onClick={() => focarCampoDaVaga(reduzirMovimento)}>
-          {porque.cta}
-        </Button>
+    <section aria-labelledby="porque-titulo" className={classesSecao}>
+      <motion.div
+        variants={entrada.cabecalho}
+        initial={inicial}
+        whileInView="visivel"
+        viewport={viewport}
+        className={classesCabecalho}
+      >
+        <h2 id="porque-titulo" className="font-display text-h1 text-neutral-900">
+          {linha1} <br className="max-md:hidden" />
+          {linha2}
+        </h2>
+        <p className="max-w-porque-texto text-body-lg text-neutral-500">{porque.descricao}</p>
       </motion.div>
 
-      {/* Ilustração do produto: o texto das etapas já descreve o que ela mostra. */}
-      <motion.div variants={entrada.painel} aria-hidden="true" inert className="porque-painel">
-        <div className="porque-coluna-chat">
-          <AnimatePresence mode="wait" initial={false}>
-            {etapa === 'organiza' ? (
-              <motion.div
-                key="pastas"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={troca}
-                className="flex flex-col gap-16"
-              >
-                <MensagemAssistente>{porque.mensagens.pastas}</MensagemAssistente>
-                <ul className="grid grid-cols-3 gap-8">
-                  {porque.pastas.map((pasta, indice) => (
-                    <li
-                      key={pasta.cargo}
-                      className={cn(
-                        'flex min-w-0 flex-col gap-8 rounded-lg p-6',
-                        indice === 0 && 'animate-pop-in bg-primary-50 ring-1 ring-primary-500/30',
-                      )}
-                    >
-                      <PastaAnalise nota={pasta.nota} tom={tomDaNota(pasta.nota)} />
-                      <span className="flex min-w-0 flex-col">
-                        <span className="truncate text-caption font-medium text-neutral-900">{pasta.cargo}</span>
-                        <span className="truncate text-caption text-neutral-500">{pasta.empresa}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            ) : (
-              <motion.div
-                key="sugestoes"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={troca}
-                className="flex flex-col gap-12"
-              >
-                <MensagemAssistente>{porque.mensagens.analise}</MensagemAssistente>
-                <ListaSugestoes compacta sugestoes={sugestoes} status={statusSugestoes} />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+      <div className={classesGrade}>
+        <motion.div
+          variants={entrada.cardAjuste}
+          initial={inicial}
+          whileInView="visivel"
+          viewport={viewport}
+          className="porque-card-ajuste"
+        >
+          <FolhaAjustada entrada={entrada} onNovoVisivel={mostrarNotaNova} />
 
-        <div className="porque-coluna-curriculo bg-linear-125 from-primary-100 from-4% to-mint-200 to-96%">
-          <FolhaCurriculo aplicadas={ajustada ? comFigma : semMudancas} destacar />
-        </div>
-      </motion.div>
+          <motion.div variants={entrada.foto} className="porque-foto">
+            <img
+              src={porque.foto.src}
+              width={porque.foto.largura}
+              height={porque.foto.altura}
+              alt={porque.foto.alt}
+              loading="lazy"
+              decoding="async"
+              className="size-full rounded-2xl border-6 border-neutral-0 bg-primary-50 object-cover shadow-lg"
+            />
+          </motion.div>
 
-      <motion.div variants={entrada.foto} className="porque-foto">
-        <img
-          src={porque.foto.src}
-          width={porque.foto.largura}
-          height={porque.foto.altura}
-          alt={porque.foto.alt}
-          loading="lazy"
-          decoding="async"
-          className="size-full rounded-2xl border-6 border-neutral-0 object-cover shadow-lg"
-        />
-        <motion.div variants={entrada.chip} className="porque-chip">
-          <ChipAderencia valor={nota} apoio={ajustada ? `era ${porque.nota.inicial}` : 'média'} />
+          {/* A nota conta de 64 a 72 só como ilustração: a legenda já diz o que o card mostra. */}
+          <motion.div variants={entrada.chip} aria-hidden="true" className="porque-chip">
+            <ChipAderencia valor={nota} apoio={`era ${porque.ajuste.nota.antes}`} />
+          </motion.div>
+
+          <Legenda titulo={porque.ajuste.titulo} apoio={porque.ajuste.apoio} />
         </motion.div>
-      </motion.div>
-    </motion.section>
+
+        <motion.div
+          variants={entrada.cardPastas}
+          initial={inicial}
+          whileInView="visivel"
+          viewport={viewport}
+          className="porque-card-pastas"
+        >
+          <ul aria-hidden="true" className="porque-lista flex flex-col gap-8">
+            {porque.pastas.itens.map((pasta) => (
+              <li key={pasta.empresa}>
+                <ItemPasta
+                  empresa={pasta.empresa}
+                  cargo={pasta.cargo}
+                  nota={pasta.nota}
+                  destaque={pasta.destaque}
+                  className={cn(pasta.apagada && 'opacity-55')}
+                />
+              </li>
+            ))}
+          </ul>
+          <div aria-hidden="true" className="porque-fade" />
+          <Legenda titulo={porque.pastas.titulo} apoio={porque.pastas.apoio} larga />
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
+/**
+ * Folha do chat em perspectiva, com o resumo antigo riscado e o novo embaixo.
+ * Memorizada para a contagem do chip não refazer a folha a cada número.
+ */
+const FolhaAjustada = memo(function FolhaAjustada({
+  entrada,
+  onNovoVisivel,
+}: {
+  entrada: Entrada
+  onNovoVisivel: () => void
+}) {
+  const areaRef = useRef<HTMLDivElement>(null)
+  const telaLarga = useMediaQuery('(min-width: 768px)')
+  const escala = useScaleToFit(areaRef, telaLarga ? FOLHA_REAL.tela : FOLHA_REAL.celular)
+
+  return (
+    <motion.div variants={entrada.folha} aria-hidden="true" inert className="absolute inset-0">
+      <div ref={areaRef} className="porque-folha">
+        <div
+          className="w-folha-real-sm origin-top-left overflow-hidden rounded-16 border border-neutral-100 md:w-folha-real"
+          style={{ transform: `scale(${escala})` }}
+        >
+          <FolhaCurriculo
+            aplicadas={semMudancas}
+            destacar={false}
+            resumoEmFoco={
+              <div className="flex flex-col gap-8 rounded-lg bg-primary-50 p-16">
+                <motion.p variants={entrada.antigo} className="text-caption text-neutral-400">
+                  <motion.span variants={entrada.risco} className="risco-desenhado">
+                    {porque.ajuste.resumoAntigo}
+                  </motion.span>
+                </motion.p>
+                <motion.p
+                  variants={entrada.novo}
+                  onAnimationComplete={(definicao) => definicao === 'visivel' && onNovoVisivel()}
+                  className="text-body-sm font-medium text-neutral-900"
+                >
+                  {porque.ajuste.resumoNovo}
+                </motion.p>
+              </div>
+            }
+          />
+        </div>
+      </div>
+    </motion.div>
+  )
+})
+
+function Legenda({ titulo, apoio, larga = false }: { titulo: string; apoio: string; larga?: boolean }) {
+  return (
+    <div className={cn('porque-legenda flex flex-col gap-8', larga && 'porque-legenda-larga')}>
+      <h3 className="font-display text-title text-neutral-900">{titulo}</h3>
+      <p className="text-body-md text-neutral-700">{apoio}</p>
+    </div>
   )
 }
