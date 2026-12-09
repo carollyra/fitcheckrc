@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 
-export type PillVariant = 'brand' | 'palco' | 'plain' | 'success' | 'warning' | 'danger'
+export type PillVariant = 'brand' | 'branca' | 'palco' | 'plain' | 'success' | 'warning' | 'danger'
 export type PillSize = 'sm' | 'md' | 'lg'
 
 type PillProps = {
   children: ReactNode
   /**
-   * `brand`: selo lilás das seções. `palco`: borda no tom do texto, com as cores vindas de fora
+   * `brand`: selo lilás das seções. `branca`: fundo branco com borda preta a 6%. `palco`: borda no tom do texto, com as cores vindas de fora
    * (troca suave, junto com o palco do carrossel). `plain`: só o texto. `success|warning|danger`: status.
    */
   variant?: PillVariant
@@ -17,6 +17,7 @@ type PillProps = {
 
 const variants: Record<PillVariant, string> = {
   brand: 'border border-primary-100 bg-primary-50 text-primary-600',
+  branca: 'border border-black/6 bg-neutral-0 text-neutral-900',
   palco: 'border border-current/15 transition-[background-color,color,border-color] duration-800 ease-apple',
   plain: 'text-neutral-500',
   success: 'bg-green-100 text-green-700',

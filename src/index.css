@@ -17,24 +17,23 @@
   --color-current: currentColor;
 
   --color-neutral-0: #ffffff;
+  --color-neutral-75: #f5f5f7; /* fundo da seção "Por que o Fitcheck" */
   --color-neutral-50: #fafafa;
   --color-neutral-100: #f4f4f5;
-  --color-neutral-150: #f2f2f5; /* card das pastas do "Por que o Fitcheck" */
   --color-neutral-200: #e4e4e7;
   --color-neutral-300: #d4d4d8;
   --color-neutral-400: #a1a1aa;
   --color-neutral-500: #71717a;
   --color-neutral-700: #3f3f46;
   --color-neutral-900: #18181b;
+  --color-black: #000000; /* só com opacidade: bordas e divisórias de 5–6% */
 
   --color-primary-50: #efeffc;
   --color-primary-100: #dedef8;
   --color-primary-200: #bebef1;
   --color-primary-300: #9d9de9;
-  --color-primary-350: #8b8be8; /* degradê do card "Ajuste sob medida" */
   --color-primary-400: #7c7ce0;
   --color-primary-500: #5b5bd6;
-  --color-primary-550: #4a4ac4; /* degradê do card "Ajuste sob medida" */
   --color-primary-600: #4848b8;
   --color-primary-700: #383894;
 
@@ -69,6 +68,7 @@
   --font-*: initial;
   --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Outfit Variable", "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace; /* Google Fonts, no index.html */
 
   --text-*: initial;
   /* Caption 12 */
@@ -81,6 +81,17 @@
   --text-label: 14px;
   --text-label--line-height: 20px;
   --text-label--font-weight: 500;
+
+  --text-label-sm: 13px; /* linhas do cartão "Ajustes aplicados" */
+  --text-label-sm--line-height: 20px;
+  --text-label-sm--font-weight: 500;
+
+  --text-rotulo-mono: 11px; /* rótulos em mono dos cards de número */
+  --text-rotulo-mono--line-height: 16px;
+
+  --text-valor-mono: 13px; /* "+3" do cartão "Ajustes aplicados" */
+  --text-valor-mono--line-height: 16px;
+  --text-valor-mono--font-weight: 500;
   /* Body/md 16 */
   --text-body-md: 16px;
   --text-body-md--line-height: 24px;
@@ -108,6 +119,18 @@
   --text-h1: 40px;
   --text-h1--line-height: 48px;
   --text-h1--font-weight: 600;
+
+  --text-h1-sm: 32px; /* H1 no celular */
+  --text-h1-sm--line-height: 40px;
+  --text-h1-sm--font-weight: 600;
+
+  --text-numero: 56px; /* números grandes do "Por que o Fitcheck" */
+  --text-numero--line-height: 64px;
+  --text-numero--font-weight: 500;
+
+  --text-unidade: 32px; /* unidade ao lado do número */
+  --text-unidade--line-height: 40px;
+  --text-unidade--font-weight: 500;
   /* Display 56 (Outfit SemiBold) */
   --text-display: 56px;
   --text-display--line-height: 64px;
@@ -124,6 +147,9 @@
   --tracking-*: initial;
   --tracking-logo: -0.024em;
   --tracking-eyebrow: 0.08em;
+  --tracking-titulo: -0.02em;
+  --tracking-numero: -0.04em;
+  --tracking-mono: 0.12em;
 
   /* ---------- Espaçamentos e dimensões ---------- */
   --spacing: initial;
@@ -186,11 +212,6 @@
   --container-historico: 704px;
   --container-historico-vazio: 880px; /* cartão do histórico vazio */
   --container-palco: 1360px; /* palco do carrossel da Home */
-  --container-porque-texto: 380px; /* parágrafo do cabeçalho do "Por que o Fitcheck" */
-  --container-folha-porque: 420px; /* folha do card "Ajuste sob medida" */
-  --container-pastas: 400px; /* card "Cada vaga na sua pasta" */
-  --container-folha-real: 548px; /* folha do chat em tamanho real, reduzida para caber no card */
-  --container-folha-real-sm: 400px; /* a mesma folha no celular */
   --container-modal: 360px;
   --container-conta: 480px; /* coluna da página Conta */
   /* Login */
@@ -199,6 +220,7 @@
   --container-painel-login: 744px;
   --container-chamada: 480px; /* título do painel de login */
   --container-cartao-vidro: 460px;
+  --container-coluna-numero: 280px; /* colunas dos cards de número no "Por que o Fitcheck" */
   /* Larguras para container queries (@tela-sm … @tela-xl): as telas do app
      respondem à largura do próprio container, não da janela. */
   --container-tela-sm: 640px;
@@ -223,6 +245,7 @@
   --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1); /* shadow/sm */
   --shadow-md: 0 4px 12px 0 rgb(0 0 0 / 0.12); /* shadow/md */
   --shadow-lg: 0 12px 32px 0 rgb(0 0 0 / 0.16); /* shadow/lg */
+  --shadow-destaque: 0 12px 32px 0 rgb(91 91 214 / 0.12); /* card de número em hover ou foco */
 
   --blur-*: initial;
   --blur-glass: 12px;
@@ -352,9 +375,9 @@
     stroke-width: 1.8;
   }
 
-  /* Em 24px (tamanho original do iconsax), o traço fica em 1.5. */
-  .icon-24 path {
-    stroke-width: 1.5;
+  /* Em 14px: 1.5 × 24 / 14 ≈ 2.57. */
+  .icon-14 path {
+    stroke-width: 2.57;
   }
 
   /* Traço de 1.25px em 16px (ícones dos chips do prompt): 1.25 × 24 / 16. */
@@ -475,184 +498,97 @@
   }
 
   /*
-   * Vidro do chip de aderência: branco a 50% com desfoque e borda branca.
-   * Sem suporte a backdrop-filter, o fundo fica branco a 85% para o texto ler bem.
+   * Seção "Por que o Fitcheck": no desktop, foto no meio e dois cards de número de cada lado;
+   * de 768px a 1023px, foto em cima e cards em 2 × 2; abaixo disso, tudo em uma coluna.
    */
-  .vidro {
-    border: 1px solid var(--color-neutral-0);
-    background-color: color-mix(in srgb, var(--color-neutral-0) 50%, transparent);
-    -webkit-backdrop-filter: blur(var(--blur-glass));
-    backdrop-filter: blur(var(--blur-glass));
-  }
-
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .vidro {
-      background-color: color-mix(in srgb, var(--color-neutral-0) 85%, transparent);
-    }
-  }
-
-  /*
-   * Seção "Por que o Fitcheck": dois cards com peças em posições fixas, como no Figma.
-   * No celular a foto fica em cima à esquerda e a folha abaixo dela, sumindo antes da legenda;
-   * a partir de 768px as peças ficam nas posições do desktop.
-   */
-  .porque-card-ajuste {
-    position: relative;
-    isolation: isolate;
-    height: 600px;
-    overflow: hidden;
-    border-radius: var(--radius-3xl);
-    background-image: radial-gradient(
-      farthest-corner at 100% 0%,
-      var(--color-primary-550) 0%,
-      var(--color-primary-500) 35%,
-      var(--color-primary-350) 75%,
-      var(--color-primary-100) 100%
-    );
-  }
-
-  .porque-card-pastas {
-    position: relative;
-    isolation: isolate;
-    height: 440px;
-    overflow: hidden;
-    border-radius: var(--radius-3xl);
-    background-color: var(--color-neutral-150);
-  }
-
-  /* Área da folha: a perspectiva gira a folha a partir da borda direita. */
-  .porque-folha {
-    position: absolute;
-    top: 232px;
-    right: var(--spacing-24);
-    bottom: 136px;
-    left: var(--spacing-24);
-    transform: perspective(1200px) rotateY(-14deg) rotateX(4deg);
-    transform-origin: right;
-    -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
-    mask-image: linear-gradient(to bottom, #000 80%, transparent);
+  .porque-grade {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-16);
   }
 
   .porque-foto {
-    position: absolute;
-    top: var(--spacing-24);
-    left: var(--spacing-24);
-    width: 200px;
-    height: 190px;
+    position: relative;
+    order: -1;
+    height: 360px;
+    overflow: hidden;
+    border-radius: var(--radius-2xl);
   }
 
-  .porque-chip {
-    position: absolute;
-    top: 160px;
-    left: 140px;
-    /* `scale` (e não `transform`) para não brigar com a animação de entrada. */
-    scale: 0.9;
-    transform-origin: top left;
+  /* Foto centralizada no card, como no Figma. */
+  .porque-foto img {
+    object-position: center;
   }
 
-  .porque-legenda {
-    position: absolute;
-    right: var(--spacing-24);
-    bottom: var(--spacing-32);
-    left: var(--spacing-24);
-  }
-
-  .porque-lista {
-    position: absolute;
-    top: var(--spacing-32);
-    right: var(--spacing-24);
-    left: var(--spacing-24);
-  }
-
-  /* Risco desenhado por cima do texto (a largura anima de 0 a 100%). */
-  .risco-desenhado {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-repeat: no-repeat;
-    background-position: 0 55%;
-    background-size: 100% 1px;
-  }
-
-  /* Fade sobre as pastas: transparente no topo e sólido a partir de 55%. */
-  .porque-fade {
-    position: absolute;
-    inset: 160px 0 0;
-    background-image: linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--color-neutral-150) 0%, transparent) 0%,
-      var(--color-neutral-150) 55%,
-      var(--color-neutral-150) 100%
+  /* Brilho que segue o mouse (posição nas variáveis, atualizadas no movimento do ponteiro). */
+  .porque-brilho {
+    background-image: radial-gradient(
+      circle 100px at var(--brilho-x, 50%) var(--brilho-y, 50%),
+      color-mix(in srgb, var(--color-primary-500) 6%, transparent),
+      transparent
     );
   }
 
+  /* Reserva a altura da seção enquanto ela carrega. */
+  .porque-reserva {
+    min-height: 1480px;
+  }
+
   @variant md {
-    .porque-card-ajuste {
-      height: 560px;
-    }
-
-    .porque-card-pastas {
-      height: 520px;
-    }
-
-    .porque-folha {
-      top: var(--spacing-48);
-      bottom: 0;
-      left: auto;
-      right: var(--spacing-32);
-      width: var(--container-folha-porque);
-      -webkit-mask-image: none;
-      mask-image: none;
+    .porque-grade {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .porque-foto {
-      top: var(--spacing-28);
-      left: var(--spacing-56);
-      width: 300px;
-      height: 280px;
+      grid-column: 1 / -1;
+      height: 380px;
     }
 
-    .porque-chip {
-      top: 268px;
-      left: var(--spacing-32);
-      scale: none;
+    /* Foto larga e baixa: desce o enquadramento para o rosto ficar acima do cartão. */
+    .porque-foto img {
+      object-position: center 30%;
     }
 
-    .porque-legenda {
-      right: auto;
-      left: var(--spacing-32);
-      width: 280px;
+    .porque-numero {
+      min-height: 202px;
     }
 
-    .porque-legenda-larga {
-      width: 336px;
-    }
-
-    .porque-lista {
-      top: var(--spacing-72);
-      right: auto;
-      left: var(--spacing-32);
-      width: 336px;
-    }
-
-    .porque-fade {
-      top: 300px;
+    .porque-reserva {
+      min-height: 1130px;
     }
   }
 
   @variant lg {
-    .porque-card-ajuste {
-      height: 520px;
-      min-width: 0;
-      flex: 1;
+    .porque-grade {
+      height: 420px;
+      grid-template-columns: var(--container-coluna-numero) minmax(0, 1fr) var(--container-coluna-numero);
+      grid-template-rows: repeat(2, minmax(0, 1fr));
     }
 
-    .porque-card-pastas {
-      width: var(--container-pastas);
-      flex: none;
+    .porque-foto {
+      order: 0;
+      grid-column: 2;
+      grid-row: 1 / 3;
+      height: auto;
     }
 
-    .porque-legenda {
-      top: 400px;
-      bottom: auto;
+    /* Mesmo enquadramento do Figma: cabelo encostando no topo, rosto e papel acima do cartão. */
+    .porque-foto img {
+      object-position: center 25%;
+    }
+
+    .porque-numero {
+      min-height: 0;
+    }
+
+    .porque-numero-1 { grid-column: 1; grid-row: 1; }
+    .porque-numero-2 { grid-column: 1; grid-row: 2; }
+    .porque-numero-3 { grid-column: 3; grid-row: 1; }
+    .porque-numero-4 { grid-column: 3; grid-row: 2; }
+
+    .porque-reserva {
+      min-height: 722px;
     }
   }
 

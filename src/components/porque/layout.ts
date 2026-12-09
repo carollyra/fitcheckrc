@@ -1,4 +1,3 @@
-/** Estrutura da seção "Por que o Fitcheck", usada também no espaço reservado enquanto ela carrega. */
-export const classesSecao = 'mx-auto flex w-full max-w-page flex-col gap-40'
-export const classesCabecalho = 'flex flex-col gap-16 lg:flex-row lg:items-start lg:justify-between'
-export const classesGrade = 'flex flex-col gap-16 lg:flex-row'
+/** Bloco da seção "Por que o Fitcheck", usado também no espaço reservado enquanto ela carrega. */
+export const classesBloco =
+  'mx-auto flex w-full max-w-page flex-col items-center gap-48 rounded-3xl bg-neutral-75 px-16 pt-48 pb-16 md:px-48 md:pt-64 md:pb-48'
