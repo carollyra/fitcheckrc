@@ -52,7 +52,7 @@ export const porque = {
   ] satisfies NumeroPorque[],
   foto: {
     src: '/por-que-foto.webp',
-    alt: 'Profissional sorrindo enquanto lê o currículo no escritório',
+    alt: 'Mulher sorrindo enquanto lê o currículo impresso, sentada à mesa de casa com o notebook ao lado',
   },
   ajustes: {
     titulo: 'Ajustes aplicados',
