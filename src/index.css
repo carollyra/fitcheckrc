@@ -17,7 +17,6 @@
   --color-current: currentColor;
 
   --color-neutral-0: #ffffff;
-  --color-neutral-75: #f5f5f7; /* fundo da seção "Por que o Fitcheck" */
   --color-neutral-50: #fafafa;
   --color-neutral-100: #f4f4f5;
   --color-neutral-200: #e4e4e7;
@@ -55,6 +54,11 @@
   --color-mint-200: #c7f0dd;
   --color-peach-200: #ffd3b8;
   --color-pink-200: #f6c6ea;
+  /* Mancha da seção "Soa familiar?" (com o primary/500) */
+  --color-peach-300: #ffb38a;
+  --color-peach-400: #ff8a5c;
+  --color-sky-300: #9db8ff;
+  --color-amber-300: #f2c46b;
   /* Palco do carrossel da Home */
   --color-pink-100: #fde8f3;
   --color-lavender-100: #e6e4fb;
@@ -86,8 +90,9 @@
   --text-label-sm--line-height: 20px;
   --text-label-sm--font-weight: 500;
 
-  --text-rotulo-mono: 11px; /* rótulos em mono dos cards de número */
-  --text-rotulo-mono--line-height: 16px;
+  --text-fala: 13px; /* frase das bolhas da seção "Soa familiar?" */
+  --text-fala--line-height: 16px;
+  --text-fala--font-weight: 500;
 
   --text-valor-mono: 13px; /* "+3" do cartão "Ajustes aplicados" */
   --text-valor-mono--line-height: 16px;
@@ -125,7 +130,7 @@
   --text-h1-sm--font-weight: 600;
 
   --text-numero: 56px; /* números grandes do "Por que o Fitcheck" */
-  --text-numero--line-height: 64px;
+  --text-numero--line-height: 71px;
   --text-numero--font-weight: 500;
 
   --text-unidade: 32px; /* unidade ao lado do número */
@@ -148,8 +153,7 @@
   --tracking-logo: -0.024em;
   --tracking-eyebrow: 0.08em;
   --tracking-titulo: -0.02em;
-  --tracking-numero: -0.04em;
-  --tracking-mono: 0.12em;
+  --tracking-numero: -0.05em;
 
   /* ---------- Espaçamentos e dimensões ---------- */
   --spacing: initial;
@@ -185,7 +189,7 @@
   --spacing-200: 200px;
   --spacing-240: 240px;
   /* Hero */
-  --spacing-hero: 820px; /* altura do fundo (vídeo) */
+  --spacing-hero: 820px; /* altura do fundo (imagem) */
   --spacing-hero-fade: 280px; /* degradê branco no fim do hero */
   --spacing-hero-offset: 367px; /* topo do título no desktop */
   /* Largura do componente de marca "✦ Fitcheck" */
@@ -221,6 +225,8 @@
   --container-chamada: 480px; /* título do painel de login */
   --container-cartao-vidro: 460px;
   --container-coluna-numero: 280px; /* colunas dos cards de número no "Por que o Fitcheck" */
+  --container-foto-porque: 468px; /* card da foto, entre as duas colunas */
+  --container-titulo-dores: 558px; /* cabeçalho da seção "Soa familiar?" */
   /* Larguras para container queries (@tela-sm … @tela-xl): as telas do app
      respondem à largura do próprio container, não da janela. */
   --container-tela-sm: 640px;
@@ -246,12 +252,17 @@
   --shadow-md: 0 4px 12px 0 rgb(0 0 0 / 0.12); /* shadow/md */
   --shadow-lg: 0 12px 32px 0 rgb(0 0 0 / 0.16); /* shadow/lg */
   --shadow-destaque: 0 12px 32px 0 rgb(91 91 214 / 0.12); /* card de número em hover ou foco */
+  --shadow-bolha-fitcheck: 0 8px 28px 0 rgb(91 91 214 / 0.3); /* bolha central da seção "Soa familiar?" */
 
   --blur-*: initial;
   --blur-glass: 12px;
   --blur-overlay: 6px; /* fundo escurecido atrás dos modais */
   --blur-elipse: 90px; /* elipses do painel de login */
   --blur-elipse-lg: 100px;
+  --blur-bolha: 10px; /* vidro das bolhas da seção "Soa familiar?" */
+  --blur-mancha-sm: 35px; /* elipses da mancha da mesma seção */
+  --blur-mancha: 45px;
+  --blur-mancha-lg: 50px;
 
   /* ---------- Proporções ---------- */
   --aspect-mockup: 30 / 19; /* moldura 1200 × 760 */
@@ -516,11 +527,6 @@
     border-radius: var(--radius-2xl);
   }
 
-  /* Foto centralizada no card, como no Figma. */
-  .porque-foto img {
-    object-position: center;
-  }
-
   /* Brilho que segue o mouse (posição nas variáveis, atualizadas no movimento do ponteiro). */
   .porque-brilho {
     background-image: radial-gradient(
@@ -545,11 +551,6 @@
       height: 380px;
     }
 
-    /* Foto larga e baixa: desce o enquadramento para o rosto ficar acima do cartão. */
-    .porque-foto img {
-      object-position: center 30%;
-    }
-
     .porque-numero {
       min-height: 202px;
     }
@@ -561,9 +562,14 @@
 
   @variant lg {
     .porque-grade {
-      height: 420px;
-      grid-template-columns: var(--container-coluna-numero) minmax(0, 1fr) var(--container-coluna-numero);
+      height: 440px;
+      padding: var(--spacing-10);
+      grid-template-columns:
+        var(--container-coluna-numero) minmax(0, var(--container-foto-porque))
+        var(--container-coluna-numero);
       grid-template-rows: repeat(2, minmax(0, 1fr));
+      justify-content: center;
+      row-gap: var(--spacing-10);
     }
 
     .porque-foto {
@@ -571,11 +577,6 @@
       grid-column: 2;
       grid-row: 1 / 3;
       height: auto;
-    }
-
-    /* Mesmo enquadramento do Figma: cabelo encostando no topo, rosto e papel acima do cartão. */
-    .porque-foto img {
-      object-position: center 25%;
     }
 
     .porque-numero {
@@ -588,7 +589,179 @@
     .porque-numero-4 { grid-column: 3; grid-row: 2; }
 
     .porque-reserva {
-      min-height: 722px;
+      min-height: 742px;
+    }
+  }
+
+  /*
+   * Seção "Soa familiar?": até 1279px, cabeçalho, bolhas e botão em coluna, sem as linhas;
+   * a partir de 1280px, palco de 1208 × 800 com tudo nas posições do Figma.
+   */
+  .dores {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    width: 100%;
+    max-width: var(--container-page);
+    margin-inline: auto;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-32);
+  }
+
+  .dores-bolhas {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-12);
+  }
+
+  .dores-linhas {
+    display: none;
+  }
+
+  /* Reserva a altura da seção enquanto ela carrega. */
+  .dores-reserva {
+    min-height: 760px;
+  }
+
+  /* Mancha: quadro de 1208 × 420 do Figma, centralizado atrás das bolhas; pode passar das bordas. */
+  .dores-mancha {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: var(--container-page);
+    height: 420px;
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+
+  .dores-nuvem {
+    position: absolute;
+    border-radius: var(--radius-full);
+    filter: blur(var(--blur-mancha));
+  }
+
+  .dores-nuvem-lilas {
+    top: 100px;
+    left: 600px;
+    width: 520px;
+    height: 220px;
+    rotate: 4.83deg;
+    background-color: var(--color-primary-500);
+    opacity: 0.55;
+  }
+
+  .dores-nuvem-pessego {
+    top: 125px;
+    left: 355px;
+    width: 420px;
+    height: 200px;
+    rotate: -6deg;
+    background-color: var(--color-peach-300);
+    opacity: 0.75;
+  }
+
+  .dores-nuvem-azul {
+    top: 71px;
+    left: 860px;
+    width: 360px;
+    height: 170px;
+    rotate: 14deg;
+    background-color: var(--color-sky-300);
+    opacity: 0.55;
+    filter: blur(var(--blur-mancha-lg));
+  }
+
+  .dores-nuvem-amarela {
+    top: 201px;
+    left: 140px;
+    width: 320px;
+    height: 150px;
+    rotate: -4deg;
+    background-color: var(--color-amber-300);
+    opacity: 0.5;
+  }
+
+  .dores-nuvem-nucleo {
+    top: 160px;
+    left: 555px;
+    width: 260px;
+    height: 140px;
+    rotate: 20deg;
+    background-color: var(--color-peach-400);
+    opacity: 0.35;
+    filter: blur(var(--blur-mancha-sm));
+  }
+
+  /* Ruído do Figma (grão preto a 12%), bem leve e só onde há cor. */
+  .dores-ruido {
+    position: absolute;
+    inset: 0;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='r' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2' numOctaves='3' stitchTiles='stitch' seed='650'/%3E%3CfeColorMatrix type='luminanceToAlpha'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E");
+    mask-image: radial-gradient(46% 42% at 52% 55%, var(--color-black) 30%, transparent 100%);
+  }
+
+  @variant xl {
+    .dores {
+      display: block;
+      height: 800px;
+    }
+
+    .dores-cabecalho {
+      position: absolute;
+      top: 75px;
+      left: 50%;
+      width: var(--container-titulo-dores);
+      translate: -50% 0;
+    }
+
+    .dores-mancha {
+      top: 230px;
+      translate: -50% 0;
+    }
+
+    .dores-linhas {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .dores-bolhas {
+      display: contents;
+    }
+
+    .dores-bolha {
+      position: absolute;
+    }
+
+    .dores-bolha-julia { top: 300px; left: 40px; }
+    .dores-bolha-camila { top: 470px; left: 40px; }
+    .dores-bolha-marina { top: 610px; left: 40px; }
+    .dores-bolha-rafael { top: 260px; right: 40px; }
+    .dores-bolha-lucas { top: 430px; right: 40px; }
+    .dores-bolha-pedro { top: 590px; right: 40px; }
+
+    .dores-bolha-fitcheck {
+      top: 420px;
+      left: 50%;
+      translate: -50% 0;
+    }
+
+    .dores-botao {
+      position: absolute;
+      top: 720px;
+      left: 50%;
+      translate: -50% 0;
+    }
+
+    .dores-reserva {
+      min-height: 0;
     }
   }
 

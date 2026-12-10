@@ -1,0 +1,242 @@
+import { motion, type Transition, type Variants } from 'framer-motion'
+import { MagicStar } from 'iconsax-react'
+import { useId, useMemo, useState, type ReactNode } from 'react'
+import { dores, linhasDores, type Dor } from '../../data/dores'
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
+import { cn } from '../../lib/cn'
+import { focarCampoDaVaga } from '../../lib/prompt'
+import { Button } from '../ui/Button'
+import { Icon } from '../ui/Icon'
+import { Pill } from '../ui/Pill'
+
+const ease = 'easeOut' as const
+const viewport = { once: true, amount: 0.3 }
+const PASSO = 0.08
+/** As linhas começam quando a última bolha termina de entrar; a bolha central, depois das linhas. */
+const INICIO_LINHAS = dores.itens.length * PASSO + 0.3
+const INICIO_RESPOSTA = INICIO_LINHAS + linhasDores.length * PASSO + 0.45
+
+type Entrada = Record<'cabecalho' | 'bolha' | 'linha' | 'resposta', Variants>
+
+/**
+ * Entrada (uma vez, quando a seção aparece): bolhas em sequência, linhas se desenhando até o
+ * centro e, por último, a bolha do Fitcheck. Com movimento reduzido, só um fade.
+ */
+function criarEntrada(reduzir: boolean): Entrada {
+  const fade: Variants = { oculto: { opacity: 0 }, visivel: { opacity: 1, transition: { duration: 0.4, ease } } }
+  if (reduzir) return { cabecalho: fade, bolha: fade, linha: fade, resposta: fade }
+
+  return {
+    cabecalho: {
+      oculto: { opacity: 0, y: 12 },
+      visivel: { opacity: 1, y: 0, transition: { duration: 0.5, ease } },
+    },
+    bolha: {
+      oculto: { opacity: 0, y: 12 },
+      visivel: (indice: number) => ({
+        opacity: 1,
+        y: 0,
+        transition: { duration: 0.45, delay: indice * PASSO, ease },
+      }),
+    },
+    linha: {
+      oculto: { pathLength: 0, opacity: 0 },
+      visivel: (indice: number) => ({
+        pathLength: 1,
+        opacity: 1,
+        transition: { duration: 0.6, delay: INICIO_LINHAS + indice * PASSO, ease: 'easeInOut' },
+      }),
+    },
+    resposta: {
+      oculto: { opacity: 0, y: 12, scale: 0.96 },
+      visivel: {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        transition: { type: 'spring', stiffness: 220, damping: 20, delay: INICIO_RESPOSTA },
+      },
+    },
+  }
+}
+
+export function BlocoDores() {
+  const reduzirMovimento = usePrefersReducedMotion()
+  const entrada = useMemo(() => criarEntrada(reduzirMovimento), [reduzirMovimento])
+  // As bolhas só começam a flutuar depois que a entrada termina.
+  const [assentou, setAssentou] = useState(false)
+  const flutuar = assentou && !reduzirMovimento
+  const [linha1, linha2] = dores.titulo
+
+  return (
+    <motion.section
+      aria-labelledby="dores-titulo"
+      initial="oculto"
+      whileInView="visivel"
+      viewport={viewport}
+      className="dores"
+    >
+      <Mancha respirar={!reduzirMovimento} />
+      <Linhas entrada={entrada} />
+
+      <motion.div variants={entrada.cabecalho} className="dores-cabecalho flex flex-col items-center gap-16 text-center">
+        <Pill variant="branca">
+          <span aria-hidden="true" className="text-primary-600">
+            ✦
+          </span>
+          &nbsp;{dores.rotulo}
+        </Pill>
+        <h2 id="dores-titulo" className="font-display text-h1-sm tracking-titulo md:text-h1">
+          <span className="block text-neutral-900">{linha1}</span>
+          <span className="block text-neutral-400">{linha2}</span>
+        </h2>
+      </motion.div>
+
+      <ul role="list" className="dores-bolhas">
+        {dores.itens.map((dor, indice) => (
+          <li key={dor.id} className={cn('dores-bolha', `dores-bolha-${dor.id}`)}>
+            <motion.div variants={entrada.bolha} custom={indice}>
+              <Bolha quem={dor.quem} fala={dor.fala} ciclo={dor.ciclo} fase={dor.fase} flutuar={flutuar}>
+                <Avatar id={dor.id} />
+              </Bolha>
+            </motion.div>
+          </li>
+        ))}
+        <li className="dores-bolha dores-bolha-fitcheck">
+          <motion.div
+            variants={entrada.resposta}
+            onAnimationComplete={(definicao) => definicao === 'visivel' && setAssentou(true)}
+          >
+            <Bolha {...dores.resposta} flutuar={flutuar} destaque>
+              <span className="flex size-32 shrink-0 items-center justify-center rounded-full bg-primary-500 text-neutral-0">
+                <Icon icon={MagicStar} />
+              </span>
+            </Bolha>
+          </motion.div>
+        </li>
+      </ul>
+
+      <div className="dores-botao">
+        <Button size="largo" onClick={() => focarCampoDaVaga(reduzirMovimento)}>
+          {dores.botao}
+        </Button>
+      </div>
+    </motion.section>
+  )
+}
+
+function Avatar({ id }: { id: Dor['id'] }) {
+  return (
+    <img
+      src={`/avatares/${id}.webp`}
+      width={32}
+      height={32}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      className="size-32 shrink-0 rounded-full object-cover"
+    />
+  )
+}
+
+/** Bolha de comentário: avatar, quem fala e a frase. `destaque` é a bolha central do Fitcheck. */
+function Bolha({
+  quem,
+  fala,
+  ciclo,
+  fase,
+  flutuar,
+  destaque = false,
+  children,
+}: {
+  quem: string
+  fala: string
+  ciclo: number
+  fase: number
+  flutuar: boolean
+  destaque?: boolean
+  children: ReactNode
+}) {
+  const transicao: Transition = flutuar
+    ? { duration: ciclo, delay: fase, repeat: Infinity, ease: 'easeInOut' }
+    : { duration: 0.3, ease }
+
+  return (
+    <motion.div
+      initial={false}
+      animate={{ y: flutuar ? [0, -4, 0, 4, 0] : 0 }}
+      transition={transicao}
+      className={cn(
+        'flex items-center gap-10 rounded-3xl border bg-neutral-0/90 px-14 py-10 backdrop-blur-bolha xl:rounded-full',
+        destaque ? 'border-primary-500/25 shadow-bolha-fitcheck' : 'border-black/5 shadow-sm',
+      )}
+    >
+      {children}
+      <p className="flex flex-col gap-2 text-left">
+        <span className={cn('text-caption', destaque ? 'text-primary-500' : 'text-neutral-500')}>{quem}</span>
+        <span className="text-fala text-neutral-900 xl:whitespace-nowrap">{fala}</span>
+      </p>
+    </motion.div>
+  )
+}
+
+/** Mancha colorida atrás das bolhas: elipses desfocadas com ruído sutil por cima. */
+function Mancha({ respirar }: { respirar: boolean }) {
+  return (
+    <div aria-hidden="true" className="dores-mancha">
+      <motion.div
+        initial={false}
+        animate={respirar ? { scale: [1, 1.04, 1] } : { scale: 1 }}
+        transition={respirar ? { duration: 12, repeat: Infinity, ease: 'easeInOut' } : { duration: 0 }}
+        className="absolute inset-0 will-change-transform"
+      >
+        <span className="dores-nuvem dores-nuvem-lilas" />
+        <span className="dores-nuvem dores-nuvem-pessego" />
+        <span className="dores-nuvem dores-nuvem-azul" />
+        <span className="dores-nuvem dores-nuvem-amarela" />
+        <span className="dores-nuvem dores-nuvem-nucleo" />
+        <span className="dores-ruido" />
+      </motion.div>
+    </div>
+  )
+}
+
+/**
+ * Linhas tracejadas entre as bolhas e o centro (só no palco de desktop). O tracejado fica fixo
+ * e uma máscara com a mesma linha, contínua, é que se desenha.
+ */
+function Linhas({ entrada }: { entrada: Entrada }) {
+  const id = useId()
+
+  return (
+    <svg aria-hidden="true" viewBox="0 0 1208 800" fill="none" className="dores-linhas">
+      {linhasDores.map(([x1, y1, x2, y2], indice) => (
+        <g key={indice}>
+          <mask id={`${id}-${indice}`} maskUnits="userSpaceOnUse" x="0" y="0" width="1208" height="800">
+            <motion.line
+              x1={x1}
+              y1={y1}
+              x2={x2}
+              y2={y2}
+              variants={entrada.linha}
+              custom={indice}
+              strokeWidth="6"
+              strokeLinecap="round"
+              className="stroke-neutral-0"
+            />
+          </mask>
+          <line
+            x1={x1}
+            y1={y1}
+            x2={x2}
+            y2={y2}
+            mask={`url(#${id}-${indice})`}
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeDasharray="1.96 5.86"
+            className="stroke-primary-500/35"
+          />
+        </g>
+      ))}
+    </svg>
+  )
+}

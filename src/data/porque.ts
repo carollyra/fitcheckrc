@@ -2,12 +2,13 @@ import type { Icon } from 'iconsax-react'
 import { EmptyWalletTick, Flash, Folder2, ShieldTick } from 'iconsax-react'
 
 export type NumeroPorque = {
-  rotulo: string
   icone: Icon
   valor: string
   unidade: string
   /** "R$" vem antes do número; as outras unidades, depois. */
   unidadeAntes?: boolean
+  /** No desktop a legenda fica em uma linha só, avançando um pouco sobre o respiro do card. */
+  legendaEmUmaLinha?: boolean
   /** Como o número é lido pelo leitor de tela. */
   leitura: string
   legenda: string
@@ -19,7 +20,6 @@ export const porque = {
   titulo: ['Do currículo genérico', 'ao currículo da vaga.'],
   numeros: [
     {
-      rotulo: '01 · Velocidade',
       icone: Flash,
       valor: '10',
       unidade: 's',
@@ -27,7 +27,6 @@ export const porque = {
       legenda: 'para ver sua nota de aderência à vaga.',
     },
     {
-      rotulo: '02 · Verdade',
       icone: ShieldTick,
       valor: '0',
       unidade: 'invenções',
@@ -35,7 +34,6 @@ export const porque = {
       legenda: 'no seu currículo. Só reescreve o que você já fez.',
     },
     {
-      rotulo: '03 · Organização',
       icone: Folder2,
       valor: '1',
       unidade: 'pasta',
@@ -43,19 +41,17 @@ export const porque = {
       legenda: 'por vaga, com a nota e a versão do currículo salvas.',
     },
     {
-      rotulo: '04 · Sem cartão',
       icone: EmptyWalletTick,
       valor: '0',
       unidade: 'R$',
       unidadeAntes: true,
+      legendaEmUmaLinha: true,
       leitura: 'R$ 0',
       legenda: 'para começar, sem cartão de crédito.',
     },
   ] satisfies NumeroPorque[],
   foto: {
     src: '/por-que-foto.webp',
-    largura: 1000,
-    altura: 1000,
     alt: 'Profissional sorrindo enquanto lê o currículo no escritório',
   },
   ajustes: {

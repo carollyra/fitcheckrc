@@ -12,7 +12,7 @@ type Variant =
   | 'frosted'
   | 'elevated'
   | 'danger'
-type Size = 'xs' | 'sm' | 'chip' | 'md' | 'lg' | 'cta'
+type Size = 'xs' | 'sm' | 'chip' | 'md' | 'largo' | 'lg' | 'cta'
 
 const variants: Record<Variant, string> = {
   /* Fundo escuro — "Criar conta" no card recomendado, "Aplicar" no mockup */
@@ -42,6 +42,8 @@ const sizes: Record<Size, string> = {
   sm: 'h-32 gap-4 px-12 text-label',
   chip: 'gap-6 px-14 py-8 text-body-sm',
   md: 'h-40 gap-6 px-16 text-label',
+  /* Mesma altura, com mais respiro lateral — "Fazer uma análise grátis" */
+  largo: 'h-40 gap-6 px-24 text-label',
   lg: 'h-40 gap-12 px-28 text-body-md font-medium',
   /* Botão de largura cheia dos modais — "Conhecer o Pro" */
   cta: 'h-44 gap-6 px-16 text-label',

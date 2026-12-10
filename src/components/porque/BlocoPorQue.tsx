@@ -86,7 +86,7 @@ export function BlocoPorQue() {
         className="flex flex-col items-center gap-16 text-center"
       >
         <Pill variant="branca">
-          <span aria-hidden="true" className="text-primary-500">
+          <span aria-hidden="true" className="text-primary-600">
             ✦
           </span>
           &nbsp;{porque.rotulo}
@@ -112,7 +112,7 @@ export function BlocoPorQue() {
 
 /**
  * Card de número. Com mouse ou foco por teclado: sobe e cresce, borda e sombra lilás, ícone
- * gira, rótulo e unidade ficam lilás, a divisória se preenche e um brilho segue o mouse.
+ * gira e fica lilás, a unidade escurece, a divisória se preenche e um brilho segue o mouse.
  * Sem mouse (celular), as cores mudam quando o card está na tela.
  */
 function CardNumero({ item, indice, entrada }: { item: NumeroPorque; indice: number; entrada: Entrada }) {
@@ -141,7 +141,7 @@ function CardNumero({ item, indice, entrada }: { item: NumeroPorque; indice: num
   }
 
   const unidade = (
-    <span className="text-unidade text-neutral-400 transition-colors duration-250 ease-out group-data-ativo:text-primary-500">
+    <span className="text-unidade tracking-numero text-primary-300 transition-colors duration-250 ease-out group-data-ativo:text-primary-500">
       {item.unidade}
     </span>
   )
@@ -169,7 +169,7 @@ function CardNumero({ item, indice, entrada }: { item: NumeroPorque; indice: num
         onBlur={() => setFocoPeloTeclado(false)}
         data-ativo={ativo || undefined}
         className={cn(
-          'group relative flex h-full flex-col justify-between gap-16 overflow-hidden rounded-2xl border border-black/5 bg-neutral-0 p-24',
+          'group relative flex h-full flex-col justify-between gap-16 overflow-hidden rounded-2xl border border-black/5 bg-neutral-0 p-24 lg:gap-8',
           'transition-[border-color,box-shadow] duration-250 ease-out data-ativo:border-primary-500/30 data-ativo:shadow-destaque',
           'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400',
         )}
@@ -182,10 +182,7 @@ function CardNumero({ item, indice, entrada }: { item: NumeroPorque; indice: num
           )}
         />
 
-        <div className="relative flex items-center justify-between gap-8">
-          <span className="font-mono text-rotulo-mono tracking-mono text-neutral-400 uppercase transition-colors duration-250 ease-out group-data-ativo:text-primary-500">
-            {item.rotulo}
-          </span>
+        <div className="relative flex justify-end">
           <motion.span
             variants={{ repouso: { rotate: 0, scale: 1, transition: saida }, ativo: { rotate: 8, scale: 1.15, transition: mola } }}
             className="flex text-neutral-400 transition-colors duration-250 ease-out group-data-ativo:text-primary-500"
@@ -194,7 +191,7 @@ function CardNumero({ item, indice, entrada }: { item: NumeroPorque; indice: num
           </motion.span>
         </div>
 
-        <p className="relative font-display text-numero tracking-numero whitespace-nowrap text-neutral-900 tabular-nums">
+        <p className="relative font-display text-numero tracking-numero whitespace-nowrap text-neutral-900">
           <span aria-hidden="true">
             {item.unidadeAntes ? (
               <>
@@ -218,7 +215,7 @@ function CardNumero({ item, indice, entrada }: { item: NumeroPorque; indice: num
               className="absolute inset-0 origin-left bg-primary-500"
             />
           </span>
-          <p className="text-body-sm text-neutral-500">{item.legenda}</p>
+          <p className={cn('text-body-sm text-neutral-500', item.legendaEmUmaLinha && 'lg:whitespace-nowrap')}>{item.legenda}</p>
         </div>
       </motion.article>
     </motion.div>
@@ -238,8 +235,6 @@ function CardFoto({ entrada, inicial }: { entrada: Entrada; inicial: false | 'oc
       <motion.div variants={entrada.zoom} className="absolute inset-0">
         <img
           src={porque.foto.src}
-          width={porque.foto.largura}
-          height={porque.foto.altura}
           alt={porque.foto.alt}
           loading="lazy"
           decoding="async"
