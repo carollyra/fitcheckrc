@@ -29,7 +29,7 @@ export function PlanCard({ plan, className }: PlanCardProps) {
         <p className="flex items-end gap-4">
           <span
             key={price}
-            className="animate-fade-up font-display text-h1 tabular-nums text-neutral-900"
+            className="animate-fade-up text-h1 font-bold tabular-nums text-neutral-900"
           >
             R$ {currency.format(price)}
           </span>
