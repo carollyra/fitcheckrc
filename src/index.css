@@ -26,7 +26,7 @@
   --color-neutral-700: #3f3f46;
   --color-neutral-900: #18181b;
   /* Cinzas da seção "Por que o Fitcheck" (valores soltos no Figma) */
-  --color-grafite-50: #f5f5f7;
+  --color-grafite-200: #e8e8ed;
   --color-grafite-400: #86868b;
   --color-grafite-500: #6e6e73;
   --color-grafite-900: #1d1d1f;
@@ -280,6 +280,7 @@
 
   /* ---------- Movimento ---------- */
   --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
   --animate-fade-up: fade-up 400ms var(--ease-apple) both;
   --animate-pop-in: pop-in 320ms var(--ease-apple) both;
   --animate-destaque: destaque 600ms var(--ease-apple) both;
@@ -364,7 +365,8 @@
       scroll-behavior: auto;
     }
 
-    *,
+    /* A nuvem dos números fica de fora: com movimento reduzido ela ainda aparece com fade, sem escala. */
+    *:not(.porque-nuvem),
     ::before,
     ::after {
       animation-duration: 1ms !important;
@@ -538,9 +540,55 @@
     pointer-events: none;
   }
 
+  /*
+   * Colunas de número: no hover (só com mouse), uma nuvem de cor aparece atrás do número.
+   * A área arredondada com respiro só existe a partir de 768px, onde as colunas ficam lado a lado.
+   */
+  .porque-coluna {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .porque-nuvem {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    width: 280px;
+    height: 160px;
+    translate: -50% -50%;
+    scale: 0.85;
+    opacity: 0;
+    background-image: radial-gradient(closest-side, var(--nuvem), transparent);
+    filter: blur(28px);
+    pointer-events: none;
+    transition:
+      opacity 350ms var(--ease-suave),
+      scale 350ms var(--ease-suave);
+  }
+
+  .porque-nuvem-verde { --nuvem: color-mix(in srgb, var(--color-green-200) 90%, transparent); }
+  .porque-nuvem-lilas { --nuvem: color-mix(in srgb, var(--color-primary-500) 22%, transparent); }
+  .porque-nuvem-pessego { --nuvem: color-mix(in srgb, var(--color-peach-300) 45%, transparent); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .porque-coluna:hover .porque-nuvem {
+      scale: 1;
+      opacity: 1;
+      transition-duration: 500ms;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .porque-nuvem {
+      scale: 1;
+    }
+  }
+
   /* Reserva a altura da seção enquanto ela carrega. */
   .porque-reserva {
-    min-height: 1360px;
+    min-height: 1340px;
   }
 
   @variant md {
@@ -552,20 +600,25 @@
       object-position: center;
     }
 
+    .porque-coluna {
+      padding: var(--spacing-24);
+      border-radius: var(--radius-2xl);
+    }
+
     .porque-reserva {
-      min-height: 1060px;
+      min-height: 1020px;
     }
   }
 
   @variant lg {
     .porque-reserva {
-      min-height: 1170px;
+      min-height: 1130px;
     }
   }
 
   @variant xl {
     .porque-reserva {
-      min-height: 1284px;
+      min-height: 1245px;
     }
   }
 

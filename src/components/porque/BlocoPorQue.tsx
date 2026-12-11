@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { porque } from '../../data/porque'
 import { useCountUp } from '../../hooks/useCountUp'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
+import { cn } from '../../lib/cn'
 import { Pill } from '../ui/Pill'
 import { classesBloco } from './layout'
 
@@ -84,12 +85,13 @@ export function BlocoPorQue() {
         variants={entrada.bloco}
         custom={ORDEM.numeros}
         onViewportEnter={() => setContar(true)}
-        className="flex w-full flex-col gap-40 rounded-3xl bg-grafite-50 px-24 py-40 text-center md:flex-row md:items-start md:gap-0 md:px-32 md:py-48"
+        className="flex w-full flex-col gap-40 border-t border-grafite-200 pt-56 text-center md:-mb-24 md:flex-row md:items-start md:gap-0 md:pt-32"
       >
         {porque.numeros.map((item) => (
-          <li key={item.rotulo} className="flex flex-1 flex-col items-center gap-4">
+          <li key={item.rotulo} className={cn('porque-coluna flex flex-1 flex-col items-center gap-4', item.nuvem)}>
             <span className="text-rotulo-numero text-grafite-500">{item.rotulo}</span>
-            <span className="font-display text-numero tracking-numero text-grafite-900">
+            <span className="relative font-display text-numero tracking-numero text-grafite-900">
+              <span aria-hidden="true" className="porque-nuvem" />
               {item.contar === undefined ? item.valor : <Contagem valor={item.contar} sufixo={item.sufixo} ativa={contar} />}
             </span>
             <span className="max-w-frase-numero text-frase-numero text-grafite-500">{item.frase}</span>
