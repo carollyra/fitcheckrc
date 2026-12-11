@@ -182,7 +182,7 @@ export function BlocoDores() {
                     initial={false}
                     animate={{ opacity: respondendo ? 1 : 0 }}
                     transition={reduzirMovimento ? { duration: 0.2, ease } : respondendo ? MOLA_RESPOSTA : MOLA_VOLTA}
-                    className="pointer-events-none absolute inset-0 rounded-3xl shadow-anel-fitcheck xl:rounded-full"
+                    className="pointer-events-none absolute inset-0 rounded-3xl shadow-brilho-fitcheck xl:rounded-full"
                   />
                 }
               >
