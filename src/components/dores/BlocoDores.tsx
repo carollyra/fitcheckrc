@@ -1,6 +1,6 @@
 import { motion, useAnimationControls, type Transition, type Variants } from 'framer-motion'
 import { MagicStar } from 'iconsax-react'
-import { useId, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useId, useMemo, useState, type ReactNode } from 'react'
 import { dores, linhasDores, type Dor } from '../../data/dores'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { cn } from '../../lib/cn'
@@ -17,9 +17,9 @@ const INICIO_LINHAS = dores.itens.length * PASSO + 0.3
 const INICIO_RESPOSTA = INICIO_LINHAS + linhasDores.length * PASSO + 0.45
 const FLUTUACAO = [0, -4, 0, 4, 0]
 const MOLA_HOVER: Transition = { type: 'spring', stiffness: 300, damping: 22 }
-/** Um período do tracejado (traço + intervalo): deslocar isso faz o padrão andar um passo. */
-const TRACEJADO = [1.96, 5.86]
-const PERIODO_TRACEJADO = TRACEJADO[0] + TRACEJADO[1]
+/** Tempo que a conexão leva para se desenhar da bolha até o centro, e para recolher de volta. */
+const DESENHO = 0.7
+const RECOLHIMENTO = 0.4
 
 type Entrada = Record<'cabecalho' | 'bolha' | 'linha' | 'resposta', Variants>
 
@@ -73,13 +73,23 @@ export function BlocoDores() {
   // Bolha sob o mouse (só com mouse: no toque não há hover).
   const [ativa, setAtiva] = useState<number | null>(null)
   const pulso = useAnimationControls()
+  const anel = useAnimationControls()
   const [linha1, linha2] = dores.titulo
 
   const entrar = (indice: number, tipo: string) => {
     if (tipo !== 'mouse') return
     setAtiva(indice)
-    if (!reduzirMovimento) void pulso.start({ scale: [1, 1.03, 1], transition: { duration: 0.4, ease: 'easeInOut' } })
   }
+
+  // A bolha do Fitcheck responde quando a conexão chega ao centro.
+  useEffect(() => {
+    if (ativa === null || reduzirMovimento) return
+    const espera = window.setTimeout(() => {
+      void pulso.start({ scale: [1, 1.03, 1], transition: { duration: 0.4, ease: 'easeInOut' } })
+      void anel.start({ opacity: [0, 1, 0], transition: { duration: 0.5, ease: 'easeInOut' } })
+    }, DESENHO * 1000)
+    return () => window.clearTimeout(espera)
+  }, [ativa, reduzirMovimento, pulso, anel])
 
   return (
     <motion.section
@@ -90,7 +100,7 @@ export function BlocoDores() {
       className="dores"
     >
       <Mancha respirar={!reduzirMovimento} />
-      <Linhas entrada={entrada} ativa={ativa} fluir={!reduzirMovimento} />
+      <Linhas entrada={entrada} ativa={ativa} reduzir={reduzirMovimento} />
 
       <motion.div variants={entrada.cabecalho} className="dores-cabecalho flex flex-col items-center gap-16 text-center">
         <Pill variant="branca">
@@ -138,7 +148,19 @@ export function BlocoDores() {
             onAnimationComplete={(definicao) => definicao === 'visivel' && setAssentou(true)}
           >
             <motion.div animate={pulso}>
-              <Bolha {...dores.resposta} flutuar={flutuar} destaque>
+              <Bolha
+                {...dores.resposta}
+                flutuar={flutuar}
+                destaque
+                anel={
+                  <motion.span
+                    aria-hidden="true"
+                    initial={{ opacity: 0 }}
+                    animate={anel}
+                    className="pointer-events-none absolute inset-0 rounded-3xl shadow-anel-fitcheck xl:rounded-full"
+                  />
+                }
+              >
                 <span className="flex size-32 shrink-0 items-center justify-center rounded-full bg-primary-500 text-neutral-0">
                   <Icon icon={MagicStar} />
                 </span>
@@ -181,6 +203,7 @@ function Bolha({
   destaque = false,
   emHover = false,
   esmaecida = false,
+  anel,
   children,
 }: {
   quem: string
@@ -191,6 +214,7 @@ function Bolha({
   destaque?: boolean
   emHover?: boolean
   esmaecida?: boolean
+  anel?: ReactNode
   children: ReactNode
 }) {
   const transicao: Transition = {
@@ -204,11 +228,12 @@ function Bolha({
       animate={{ y: flutuar ? FLUTUACAO : 0, opacity: esmaecida ? 0.7 : 1 }}
       transition={transicao}
       className={cn(
-        'flex items-center gap-10 rounded-3xl border bg-neutral-0/90 px-14 py-10 backdrop-blur-bolha transition-shadow duration-300 xl:rounded-full',
+        'relative flex items-center gap-10 rounded-3xl border bg-neutral-0/90 px-14 py-10 backdrop-blur-bolha transition-shadow duration-300 xl:rounded-full',
         destaque ? 'border-primary-500/25 shadow-bolha-fitcheck' : 'border-black/5',
         !destaque && (emHover ? 'shadow-bolha-hover' : 'shadow-sm'),
       )}
     >
+      {anel}
       {children}
       <p className="flex flex-col gap-2 text-left">
         <span className={cn('text-caption', destaque ? 'text-primary-500' : 'text-neutral-500')}>{quem}</span>
@@ -241,10 +266,10 @@ function Mancha({ respirar }: { respirar: boolean }) {
 
 /**
  * Linhas tracejadas entre as bolhas e o centro (só no palco de desktop). O tracejado fica fixo
- * e uma máscara com a mesma linha, contínua, é que se desenha. A linha da bolha sob o mouse
- * acende e o tracejado corre da bolha para o centro.
+ * e uma máscara com a mesma linha, contínua, é que se desenha. Por cima, a conexão da bolha
+ * sob o mouse: uma linha contínua que se desenha até o centro, com um ponto de luz na ponta.
  */
-function Linhas({ entrada, ativa, fluir }: { entrada: Entrada; ativa: number | null; fluir: boolean }) {
+function Linhas({ entrada, ativa, reduzir }: { entrada: Entrada; ativa: number | null; reduzir: boolean }) {
   const id = useId()
 
   return (
@@ -264,7 +289,7 @@ function Linhas({ entrada, ativa, fluir }: { entrada: Entrada; ativa: number | n
               className="stroke-neutral-0"
             />
           </mask>
-          <motion.line
+          <line
             x1={x1}
             y1={y1}
             x2={x2}
@@ -272,23 +297,57 @@ function Linhas({ entrada, ativa, fluir }: { entrada: Entrada; ativa: number | n
             mask={`url(#${id}-${indice})`}
             strokeWidth="1.5"
             strokeLinecap="round"
-            strokeDasharray={TRACEJADO.join(' ')}
-            initial={false}
-            animate={{
-              strokeOpacity: ativa === indice ? 1 : 0.35,
-              strokeDashoffset: ativa === indice && fluir ? [0, -PERIODO_TRACEJADO] : 0,
-            }}
-            transition={{
-              strokeOpacity: { duration: 0.2, ease },
-              strokeDashoffset:
-                ativa === indice && fluir
-                  ? { duration: 0.6, repeat: Infinity, ease: 'linear' }
-                  : { duration: 0.3, ease },
-            }}
-            className="stroke-primary-500"
+            strokeDasharray="1.96 5.86"
+            className="stroke-primary-500/35"
           />
+          <Conexao pontos={[x1, y1, x2, y2]} acesa={ativa === indice} reduzir={reduzir} />
         </g>
       ))}
     </svg>
+  )
+}
+
+/** Conexão acesa entre uma bolha e o centro. Com movimento reduzido, só aparece e some. */
+function Conexao({ pontos, acesa, reduzir }: { pontos: readonly number[]; acesa: boolean; reduzir: boolean }) {
+  const [x1, y1, x2, y2] = pontos
+  const respirar = acesa && !reduzir
+
+  return (
+    <>
+      <motion.g
+        initial={false}
+        animate={{ opacity: respirar ? [1, 0.7, 1] : reduzir && !acesa ? 0 : 1 }}
+        transition={
+          respirar
+            ? { duration: 1.6, delay: DESENHO, repeat: Infinity, ease: 'easeInOut' }
+            : { duration: 0.2, ease }
+        }
+      >
+        <motion.line
+          x1={x1}
+          y1={y1}
+          x2={x2}
+          y2={y2}
+          strokeWidth="1.5"
+          initial={false}
+          animate={{ pathLength: reduzir || acesa ? 1 : 0 }}
+          transition={reduzir ? { duration: 0 } : { duration: acesa ? DESENHO : RECOLHIMENTO, ease: 'easeInOut' }}
+          className="dores-conexao stroke-primary-500"
+        />
+      </motion.g>
+      {!reduzir && (
+        <motion.circle
+          r="1.5"
+          initial={false}
+          animate={acesa ? { cx: [x1, x2], cy: [y1, y2], opacity: [0, 1, 1, 0] } : { opacity: 0 }}
+          transition={
+            acesa
+              ? { duration: DESENHO, ease: 'easeInOut', opacity: { duration: DESENHO, times: [0, 0.1, 0.85, 1] } }
+              : { duration: 0.1 }
+          }
+          className="dores-ponto fill-neutral-0"
+        />
+      )}
+    </>
   )
 }
