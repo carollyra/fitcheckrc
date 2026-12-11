@@ -1,6 +1,6 @@
 import { motion, type Transition, type Variants } from 'framer-motion'
 import { MagicStar } from 'iconsax-react'
-import { useEffect, useId, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import { dores, linhasDores, type Dor } from '../../data/dores'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { cn } from '../../lib/cn'
@@ -18,8 +18,10 @@ const INICIO_RESPOSTA = INICIO_LINHAS + linhasDores.length * PASSO + 0.45
 const FLUTUACAO = [0, -4, 0, 4, 0]
 const MOLA_HOVER: Transition = { type: 'spring', stiffness: 300, damping: 22 }
 const MOLA_RESPOSTA: Transition = { type: 'spring', stiffness: 260, damping: 24 }
-/** Espera, em ms, antes de soltar a resposta do Fitcheck quando o mouse sai de uma bolha. */
-const TOLERANCIA_SAIDA = 200
+/** Na saída do hover, a bolha de comentário e a do Fitcheck voltam juntas, com a mesma mola. */
+const MOLA_VOLTA = MOLA_RESPOSTA
+/** Janela, em ms, em que entrar em outra bolha retoma a resposta do Fitcheck sem esperar os pontos. */
+const JANELA_RETOMADA = 400
 const TRACEJADO = [1.96, 5.86]
 const PERIODO_TRACEJADO = TRACEJADO[0] + TRACEJADO[1]
 /** Tempo que os pontos levam para acender da bolha até o centro, e para apagar de volta. */
@@ -84,18 +86,30 @@ export function BlocoDores() {
   const [respondendo, setRespondendo] = useState(false)
   const [linha1, linha2] = dores.titulo
 
+  const espera = useRef(0)
+  const soltouEm = useRef(-Infinity)
+  useEffect(() => () => window.clearTimeout(espera.current), [])
+
+  // Na entrada, o Fitcheck só responde quando os pontos chegam ao centro. Vindo direto de
+  // outra bolha, ele retoma na hora, sem esperar os pontos de novo.
   const entrar = (indice: number, tipo: string) => {
     if (tipo !== 'mouse') return
+    window.clearTimeout(espera.current)
     setAtiva(indice)
+    if (reduzirMovimento || performance.now() - soltouEm.current < JANELA_RETOMADA) {
+      setRespondendo(true)
+    } else {
+      espera.current = window.setTimeout(() => setRespondendo(true), ACENDIMENTO * 1000)
+    }
   }
 
-  // Responde quando os pontos chegam ao centro e solta junto com eles. A tolerância na saída
-  // mantém a resposta quando o mouse passa direto de uma bolha para outra.
-  useEffect(() => {
-    const atraso = ativa === null ? TOLERANCIA_SAIDA : respondendo || reduzirMovimento ? 0 : ACENDIMENTO * 1000
-    const espera = window.setTimeout(() => setRespondendo(ativa !== null), atraso)
-    return () => window.clearTimeout(espera)
-  }, [ativa, respondendo, reduzirMovimento])
+  // Na saída, a bolha de comentário e a do Fitcheck começam a voltar no mesmo instante.
+  const sair = () => {
+    window.clearTimeout(espera.current)
+    soltouEm.current = respondendo ? performance.now() : -Infinity
+    setAtiva(null)
+    setRespondendo(false)
+  }
 
   return (
     <motion.section
@@ -128,9 +142,9 @@ export function BlocoDores() {
               <motion.div
                 initial={false}
                 animate={ativa === indice && !reduzirMovimento ? { scale: 1.04, y: -2 } : { scale: 1, y: 0 }}
-                transition={MOLA_HOVER}
+                transition={ativa === indice ? MOLA_HOVER : MOLA_VOLTA}
                 onPointerEnter={(evento) => entrar(indice, evento.pointerType)}
-                onPointerLeave={() => setAtiva((atual) => (atual === indice ? null : atual))}
+                onPointerLeave={sair}
                 className="cursor-default"
               >
                 <Bolha
@@ -156,7 +170,7 @@ export function BlocoDores() {
             <motion.div
               initial={false}
               animate={{ scale: respondendo && !reduzirMovimento ? 1.04 : 1 }}
-              transition={MOLA_RESPOSTA}
+              transition={respondendo ? MOLA_RESPOSTA : MOLA_VOLTA}
             >
               <Bolha
                 {...dores.resposta}
@@ -167,7 +181,7 @@ export function BlocoDores() {
                     aria-hidden="true"
                     initial={false}
                     animate={{ opacity: respondendo ? 1 : 0 }}
-                    transition={reduzirMovimento ? { duration: 0.2, ease } : MOLA_RESPOSTA}
+                    transition={reduzirMovimento ? { duration: 0.2, ease } : respondendo ? MOLA_RESPOSTA : MOLA_VOLTA}
                     className="pointer-events-none absolute inset-0 rounded-3xl shadow-anel-fitcheck xl:rounded-full"
                   />
                 }
