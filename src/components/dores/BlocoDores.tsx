@@ -1,4 +1,4 @@
-import { motion, useAnimationControls, type Transition, type Variants } from 'framer-motion'
+import { motion, type Transition, type Variants } from 'framer-motion'
 import { MagicStar } from 'iconsax-react'
 import { useEffect, useId, useMemo, useState, type ReactNode } from 'react'
 import { dores, linhasDores, type Dor } from '../../data/dores'
@@ -17,6 +17,9 @@ const INICIO_LINHAS = dores.itens.length * PASSO + 0.3
 const INICIO_RESPOSTA = INICIO_LINHAS + linhasDores.length * PASSO + 0.45
 const FLUTUACAO = [0, -4, 0, 4, 0]
 const MOLA_HOVER: Transition = { type: 'spring', stiffness: 300, damping: 22 }
+const MOLA_RESPOSTA: Transition = { type: 'spring', stiffness: 260, damping: 24 }
+/** Espera, em ms, antes de soltar a resposta do Fitcheck quando o mouse sai de uma bolha. */
+const TOLERANCIA_SAIDA = 200
 const TRACEJADO = [1.96, 5.86]
 const PERIODO_TRACEJADO = TRACEJADO[0] + TRACEJADO[1]
 /** Tempo que os pontos levam para acender da bolha até o centro, e para apagar de volta. */
@@ -77,8 +80,8 @@ export function BlocoDores() {
   const flutuar = assentou && !reduzirMovimento
   // Bolha sob o mouse (só com mouse: no toque não há hover).
   const [ativa, setAtiva] = useState<number | null>(null)
-  const pulso = useAnimationControls()
-  const anel = useAnimationControls()
+  // A bolha do Fitcheck fica ampliada e acesa enquanto houver uma bolha conectada.
+  const [respondendo, setRespondendo] = useState(false)
   const [linha1, linha2] = dores.titulo
 
   const entrar = (indice: number, tipo: string) => {
@@ -86,15 +89,13 @@ export function BlocoDores() {
     setAtiva(indice)
   }
 
-  // A bolha do Fitcheck responde quando a conexão chega ao centro.
+  // Responde quando os pontos chegam ao centro e solta junto com eles. A tolerância na saída
+  // mantém a resposta quando o mouse passa direto de uma bolha para outra.
   useEffect(() => {
-    if (ativa === null || reduzirMovimento) return
-    const espera = window.setTimeout(() => {
-      void pulso.start({ scale: [1, 1.03, 1], transition: { duration: 0.4, ease: 'easeInOut' } })
-      void anel.start({ opacity: [0, 1, 0], transition: { duration: 0.5, ease: 'easeInOut' } })
-    }, ACENDIMENTO * 1000)
+    const atraso = ativa === null ? TOLERANCIA_SAIDA : respondendo || reduzirMovimento ? 0 : ACENDIMENTO * 1000
+    const espera = window.setTimeout(() => setRespondendo(ativa !== null), atraso)
     return () => window.clearTimeout(espera)
-  }, [ativa, reduzirMovimento, pulso, anel])
+  }, [ativa, respondendo, reduzirMovimento])
 
   return (
     <motion.section
@@ -152,7 +153,11 @@ export function BlocoDores() {
             variants={entrada.resposta}
             onAnimationComplete={(definicao) => definicao === 'visivel' && setAssentou(true)}
           >
-            <motion.div animate={pulso}>
+            <motion.div
+              initial={false}
+              animate={{ scale: respondendo && !reduzirMovimento ? 1.04 : 1 }}
+              transition={MOLA_RESPOSTA}
+            >
               <Bolha
                 {...dores.resposta}
                 flutuar={flutuar}
@@ -160,8 +165,9 @@ export function BlocoDores() {
                 anel={
                   <motion.span
                     aria-hidden="true"
-                    initial={{ opacity: 0 }}
-                    animate={anel}
+                    initial={false}
+                    animate={{ opacity: respondendo ? 1 : 0 }}
+                    transition={reduzirMovimento ? { duration: 0.2, ease } : MOLA_RESPOSTA}
                     className="pointer-events-none absolute inset-0 rounded-3xl shadow-anel-fitcheck xl:rounded-full"
                   />
                 }
