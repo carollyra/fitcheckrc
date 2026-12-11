@@ -1,4 +1,4 @@
-import { motion, type Transition, type Variants } from 'framer-motion'
+import { motion, useAnimationControls, type Transition, type Variants } from 'framer-motion'
 import { MagicStar } from 'iconsax-react'
 import { useId, useMemo, useState, type ReactNode } from 'react'
 import { dores, linhasDores, type Dor } from '../../data/dores'
@@ -15,6 +15,11 @@ const PASSO = 0.08
 /** As linhas começam quando a última bolha termina de entrar; a bolha central, depois das linhas. */
 const INICIO_LINHAS = dores.itens.length * PASSO + 0.3
 const INICIO_RESPOSTA = INICIO_LINHAS + linhasDores.length * PASSO + 0.45
+const FLUTUACAO = [0, -4, 0, 4, 0]
+const MOLA_HOVER: Transition = { type: 'spring', stiffness: 300, damping: 22 }
+/** Um período do tracejado (traço + intervalo): deslocar isso faz o padrão andar um passo. */
+const TRACEJADO = [1.96, 5.86]
+const PERIODO_TRACEJADO = TRACEJADO[0] + TRACEJADO[1]
 
 type Entrada = Record<'cabecalho' | 'bolha' | 'linha' | 'resposta', Variants>
 
@@ -65,7 +70,16 @@ export function BlocoDores() {
   // As bolhas só começam a flutuar depois que a entrada termina.
   const [assentou, setAssentou] = useState(false)
   const flutuar = assentou && !reduzirMovimento
+  // Bolha sob o mouse (só com mouse: no toque não há hover).
+  const [ativa, setAtiva] = useState<number | null>(null)
+  const pulso = useAnimationControls()
   const [linha1, linha2] = dores.titulo
+
+  const entrar = (indice: number, tipo: string) => {
+    if (tipo !== 'mouse') return
+    setAtiva(indice)
+    if (!reduzirMovimento) void pulso.start({ scale: [1, 1.03, 1], transition: { duration: 0.4, ease: 'easeInOut' } })
+  }
 
   return (
     <motion.section
@@ -76,7 +90,7 @@ export function BlocoDores() {
       className="dores"
     >
       <Mancha respirar={!reduzirMovimento} />
-      <Linhas entrada={entrada} />
+      <Linhas entrada={entrada} ativa={ativa} fluir={!reduzirMovimento} />
 
       <motion.div variants={entrada.cabecalho} className="dores-cabecalho flex flex-col items-center gap-16 text-center">
         <Pill variant="branca">
@@ -95,9 +109,26 @@ export function BlocoDores() {
         {dores.itens.map((dor, indice) => (
           <li key={dor.id} className={cn('dores-bolha', `dores-bolha-${dor.id}`)}>
             <motion.div variants={entrada.bolha} custom={indice}>
-              <Bolha quem={dor.quem} fala={dor.fala} ciclo={dor.ciclo} fase={dor.fase} flutuar={flutuar}>
-                <Avatar id={dor.id} />
-              </Bolha>
+              <motion.div
+                initial={false}
+                animate={ativa === indice && !reduzirMovimento ? { scale: 1.04, y: -2 } : { scale: 1, y: 0 }}
+                transition={MOLA_HOVER}
+                onPointerEnter={(evento) => entrar(indice, evento.pointerType)}
+                onPointerLeave={() => setAtiva((atual) => (atual === indice ? null : atual))}
+                className="cursor-default"
+              >
+                <Bolha
+                  quem={dor.quem}
+                  fala={dor.fala}
+                  ciclo={dor.ciclo}
+                  fase={dor.fase}
+                  flutuar={flutuar}
+                  emHover={ativa === indice}
+                  esmaecida={ativa !== null && ativa !== indice}
+                >
+                  <Avatar id={dor.id} />
+                </Bolha>
+              </motion.div>
             </motion.div>
           </li>
         ))}
@@ -106,11 +137,13 @@ export function BlocoDores() {
             variants={entrada.resposta}
             onAnimationComplete={(definicao) => definicao === 'visivel' && setAssentou(true)}
           >
-            <Bolha {...dores.resposta} flutuar={flutuar} destaque>
-              <span className="flex size-32 shrink-0 items-center justify-center rounded-full bg-primary-500 text-neutral-0">
-                <Icon icon={MagicStar} />
-              </span>
-            </Bolha>
+            <motion.div animate={pulso}>
+              <Bolha {...dores.resposta} flutuar={flutuar} destaque>
+                <span className="flex size-32 shrink-0 items-center justify-center rounded-full bg-primary-500 text-neutral-0">
+                  <Icon icon={MagicStar} />
+                </span>
+              </Bolha>
+            </motion.div>
           </motion.div>
         </li>
       </ul>
@@ -146,6 +179,8 @@ function Bolha({
   fase,
   flutuar,
   destaque = false,
+  emHover = false,
+  esmaecida = false,
   children,
 }: {
   quem: string
@@ -154,20 +189,24 @@ function Bolha({
   fase: number
   flutuar: boolean
   destaque?: boolean
+  emHover?: boolean
+  esmaecida?: boolean
   children: ReactNode
 }) {
-  const transicao: Transition = flutuar
-    ? { duration: ciclo, delay: fase, repeat: Infinity, ease: 'easeInOut' }
-    : { duration: 0.3, ease }
+  const transicao: Transition = {
+    y: flutuar ? { duration: ciclo, delay: fase, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.3, ease },
+    opacity: { duration: 0.2, ease },
+  }
 
   return (
     <motion.div
       initial={false}
-      animate={{ y: flutuar ? [0, -4, 0, 4, 0] : 0 }}
+      animate={{ y: flutuar ? FLUTUACAO : 0, opacity: esmaecida ? 0.7 : 1 }}
       transition={transicao}
       className={cn(
-        'flex items-center gap-10 rounded-3xl border bg-neutral-0/90 px-14 py-10 backdrop-blur-bolha xl:rounded-full',
-        destaque ? 'border-primary-500/25 shadow-bolha-fitcheck' : 'border-black/5 shadow-sm',
+        'flex items-center gap-10 rounded-3xl border bg-neutral-0/90 px-14 py-10 backdrop-blur-bolha transition-shadow duration-300 xl:rounded-full',
+        destaque ? 'border-primary-500/25 shadow-bolha-fitcheck' : 'border-black/5',
+        !destaque && (emHover ? 'shadow-bolha-hover' : 'shadow-sm'),
       )}
     >
       {children}
@@ -202,9 +241,10 @@ function Mancha({ respirar }: { respirar: boolean }) {
 
 /**
  * Linhas tracejadas entre as bolhas e o centro (só no palco de desktop). O tracejado fica fixo
- * e uma máscara com a mesma linha, contínua, é que se desenha.
+ * e uma máscara com a mesma linha, contínua, é que se desenha. A linha da bolha sob o mouse
+ * acende e o tracejado corre da bolha para o centro.
  */
-function Linhas({ entrada }: { entrada: Entrada }) {
+function Linhas({ entrada, ativa, fluir }: { entrada: Entrada; ativa: number | null; fluir: boolean }) {
   const id = useId()
 
   return (
@@ -224,7 +264,7 @@ function Linhas({ entrada }: { entrada: Entrada }) {
               className="stroke-neutral-0"
             />
           </mask>
-          <line
+          <motion.line
             x1={x1}
             y1={y1}
             x2={x2}
@@ -232,8 +272,20 @@ function Linhas({ entrada }: { entrada: Entrada }) {
             mask={`url(#${id}-${indice})`}
             strokeWidth="1.5"
             strokeLinecap="round"
-            strokeDasharray="1.96 5.86"
-            className="stroke-primary-500/35"
+            strokeDasharray={TRACEJADO.join(' ')}
+            initial={false}
+            animate={{
+              strokeOpacity: ativa === indice ? 1 : 0.35,
+              strokeDashoffset: ativa === indice && fluir ? [0, -PERIODO_TRACEJADO] : 0,
+            }}
+            transition={{
+              strokeOpacity: { duration: 0.2, ease },
+              strokeDashoffset:
+                ativa === indice && fluir
+                  ? { duration: 0.6, repeat: Infinity, ease: 'linear' }
+                  : { duration: 0.3, ease },
+            }}
+            className="stroke-primary-500"
           />
         </g>
       ))}
