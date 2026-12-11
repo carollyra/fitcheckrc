@@ -25,6 +25,11 @@
   --color-neutral-500: #71717a;
   --color-neutral-700: #3f3f46;
   --color-neutral-900: #18181b;
+  /* Cinzas da seção "Por que o Fitcheck" (valores soltos no Figma) */
+  --color-grafite-200: #e8e8ed;
+  --color-grafite-400: #86868b;
+  --color-grafite-500: #6e6e73;
+  --color-grafite-900: #1d1d1f;
   --color-black: #000000; /* só com opacidade: bordas e divisórias de 5–6% */
 
   --color-primary-50: #efeffc;
@@ -86,17 +91,22 @@
   --text-label--line-height: 20px;
   --text-label--font-weight: 500;
 
-  --text-label-sm: 13px; /* linhas do cartão "Ajustes aplicados" */
-  --text-label-sm--line-height: 20px;
-  --text-label-sm--font-weight: 500;
-
   --text-fala: 13px; /* frase das bolhas da seção "Soa familiar?" */
   --text-fala--line-height: 16px;
   --text-fala--font-weight: 500;
 
-  --text-valor-mono: 13px; /* "+3" do cartão "Ajustes aplicados" */
-  --text-valor-mono--line-height: 16px;
-  --text-valor-mono--font-weight: 500;
+  /* Seção "Por que o Fitcheck" */
+  --text-rotulo-numero: 15px; /* texto acima do número */
+  --text-rotulo-numero--line-height: 28px;
+  --text-rotulo-numero--font-weight: 500;
+
+  --text-frase-numero: 15px; /* frase abaixo do número */
+  --text-frase-numero--line-height: 22px;
+  --text-frase-numero--font-weight: 500;
+
+  --text-legenda: 18px; /* legenda do vídeo */
+  --text-legenda--line-height: 28px;
+  --text-legenda--font-weight: 500;
   /* Body/md 16 */
   --text-body-md: 16px;
   --text-body-md--line-height: 24px;
@@ -129,13 +139,9 @@
   --text-h1-sm--line-height: 40px;
   --text-h1-sm--font-weight: 600;
 
-  --text-numero: 56px; /* números grandes do "Por que o Fitcheck" */
-  --text-numero--line-height: 71px;
-  --text-numero--font-weight: 500;
-
-  --text-unidade: 32px; /* unidade ao lado do número */
-  --text-unidade--line-height: 40px;
-  --text-unidade--font-weight: 500;
+  --text-numero: 64px; /* números grandes do "Por que o Fitcheck" */
+  --text-numero--line-height: 64px;
+  --text-numero--font-weight: 600;
   /* Display 56 (Outfit SemiBold) */
   --text-display: 56px;
   --text-display--line-height: 64px;
@@ -153,7 +159,7 @@
   --tracking-logo: -0.024em;
   --tracking-eyebrow: 0.08em;
   --tracking-titulo: -0.02em;
-  --tracking-numero: -0.05em;
+  --tracking-numero: -0.03em;
 
   /* ---------- Espaçamentos e dimensões ---------- */
   --spacing: initial;
@@ -224,8 +230,8 @@
   --container-painel-login: 744px;
   --container-chamada: 480px; /* título do painel de login */
   --container-cartao-vidro: 460px;
-  --container-coluna-numero: 280px; /* colunas dos cards de número no "Por que o Fitcheck" */
-  --container-foto-porque: 468px; /* card da foto, entre as duas colunas */
+  --container-legenda-porque: 680px; /* legenda do vídeo no "Por que o Fitcheck" */
+  --container-frase-numero: 200px; /* frase abaixo de cada número */
   --container-titulo-dores: 558px; /* cabeçalho da seção "Soa familiar?" */
   /* Larguras para container queries (@tela-sm … @tela-xl): as telas do app
      respondem à largura do próprio container, não da janela. */
@@ -251,7 +257,6 @@
   --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1); /* shadow/sm */
   --shadow-md: 0 4px 12px 0 rgb(0 0 0 / 0.12); /* shadow/md */
   --shadow-lg: 0 12px 32px 0 rgb(0 0 0 / 0.16); /* shadow/lg */
-  --shadow-destaque: 0 12px 32px 0 rgb(91 91 214 / 0.12); /* card de número em hover ou foco */
   --shadow-bolha-hover: 0 10px 28px 0 rgb(0 0 0 / 0.14); /* bolha de comentário em hover */
   --shadow-anel-fitcheck: 0 0 0 6px rgb(91 91 214 / 0.18); /* resposta da bolha central quando a conexão chega */
   --shadow-bolha-fitcheck: 0 8px 28px 0 rgb(91 91 214 / 0.3); /* bolha central da seção "Soa familiar?" */
@@ -270,6 +275,8 @@
   --aspect-mockup: 30 / 19; /* moldura 1200 × 760 */
   --aspect-app: 8 / 5; /* tela 1440 × 900 */
   --aspect-pasta: 208 / 162; /* pasta do histórico */
+  --aspect-video-porque: 1112 / 590; /* vídeo do "Por que o Fitcheck" */
+  --aspect-retrato: 4 / 5; /* o mesmo vídeo no celular */
 
   /* ---------- Movimento ---------- */
   --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
@@ -511,87 +518,54 @@
   }
 
   /*
-   * Seção "Por que o Fitcheck": no desktop, foto no meio e dois cards de número de cada lado;
-   * de 768px a 1023px, foto em cima e cards em 2 × 2; abaixo disso, tudo em uma coluna.
+   * Vídeo da seção "Por que o Fitcheck": no celular, em retrato e enquadrado na candidata;
+   * a partir de 768px, na proporção do Figma.
    */
-  .porque-grade {
-    display: grid;
+  .porque-video {
     width: 100%;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--spacing-16);
-  }
-
-  .porque-foto {
-    position: relative;
-    order: -1;
-    height: 360px;
+    aspect-ratio: var(--aspect-retrato);
     overflow: hidden;
-    border-radius: var(--radius-2xl);
+    border-radius: var(--radius-3xl);
+    background-color: var(--color-neutral-100);
+    cursor: default;
   }
 
-  /* Brilho que segue o mouse (posição nas variáveis, atualizadas no movimento do ponteiro). */
-  .porque-brilho {
-    background-image: radial-gradient(
-      circle 100px at var(--brilho-x, 50%) var(--brilho-y, 50%),
-      color-mix(in srgb, var(--color-primary-500) 6%, transparent),
-      transparent
-    );
+  .porque-video > * {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 80% center;
+    pointer-events: none;
   }
 
   /* Reserva a altura da seção enquanto ela carrega. */
   .porque-reserva {
-    min-height: 1480px;
+    min-height: 1340px;
   }
 
   @variant md {
-    .porque-grade {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .porque-video {
+      aspect-ratio: var(--aspect-video-porque);
     }
 
-    .porque-foto {
-      grid-column: 1 / -1;
-      height: 380px;
+    .porque-video > * {
+      object-position: center;
     }
 
-    .porque-numero {
-      min-height: 202px;
+    .porque-reserva {
+      min-height: 1020px;
     }
+  }
 
+  @variant lg {
     .porque-reserva {
       min-height: 1130px;
     }
   }
 
-  @variant lg {
-    .porque-grade {
-      height: 440px;
-      padding: var(--spacing-10);
-      grid-template-columns:
-        var(--container-coluna-numero) minmax(0, var(--container-foto-porque))
-        var(--container-coluna-numero);
-      grid-template-rows: repeat(2, minmax(0, 1fr));
-      justify-content: center;
-      row-gap: var(--spacing-10);
-    }
-
-    .porque-foto {
-      order: 0;
-      grid-column: 2;
-      grid-row: 1 / 3;
-      height: auto;
-    }
-
-    .porque-numero {
-      min-height: 0;
-    }
-
-    .porque-numero-1 { grid-column: 1; grid-row: 1; }
-    .porque-numero-2 { grid-column: 1; grid-row: 2; }
-    .porque-numero-3 { grid-column: 3; grid-row: 1; }
-    .porque-numero-4 { grid-column: 3; grid-row: 2; }
-
+  @variant xl {
     .porque-reserva {
-      min-height: 742px;
+      min-height: 1245px;
     }
   }
 
