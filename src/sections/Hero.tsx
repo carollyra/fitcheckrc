@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { ModalLimite } from '../components/ModalLimite'
 import { PromptBox } from '../components/PromptBox'
 import { resultadoAnalise } from '../data/analise'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { useAuth } from '../state/useAuth'
 import { useLimite } from '../state/useLimite'
 import { useVaga } from '../state/useVaga'
@@ -59,11 +60,42 @@ export function Hero() {
   )
 }
 
-/** Degradê do topo, dissolvendo no branco da página sem linha de corte. */
+/**
+ * Vídeo de fundo dissolvendo no branco da página sem linha de corte. Com movimento reduzido,
+ * ou se o vídeo não carregar, entra a imagem fixa.
+ */
 function HeroBackground() {
+  const reduzirMovimento = usePrefersReducedMotion()
+  const [falhou, setFalhou] = useState(false)
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const usarVideo = !reduzirMovimento && !falhou
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    // Garante o autoplay em navegadores que só respeitam `muted` via propriedade.
+    video.muted = true
+    video.play().catch(() => {})
+  }, [usarVideo])
+
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-hero overflow-hidden">
-      <img src="/fundo-hero.webp" alt="" fetchPriority="high" decoding="async" className="size-full object-cover" />
+      {usarVideo ? (
+        <video
+          ref={videoRef}
+          className="size-full object-cover"
+          src="/fitcheck_hero.mp4"
+          poster="/fitcheck_hero_poster.png"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          onError={() => setFalhou(true)}
+        />
+      ) : (
+        <img src="/fundo-hero.webp" alt="" decoding="async" className="size-full object-cover" />
+      )}
       <div className="absolute inset-x-0 bottom-0 h-hero-fade bg-linear-to-b from-neutral-0/0 to-neutral-0" />
     </div>
   )
