@@ -253,7 +253,7 @@
   --shadow-lg: 0 12px 32px 0 rgb(0 0 0 / 0.16); /* shadow/lg */
   --shadow-destaque: 0 12px 32px 0 rgb(91 91 214 / 0.12); /* card de número em hover ou foco */
   --shadow-bolha-hover: 0 10px 28px 0 rgb(0 0 0 / 0.14); /* bolha de comentário em hover */
-  --shadow-anel-fitcheck: 0 0 0 6px rgb(91 91 214 / 0.25); /* resposta da bolha central quando a conexão chega */
+  --shadow-anel-fitcheck: 0 0 0 6px rgb(91 91 214 / 0.18); /* resposta da bolha central quando a conexão chega */
   --shadow-bolha-fitcheck: 0 8px 28px 0 rgb(91 91 214 / 0.3); /* bolha central da seção "Soa familiar?" */
 
   --blur-*: initial;
@@ -623,12 +623,12 @@
   }
 
   /* Reserva a altura da seção enquanto ela carrega. */
-  .dores-conexao {
-    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--color-primary-500) 60%, transparent));
+  .dores-pontos-acesos {
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-primary-500) 80%, transparent));
   }
 
-  .dores-ponto {
-    filter: drop-shadow(0 0 3px var(--color-primary-500));
+  .dores-pontos-fluxo {
+    filter: drop-shadow(0 0 3px var(--color-primary-500)) drop-shadow(0 0 6px var(--color-primary-500));
   }
 
   .dores-reserva {

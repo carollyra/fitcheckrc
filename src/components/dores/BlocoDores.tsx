@@ -17,9 +17,14 @@ const INICIO_LINHAS = dores.itens.length * PASSO + 0.3
 const INICIO_RESPOSTA = INICIO_LINHAS + linhasDores.length * PASSO + 0.45
 const FLUTUACAO = [0, -4, 0, 4, 0]
 const MOLA_HOVER: Transition = { type: 'spring', stiffness: 300, damping: 22 }
-/** Tempo que a conexão leva para se desenhar da bolha até o centro, e para recolher de volta. */
-const DESENHO = 0.7
-const RECOLHIMENTO = 0.4
+const TRACEJADO = [1.96, 5.86]
+const PERIODO_TRACEJADO = TRACEJADO[0] + TRACEJADO[1]
+/** Tempo que os pontos levam para acender da bolha até o centro, e para apagar de volta. */
+const ACENDIMENTO = 0.8
+const APAGAMENTO = 0.4
+/** Faixa de brilho que corre pelos pontos acesos: cobre 2 pontos a cada 6 e avança um ciclo por vez. */
+const CICLO_FLUXO = PERIODO_TRACEJADO * 6
+const FAIXA_FLUXO = `${PERIODO_TRACEJADO * 2} ${PERIODO_TRACEJADO * 4}`
 
 type Entrada = Record<'cabecalho' | 'bolha' | 'linha' | 'resposta', Variants>
 
@@ -87,7 +92,7 @@ export function BlocoDores() {
     const espera = window.setTimeout(() => {
       void pulso.start({ scale: [1, 1.03, 1], transition: { duration: 0.4, ease: 'easeInOut' } })
       void anel.start({ opacity: [0, 1, 0], transition: { duration: 0.5, ease: 'easeInOut' } })
-    }, DESENHO * 1000)
+    }, ACENDIMENTO * 1000)
     return () => window.clearTimeout(espera)
   }, [ativa, reduzirMovimento, pulso, anel])
 
@@ -267,7 +272,7 @@ function Mancha({ respirar }: { respirar: boolean }) {
 /**
  * Linhas tracejadas entre as bolhas e o centro (só no palco de desktop). O tracejado fica fixo
  * e uma máscara com a mesma linha, contínua, é que se desenha. Por cima, a conexão da bolha
- * sob o mouse: uma linha contínua que se desenha até o centro, com um ponto de luz na ponta.
+ * sob o mouse: os próprios pontos do tracejado acendem em sequência até o centro.
  */
 function Linhas({ entrada, ativa, reduzir }: { entrada: Entrada; ativa: number | null; reduzir: boolean }) {
   const id = useId()
@@ -297,57 +302,91 @@ function Linhas({ entrada, ativa, reduzir }: { entrada: Entrada; ativa: number |
             mask={`url(#${id}-${indice})`}
             strokeWidth="1.5"
             strokeLinecap="round"
-            strokeDasharray="1.96 5.86"
+            strokeDasharray={TRACEJADO.join(' ')}
             className="stroke-primary-500/35"
           />
-          <Conexao pontos={[x1, y1, x2, y2]} acesa={ativa === indice} reduzir={reduzir} />
+          <Conexao id={`${id}-${indice}`} pontos={[x1, y1, x2, y2]} acesa={ativa === indice} reduzir={reduzir} />
         </g>
       ))}
     </svg>
   )
 }
 
-/** Conexão acesa entre uma bolha e o centro. Com movimento reduzido, só aparece e some. */
-function Conexao({ pontos, acesa, reduzir }: { pontos: readonly number[]; acesa: boolean; reduzir: boolean }) {
+/**
+ * Pontos acesos entre uma bolha e o centro: uma cópia do tracejado, no mesmo lugar, revelada
+ * por uma máscara que avança da bolha para o centro. Enquanto fica acesa, uma faixa de brilho
+ * corre pelos pontos, que não saem do lugar. Com movimento reduzido, só aparece e some.
+ */
+function Conexao({
+  id,
+  pontos,
+  acesa,
+  reduzir,
+}: {
+  id: string
+  pontos: readonly number[]
+  acesa: boolean
+  reduzir: boolean
+}) {
   const [x1, y1, x2, y2] = pontos
-  const respirar = acesa && !reduzir
+  // A máscara passa 1px de cada ponta para cobrir as pontas arredondadas do primeiro e do último ponto.
+  const comprimento = Math.hypot(x2 - x1, y2 - y1)
+  const [dx, dy] = [(x2 - x1) / comprimento, (y2 - y1) / comprimento]
+  const reta = { x1: x1 - dx, y1: y1 - dy, x2: x2 + dx, y2: y2 + dy }
+  const tracejado = {
+    x1,
+    y1,
+    x2,
+    y2,
+    strokeWidth: 1.5,
+    strokeLinecap: 'round' as const,
+    strokeDasharray: TRACEJADO.join(' '),
+  }
+  const area = { maskUnits: 'userSpaceOnUse' as const, x: 0, y: 0, width: 1208, height: 800 }
 
   return (
     <>
-      <motion.g
-        initial={false}
-        animate={{ opacity: respirar ? [1, 0.7, 1] : reduzir && !acesa ? 0 : 1 }}
-        transition={
-          respirar
-            ? { duration: 1.6, delay: DESENHO, repeat: Infinity, ease: 'easeInOut' }
-            : { duration: 0.2, ease }
-        }
-      >
+      <mask id={`${id}-revelar`} {...area}>
         <motion.line
-          x1={x1}
-          y1={y1}
-          x2={x2}
-          y2={y2}
-          strokeWidth="1.5"
+          {...reta}
+          strokeWidth="10"
           initial={false}
           animate={{ pathLength: reduzir || acesa ? 1 : 0 }}
-          transition={reduzir ? { duration: 0 } : { duration: acesa ? DESENHO : RECOLHIMENTO, ease: 'easeInOut' }}
-          className="dores-conexao stroke-primary-500"
+          transition={reduzir ? { duration: 0 } : { duration: acesa ? ACENDIMENTO : APAGAMENTO, ease }}
+          className="stroke-neutral-0"
         />
-      </motion.g>
+      </mask>
       {!reduzir && (
-        <motion.circle
-          r="1.5"
-          initial={false}
-          animate={acesa ? { cx: [x1, x2], cy: [y1, y2], opacity: [0, 1, 1, 0] } : { opacity: 0 }}
-          transition={
-            acesa
-              ? { duration: DESENHO, ease: 'easeInOut', opacity: { duration: DESENHO, times: [0, 0.1, 0.85, 1] } }
-              : { duration: 0.1 }
-          }
-          className="dores-ponto fill-neutral-0"
-        />
+        <mask id={`${id}-fluxo`} {...area}>
+          <motion.line
+            {...reta}
+            strokeWidth="10"
+            strokeDasharray={FAIXA_FLUXO}
+            initial={false}
+            animate={{ strokeDashoffset: acesa ? [0, -CICLO_FLUXO] : 0 }}
+            transition={acesa ? { duration: 1.2, repeat: Infinity, ease: 'linear' } : { duration: 0 }}
+            className="stroke-neutral-0"
+          />
+        </mask>
       )}
+      {/* O brilho fica fora das máscaras, para contornar só os pontos revelados sem ser recortado. */}
+      <motion.g
+        initial={false}
+        animate={{ opacity: reduzir && !acesa ? 0 : 1 }}
+        transition={{ duration: 0.2, ease }}
+        className="stroke-primary-500"
+      >
+        <g className="dores-pontos-acesos">
+          <line {...tracejado} mask={`url(#${id}-revelar)`} />
+        </g>
+        {!reduzir && (
+          <g className="dores-pontos-fluxo">
+            <g mask={`url(#${id}-revelar)`}>
+              <line {...tracejado} mask={`url(#${id}-fluxo)`} />
+            </g>
+          </g>
+        )}
+      </motion.g>
     </>
   )
 }
