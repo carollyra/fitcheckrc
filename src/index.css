@@ -26,7 +26,7 @@
   --color-neutral-700: #3f3f46;
   --color-neutral-900: #18181b;
   /* Cinzas da seção "Por que o Fitcheck" (valores soltos no Figma) */
-  --color-grafite-200: #e8e8ed;
+  --color-grafite-50: #f5f5f7;
   --color-grafite-400: #86868b;
   --color-grafite-500: #6e6e73;
   --color-grafite-900: #1d1d1f;
@@ -540,7 +540,7 @@
 
   /* Reserva a altura da seção enquanto ela carrega. */
   .porque-reserva {
-    min-height: 1340px;
+    min-height: 1360px;
   }
 
   @variant md {
@@ -553,19 +553,19 @@
     }
 
     .porque-reserva {
-      min-height: 1020px;
+      min-height: 1060px;
     }
   }
 
   @variant lg {
     .porque-reserva {
-      min-height: 1130px;
+      min-height: 1170px;
     }
   }
 
   @variant xl {
     .porque-reserva {
-      min-height: 1245px;
+      min-height: 1284px;
     }
   }
 

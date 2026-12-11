@@ -84,7 +84,7 @@ export function BlocoPorQue() {
         variants={entrada.bloco}
         custom={ORDEM.numeros}
         onViewportEnter={() => setContar(true)}
-        className="flex w-full flex-col gap-40 border-t border-grafite-200 pt-56 text-center md:flex-row md:items-start md:gap-0"
+        className="flex w-full flex-col gap-40 rounded-3xl bg-grafite-50 px-24 py-40 text-center md:flex-row md:items-start md:gap-0 md:px-32 md:py-48"
       >
         {porque.numeros.map((item) => (
           <li key={item.rotulo} className="flex flex-1 flex-col items-center gap-4">
