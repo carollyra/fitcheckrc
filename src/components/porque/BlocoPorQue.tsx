@@ -2,8 +2,8 @@ import { motion, type Variants } from 'framer-motion'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { porque } from '../../data/porque'
 import { useCountUp } from '../../hooks/useCountUp'
+import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
-import { cn } from '../../lib/cn'
 import { Pill } from '../ui/Pill'
 import { classesBloco } from './layout'
 
@@ -12,6 +12,9 @@ const viewport = { once: true, amount: 0.3 }
 const PASSO = 0.1
 /** Ordem de entrada dos blocos: quando aparecem juntos, entram um depois do outro. */
 const ORDEM = { cabecalho: 0, video: 1, legenda: 2, numeros: 3 }
+/** Zoom leve da coluna de número no hover, só com mouse. */
+const ZOOM_COLUNA = { scale: 1.04 }
+const MOLA_COLUNA = { type: 'spring', stiffness: 260, damping: 24 } as const
 
 type Entrada = Record<'bloco' | 'video', Variants>
 
@@ -34,6 +37,8 @@ function criarEntrada(reduzir: boolean): Entrada {
 
 export function BlocoPorQue() {
   const reduzirMovimento = usePrefersReducedMotion()
+  const temHover = useMediaQuery('(hover: hover) and (pointer: fine)')
+  const zoom = temHover && !reduzirMovimento ? ZOOM_COLUNA : undefined
   const entrada = useMemo(() => criarEntrada(reduzirMovimento), [reduzirMovimento])
   const [contar, setContar] = useState(false)
   const [linha1, linha2] = porque.titulo
@@ -85,17 +90,21 @@ export function BlocoPorQue() {
         variants={entrada.bloco}
         custom={ORDEM.numeros}
         onViewportEnter={() => setContar(true)}
-        className="flex w-full flex-col gap-40 border-t border-grafite-200 pt-56 text-center md:-mb-24 md:flex-row md:items-start md:gap-0 md:pt-32"
+        className="flex w-full flex-col gap-40 border-t border-grafite-200 pt-56 text-center md:flex-row md:items-start md:gap-0"
       >
         {porque.numeros.map((item) => (
-          <li key={item.rotulo} className={cn('porque-coluna flex flex-1 flex-col items-center gap-4', item.nuvem)}>
+          <motion.li
+            key={item.rotulo}
+            whileHover={zoom}
+            transition={MOLA_COLUNA}
+            className="flex flex-1 flex-col items-center gap-4"
+          >
             <span className="text-rotulo-numero text-grafite-500">{item.rotulo}</span>
-            <span className="relative font-display text-numero tracking-numero text-grafite-900">
-              <span aria-hidden="true" className="porque-nuvem" />
+            <span className="font-display text-numero tracking-numero text-grafite-900">
               {item.contar === undefined ? item.valor : <Contagem valor={item.contar} sufixo={item.sufixo} ativa={contar} />}
             </span>
             <span className="max-w-frase-numero text-frase-numero text-grafite-500">{item.frase}</span>
-          </li>
+          </motion.li>
         ))}
       </motion.ul>
     </section>

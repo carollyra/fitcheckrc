@@ -14,16 +14,15 @@ export const porque = {
   },
   /**
    * `contar` é o número que corre de 0 até o valor quando a linha aparece; `sufixo` vem colado nele.
-   * `nuvem` é a classe da cor que aparece atrás do número no hover.
    */
   numeros: [
-    { rotulo: 'Em apenas', contar: 10, sufixo: 's', nuvem: 'porque-nuvem-verde', frase: 'você vê sua nota de aderência à vaga' },
-    { rotulo: 'Exatamente', valor: '0', nuvem: 'porque-nuvem-lilas', frase: 'invenções no seu currículo' },
-    { rotulo: 'Para começar', valor: 'R$ 0', nuvem: 'porque-nuvem-pessego', frase: 'sem cartão de crédito' },
+    { rotulo: 'Em apenas', contar: 10, sufixo: 's', frase: 'você vê sua nota de aderência à vaga' },
+    { rotulo: 'Exatamente', valor: '0', frase: 'invenções no seu currículo' },
+    { rotulo: 'Para começar', valor: 'R$ 0', frase: 'sem cartão de crédito' },
   ] satisfies NumeroPorque[],
 }
 
-export type NumeroPorque = { rotulo: string; frase: string; nuvem: string } & (
+export type NumeroPorque = { rotulo: string; frase: string } & (
   | { contar: number; sufixo: string }
   | { valor: string }
 )
