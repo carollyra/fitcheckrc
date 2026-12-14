@@ -1,183 +1,300 @@
-import { motion, type Variants } from 'framer-motion'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import {
+  motion,
+  useInView,
+  useMotionValue,
+  useMotionValueEvent,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from 'framer-motion'
+import { useRef, useState, type ReactNode } from 'react'
 import { porque } from '../../data/porque'
-import { useCountUp } from '../../hooks/useCountUp'
-import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
-import { Pill } from '../ui/Pill'
-import { classesBloco } from './layout'
+import { cn } from '../../lib/cn'
+import { CenaEntrevista, CenaTriagem, CenaValoriza, CenaVersoes } from './cenas'
+import { limitar, trecho, usePresenca, vaiEVolta } from './rolagem'
 
-const ease = [0.22, 1, 0.36, 1] as const
-const viewport = { once: true, amount: 0.3 }
-const PASSO = 0.1
-/** Ordem de entrada dos blocos: quando aparecem juntos, entram um depois do outro. */
-const ORDEM = { cabecalho: 0, video: 1, legenda: 2, numeros: 3 }
-/** Zoom leve da coluna de número no hover, só com mouse. */
-const ZOOM_COLUNA = { scale: 1.04 }
-const MOLA_COLUNA = { type: 'spring', stiffness: 260, damping: 24 } as const
-
-type Entrada = Record<'bloco' | 'video', Variants>
-
-/** Entrada (uma vez): fade com subida de 16px; o vídeo também cresce de leve. Com movimento reduzido, só fade. */
-function criarEntrada(reduzir: boolean): Entrada {
-  const visivel = (extra: object) => (indice: number) => ({
-    opacity: 1,
-    ...extra,
-    transition: { duration: 0.6, delay: indice * PASSO, ease },
-  })
-  if (reduzir) {
-    const fade: Variants = { oculto: { opacity: 0 }, visivel: visivel({}) }
-    return { bloco: fade, video: fade }
-  }
-  return {
-    bloco: { oculto: { opacity: 0, y: 16 }, visivel: visivel({ y: 0 }) },
-    video: { oculto: { opacity: 0, y: 16, scale: 0.98 }, visivel: visivel({ y: 0, scale: 1 }) },
-  }
-}
+const ETAPAS = porque.etapas
+const N = ETAPAS.length
+/** Amortece a rolagem: mesmo com a roda do mouse andando em degraus, nada pula. */
+const MOLA = { stiffness: 80, damping: 26, mass: 0.6 }
+/** Cores dos dois brilhos de fundo, uma por etapa. */
+const BRILHOS = [
+  ['porque-brilho-lilas', 'porque-brilho-pessego'],
+  ['porque-brilho-indigo', 'porque-brilho-azul'],
+  ['porque-brilho-azul', 'porque-brilho-verde'],
+  ['porque-brilho-verde', 'porque-brilho-azul'],
+]
 
 export function BlocoPorQue() {
   const reduzirMovimento = usePrefersReducedMotion()
-  const temHover = useMediaQuery('(hover: hover) and (pointer: fine)')
-  const zoom = temHover && !reduzirMovimento ? ZOOM_COLUNA : undefined
-  const entrada = useMemo(() => criarEntrada(reduzirMovimento), [reduzirMovimento])
-  const [contar, setContar] = useState(false)
+  return reduzirMovimento ? <Empilhada /> : <Rolagem />
+}
+
+function Titulo() {
   const [linha1, linha2] = porque.titulo
-  const animar = { initial: 'oculto', whileInView: 'visivel', viewport } as const
+  return (
+    <h2 id="porque-titulo" className="porque-titulo font-display text-h1-sm md:text-titulo-rolagem">
+      <span className="block text-neutral-900">{linha1}</span>
+      <span className="block text-neutral-400">{linha2}</span>
+    </h2>
+  )
+}
+
+function Legenda({ chamada, texto }: { chamada: string; texto: string }) {
+  return (
+    <>
+      <h3 className="text-legenda-titulo-sm tracking-titulo md:text-legenda-titulo text-grafite-900">{chamada}</h3>
+      <p className="text-legenda-texto tracking-titulo text-grafite-500">{texto}</p>
+    </>
+  )
+}
+
+/**
+ * Palco preso na tela enquanto o trilho (bem mais alto) passa por trás: `p` vai de 0 a 4 com a
+ * rolagem e cada etapa ocupa uma unidade. Tudo o que se move deriva de `p`, então anda, volta e
+ * para junto com a rolagem. Só o vídeo e o giro da borda do card correm por conta própria.
+ */
+function Rolagem() {
+  const trilho = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: trilho, offset: ['start start', 'end end'] })
+  const amortecido = useSpring(scrollYProgress, MOLA)
+  const p = useTransform(amortecido, (v) => limitar(v) * N)
+  /** Etapa em foco na lista de títulos e nos brilhos: troca em volta da divisa entre duas etapas. */
+  const foco = useTransform(p, (v) => limitar(v - 0.5, 0, N - 1))
+  const [etapa, setEtapa] = useState(0)
+  const [noVideo, setNoVideo] = useState(false)
+  const aVista = useInView(trilho)
+
+  useMotionValueEvent(p, 'change', (v) => {
+    setEtapa(Math.min(N - 1, Math.floor(v)))
+    setNoVideo(v > N - 1.1)
+  })
+
+  const lista = useTransform(foco, (v) => `${(-v / N) * 100}%`)
+  const progresso = useTransform(p, (v) => v / N)
+  const borda = useTransform(p, (v) => 1 - trecho(v, N - 1.06, N - 0.94))
+
+  const irPara = (indice: number) => {
+    const el = trilho.current
+    if (!el) return
+    const percurso = el.offsetHeight - window.innerHeight
+    const topo = el.getBoundingClientRect().top + window.scrollY
+    window.scrollTo({ top: topo + (percurso * (indice + 0.55)) / N, behavior: 'smooth' })
+  }
 
   return (
-    <section aria-labelledby="porque-titulo" className={classesBloco}>
-      <motion.div
-        {...animar}
-        variants={entrada.bloco}
-        custom={ORDEM.cabecalho}
-        className="flex flex-col items-center gap-16 text-center"
-      >
-        <Pill variant="branca">
-          <span aria-hidden="true" className="text-primary-600">
-            ✦
-          </span>
-          &nbsp;{porque.rotulo}
-        </Pill>
-        <h2 id="porque-titulo" className="font-display text-h1-sm tracking-titulo md:text-h1">
-          <span className="block text-neutral-900">{linha1}</span>
-          <span className="block text-neutral-400">{linha2}</span>
-        </h2>
-      </motion.div>
+    <section aria-labelledby="porque-titulo" className="porque">
+      <Titulo />
+      <div ref={trilho} className="porque-trilho">
+        <div className="porque-palco">
+          <div className="porque-grade">
+            <div aria-hidden="true" className="porque-brilhos">
+              {[0, 1].map((qual) => (
+                <div key={qual} className={qual === 0 ? 'porque-brilho-direita' : 'porque-brilho-esquerda'}>
+                  {BRILHOS.map((cores, indice) => (
+                    <Brilho key={indice} foco={foco} indice={indice} className={cores[qual]} />
+                  ))}
+                </div>
+              ))}
+            </div>
 
-      <motion.div
-        {...animar}
-        variants={entrada.video}
-        custom={ORDEM.video}
-        role="img"
-        aria-label={porque.video.alt}
-        className="porque-video"
-      >
-        <Video parado={reduzirMovimento} />
-      </motion.div>
+            <div className="porque-coluna">
+              <div className="porque-janela">
+                <motion.ol role="list" style={{ y: lista }} className="porque-lista">
+                  {ETAPAS.map((item, indice) => (
+                    <li key={item.id}>
+                      <BotaoEtapa
+                        foco={foco}
+                        indice={indice}
+                        texto={item.titulo}
+                        atual={indice === etapa}
+                        onClick={() => irPara(indice)}
+                      />
+                    </li>
+                  ))}
+                </motion.ol>
+              </div>
+              <div className="porque-progresso">
+                <motion.span style={{ scaleX: progresso }} />
+              </div>
+            </div>
 
-      <motion.p
-        {...animar}
-        variants={entrada.bloco}
-        custom={ORDEM.legenda}
-        className="w-full text-legenda text-grafite-400 md:max-w-legenda-porque md:self-start"
-      >
-        <span className="font-semibold text-grafite-900">{porque.legenda.destaque}</span> {porque.legenda.texto}
-      </motion.p>
+            <div className="porque-lado">
+              <div aria-hidden="true" className="porque-topo-compacto">
+                <div className="flex gap-6">
+                  {ETAPAS.map((item, indice) => (
+                    <Ponto key={item.id} foco={foco} indice={indice} />
+                  ))}
+                </div>
+                <div className="grid font-display text-title tracking-titulo text-grafite-900">
+                  {ETAPAS.map((item, indice) => (
+                    <Passagem key={item.id} p={p} indice={indice} margem={0.04} className="col-start-1 row-start-1">
+                      {item.titulo}
+                    </Passagem>
+                  ))}
+                </div>
+              </div>
 
-      <motion.ul
-        {...animar}
-        role="list"
-        variants={entrada.bloco}
-        custom={ORDEM.numeros}
-        onViewportEnter={() => setContar(true)}
-        className="flex w-full flex-col gap-40 border-t border-grafite-200 pt-56 text-center md:flex-row md:items-start md:gap-0"
-      >
-        {porque.numeros.map((item) => (
-          <motion.li
-            key={item.rotulo}
-            whileHover={zoom}
-            transition={MOLA_COLUNA}
-            className="flex flex-1 flex-col items-center gap-4"
-          >
-            <span className="text-rotulo-numero text-grafite-500">{item.rotulo}</span>
-            <span className="font-display text-numero tracking-numero text-grafite-900">
-              {item.contar === undefined ? item.valor : <Contagem valor={item.contar} sufixo={item.sufixo} ativa={contar} />}
-            </span>
-            <span className="max-w-frase-numero text-frase-numero text-grafite-500">{item.frase}</span>
-          </motion.li>
-        ))}
-      </motion.ul>
+              <div aria-hidden="true" className="porque-moldura">
+                <motion.span style={{ opacity: borda }} className="porque-borda" />
+                <div className="porque-card">
+                  <Cena p={p} indice={0}>
+                    {(t) => <CenaTriagem t={t} />}
+                  </Cena>
+                  <Cena p={p} indice={1}>
+                    {(t) => <CenaValoriza t={t} />}
+                  </Cena>
+                  <Cena p={p} indice={2}>
+                    {(t) => <CenaVersoes t={t} />}
+                  </Cena>
+                  <Cena p={p} indice={3}>
+                    {(t) => <CenaEntrevista t={t} tocando={noVideo && aVista} />}
+                  </Cena>
+                </div>
+              </div>
+
+              <div className="porque-legendas">
+                {ETAPAS.map((item, indice) => (
+                  <Passagem key={item.id} p={p} indice={indice} margem={0.04} sobe={8} className="porque-legenda">
+                    <Legenda chamada={item.chamada} texto={item.texto} />
+                  </Passagem>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   )
 }
 
 /**
- * Vídeo decorativo, sem controles: pausa fora da tela e retoma quando volta. Com movimento
- * reduzido o vídeo nem é carregado; fica só a imagem parada.
+ * Presença de uma etapa ao longo de `p`: entra um pouco antes de a etapa começar e sai um pouco
+ * depois de ela acabar, para a troca entre duas etapas ser sempre uma passagem sobreposta.
  */
-function Video({ parado }: { parado: boolean }) {
-  const ref = useRef<HTMLVideoElement>(null)
+function usePassagem(p: MotionValue<number>, indice: number, margem: number) {
+  return useTransform(p, (v) => {
+    const d = v - indice
+    let presenca = 1
+    if (indice > 0) presenca = Math.min(presenca, trecho(d, -margem, margem * 2))
+    if (indice < N - 1) presenca = Math.min(presenca, 1 - trecho(d, 1 - margem * 2, 1 + margem))
+    return presenca
+  })
+}
 
-  useEffect(() => {
-    const video = ref.current
-    if (!video) return
-    const observador = new IntersectionObserver(([entrada]) => {
-      if (entrada.isIntersecting) {
-        // Garante o autoplay em navegadores que só respeitam `muted` via propriedade.
-        video.muted = true
-        video.play().catch(() => {})
-      } else {
-        video.pause()
-      }
-    })
-    observador.observe(video)
-    return () => observador.disconnect()
-  }, [parado])
-
-  if (parado) {
-    return <img src={porque.video.poster} alt="" loading="lazy" decoding="async" />
-  }
-
+function Passagem({
+  p,
+  indice,
+  margem,
+  sobe = 0,
+  className,
+  children,
+}: {
+  p: MotionValue<number>
+  indice: number
+  margem: number
+  sobe?: number
+  className?: string
+  children: ReactNode
+}) {
+  const opacity = usePassagem(p, indice, margem)
+  const y = useTransform(opacity, (o) => (1 - o) * sobe)
   return (
-    <video
-      ref={ref}
-      aria-hidden="true"
-      tabIndex={-1}
-      poster={porque.video.poster}
-      autoPlay
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      disablePictureInPicture
-    >
-      <source src={porque.video.webm} type="video/webm" />
-      <source src={porque.video.mp4} type="video/mp4" />
-    </video>
+    <motion.div style={{ opacity, y }} className={className}>
+      {children}
+    </motion.div>
   )
 }
 
-/** Número que corre de 0 até o valor, uma vez, depois que a linha começa a aparecer. */
-function Contagem({ valor: alvo, sufixo, ativa }: { valor: number; sufixo: string; ativa: boolean }) {
-  const [iniciou, setIniciou] = useState(false)
-  const valor = Math.round(useCountUp(iniciou ? alvo : 0, 800))
+/** Conteúdo de uma etapa dentro do card: a que sai some subindo 10px enquanto a nova entra por baixo. */
+function Cena({ p, indice, children }: { p: MotionValue<number>; indice: number; children: (t: MotionValue<number>) => ReactNode }) {
+  const opacity = usePassagem(p, indice, 0.07)
+  const y = useTransform(p, (v) => (1 - opacity.get()) * (v - indice < 0.5 ? 10 : -10))
+  const visibility = useTransform(opacity, (o) => (o > 0 ? 'visible' : 'hidden'))
+  const t = useTransform(p, (v) => limitar(v - indice))
+  return (
+    <motion.div style={{ opacity, y, visibility }} className="porque-cena">
+      {children(t)}
+    </motion.div>
+  )
+}
 
-  useEffect(() => {
-    if (!ativa) return
-    const espera = window.setTimeout(() => setIniciou(true), ORDEM.numeros * PASSO * 1000)
-    return () => window.clearTimeout(espera)
-  }, [ativa])
+function BotaoEtapa({
+  foco,
+  indice,
+  texto,
+  atual,
+  onClick,
+}: {
+  foco: MotionValue<number>
+  indice: number
+  texto: string
+  atual: boolean
+  onClick: () => void
+}) {
+  const opacity = usePresenca(foco, indice)
+  return (
+    <button type="button" aria-current={atual ? 'step' : undefined} onClick={onClick} className="porque-etapa font-display text-etapa tracking-titulo">
+      {texto}
+      <motion.span aria-hidden="true" style={{ opacity }} className="porque-etapa-ativa">
+        {texto}
+      </motion.span>
+    </button>
+  )
+}
+
+function Ponto({ foco, indice }: { foco: MotionValue<number>; indice: number }) {
+  const opacity = usePresenca(foco, indice)
+  return (
+    <span className="porque-ponto">
+      <motion.span style={{ opacity }} />
+    </span>
+  )
+}
+
+/** Uma das cores de um brilho: as camadas se somam, então a passagem de uma cor para a outra é contínua. */
+function Brilho({ foco, indice, className }: { foco: MotionValue<number>; indice: number; className: string }) {
+  const opacity = useTransform(foco, (v) => {
+    const base = Math.min(N - 2, Math.floor(v))
+    const mistura = vaiEVolta(v - base)
+    if (indice === base) return 1 - mistura
+    if (indice === base + 1) return mistura
+    return 0
+  })
+  return <motion.span style={{ opacity }} className={cn('porque-brilho', className)} />
+}
+
+/** Com movimento reduzido: sem palco preso, as quatro etapas empilhadas e já no estado final. */
+function Empilhada() {
+  const fim = useMotionValue(1)
+  const cenas = [
+    <CenaTriagem key="triagem" t={fim} />,
+    <CenaValoriza key="valoriza" t={fim} />,
+    <CenaVersoes key="versoes" t={fim} />,
+    <CenaEntrevista key="entrevista" t={fim} parado />,
+  ]
 
   return (
-    <>
-      <span aria-hidden="true">
-        {valor}
-        {sufixo}
-      </span>
-      <span className="sr-only">
-        {alvo}
-        {sufixo}
-      </span>
-    </>
+    <section aria-labelledby="porque-titulo" className="porque porque-empilhada">
+      <Titulo />
+      <ol role="list" className="porque-pilha">
+        {ETAPAS.map((item, indice) => (
+          <li key={item.id} className="porque-lado">
+            <p className="font-display text-title tracking-titulo text-grafite-900 md:text-h2">{item.titulo}</p>
+            <div aria-hidden="true" className="porque-moldura">
+              {indice < N - 1 && <span className="porque-borda" />}
+              <div className="porque-card">
+                <div className="porque-cena">{cenas[indice]}</div>
+              </div>
+            </div>
+            <div className="porque-legenda">
+              <Legenda chamada={item.chamada} texto={item.texto} />
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
   )
 }

@@ -26,10 +26,32 @@
   --color-neutral-700: #3f3f46;
   --color-neutral-900: #18181b;
   /* Cinzas da seção "Por que o Fitcheck" (valores soltos no Figma) */
+  --color-grafite-25: #fafafb;
+  --color-grafite-50: #f7f7f9;
+  --color-grafite-75: #f2f2f5;
+  --color-grafite-100: #eeeef2;
+  --color-grafite-150: #ececf1;
   --color-grafite-200: #e8e8ed;
+  --color-grafite-300: #c7c7cc;
+  --color-grafite-350: #a3a3ad;
   --color-grafite-400: #86868b;
   --color-grafite-500: #6e6e73;
   --color-grafite-900: #1d1d1f;
+  /* Lilás dos cards da mesma seção: palavras-chave acesas, bordas e feixe de leitura */
+  --color-lilas-100: #eeeefc;
+  --color-lilas-200: #d9d9f7;
+  --color-lilas-400: #8c8cff;
+  --color-lilas-700: #3e3eb0;
+  /* Selos "Aprovado" e "Barrado" */
+  --color-aprovado-100: #e7f5ec;
+  --color-aprovado-700: #2f7a4a;
+  --color-barrado-100: #fdecec;
+  --color-barrado-700: #b03a3a;
+  /* Brilhos de fundo e borda em degradê do card (com sky/300, green/200 e peach/300) */
+  --color-orquidea-300: #d6b8ff;
+  --color-indigo-200: #b9b9f5;
+  --color-sky-400: #5fb4ff;
+  --color-green-300: #5ed39a;
   --color-black: #000000; /* só com opacidade: bordas e divisórias de 5–6% */
 
   --color-primary-50: #efeffc;
@@ -96,17 +118,32 @@
   --text-fala--font-weight: 500;
 
   /* Seção "Por que o Fitcheck" */
-  --text-rotulo-numero: 15px; /* texto acima do número */
-  --text-rotulo-numero--line-height: 28px;
-  --text-rotulo-numero--font-weight: 500;
+  --text-rotulo-card: 11px; /* rótulos em maiúsculas dos cards */
+  --text-rotulo-card--line-height: 16px;
+  --text-rotulo-card--font-weight: 600;
 
-  --text-frase-numero: 15px; /* frase abaixo do número */
-  --text-frase-numero--line-height: 22px;
-  --text-frase-numero--font-weight: 500;
+  --text-tag: 11px; /* palavras-chave e selos */
+  --text-tag--line-height: 16px;
+  --text-tag--font-weight: 500;
 
-  --text-legenda: 18px; /* legenda do vídeo */
-  --text-legenda--line-height: 28px;
-  --text-legenda--font-weight: 500;
+  --text-painel: 12px; /* título de cada painel */
+  --text-painel--line-height: 22px;
+  --text-painel--font-weight: 600;
+
+  --text-cargo: 16px; /* vaga no cabeçalho do card */
+  --text-cargo--line-height: 22px;
+  --text-cargo--font-weight: 600;
+
+  --text-legenda-texto: 15px; /* legenda embaixo do card */
+  --text-legenda-texto--line-height: 23px;
+
+  --text-legenda-titulo: 19px;
+  --text-legenda-titulo--line-height: 48px;
+  --text-legenda-titulo--font-weight: 600;
+
+  --text-legenda-titulo-sm: 19px; /* no celular, com a entrelinha justa */
+  --text-legenda-titulo-sm--line-height: 28px;
+  --text-legenda-titulo-sm--font-weight: 600;
   /* Body/md 16 */
   --text-body-md: 16px;
   --text-body-md--line-height: 24px;
@@ -139,9 +176,13 @@
   --text-h1-sm--line-height: 40px;
   --text-h1-sm--font-weight: 600;
 
-  --text-numero: 64px; /* números grandes do "Por que o Fitcheck" */
-  --text-numero--line-height: 64px;
-  --text-numero--font-weight: 600;
+  --text-etapa: 42px; /* títulos das etapas do "Por que o Fitcheck" */
+  --text-etapa--line-height: 56px;
+  --text-etapa--font-weight: 600;
+
+  --text-titulo-rolagem: 52px; /* título da mesma seção */
+  --text-titulo-rolagem--line-height: 60px;
+  --text-titulo-rolagem--font-weight: 600;
   /* Display 56 (Outfit SemiBold) */
   --text-display: 56px;
   --text-display--line-height: 64px;
@@ -159,7 +200,8 @@
   --tracking-logo: -0.024em;
   --tracking-eyebrow: 0.08em;
   --tracking-titulo: -0.02em;
-  --tracking-numero: -0.03em;
+  --tracking-titulo-rolagem: -0.025em;
+  --tracking-rotulo: 0.06em;
 
   /* ---------- Espaçamentos e dimensões ---------- */
   --spacing: initial;
@@ -230,8 +272,8 @@
   --container-painel-login: 744px;
   --container-chamada: 480px; /* título do painel de login */
   --container-cartao-vidro: 460px;
-  --container-legenda-porque: 680px; /* legenda do vídeo no "Por que o Fitcheck" */
-  --container-frase-numero: 200px; /* frase abaixo de cada número */
+  --container-card-porque: 601px; /* card das etapas do "Por que o Fitcheck" */
+  --container-legenda-porque: 470px; /* legenda embaixo do card */
   --container-titulo-dores: 558px; /* cabeçalho da seção "Soa familiar?" */
   /* Larguras para container queries (@tela-sm … @tela-xl): as telas do app
      respondem à largura do próprio container, não da janela. */
@@ -261,6 +303,11 @@
   /* Brilho difuso da bolha central enquanto uma bolha de comentário está conectada */
   --shadow-brilho-fitcheck:
     0 0 0 1px rgb(91 91 214 / 0.1), 0 8px 28px 0 rgb(91 91 214 / 0.16), 0 0 56px 0 rgb(91 91 214 / 0.1);
+  --shadow-card-porque: 0 20px 50px 0 rgb(30 30 60 / 0.08); /* card das etapas do "Por que o Fitcheck" */
+  --shadow-painel-vaga: 0 8px 24px 0 rgb(91 91 214 / 0.08);
+  --shadow-vidro: 0 8px 24px 0 rgb(0 0 0 / 0.12);
+  --shadow-indicador: 0 1px 3px 0 rgb(0 0 0 / 0.08);
+  --shadow-feixe: 0 0 18px 5px rgb(91 91 214 / 0.25);
   --shadow-bolha-fitcheck: 0 8px 28px 0 rgb(91 91 214 / 0.3); /* bolha central da seção "Soa familiar?" */
 
   --blur-*: initial;
@@ -272,13 +319,13 @@
   --blur-mancha-sm: 35px; /* elipses da mancha da mesma seção */
   --blur-mancha: 45px;
   --blur-mancha-lg: 50px;
+  --blur-brilho-porque: 80px; /* brilhos de fundo do "Por que o Fitcheck" */
+  --blur-vidro-porque: 18px; /* chip de vidro sobre o vídeo do "Por que o Fitcheck" */
 
   /* ---------- Proporções ---------- */
   --aspect-mockup: 30 / 19; /* moldura 1200 × 760 */
   --aspect-app: 8 / 5; /* tela 1440 × 900 */
   --aspect-pasta: 208 / 162; /* pasta do histórico */
-  --aspect-video-porque: 1112 / 590; /* vídeo do "Por que o Fitcheck" */
-  --aspect-retrato: 4 / 5; /* o mesmo vídeo no celular */
 
   /* ---------- Movimento ---------- */
   --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
@@ -287,6 +334,13 @@
   --animate-destaque: destaque 600ms var(--ease-apple) both;
   --animate-arco: arco 700ms var(--ease-apple) backwards;
   --animate-fade-in: fade-in 240ms var(--ease-apple) both;
+  --animate-giro: giro 8s linear infinite;
+
+  @keyframes giro {
+    to {
+      rotate: 360deg;
+    }
+  }
 
   /* Arco dos anéis: começa vazio (--arco-inicio = circunferência) e cresce até a nota. */
   @keyframes arco {
@@ -520,54 +574,612 @@
   }
 
   /*
-   * Vídeo da seção "Por que o Fitcheck": no celular, em retrato e enquadrado na candidata;
-   * a partir de 768px, na proporção do Figma.
+   * Seção "Por que o Fitcheck": o trilho é bem mais alto que a tela e o palco fica preso nela
+   * enquanto a rolagem passa. Até 1279px, só o card (com o título da etapa e os pontinhos em cima);
+   * a partir de 1280px, a lista de etapas à esquerda e o card à direita, nas medidas do Figma.
    */
-  .porque-video {
-    width: 100%;
-    aspect-ratio: var(--aspect-retrato);
-    overflow: hidden;
-    border-radius: var(--radius-3xl);
-    background-color: var(--color-neutral-100);
-    cursor: default;
+  .porque {
+    --porque-altura: 566px; /* altura do palco no Figma */
+    position: relative;
+    isolation: isolate;
+    width: auto;
+    margin-inline: calc(var(--spacing-20) * -1);
+    padding: var(--spacing-72) var(--spacing-20) 0;
+    overflow: clip;
+    background-color: var(--color-grafite-50);
   }
 
-  .porque-video > * {
+  .porque-titulo {
+    position: relative;
+    z-index: 1;
+    max-width: var(--container-card-porque);
+    margin-inline: auto;
+    letter-spacing: var(--tracking-titulo-rolagem);
+  }
+
+  .porque-trilho {
+    position: relative;
+    height: 500vh;
+    margin-top: var(--spacing-24);
+  }
+
+  .porque-palco {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100vh;
+    height: 100svh;
+    align-items: center;
+  }
+
+  .porque-grade {
+    position: relative;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 80% center;
-    pointer-events: none;
+    max-width: var(--container-card-porque);
+    margin-inline: auto;
   }
 
   /* Reserva a altura da seção enquanto ela carrega. */
   .porque-reserva {
-    min-height: 1340px;
+    min-height: 500vh;
+  }
+
+  /* ----- Brilhos de fundo ----- */
+  .porque-brilhos {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .porque-brilho-direita,
+  .porque-brilho-esquerda {
+    position: absolute;
+    isolation: isolate;
+  }
+
+  /* Círculos do Figma: 760px a 70% e 520px a 45%, os dois com desfoque de 80px. */
+  .porque-brilho-direita {
+    --forca: 70%;
+    top: -120px;
+    right: -240px;
+    width: 520px;
+    height: 520px;
+  }
+
+  .porque-brilho-esquerda {
+    --forca: 45%;
+    bottom: -160px;
+    left: -220px;
+    width: 400px;
+    height: 400px;
+  }
+
+  /*
+   * Cada cor é uma camada já desfocada; a passagem entre etapas só mexe na opacidade delas.
+   * Como as camadas se somam, duas cores a meio caminho dão exatamente a cor intermediária.
+   */
+  .porque-brilho {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-full);
+    background-color: color-mix(in srgb, var(--cor) var(--forca), transparent);
+    filter: blur(var(--blur-brilho-porque));
+    mix-blend-mode: plus-lighter;
+    will-change: opacity;
+  }
+
+  .porque-brilho-lilas { --cor: var(--color-orquidea-300); }
+  .porque-brilho-indigo { --cor: var(--color-indigo-200); }
+  .porque-brilho-azul { --cor: var(--color-sky-300); }
+  .porque-brilho-verde { --cor: var(--color-green-200); }
+  .porque-brilho-pessego { --cor: var(--color-peach-300); }
+
+  /* ----- Lista de etapas (só no desktop) ----- */
+  .porque-coluna {
+    display: none;
+  }
+
+  /* A janela mostra a lista e some com ela aos poucos em cima e embaixo. */
+  .porque-janela {
+    box-sizing: content-box;
+    height: 236px;
+    margin-block: calc(var(--spacing-80) * -1) calc(var(--spacing-24) * -1);
+    padding-block: var(--spacing-80) var(--spacing-24);
+    overflow: hidden;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      var(--color-black) var(--spacing-80),
+      var(--color-black) calc(100% - var(--spacing-24)),
+      transparent
+    );
+  }
+
+  .porque-lista {
+    will-change: transform;
+  }
+
+  .porque-lista li {
+    height: 60px;
+  }
+
+  .porque-etapa {
+    position: relative;
+    display: block;
+    border-radius: var(--radius-sm);
+    color: var(--color-grafite-300);
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .porque-etapa:focus-visible {
+    outline: 2px solid var(--color-primary-400);
+    outline-offset: 4px;
+  }
+
+  .porque-etapa-ativa {
+    position: absolute;
+    inset: 0;
+    color: var(--color-grafite-900);
+  }
+
+  .porque-progresso {
+    width: 200px;
+    height: 2px;
+    overflow: hidden;
+    border-radius: var(--radius-xs);
+    background-color: var(--color-grafite-300);
+  }
+
+  .porque-progresso span {
+    display: block;
+    height: 100%;
+    background-color: var(--color-grafite-900);
+    transform-origin: left;
+  }
+
+  /* ----- Card e legenda ----- */
+  .porque-lado {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  .porque-topo-compacto {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-14);
+    margin-bottom: calc(var(--spacing-12) * -1);
+  }
+
+  .porque-ponto {
+    position: relative;
+    width: var(--spacing-6);
+    height: var(--spacing-6);
+    border-radius: var(--radius-full);
+    background-color: var(--color-grafite-300);
+  }
+
+  .porque-ponto span {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: var(--color-grafite-900);
+  }
+
+  /* Borda de 1.5px em degradê: um disco colorido gira por trás do card e só a beirada fica à mostra. */
+  .porque-moldura {
+    position: relative;
+    isolation: isolate;
+    height: 420px;
+    padding: 1.5px;
+    overflow: hidden;
+    border-radius: var(--radius-2xl);
+    background-color: color-mix(in srgb, var(--color-black) 6%, transparent);
+    box-shadow: var(--shadow-card-porque);
+  }
+
+  .porque-borda {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: 150%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+  }
+
+  .porque-borda::before {
+    position: absolute;
+    inset: 0;
+    opacity: 0.7;
+    background-image: conic-gradient(
+      var(--color-lilas-400),
+      var(--color-sky-400),
+      var(--color-green-300),
+      var(--color-peach-300),
+      var(--color-lilas-400)
+    );
+    content: "";
+    animation: var(--animate-giro);
+  }
+
+  .porque-card {
+    position: relative;
+    isolation: isolate;
+    height: 100%;
+    overflow: hidden;
+    border-radius: calc(var(--radius-2xl) - 1.5px);
+    background-color: var(--color-neutral-0);
+  }
+
+  .porque-cena {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--spacing-16);
+    padding: 16.5px;
+    will-change: opacity, transform;
+  }
+
+  .porque-legendas {
+    display: grid;
+  }
+
+  .porque-legenda {
+    display: flex;
+    max-width: var(--container-legenda-porque);
+    flex-direction: column;
+    gap: var(--spacing-6);
+    grid-area: 1 / 1;
+  }
+
+  /* ----- Peças dos cards ----- */
+  .porque-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-6);
+    padding: var(--spacing-4) 11px;
+    border: 1px solid var(--color-grafite-200);
+    border-radius: var(--radius-full);
+    background-color: var(--color-neutral-0);
+    color: var(--color-grafite-900);
+    font-size: var(--text-caption);
+    font-weight: 500;
+    line-height: var(--text-caption--line-height);
+    white-space: nowrap;
+  }
+
+  .porque-tag {
+    position: relative;
+    display: inline-flex;
+    padding: var(--spacing-4) var(--spacing-8);
+    border: 1px solid var(--color-grafite-100);
+    border-radius: var(--radius-full);
+    background-color: var(--color-neutral-0);
+    color: var(--color-grafite-350);
+    font-size: var(--text-tag);
+    font-weight: var(--text-tag--font-weight);
+    line-height: var(--text-tag--line-height);
+    white-space: nowrap;
+  }
+
+  .porque-tag-acesa {
+    position: absolute;
+    inset: -1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: inherit;
+    background-color: var(--color-lilas-100);
+    color: var(--color-lilas-700);
+  }
+
+  .porque-selo {
+    display: inline-block;
+    padding: 5px var(--spacing-10);
+    border-radius: var(--radius-full);
+    font-size: var(--text-tag);
+    font-weight: 600;
+    line-height: var(--text-tag--line-height);
+    white-space: nowrap;
+  }
+
+  .porque-painel {
+    padding: var(--spacing-14);
+    border: 1px solid var(--color-grafite-100);
+    border-radius: var(--radius-16);
+    background-color: var(--color-grafite-25);
+  }
+
+  .porque-painel-vaga {
+    border-color: var(--color-lilas-200);
+    background-color: var(--color-neutral-0);
+    box-shadow: var(--shadow-painel-vaga);
+  }
+
+  /* No celular o selo fica ao lado do título do painel e as linhas de texto somem. */
+  .porque-painel-triagem {
+    display: grid;
+    flex: 1;
+    align-items: center;
+    gap: var(--spacing-10) var(--spacing-8);
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "titulo selo"
+      "tags tags";
+  }
+
+  .porque-painel-titulo { grid-area: titulo; }
+  .porque-painel-tags { grid-area: tags; }
+  .porque-painel-selo { grid-area: selo; }
+
+  .porque-painel-linhas {
+    display: none;
+    flex-direction: column;
+    gap: var(--spacing-8);
+  }
+
+  .porque-painel-linhas span {
+    width: 180px;
+    height: var(--spacing-6);
+    border-radius: var(--radius-full);
+    background-color: var(--color-grafite-150);
+  }
+
+  .porque-painel-linhas span:nth-child(2) { width: 150px; }
+  .porque-painel-linhas span:nth-child(3) { width: 120px; }
+
+  .porque-feixe {
+    position: absolute;
+    top: 0;
+    right: calc(var(--spacing-8) * -1);
+    left: calc(var(--spacing-8) * -1);
+    height: 2px;
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-lilas-400) 20%,
+      var(--color-primary-200) 50%,
+      var(--color-lilas-400) 80%,
+      transparent
+    );
+    box-shadow: var(--shadow-feixe);
+  }
+
+  .porque-risco {
+    position: absolute;
+    top: 55%;
+    right: 0;
+    left: 0;
+    height: 1.5px;
+    background-color: var(--color-barrado-700);
+    transform-origin: left;
+  }
+
+  /* Linha pontilhada que liga o "antes" ao "depois". */
+  .porque-ligacao {
+    width: 1.5px;
+    height: 30px;
+    margin-left: var(--spacing-40);
+    background-image: linear-gradient(to bottom, var(--color-lilas-400) 3px, transparent 3px);
+    background-size: 100% 8px;
+    will-change: clip-path;
+  }
+
+  .porque-segmentos {
+    position: relative;
+    display: grid;
+    padding: 3px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-grafite-75);
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .porque-segmentos-indicador {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc((100% - 6px) / 3);
+    border-radius: var(--radius-full);
+    background-color: var(--color-neutral-0);
+    box-shadow: var(--shadow-indicador);
+  }
+
+  .porque-segmento {
+    position: relative;
+    padding: var(--spacing-6) var(--spacing-10);
+    color: var(--color-grafite-500);
+    font-size: var(--text-caption);
+    font-weight: 500;
+    line-height: var(--text-caption--line-height);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .porque-segmento-ativo {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-grafite-900);
+  }
+
+  .porque-entrevista {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+  }
+
+  .porque-entrevista > * {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 80% center;
+  }
+
+  .porque-vidro {
+    position: absolute;
+    bottom: var(--spacing-16);
+    left: var(--spacing-16);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-12);
+    padding: var(--spacing-10) var(--spacing-16) var(--spacing-10) var(--spacing-10);
+    border: 1px solid color-mix(in srgb, var(--color-neutral-0) 60%, transparent);
+    border-radius: var(--radius-16);
+    background-color: color-mix(in srgb, var(--color-neutral-0) 82%, transparent);
+    box-shadow: var(--shadow-vidro);
+    backdrop-filter: blur(var(--blur-vidro-porque));
+  }
+
+  /* ----- Movimento reduzido: etapas empilhadas, sem palco preso ----- */
+  .porque-empilhada {
+    padding-bottom: var(--spacing-72);
+  }
+
+  .porque-pilha {
+    display: flex;
+    max-width: var(--container-card-porque);
+    flex-direction: column;
+    gap: var(--spacing-64);
+    margin: var(--spacing-48) auto 0;
+  }
+
+  .porque-pilha .porque-lado {
+    gap: var(--spacing-16);
   }
 
   @variant md {
-    .porque-video {
-      aspect-ratio: var(--aspect-video-porque);
+    .porque {
+      width: 100%;
+      max-width: var(--container-page);
+      margin-inline: auto;
+      padding: var(--spacing-96) var(--spacing-48) 0;
+      border-radius: var(--spacing-40);
     }
 
-    .porque-video > * {
+    .porque-moldura {
+      height: 440px;
+    }
+
+    .porque-cena {
+      gap: 22px;
+      padding: 30.5px;
+    }
+
+    .porque-legenda {
+      min-height: 100px;
+    }
+
+    .porque-painel {
+      padding: 18px;
+    }
+
+    .porque-painel-triagem {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: var(--spacing-14);
+    }
+
+    .porque-painel-linhas {
+      display: flex;
+    }
+
+    .porque-entrevista > * {
       object-position: center;
     }
 
-    .porque-reserva {
-      min-height: 1020px;
+    .porque-segmento {
+      padding-inline: var(--spacing-14);
     }
-  }
 
-  @variant lg {
-    .porque-reserva {
-      min-height: 1130px;
+    .porque-vidro {
+      bottom: 22px;
+      left: 22px;
+    }
+
+    .porque-empilhada {
+      padding-bottom: var(--spacing-96);
     }
   }
 
   @variant xl {
-    .porque-reserva {
-      min-height: 1245px;
+    .porque {
+      padding: var(--spacing-120) var(--spacing-72) 0;
+    }
+
+    .porque-titulo {
+      max-width: none;
+      margin-inline: 0;
+    }
+
+    /*
+     * O palco fica centralizado na tela enquanto está preso. As margens compensam a sobra de cima
+     * e de baixo para que, antes e depois, as distâncias sejam as do Figma: 80px do título e
+     * 120px do fim da seção.
+     */
+    .porque-trilho {
+      margin-top: calc(var(--spacing-80) - (100vh - var(--porque-altura)) / 2);
+      margin-bottom: calc(var(--spacing-120) - (100vh - var(--porque-altura)) / 2);
+    }
+
+    .porque-grade {
+      display: flex;
+      max-width: none;
+      align-items: flex-start;
+      gap: var(--spacing-72);
+    }
+
+    /* Posições do Figma, medidas a partir do canto do palco. */
+    .porque-brilho-direita {
+      top: -160px;
+      right: auto;
+      left: 488px;
+      width: 760px;
+      height: 760px;
+    }
+
+    .porque-brilho-esquerda {
+      top: 160px;
+      bottom: auto;
+      left: -180px;
+      width: 520px;
+      height: 520px;
+    }
+
+    .porque-coluna {
+      display: flex;
+      width: 391px;
+      flex: none;
+      flex-direction: column;
+      gap: var(--spacing-36);
+    }
+
+    .porque-lado {
+      flex: 1;
+    }
+
+    .porque-topo-compacto {
+      display: none;
+    }
+
+    .porque-empilhada {
+      padding-bottom: var(--spacing-120);
+    }
+
+    .porque-empilhada .porque-titulo {
+      max-width: var(--container-card-porque);
+      margin-inline: auto;
     }
   }
 

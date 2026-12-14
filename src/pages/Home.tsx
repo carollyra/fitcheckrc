@@ -8,7 +8,7 @@ import { Pricing } from '../sections/Pricing'
 
 export function Home() {
   return (
-    <div className="relative overflow-x-hidden">
+    <div className="relative overflow-x-clip">
       <Header />
       <main>
         <Hero />

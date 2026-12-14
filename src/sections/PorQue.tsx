@@ -1,6 +1,4 @@
 import { lazy, Suspense } from 'react'
-import { classesBloco } from '../components/porque/layout'
-import { cn } from '../lib/cn'
 
 // A seção usa a biblioteca de animação: carrega à parte, como o carrossel.
 const BlocoPorQue = lazy(() =>
@@ -9,7 +7,7 @@ const BlocoPorQue = lazy(() =>
 
 export function PorQue() {
   return (
-    <Suspense fallback={<div aria-hidden="true" className={cn(classesBloco, 'porque-reserva')} />}>
+    <Suspense fallback={<div aria-hidden="true" className="porque porque-reserva" />}>
       <BlocoPorQue />
     </Suspense>
   )
