@@ -1,4 +1,5 @@
 import { paginas as acoes } from './paginas/acoes'
+import { paginas as acoesExtras } from './paginas/acoes-extras'
 import { paginas as conteudo } from './paginas/conteudo'
 import { paginas as exibicao } from './paginas/exibicao'
 import { paginas as feedback } from './paginas/feedback'
@@ -12,6 +13,7 @@ import type { GrupoDoc, PaginaDoc } from './tipos'
 export const paginas: PaginaDoc[] = [
   ...fundamentos,
   ...acoes,
+  ...acoesExtras,
   ...formularios,
   ...exibicao,
   ...navegacao,

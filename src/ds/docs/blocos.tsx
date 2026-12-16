@@ -84,7 +84,7 @@ export function Codigo({ codigo, className }: { codigo: string; className?: stri
         type="button"
         onClick={copiar}
         aria-label={copiado ? 'Código copiado' : 'Copiar código'}
-        className="ds-foco absolute top-8 right-8 flex size-32 cursor-pointer items-center justify-center rounded-ds-sm text-ds-fg-muted transition-colors duration-200 hover:bg-ds-hover hover:text-ds-fg"
+        className="ds-foco absolute top-8 right-8 flex size-32 cursor-pointer items-center justify-center rounded-ds-sm bg-ds-bg-subtle text-ds-fg-muted transition-colors duration-200 hover:bg-ds-hover hover:text-ds-fg"
       >
         <Icon icon={copiado ? TickCircle : Copy} size={16} className={copiado ? 'text-ds-success-fg' : undefined} />
       </button>
