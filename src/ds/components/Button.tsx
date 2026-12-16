@@ -1,0 +1,118 @@
+import { motion, useReducedMotion, type HTMLMotionProps } from 'framer-motion'
+import type { ReactNode, Ref } from 'react'
+import { cn } from '../../lib/cn'
+import { molaBrincalhona, pressionar } from '../tokens/motion'
+import { Icon, type Glifo } from './Icon'
+import { Spinner } from './Spinner'
+
+export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'ghost' | 'destructive' | 'link' | 'accent'
+export type ButtonSize = 'sm' | 'md' | 'lg'
+
+const base =
+  'ds-foco group/botao relative inline-flex shrink-0 cursor-pointer items-center justify-center font-medium whitespace-nowrap select-none ' +
+  'transition-colors duration-200 ease-ds aria-disabled:cursor-not-allowed'
+
+const variantes: Record<ButtonVariant, string> = {
+  primary:
+    'rounded-ds-full bg-ds-brand text-ds-on-brand hover:bg-ds-brand-hover active:bg-ds-brand-pressed aria-disabled:bg-ds-bg-muted aria-disabled:text-ds-fg-disabled',
+  secondary:
+    'rounded-ds-full bg-ds-fg text-ds-fg-inverse hover:bg-ds-fg-secondary active:bg-ds-fg-muted aria-disabled:bg-ds-bg-muted aria-disabled:text-ds-fg-disabled',
+  tertiary:
+    'rounded-ds-full border border-ds-border-strong bg-ds-surface text-ds-fg hover:bg-ds-bg-muted active:bg-ds-border aria-disabled:border-ds-border aria-disabled:bg-ds-surface aria-disabled:text-ds-fg-disabled',
+  ghost:
+    'rounded-ds-full text-ds-fg hover:bg-ds-hover active:bg-ds-pressed aria-disabled:bg-transparent aria-disabled:text-ds-fg-disabled',
+  destructive:
+    'rounded-ds-full bg-ds-danger-solid text-ds-gray-0 hover:bg-ds-danger-solid-hover active:bg-ds-danger-solid-hover aria-disabled:bg-ds-bg-muted aria-disabled:text-ds-fg-disabled',
+  link:
+    'rounded-ds-xs text-ds-brand-fg underline-offset-4 hover:underline aria-disabled:text-ds-fg-disabled aria-disabled:no-underline',
+  accent:
+    'rounded-ds-full bg-ds-linha text-ds-on-linha hover:bg-ds-linha-hover active:bg-ds-linha-pressed aria-disabled:bg-ds-bg-muted aria-disabled:text-ds-fg-disabled',
+}
+
+const tamanhos: Record<ButtonSize, { caixa: string; quadrado: string; link: string; icone: 14 | 16 | 20 }> = {
+  sm: { caixa: 'h-32 gap-6 px-12 text-ds-footnote', quadrado: 'size-32', link: 'gap-4 text-ds-footnote', icone: 14 },
+  md: { caixa: 'h-40 gap-8 px-16 text-ds-subheadline', quadrado: 'size-40', link: 'gap-6 text-ds-subheadline', icone: 16 },
+  lg: { caixa: 'h-48 gap-8 px-24 text-ds-callout', quadrado: 'size-48', link: 'gap-6 text-ds-callout', icone: 20 },
+}
+
+export type ButtonProps = Omit<HTMLMotionProps<'button'>, 'children' | 'ref'> & {
+  variant?: ButtonVariant
+  size?: ButtonSize
+  /** Ícone antes do texto. */
+  leftIcon?: Glifo
+  /** Ícone depois do texto; desliza um pouco no hover. */
+  rightIcon?: Glifo
+  /** Só o ícone, em botão quadrado. Exige `aria-label`. */
+  iconOnly?: Glifo
+  /** Mostra o indicador de carregamento e bloqueia o clique, mantendo a largura. */
+  loading?: boolean
+  fullWidth?: boolean
+  children?: ReactNode
+  ref?: Ref<HTMLButtonElement>
+}
+
+/**
+ * Botão do design system. Desabilitado e carregando usam `aria-disabled` em vez de `disabled`,
+ * para o botão continuar alcançável pelo teclado e anunciado por leitores de tela.
+ */
+export function Button({
+  variant = 'primary',
+  size = 'md',
+  leftIcon,
+  rightIcon,
+  iconOnly,
+  loading = false,
+  disabled = false,
+  fullWidth = false,
+  className,
+  children,
+  onClick,
+  type = 'button',
+  ...resto
+}: ButtonProps) {
+  const reduzir = useReducedMotion()
+  const parado = disabled || loading
+  const medida = tamanhos[size]
+
+  return (
+    <motion.button
+      type={type}
+      aria-disabled={parado || undefined}
+      aria-busy={loading || undefined}
+      whileTap={parado || reduzir ? undefined : pressionar}
+      transition={molaBrincalhona}
+      onClick={parado ? (evento) => evento.preventDefault() : onClick}
+      className={cn(
+        base,
+        variantes[variant],
+        variant === 'link' ? medida.link : iconOnly ? medida.quadrado : medida.caixa,
+        fullWidth && 'w-full',
+        className,
+      )}
+      {...resto}
+    >
+      {loading && (
+        <span className="absolute inset-0 flex items-center justify-center">
+          <Spinner size={medida.icone === 14 ? 14 : 16} />
+        </span>
+      )}
+      <span style={{ gap: 'inherit' }} className={cn('inline-flex items-center', loading && 'invisible')}>
+        {iconOnly ? (
+          <Icon icon={iconOnly} size={medida.icone} />
+        ) : (
+          <>
+            {leftIcon && <Icon icon={leftIcon} size={medida.icone} />}
+            {children}
+            {rightIcon && (
+              <Icon
+                icon={rightIcon}
+                size={medida.icone}
+                className="transition-transform duration-200 ease-ds group-hover/botao:translate-x-2 motion-reduce:transform-none"
+              />
+            )}
+          </>
+        )}
+      </span>
+    </motion.button>
+  )
+}

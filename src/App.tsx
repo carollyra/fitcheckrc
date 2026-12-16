@@ -29,6 +29,10 @@ const router = createBrowserRouter([
       { path: '/login', lazy: async () => ({ Component: (await import('./pages/Login')).Login }) },
       { path: '/conta', lazy: async () => ({ Component: (await import('./pages/Conta')).Conta }) },
       { path: '/historico', lazy: async () => ({ Component: (await import('./pages/Historico')).Historico }) },
+      {
+        path: '/design-system/:slug?',
+        lazy: async () => ({ Component: (await import('./ds/docs/DesignSystem')).DesignSystem }),
+      },
       { path: '*', element: <Navigate to="/" replace /> },
     ],
   },

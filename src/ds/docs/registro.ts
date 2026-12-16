@@ -1,0 +1,37 @@
+import { paginas as acoes } from './paginas/acoes'
+import { paginas as conteudo } from './paginas/conteudo'
+import { paginas as exibicao } from './paginas/exibicao'
+import { paginas as feedback } from './paginas/feedback'
+import { paginas as formularios } from './paginas/formularios'
+import { paginas as fundamentos } from './paginas/fundamentos'
+import { paginas as navegacao } from './paginas/navegacao'
+import { paginas as patterns } from './paginas/patterns'
+import type { GrupoDoc, PaginaDoc } from './tipos'
+
+/** Todas as páginas, na ordem em que aparecem na barra lateral. */
+export const paginas: PaginaDoc[] = [
+  ...fundamentos,
+  ...acoes,
+  ...formularios,
+  ...exibicao,
+  ...navegacao,
+  ...feedback,
+  ...conteudo,
+  ...patterns,
+]
+
+export const grupos: GrupoDoc[] = ['Fundamentos', 'Componentes', 'Patterns']
+
+export type SecaoMenu = { titulo?: string; paginas: PaginaDoc[] }
+
+/** Páginas de um grupo, separadas pelas seções (Ações, Formulários…) quando houver. */
+export function secoesDoGrupo(grupo: GrupoDoc, lista: PaginaDoc[] = paginas): SecaoMenu[] {
+  const secoes: SecaoMenu[] = []
+  for (const pagina of lista) {
+    if (pagina.grupo !== grupo) continue
+    const atual = secoes.find((secao) => secao.titulo === pagina.secao)
+    if (atual) atual.paginas.push(pagina)
+    else secoes.push({ titulo: pagina.secao, paginas: [pagina] })
+  }
+  return secoes
+}

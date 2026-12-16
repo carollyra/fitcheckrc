@@ -408,6 +408,9 @@
   }
 }
 
+/* Design system "Sob medida": precisa vir depois do tema acima, que zera os namespaces padrão. */
+@import "./ds/tokens/tokens.css";
+
 @layer base {
   html {
     @apply bg-neutral-0 font-sans text-neutral-900 antialiased;

@@ -1,0 +1,477 @@
+/*
+ * Design system "Sob medida": fundamentos.
+ * As variáveis --ds-* guardam os valores (claro por padrão, escuro com data-ds-theme="dark" no <html>)
+ * e o bloco @theme as expõe como utilitários do Tailwind com o prefixo ds (bg-ds-surface, text-ds-body…).
+ */
+@import "@fontsource/instrument-serif/400-italic.css";
+
+:root {
+  color-scheme: light;
+
+  /* ---------- Neutros ---------- */
+  --ds-gray-0: #ffffff;
+  --ds-gray-50: #fbfbfd;
+  --ds-gray-100: #f5f5f7;
+  --ds-gray-200: #e8e8ed;
+  --ds-gray-300: #d2d2d7;
+  --ds-gray-500: #86868b;
+  --ds-gray-600: #6e6e73;
+  --ds-gray-700: #424245;
+  --ds-gray-900: #1d1d1f;
+
+  /* ---------- Marca: índigo ---------- */
+  --ds-indigo-50: #f1f1fd;
+  --ds-indigo-100: #e3e3fa;
+  --ds-indigo-200: #c8c8f5;
+  --ds-indigo-300: #a6a6ee;
+  --ds-indigo-400: #8080e3;
+  --ds-indigo-500: #5b5bd6;
+  --ds-indigo-600: #4747bd;
+  --ds-indigo-700: #38389a;
+  --ds-indigo-800: #2b2b76;
+  --ds-indigo-900: #1f1f54;
+
+  /* ---------- Acento único: linha ---------- */
+  --ds-linha: #d4ff3a;
+  --ds-linha-hover: #c6f51f;
+  --ds-linha-pressed: #b4e010;
+  --ds-on-linha: #1d1d1f;
+
+  /* ---------- Pastéis (auras e ilustrações) ---------- */
+  --ds-lilas: #c9c2ff;
+  --ds-ceu: #bfddff;
+  --ds-menta: #bfe6cc;
+  --ds-pessego: #ffd3b8;
+  --ds-manteiga: #fff1b8;
+
+  /* ---------- Papéis ---------- */
+  --ds-bg: #ffffff;
+  --ds-bg-subtle: #fbfbfd;
+  --ds-bg-muted: #f5f5f7;
+  --ds-surface: #ffffff;
+  --ds-surface-raised: #ffffff;
+  --ds-surface-inverse: #1d1d1f;
+  --ds-border: #e8e8ed;
+  --ds-border-strong: #d2d2d7;
+  --ds-fg: #1d1d1f;
+  --ds-fg-secondary: #424245;
+  --ds-fg-muted: #6e6e73;
+  --ds-fg-subtle: #86868b;
+  --ds-fg-disabled: #a1a1a6;
+  --ds-fg-inverse: #ffffff;
+  --ds-brand: #5b5bd6;
+  --ds-brand-hover: #4747bd;
+  --ds-brand-pressed: #38389a;
+  --ds-brand-subtle: #f1f1fd;
+  --ds-brand-subtle-hover: #e3e3fa;
+  --ds-brand-fg: #4747bd;
+  --ds-on-brand: #ffffff;
+  --ds-focus: #5b5bd6;
+  --ds-overlay: rgb(29 29 31 / 0.4);
+  --ds-glass: rgb(255 255 255 / 0.72);
+  --ds-glass-border: rgb(255 255 255 / 0.6);
+  --ds-hover: rgb(29 29 31 / 0.04);
+  --ds-pressed: rgb(29 29 31 / 0.08);
+  --ds-costura: #d2d2d7;
+
+  /* ---------- Semânticas ---------- */
+  --ds-success-bg: #e7f5ec;
+  --ds-success-fg: #1e6b3a;
+  --ds-success-border: #bfe6cc;
+  --ds-success-solid: #2e9e58;
+  --ds-warning-bg: #fff6db;
+  --ds-warning-fg: #855600;
+  --ds-warning-border: #ffe08a;
+  --ds-warning-solid: #e0a100;
+  --ds-danger-bg: #fdecec;
+  --ds-danger-fg: #b3261e;
+  --ds-danger-border: #f6c9c6;
+  --ds-danger-solid: #d93a30;
+  --ds-danger-solid-hover: #b3261e;
+  --ds-info-bg: #e8f2ff;
+  --ds-info-fg: #0b5cad;
+  --ds-info-border: #bfddff;
+  --ds-info-solid: #2a7de1;
+
+  /* ---------- Sombras ---------- */
+  --ds-shadow-1: 0 1px 2px rgb(29 29 31 / 0.06);
+  --ds-shadow-2: 0 2px 4px rgb(29 29 31 / 0.04), 0 6px 16px rgb(29 29 31 / 0.06);
+  --ds-shadow-3: 0 4px 8px rgb(29 29 31 / 0.04), 0 16px 40px rgb(29 29 31 / 0.1);
+  --ds-shadow-4: 0 8px 16px rgb(29 29 31 / 0.06), 0 32px 80px rgb(29 29 31 / 0.16);
+
+  /* ---------- Camadas ---------- */
+  --ds-z-base: 0;
+  --ds-z-raised: 10;
+  --ds-z-sticky: 100;
+  --ds-z-dropdown: 200;
+  --ds-z-overlay: 300;
+  --ds-z-modal: 400;
+  --ds-z-toast: 500;
+  --ds-z-tooltip: 600;
+
+  /* ---------- Movimento ---------- */
+  --ds-dur-1: 120ms;
+  --ds-dur-2: 200ms;
+  --ds-dur-3: 320ms;
+  --ds-dur-4: 500ms;
+  --ds-dur-5: 800ms;
+  --ds-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ds-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ds-ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+}
+
+[data-ds-theme="dark"] {
+  color-scheme: dark;
+
+  --ds-linha: #d4ff3a;
+  --ds-linha-hover: #dcff5e;
+  --ds-linha-pressed: #c6f51f;
+
+  --ds-lilas: #3b3570;
+  --ds-ceu: #1f3f66;
+  --ds-menta: #1f4a31;
+  --ds-pessego: #5c3622;
+  --ds-manteiga: #574a17;
+
+  --ds-bg: #000000;
+  --ds-bg-subtle: #0b0b0d;
+  --ds-bg-muted: #161618;
+  --ds-surface: #161618;
+  --ds-surface-raised: #1d1d1f;
+  --ds-surface-inverse: #f5f5f7;
+  --ds-border: #2a2a2d;
+  --ds-border-strong: #424245;
+  --ds-fg: #f5f5f7;
+  --ds-fg-secondary: #d2d2d7;
+  --ds-fg-muted: #a1a1a6;
+  --ds-fg-subtle: #86868b;
+  --ds-fg-disabled: #6e6e73;
+  --ds-fg-inverse: #1d1d1f;
+  --ds-brand: #5b5bd6;
+  --ds-brand-hover: #6d6ddc;
+  --ds-brand-pressed: #8080e3;
+  --ds-brand-subtle: #1b1b3a;
+  --ds-brand-subtle-hover: #25254f;
+  --ds-brand-fg: #a6a6ee;
+  --ds-on-brand: #ffffff;
+  --ds-focus: #8080e3;
+  --ds-overlay: rgb(0 0 0 / 0.6);
+  --ds-glass: rgb(22 22 24 / 0.72);
+  --ds-glass-border: rgb(255 255 255 / 0.08);
+  --ds-hover: rgb(255 255 255 / 0.06);
+  --ds-pressed: rgb(255 255 255 / 0.1);
+  --ds-costura: #424245;
+
+  --ds-success-bg: #12281a;
+  --ds-success-fg: #7fd49b;
+  --ds-success-border: #1f4a2e;
+  --ds-success-solid: #3fb46c;
+  --ds-warning-bg: #2b2108;
+  --ds-warning-fg: #f2c94c;
+  --ds-warning-border: #4d3b0f;
+  --ds-warning-solid: #e0a100;
+  --ds-danger-bg: #2d1413;
+  --ds-danger-fg: #ff8a80;
+  --ds-danger-border: #5a2422;
+  --ds-danger-solid: #d93a30;
+  --ds-danger-solid-hover: #e5564d;
+  --ds-info-bg: #0d2137;
+  --ds-info-fg: #7db8ff;
+  --ds-info-border: #1b3f66;
+  --ds-info-solid: #2a7de1;
+
+  --ds-shadow-1: 0 1px 2px rgb(0 0 0 / 0.5);
+  --ds-shadow-2: 0 2px 4px rgb(0 0 0 / 0.4), 0 6px 16px rgb(0 0 0 / 0.4);
+  --ds-shadow-3: 0 4px 8px rgb(0 0 0 / 0.4), 0 16px 40px rgb(0 0 0 / 0.5);
+  --ds-shadow-4: 0 8px 16px rgb(0 0 0 / 0.5), 0 32px 80px rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  /* Cores */
+  --color-ds-gray-0: var(--ds-gray-0);
+  --color-ds-gray-50: var(--ds-gray-50);
+  --color-ds-gray-100: var(--ds-gray-100);
+  --color-ds-gray-200: var(--ds-gray-200);
+  --color-ds-gray-300: var(--ds-gray-300);
+  --color-ds-gray-500: var(--ds-gray-500);
+  --color-ds-gray-600: var(--ds-gray-600);
+  --color-ds-gray-700: var(--ds-gray-700);
+  --color-ds-gray-900: var(--ds-gray-900);
+  --color-ds-indigo-50: var(--ds-indigo-50);
+  --color-ds-indigo-100: var(--ds-indigo-100);
+  --color-ds-indigo-200: var(--ds-indigo-200);
+  --color-ds-indigo-300: var(--ds-indigo-300);
+  --color-ds-indigo-400: var(--ds-indigo-400);
+  --color-ds-indigo-500: var(--ds-indigo-500);
+  --color-ds-indigo-600: var(--ds-indigo-600);
+  --color-ds-indigo-700: var(--ds-indigo-700);
+  --color-ds-indigo-800: var(--ds-indigo-800);
+  --color-ds-indigo-900: var(--ds-indigo-900);
+  --color-ds-linha: var(--ds-linha);
+  --color-ds-linha-hover: var(--ds-linha-hover);
+  --color-ds-linha-pressed: var(--ds-linha-pressed);
+  --color-ds-on-linha: var(--ds-on-linha);
+  --color-ds-lilas: var(--ds-lilas);
+  --color-ds-ceu: var(--ds-ceu);
+  --color-ds-menta: var(--ds-menta);
+  --color-ds-pessego: var(--ds-pessego);
+  --color-ds-manteiga: var(--ds-manteiga);
+  --color-ds-bg: var(--ds-bg);
+  --color-ds-bg-subtle: var(--ds-bg-subtle);
+  --color-ds-bg-muted: var(--ds-bg-muted);
+  --color-ds-surface: var(--ds-surface);
+  --color-ds-surface-raised: var(--ds-surface-raised);
+  --color-ds-surface-inverse: var(--ds-surface-inverse);
+  --color-ds-border: var(--ds-border);
+  --color-ds-border-strong: var(--ds-border-strong);
+  --color-ds-fg: var(--ds-fg);
+  --color-ds-fg-secondary: var(--ds-fg-secondary);
+  --color-ds-fg-muted: var(--ds-fg-muted);
+  --color-ds-fg-subtle: var(--ds-fg-subtle);
+  --color-ds-fg-disabled: var(--ds-fg-disabled);
+  --color-ds-fg-inverse: var(--ds-fg-inverse);
+  --color-ds-brand: var(--ds-brand);
+  --color-ds-brand-hover: var(--ds-brand-hover);
+  --color-ds-brand-pressed: var(--ds-brand-pressed);
+  --color-ds-brand-subtle: var(--ds-brand-subtle);
+  --color-ds-brand-subtle-hover: var(--ds-brand-subtle-hover);
+  --color-ds-brand-fg: var(--ds-brand-fg);
+  --color-ds-on-brand: var(--ds-on-brand);
+  --color-ds-focus: var(--ds-focus);
+  --color-ds-overlay: var(--ds-overlay);
+  --color-ds-glass: var(--ds-glass);
+  --color-ds-glass-border: var(--ds-glass-border);
+  --color-ds-hover: var(--ds-hover);
+  --color-ds-pressed: var(--ds-pressed);
+  --color-ds-costura: var(--ds-costura);
+  --color-ds-success-bg: var(--ds-success-bg);
+  --color-ds-success-fg: var(--ds-success-fg);
+  --color-ds-success-border: var(--ds-success-border);
+  --color-ds-success-solid: var(--ds-success-solid);
+  --color-ds-warning-bg: var(--ds-warning-bg);
+  --color-ds-warning-fg: var(--ds-warning-fg);
+  --color-ds-warning-border: var(--ds-warning-border);
+  --color-ds-warning-solid: var(--ds-warning-solid);
+  --color-ds-danger-bg: var(--ds-danger-bg);
+  --color-ds-danger-fg: var(--ds-danger-fg);
+  --color-ds-danger-border: var(--ds-danger-border);
+  --color-ds-danger-solid: var(--ds-danger-solid);
+  --color-ds-danger-solid-hover: var(--ds-danger-solid-hover);
+  --color-ds-info-bg: var(--ds-info-bg);
+  --color-ds-info-fg: var(--ds-info-fg);
+  --color-ds-info-border: var(--ds-info-border);
+  --color-ds-info-solid: var(--ds-info-solid);
+
+  /* Sombras */
+  --shadow-ds-1: var(--ds-shadow-1);
+  --shadow-ds-2: var(--ds-shadow-2);
+  --shadow-ds-3: var(--ds-shadow-3);
+  --shadow-ds-4: var(--ds-shadow-4);
+
+  /* Camadas */
+  --z-index-ds-raised: var(--ds-z-raised);
+
+  /* Movimento */
+  --ease-ds: var(--ds-ease);
+  --ease-ds-in-out: var(--ds-ease-in-out);
+}
+
+@theme {
+  /* Tipos */
+  --font-ds-sans: "Inter Variable", "Inter", -apple-system, "SF Pro Text", system-ui, sans-serif;
+  --font-ds-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-ds-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Marketing */
+  --text-ds-display-xl: clamp(64px, 12vw, 160px);
+  --text-ds-display-xl--line-height: 0.92;
+  --text-ds-display-xl--letter-spacing: -0.045em;
+  --text-ds-display-xl--font-weight: 600;
+  --text-ds-display-lg: clamp(52px, 9vw, 112px);
+  --text-ds-display-lg--line-height: 0.92;
+  --text-ds-display-lg--letter-spacing: -0.045em;
+  --text-ds-display-lg--font-weight: 600;
+  --text-ds-display: 80px;
+  --text-ds-display--line-height: 84px;
+  --text-ds-display--letter-spacing: -0.03em;
+  --text-ds-display--font-weight: 600;
+  --text-ds-h1: 64px;
+  --text-ds-h1--line-height: 68px;
+  --text-ds-h1--letter-spacing: -0.028em;
+  --text-ds-h1--font-weight: 600;
+  --text-ds-h2: 48px;
+  --text-ds-h2--line-height: 52px;
+  --text-ds-h2--letter-spacing: -0.025em;
+  --text-ds-h2--font-weight: 600;
+  --text-ds-h3: 40px;
+  --text-ds-h3--line-height: 44px;
+  --text-ds-h3--letter-spacing: -0.022em;
+  --text-ds-h3--font-weight: 600;
+  --text-ds-h4: 32px;
+  --text-ds-h4--line-height: 36px;
+  --text-ds-h4--letter-spacing: -0.02em;
+  --text-ds-h4--font-weight: 600;
+  --text-ds-h5: 24px;
+  --text-ds-h5--line-height: 28px;
+  --text-ds-h5--letter-spacing: -0.015em;
+  --text-ds-h5--font-weight: 600;
+  --text-ds-eyebrow: 21px;
+  --text-ds-eyebrow--line-height: 25px;
+  --text-ds-eyebrow--letter-spacing: -0.01em;
+  --text-ds-eyebrow--font-weight: 600;
+
+  /* Interface */
+  --text-ds-large-title: 34px;
+  --text-ds-large-title--line-height: 41px;
+  --text-ds-large-title--letter-spacing: -0.02em;
+  --text-ds-large-title--font-weight: 600;
+  --text-ds-title1: 28px;
+  --text-ds-title1--line-height: 34px;
+  --text-ds-title1--letter-spacing: -0.018em;
+  --text-ds-title1--font-weight: 600;
+  --text-ds-title2: 22px;
+  --text-ds-title2--line-height: 28px;
+  --text-ds-title2--letter-spacing: -0.015em;
+  --text-ds-title2--font-weight: 600;
+  --text-ds-title3: 20px;
+  --text-ds-title3--line-height: 25px;
+  --text-ds-title3--letter-spacing: -0.012em;
+  --text-ds-title3--font-weight: 600;
+  --text-ds-headline: 17px;
+  --text-ds-headline--line-height: 22px;
+  --text-ds-headline--letter-spacing: -0.01em;
+  --text-ds-headline--font-weight: 600;
+  --text-ds-body: 17px;
+  --text-ds-body--line-height: 25px;
+  --text-ds-body--letter-spacing: -0.01em;
+  --text-ds-callout: 16px;
+  --text-ds-callout--line-height: 21px;
+  --text-ds-callout--letter-spacing: -0.008em;
+  --text-ds-subheadline: 15px;
+  --text-ds-subheadline--line-height: 20px;
+  --text-ds-subheadline--letter-spacing: -0.006em;
+  --text-ds-footnote: 13px;
+  --text-ds-footnote--line-height: 18px;
+  --text-ds-caption1: 12px;
+  --text-ds-caption1--line-height: 16px;
+  --text-ds-caption2: 11px;
+  --text-ds-caption2--line-height: 13px;
+  --text-ds-caption2--letter-spacing: 0.01em;
+
+  /* Raios */
+  --radius-ds-xs: 6px;
+  --radius-ds-sm: 10px;
+  --radius-ds-md: 14px;
+  --radius-ds-lg: 20px;
+  --radius-ds-xl: 28px;
+  --radius-ds-2xl: 40px;
+  --radius-ds-full: 999px;
+
+  /* Desfoque e vidro */
+  --blur-ds-sm: 8px;
+  --blur-ds-md: 20px;
+  --blur-ds-lg: 40px;
+  --blur-ds-aura: 80px;
+
+  /* Larguras de referência */
+  --container-ds-prosa: 680px;
+  --container-ds-conteudo: 1120px;
+
+  /* Espaços que faltavam na base 4 */
+  --spacing-52: 52px;
+  --spacing-60: 60px;
+  --spacing-68: 68px;
+  --spacing-76: 76px;
+  --spacing-84: 84px;
+  --spacing-88: 88px;
+  --spacing-104: 104px;
+  --spacing-128: 128px;
+  --spacing-144: 144px;
+
+  --animate-ds-giro: ds-giro 1s linear infinite;
+  --animate-ds-pulso: ds-pulso 1.6s var(--ds-ease-in-out) infinite;
+  --animate-ds-brilho: ds-brilho 1.8s linear infinite;
+
+  @keyframes ds-giro {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  @keyframes ds-pulso {
+    50% {
+      opacity: 0.45;
+    }
+  }
+
+  @keyframes ds-brilho {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+}
+
+@layer components {
+  /* Raiz de qualquer tela feita com o design system. */
+  .ds {
+    background-color: var(--ds-bg);
+    color: var(--ds-fg);
+    font-family: var(--font-ds-sans);
+    font-feature-settings: "cv11", "ss01";
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Palavra de destaque em títulos: serifa itálica, um pouco maior para casar com a altura do Inter. */
+  .ds-destaque {
+    font-family: var(--font-ds-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.08em;
+    letter-spacing: -0.01em;
+  }
+
+  /* Anel de foco padrão. */
+  .ds-foco:focus-visible {
+    outline: 2px solid var(--ds-focus);
+    outline-offset: 2px;
+  }
+
+  /* Linha de costura: pespontos tracejados, na horizontal ou na vertical. */
+  .ds-costura {
+    height: 1px;
+    background-image: linear-gradient(to right, var(--ds-costura) 6px, transparent 6px);
+    background-size: 10px 1px;
+    background-repeat: repeat-x;
+  }
+
+  .ds-costura-vertical {
+    width: 1px;
+    background-image: linear-gradient(to bottom, var(--ds-costura) 6px, transparent 6px);
+    background-size: 1px 10px;
+    background-repeat: repeat-y;
+  }
+
+  /* Borda costurada: pesponto tracejado por dentro da peça. */
+  .ds-pesponto {
+    outline: 1px dashed var(--ds-costura);
+    outline-offset: -6px;
+  }
+
+  /* Vidro. */
+  .ds-vidro {
+    border: 1px solid var(--ds-glass-border);
+    background-color: var(--ds-glass);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  /* Esqueleto com brilho passando. */
+  .ds-esqueleto {
+    background-image: linear-gradient(90deg, var(--ds-bg-muted) 25%, var(--ds-border) 50%, var(--ds-bg-muted) 75%);
+    background-size: 200% 100%;
+    animation: var(--animate-ds-brilho);
+  }
+}
