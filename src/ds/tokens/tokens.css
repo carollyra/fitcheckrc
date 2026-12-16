@@ -86,12 +86,12 @@
   --ds-danger-bg: #fdecec;
   --ds-danger-fg: #b3261e;
   --ds-danger-border: #f6c9c6;
-  --ds-danger-solid: #d93a30;
-  --ds-danger-solid-hover: #b3261e;
+  --ds-danger-solid: #c62f26;
+  --ds-danger-solid-hover: #a8231b;
   --ds-info-bg: #e8f2ff;
   --ds-info-fg: #0b5cad;
   --ds-info-border: #bfddff;
-  --ds-info-solid: #2a7de1;
+  --ds-info-solid: #1c6bcb;
 
   /* ---------- Sombras ---------- */
   --ds-shadow-1: 0 1px 2px rgb(29 29 31 / 0.06);
@@ -173,12 +173,12 @@
   --ds-danger-bg: #2d1413;
   --ds-danger-fg: #ff8a80;
   --ds-danger-border: #5a2422;
-  --ds-danger-solid: #d93a30;
-  --ds-danger-solid-hover: #e5564d;
+  --ds-danger-solid: #c62f26;
+  --ds-danger-solid-hover: #d7453b;
   --ds-info-bg: #0d2137;
   --ds-info-fg: #7db8ff;
   --ds-info-border: #1b3f66;
-  --ds-info-solid: #2a7de1;
+  --ds-info-solid: #1c6bcb;
 
   --ds-shadow-1: 0 1px 2px rgb(0 0 0 / 0.5);
   --ds-shadow-2: 0 2px 4px rgb(0 0 0 / 0.4), 0 6px 16px rgb(0 0 0 / 0.4);
