@@ -32,11 +32,13 @@ type Material = {
   etiquetaTinta: string
   acento: string
   trilho: string
-  /** Mancha de luz que anda com a inclinação. */
-  luz: string
+  /** Mancha de luz que anda com a inclinação. Sem ela, a folha fica lisa. */
+  luz?: string
   luzMistura: CSSProperties['mixBlendMode']
   /** Faixa de brilho que atravessa o cartão, de 0 a 1. */
   faixa: number
+  /** Cor da sombra projetada. Sem ela, vale a sombra padrão. */
+  sombra?: string
 }
 
 /** Grão fino de papel: ruído em SVG tingido com a cor dada (canais de 0 a 1). */
@@ -55,10 +57,9 @@ const LUZ_CLARA =
 
 const materiais: Record<CartaoFinish, Material> = {
   papel: {
-    fundo: 'linear-gradient(165deg, #fbfaf8 0%, #f3f2ee 100%)',
-    textura: grao([0.2, 0.2, 0.2], 0.16),
-    verso: '#d5d3cc',
-    beirada: 'rgb(29 29 31 / 0.08)',
+    fundo: '#ffffff',
+    verso: '#e8e8ed',
+    beirada: '#e8e8ed',
     tinta: 'var(--ds-gray-900)',
     tintaSuave: 'var(--ds-gray-600)',
     barra: 'rgb(29 29 31 / 0.1)',
@@ -66,27 +67,27 @@ const materiais: Record<CartaoFinish, Material> = {
     etiquetaTinta: 'var(--ds-indigo-600)',
     acento: 'var(--ds-indigo-500)',
     trilho: 'rgb(29 29 31 / 0.08)',
-    luz: LUZ_CLARA,
     luzMistura: 'normal',
-    faixa: 0.35,
+    faixa: 0,
+    sombra: 'rgb(29 29 31 / 0.16)',
   },
   linho: {
-    fundo: 'linear-gradient(165deg, #f2ecdf 0%, #e9e1d0 100%)',
+    fundo: '#faf8f3',
     textura: [
-      'repeating-linear-gradient(0deg, rgb(104 88 60 / 0.075) 0 1px, transparent 1px 4px)',
-      'repeating-linear-gradient(90deg, rgb(104 88 60 / 0.06) 0 1px, transparent 1px 4px)',
-      grao([0.3, 0.24, 0.14], 0.34),
+      'repeating-linear-gradient(0deg, rgb(120 108 84 / 0.018) 0 1px, transparent 1px 4px)',
+      'repeating-linear-gradient(90deg, rgb(120 108 84 / 0.014) 0 1px, transparent 1px 4px)',
+      grao([0.45, 0.4, 0.32], 0.012),
     ].join(', '),
-    verso: '#c9bfa8',
-    beirada: 'rgb(74 60 36 / 0.14)',
-    tinta: '#2a251c',
-    tintaSuave: '#6f6654',
-    barra: 'rgb(60 48 28 / 0.16)',
-    etiquetaFundo: 'rgb(255 255 255 / 0.62)',
-    etiquetaTinta: '#4a4131',
+    verso: '#e6e2d8',
+    beirada: 'rgb(96 84 60 / 0.1)',
+    tinta: 'var(--ds-gray-900)',
+    tintaSuave: 'var(--ds-gray-600)',
+    barra: 'rgb(60 52 36 / 0.1)',
+    etiquetaFundo: 'rgb(255 255 255 / 0.8)',
+    etiquetaTinta: 'var(--ds-indigo-600)',
     acento: 'var(--ds-indigo-600)',
-    trilho: 'rgb(60 48 28 / 0.14)',
-    luz: 'radial-gradient(circle at center, rgb(255 252 244 / 0.7) 0%, rgb(255 252 244 / 0) 32%, rgb(50 38 16 / 0) 42%, rgb(50 38 16 / 0.12) 72%)',
+    trilho: 'rgb(60 52 36 / 0.09)',
+    luz: 'radial-gradient(circle at center, rgb(255 255 255 / 0.8) 0%, rgb(255 255 255 / 0) 32%, rgb(60 52 36 / 0) 42%, rgb(60 52 36 / 0.02) 72%)',
     luzMistura: 'normal',
     faixa: 0,
   },
@@ -284,7 +285,7 @@ export function CartaoCurriculo3D({
           style={{
             inset: '6% 7% 2%',
             borderRadius: RAIO * 2,
-            background: 'rgb(22 22 50 / 0.3)',
+            background: material.sombra ?? 'rgb(22 22 50 / 0.3)',
             filter: 'blur(22px)',
             x: sombraX,
             y: sombraY,
@@ -347,21 +348,23 @@ export function CartaoCurriculo3D({
               </>
             )}
 
-            <motion.div
-              className={camada}
-              style={{
-                ...centro,
-                width: ALTURA * 3,
-                height: ALTURA * 3,
-                marginLeft: ALTURA * -1.5,
-                marginTop: ALTURA * -1.5,
-                backgroundImage: material.luz,
-                mixBlendMode: material.luzMistura,
-                x: luzX,
-                y: luzY,
-                opacity: luzOpacidade,
-              }}
-            />
+            {material.luz && (
+              <motion.div
+                className={camada}
+                style={{
+                  ...centro,
+                  width: ALTURA * 3,
+                  height: ALTURA * 3,
+                  marginLeft: ALTURA * -1.5,
+                  marginTop: ALTURA * -1.5,
+                  backgroundImage: material.luz,
+                  mixBlendMode: material.luzMistura,
+                  x: luzX,
+                  y: luzY,
+                  opacity: luzOpacidade,
+                }}
+              />
+            )}
 
             {material.faixa > 0 && (
               <motion.div
