@@ -425,6 +425,20 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Títulos equilibram as linhas, para não sobrar uma palavra sozinha na última. */
+  [class*="text-ds-display"],
+  [class*="text-ds-h1"],
+  [class*="text-ds-h2"],
+  [class*="text-ds-h3"],
+  [class*="text-ds-h4"],
+  [class*="text-ds-h5"],
+  [class*="text-ds-large-title"],
+  [class*="text-ds-title1"],
+  [class*="text-ds-title2"],
+  [class*="text-ds-title3"] {
+    text-wrap: balance;
+  }
+
   /* Palavra de destaque em títulos: serifa itálica, um pouco maior para casar com a altura do Inter. */
   .ds-destaque {
     font-family: var(--font-ds-serif);
