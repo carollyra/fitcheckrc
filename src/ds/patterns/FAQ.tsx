@@ -19,7 +19,9 @@ export type ContatoFAQ = {
 
 export type FAQProps = {
   title?: string
-  /** Trecho do título que sai em serifa itálica. Precisa estar contido em `title`. */
+  /** Rótulo técnico acima do título, em mono. Por padrão, a contagem de perguntas. */
+  eyebrow?: string
+  /** Trecho do título que recebe o destaque. Precisa estar contido em `title`. */
   highlight?: string
   description?: ReactNode
   items: PerguntaFAQ[]
@@ -49,6 +51,7 @@ function comDestaque(titulo: string, destaque?: string): ReactNode {
 
 /** Perguntas frequentes com uma saída para quem não achou a resposta. */
 export function FAQ({
+  eyebrow,
   title = 'Perguntas frequentes',
   highlight = 'frequentes',
   description,
@@ -64,13 +67,24 @@ export function FAQ({
   const aberta = defaultOpen === null ? null : `pergunta-${defaultOpen}`
 
   const perguntas = items.map((item, indice) => (
-    <AccordionItem key={item.question} value={`pergunta-${indice}`} title={item.question}>
+    <AccordionItem
+      key={item.question}
+      value={`pergunta-${indice}`}
+      title={
+        <span className="flex items-baseline gap-12">
+          <span aria-hidden="true" className="font-ds-mono text-ds-footnote font-normal text-ds-fg-subtle">
+            {String(indice + 1).padStart(2, '0')}
+          </span>
+          <span>{item.question}</span>
+        </span>
+      }
+    >
       {item.answer}
     </AccordionItem>
   ))
 
   const chamada = contact && (
-    <Card costurado padding="md">
+    <Card padding="md">
       <div className={cn('flex flex-col gap-16', !lado && '@min-[640px]:flex-row @min-[640px]:items-center @min-[640px]:justify-between')}>
         <div className="flex flex-col gap-12">
           {contact.people && contact.people.length > 0 && (
@@ -97,6 +111,7 @@ export function FAQ({
       <div className={cn('flex flex-col gap-32', lado && '@min-[760px]:flex-row @min-[760px]:gap-56')}>
         <div className={cn('flex flex-col gap-24', lado ? '@min-[760px]:w-2/5 @min-[760px]:shrink-0' : 'items-start')}>
           <div className="flex flex-col gap-12">
+            <p className="ds-rotulo">{eyebrow ?? `FAQ · ${items.length} ${items.length === 1 ? 'pergunta' : 'perguntas'}`}</p>
             <h2 id={idTitulo} className="text-ds-h4 text-balance text-ds-fg @min-[760px]:text-ds-h3">
               {comDestaque(title, highlight)}
             </h2>
@@ -108,11 +123,11 @@ export function FAQ({
 
         <div className="flex min-w-0 flex-1 flex-col gap-32">
           {multiple ? (
-            <Accordion type="multiple" divider="costura" size="lg" defaultValue={aberta ? [aberta] : []}>
+            <Accordion type="multiple" size="lg" defaultValue={aberta ? [aberta] : []}>
               {perguntas}
             </Accordion>
           ) : (
-            <Accordion divider="costura" size="lg" defaultValue={aberta}>
+            <Accordion size="lg" defaultValue={aberta}>
               {perguntas}
             </Accordion>
           )}

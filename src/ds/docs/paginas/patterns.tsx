@@ -3,7 +3,7 @@ import { useRef, useState } from 'react'
 import { Button } from '../../components/Button'
 import { Link } from '../../components/Link'
 import { SegmentedControl } from '../../components/SegmentedControl'
-import { BarrasSubindo, CosturaDesenhando, DiffTrocando, EtiquetasBalancando, FitaMedindo } from '../../patterns/bentoAnimacoes'
+import { BarrasSubindo, DiffReescrevendo, FeixeLendo, ReguaMedindo, TagsEntrando } from '../../patterns/bentoAnimacoes'
 import { CardAnalise, type CardAnaliseImprovement, type CardAnaliseKeyword } from '../../patterns/CardAnalise'
 import { CardPlano, GradePlanos, type PeriodoPlano } from '../../patterns/CardPlano'
 import { ComparacaoCurriculos } from '../../patterns/ComparacaoCurriculos'
@@ -23,7 +23,7 @@ function Composicao({ pecas }: { pecas: Peca[] }) {
   return (
     <ul role="list" className="grid gap-px overflow-hidden rounded-ds-md border border-ds-border bg-ds-border sm:grid-cols-2">
       {pecas.map((peca) => (
-        <li key={peca.nome} className="flex flex-col gap-2 bg-ds-bg px-16 py-12">
+        <li key={peca.nome} className="flex flex-col gap-2 bg-ds-bg px-16 py-12 sm:last:odd:col-span-2">
           <Link to={`/design-system/${peca.slug}`} variant="standalone" size="sm" className="self-start font-ds-mono">
             {peca.nome}
           </Link>
@@ -37,11 +37,11 @@ function Composicao({ pecas }: { pecas: Peca[] }) {
 /* ---------- Card de análise ---------- */
 
 const PALAVRAS_INICIAIS: CardAnaliseKeyword[] = [
-  { label: 'Figma', state: 'acesa' },
-  { label: 'Pesquisa com usuários', state: 'acesa' },
-  { label: 'Design system', state: 'acesa' },
-  { label: 'Prototipação', state: 'acesa' },
-  { label: 'Métricas de produto', state: 'faltando' },
+  { label: 'Figma', state: 'tem' },
+  { label: 'Pesquisa com usuários', state: 'tem' },
+  { label: 'Design system', state: 'tem' },
+  { label: 'Prototipação', state: 'tem' },
+  { label: 'Métricas de produto', state: 'parcial' },
   { label: 'Testes A/B', state: 'faltando' },
   { label: 'Acessibilidade', state: 'sugerida' },
   { label: 'Squads ágeis', state: 'sugerida' },
@@ -55,15 +55,15 @@ const PONTOS: CardAnaliseImprovement[] = [
 
 function PaginaCardAnalise() {
   const [palavras, setPalavras] = useState(PALAVRAS_INICIAIS)
-  const [medidor, setMedidor] = useState('fita')
+  const [medidor, setMedidor] = useState('regua')
   const [carregando, setCarregando] = useState(false)
   const [ultimo, setUltimo] = useState<string | null>(null)
   const espera = useRef(0)
 
-  const acesas = palavras.filter((palavra) => palavra.state === 'acesa').length
-  const nota = Math.round(38 + (acesas / palavras.length) * 58)
+  const encontradas = palavras.filter((palavra) => palavra.state === 'tem').length
+  const nota = Math.round(38 + (encontradas / palavras.length) * 58)
 
-  const incluir = (rotulo: string) => setPalavras((lista) => lista.map((palavra) => (palavra.label === rotulo ? { ...palavra, state: 'acesa' } : palavra)))
+  const incluir = (rotulo: string) => setPalavras((lista) => lista.map((palavra) => (palavra.label === rotulo ? { ...palavra, state: 'tem' } : palavra)))
   const reanalisar = () => {
     setCarregando(true)
     window.clearTimeout(espera.current)
@@ -79,7 +79,7 @@ function PaginaCardAnalise() {
       <Exemplo
         disposicao="livre"
         fundo="suave"
-        descricao="Toque numa etiqueta sugerida para incluir a palavra: a nota sobe na hora."
+        descricao="Toque numa tag sugerida para incluir a palavra: o contador e a nota sobem na hora."
         codigo={`
 import { CardAnalise } from '@/ds/patterns/CardAnalise'
 
@@ -87,8 +87,11 @@ import { CardAnalise } from '@/ds/patterns/CardAnalise'
   score={74}
   role="Designer de produto sênior"
   company="Nubank · São Paulo, híbrido"
+  analysisId="CV-0427 · v3"
+  updatedAt="Atualizado há 2 min"
   keywords={[
-    { label: 'Figma', state: 'acesa' },
+    { label: 'Figma', state: 'tem' },
+    { label: 'Métricas de produto', state: 'parcial' },
     { label: 'Testes A/B', state: 'faltando' },
     { label: 'Acessibilidade', state: 'sugerida' },
   ]}
@@ -106,7 +109,7 @@ import { CardAnalise } from '@/ds/patterns/CardAnalise'
               value={medidor}
               onValueChange={setMedidor}
               options={[
-                { value: 'fita', label: 'Fita' },
+                { value: 'regua', label: 'Régua' },
                 { value: 'anel', label: 'Anel' },
               ]}
             />
@@ -118,7 +121,9 @@ import { CardAnalise } from '@/ds/patterns/CardAnalise'
             score={nota}
             role="Designer de produto sênior"
             company="Nubank · São Paulo, híbrido"
-            meter={medidor === 'anel' ? 'anel' : 'fita'}
+            analysisId="CV-0427 · v3"
+            updatedAt="Atualizado há 2 min"
+            meter={medidor === 'anel' ? 'anel' : 'regua'}
             keywords={palavras}
             improvements={PONTOS}
             loading={carregando}
@@ -143,11 +148,12 @@ import { CardAnalise } from '@/ds/patterns/CardAnalise'
             score={91}
             role="Analista de dados pleno"
             company="iFood · Remoto"
+            analysisId="CV-0431 · v2"
             keywords={[
-              { label: 'SQL', state: 'acesa' },
-              { label: 'Python', state: 'acesa' },
-              { label: 'Power BI', state: 'acesa' },
-              { label: 'Estatística', state: 'acesa' },
+              { label: 'SQL', state: 'tem' },
+              { label: 'Python', state: 'tem' },
+              { label: 'Power BI', state: 'tem' },
+              { label: 'Estatística', state: 'parcial' },
               { label: 'dbt', state: 'sugerida' },
             ]}
           />
@@ -159,20 +165,22 @@ import { CardAnalise } from '@/ds/patterns/CardAnalise'
           codigo={`<CardAnalise compact score={74} role="Designer de produto sênior" company="Nubank" keywords={palavras} />`}
         >
           <div className="flex flex-col gap-12">
-            <CardAnalise compact score={74} role="Designer de produto sênior" company="Nubank · São Paulo" keywords={PALAVRAS_INICIAIS} />
+            <CardAnalise compact score={74} role="Designer de produto sênior" company="Nubank · São Paulo" analysisId="CV-0427" keywords={PALAVRAS_INICIAIS} />
             <CardAnalise
               compact
               score={46}
               role="Product designer"
               company="Mercado Livre · Remoto"
-              keywords={PALAVRAS_INICIAIS.map((palavra, indice) => ({ ...palavra, state: indice < 2 ? 'acesa' : 'faltando' }))}
+              analysisId="CV-0426"
+              keywords={PALAVRAS_INICIAIS.map((palavra, indice) => ({ ...palavra, state: indice < 2 ? 'tem' : 'faltando' }))}
             />
             <CardAnalise
               compact
               score={93}
               role="UX designer pleno"
               company="Stone · Rio de Janeiro"
-              keywords={PALAVRAS_INICIAIS.map((palavra) => ({ ...palavra, state: 'acesa' }))}
+              analysisId="CV-0425"
+              keywords={PALAVRAS_INICIAIS.map((palavra) => ({ ...palavra, state: 'tem' }))}
             />
           </div>
         </Exemplo>
@@ -191,11 +199,10 @@ import { CardAnalise } from '@/ds/patterns/CardAnalise'
         <Composicao
           pecas={[
             { nome: 'Card', slug: 'card', papel: 'A superfície do card.' },
-            { nome: 'MedidorFita', slug: 'medidor-fita', papel: 'A nota de aderência na versão completa.' },
+            { nome: 'MedidorFita', slug: 'medidor-fita', papel: 'A nota de aderência em régua, na versão completa.' },
             { nome: 'ScoreRing', slug: 'score-ring', papel: 'A nota na versão com anel e na compacta.' },
-            { nome: 'TagEtiqueta', slug: 'tag-etiqueta', papel: 'Palavras-chave acesas, faltando e sugeridas.' },
-            { nome: 'Badge', slug: 'badge', papel: 'Contagem de palavras encontradas.' },
-            { nome: 'Divider', slug: 'divider', papel: 'A costura entre o cabeçalho e o corpo.' },
+            { nome: 'TagEtiqueta', slug: 'tag-etiqueta', papel: 'Palavras da vaga com status: tem, parcial, faltando e sugerida.' },
+            { nome: 'Tipografia', slug: 'tipografia', papel: 'Rótulos de seção, contadores, IDs e a numeração 01, 02 em mono.' },
             { nome: 'Button', slug: 'button', papel: 'A ação de cada ponto a melhorar.' },
             { nome: 'Skeleton', slug: 'skeleton', papel: 'O estado de carregamento.' },
           ]}
@@ -208,14 +215,16 @@ import { CardAnalise } from '@/ds/patterns/CardAnalise'
             { nome: 'score', tipo: 'number', obrigatoria: true, descricao: 'Nota de aderência, de 0 a 100.' },
             { nome: 'role', tipo: 'string', obrigatoria: true, descricao: 'Cargo da vaga.' },
             { nome: 'company', tipo: 'string', obrigatoria: true, descricao: 'Empresa, e local se fizer sentido.' },
-            { nome: 'meter', tipo: "'fita' | 'anel'", padrao: "'fita'", descricao: 'Como a nota aparece. A compacta usa sempre o anel.' },
-            { nome: 'keywords', tipo: "{ label: string; state: 'acesa' | 'faltando' | 'sugerida' }[]", obrigatoria: true, descricao: 'Palavras-chave da vaga. São ordenadas por estado.' },
-            { nome: 'improvements', tipo: '{ id: string; title: string; description?: string; actionLabel?: string }[]', padrao: '[]', descricao: 'Pontos a melhorar, em ordem de impacto.' },
+            { nome: 'analysisId', tipo: 'string', descricao: 'Identificador e versão da análise, em mono: "CV-0427 · v3".' },
+            { nome: 'updatedAt', tipo: 'string', descricao: 'Quando a análise rodou, já formatado: "Atualizado há 2 min".' },
+            { nome: 'meter', tipo: "'regua' | 'anel'", padrao: "'regua'", descricao: 'Como a nota aparece. A compacta usa sempre o anel.' },
+            { nome: 'keywords', tipo: "{ label: string; state: 'tem' | 'parcial' | 'faltando' | 'sugerida' }[]", obrigatoria: true, descricao: 'Palavras da vaga. São ordenadas por status, e o contador mostra quantas o currículo tem.' },
+            { nome: 'improvements', tipo: '{ id: string; title: string; description?: string; actionLabel?: string }[]', padrao: '[]', descricao: 'Pontos a melhorar, em ordem de impacto. São numerados 01, 02, 03.' },
             { nome: 'onImprove', tipo: '(id: string) => void', descricao: 'Clique na ação de um ponto. Sem ele, os botões não aparecem.' },
-            { nome: 'onKeywordAdd', tipo: '(label: string) => void', descricao: 'Clique numa etiqueta sugerida. Sem ele, as sugeridas não são clicáveis.' },
+            { nome: 'onKeywordAdd', tipo: '(label: string) => void', descricao: 'Clique numa tag sugerida. Sem ele, as sugeridas não são clicáveis.' },
             { nome: 'compact', tipo: 'boolean', padrao: 'false', descricao: 'Versão de uma linha, para listas.' },
             { nome: 'loading', tipo: 'boolean', padrao: 'false', descricao: 'Mostra o esqueleto.' },
-            { nome: 'animateOnMount', tipo: 'boolean', padrao: 'false', descricao: 'Desenrola o medidor a partir do zero ao aparecer.' },
+            { nome: 'animateOnMount', tipo: 'boolean', padrao: 'false', descricao: 'Leva o medidor do zero até a nota ao aparecer.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes do contêiner.' },
           ]}
         />
@@ -285,12 +294,14 @@ function PaginaPreviewCurriculo() {
     <>
       <Exemplo
         disposicao="livre"
-        descricao="O chip de ajustes liga e desliga o destaque. A folha tem medida fixa e encolhe inteira para caber."
+        descricao="O chip de ajustes liga e desliga a marcação. Cada trecho reescrito tem um número, repetido na nota de origem da margem. A folha tem medida fixa e encolhe inteira para caber."
         codigo={`
 import { PreviewCurriculo } from '@/ds/patterns/PreviewCurriculo'
 
 <PreviewCurriculo
   fileName="julia-andrade-nubank.pdf"
+  docId="CV-0427 · v3"
+  updatedAt="Atualizado há 2 min"
   data={{
     name: 'Júlia Andrade',
     headline: 'Designer de produto sênior',
@@ -305,7 +316,14 @@ import { PreviewCurriculo } from '@/ds/patterns/PreviewCurriculo'
 `}
       >
         <div className="flex flex-col gap-12">
-          <PreviewCurriculo data={CURRICULO} fileName="julia-andrade-nubank.pdf" onDownload={baixar} downloading={baixando} />
+          <PreviewCurriculo
+            data={CURRICULO}
+            fileName="julia-andrade-nubank.pdf"
+            docId="CV-0427 · v3"
+            updatedAt="Atualizado há 2 min"
+            onDownload={baixar}
+            downloading={baixando}
+          />
           <p aria-live="polite" className="min-h-20 text-ds-footnote text-ds-fg-muted">
             {baixado ? 'Download simulado: julia-andrade-nubank.pdf' : ''}
           </p>
@@ -318,14 +336,14 @@ import { PreviewCurriculo } from '@/ds/patterns/PreviewCurriculo'
             <PreviewCurriculo data={CURRICULO} fileName="julia-andrade-nubank.pdf" showOrigins={false} />
           </Exemplo>
           <Exemplo titulo="Sem alterações" disposicao="livre" codigo={`<PreviewCurriculo data={original} fileName="curriculo-original.pdf" />`}>
-            <PreviewCurriculo data={CURRICULO_ORIGINAL} fileName="curriculo-original.pdf" />
+            <PreviewCurriculo data={CURRICULO_ORIGINAL} fileName="curriculo-original.pdf" docId="CV-0427 · v1" />
           </Exemplo>
         </div>
       </Secao>
 
       <Secao titulo="Estados">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-2">
-          <Exemplo titulo="Destaque desligado" disposicao="livre" codigo={`<PreviewCurriculo data={curriculo} showChanges={false} />`}>
+          <Exemplo titulo="Marcação desligada" disposicao="livre" codigo={`<PreviewCurriculo data={curriculo} showChanges={false} />`}>
             <PreviewCurriculo data={CURRICULO} fileName="julia-andrade-nubank.pdf" defaultShowChanges={false} onDownload={() => {}} />
           </Exemplo>
           <Exemplo titulo="Gerando o arquivo" disposicao="livre" codigo={`<PreviewCurriculo data={curriculo} onDownload={baixar} downloading />`}>
@@ -338,17 +356,17 @@ import { PreviewCurriculo } from '@/ds/patterns/PreviewCurriculo'
         <Composicao
           pecas={[
             { nome: 'Button', slug: 'button', papel: 'Baixar, com estado de carregamento.' },
-            { nome: 'Pill', slug: 'pill', papel: 'O chip que liga e desliga o destaque dos ajustes.' },
-            { nome: 'Badge', slug: 'badge', papel: 'A legenda "Ajustado" no rodapé.' },
-            { nome: 'Icon', slug: 'visao-geral', papel: 'O ícone do arquivo na barra.' },
+            { nome: 'Pill', slug: 'pill', papel: 'O chip que liga e desliga a marcação dos ajustes.' },
+            { nome: 'Cores', slug: 'cores', papel: 'O espectro suave nos trechos reescritos e no contorno das habilidades adicionadas pelo Fitcheck.' },
+            { nome: 'Tipografia', slug: 'tipografia', papel: 'Nome do arquivo, ID, datas e notas de origem em mono.' },
           ]}
         />
       </Secao>
 
       <Secao titulo="Acessibilidade">
         <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-secondary">
-          A folha é texto de verdade, não uma imagem: leitores de tela percorrem títulos e listas. Cada trecho alterado é anunciado com "Ajustado" e a
-          sua origem, então o destaque não depende só da cor.
+          A folha é texto de verdade, não uma imagem: leitores de tela percorrem títulos e listas. Cada trecho alterado é anunciado como "Trecho
+          reescrito" seguido da sua origem, então a marcação não depende só da cor.
         </p>
       </Secao>
 
@@ -356,13 +374,15 @@ import { PreviewCurriculo } from '@/ds/patterns/PreviewCurriculo'
         <Props
           linhas={[
             { nome: 'data', tipo: 'DadosCurriculo', obrigatoria: true, descricao: 'Cabeçalho, resumo, experiência, formação e habilidades.' },
-            { nome: 'fileName', tipo: 'string', padrao: "'curriculo.pdf'", descricao: 'Nome mostrado na barra.' },
+            { nome: 'fileName', tipo: 'string', padrao: "'curriculo.pdf'", descricao: 'Nome mostrado na barra, em mono.' },
+            { nome: 'docId', tipo: 'string', descricao: 'Identificador e versão do documento: "CV-0427 · v3". Aparece na barra e no cabeçalho da folha.' },
+            { nome: 'updatedAt', tipo: 'string', descricao: 'Última alteração, já formatada: "Atualizado há 2 min".' },
             { nome: 'onDownload', tipo: '() => void', descricao: 'Clique em baixar. Sem ele, o botão não aparece.' },
             { nome: 'downloading', tipo: 'boolean', padrao: 'false', descricao: 'Indicador no botão enquanto o arquivo é gerado.' },
-            { nome: 'showChanges', tipo: 'boolean', descricao: 'Destaque dos trechos alterados, no modo controlado.' },
+            { nome: 'showChanges', tipo: 'boolean', descricao: 'Marcação dos trechos alterados, no modo controlado.' },
             { nome: 'defaultShowChanges', tipo: 'boolean', padrao: 'true', descricao: 'Valor inicial no modo não controlado.' },
             { nome: 'onShowChangesChange', tipo: '(mostrar: boolean) => void', descricao: 'Chamado quando o chip de ajustes é alternado.' },
-            { nome: 'showOrigins', tipo: 'boolean', padrao: 'true', descricao: 'Margem com a origem de cada mudança, ligada por costura. Some abaixo de 620px.' },
+            { nome: 'showOrigins', tipo: 'boolean', padrao: 'true', descricao: 'Margem com a origem de cada mudança, ligada ao trecho por uma linha tracejada. Some abaixo de 620px.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes do contêiner.' },
           ]}
         />
@@ -449,6 +469,7 @@ const [digitando, setDigitando] = useState(false)
 
 <PainelChatEdicao
   subtitle="Designer de produto sênior · Nubank"
+  meta="CV-0427 · v3"
   messages={mensagens}
   typing={digitando}
   shortcuts={['Encurtar o resumo', 'Destacar resultados']}
@@ -462,6 +483,7 @@ const [digitando, setDigitando] = useState(false)
         <div className="mx-auto w-full max-w-ds-prosa">
           <PainelChatEdicao
             subtitle="Designer de produto sênior · Nubank"
+            meta="CV-0427 · v3"
             messages={mensagens}
             typing={digitando}
             shortcuts={ATALHOS}
@@ -506,7 +528,7 @@ const [digitando, setDigitando] = useState(false)
           pecas={[
             { nome: 'ChatThread', slug: 'chat-bubble', papel: 'A conversa, anunciada como log para leitores de tela.' },
             { nome: 'ChatBubble', slug: 'chat-bubble', papel: 'Balões do usuário, do assistente e o estado digitando.' },
-            { nome: 'DiffTexto', slug: 'diff-texto', papel: 'A sugestão, com Aplicar e Recusar.' },
+            { nome: 'DiffTexto', slug: 'diff-texto', papel: 'A sugestão, com o trecho reescrito marcado e as ações Aplicar e Recusar.' },
             { nome: 'Pill', slug: 'pill', papel: 'Os atalhos de mensagem.' },
             { nome: 'Textarea', slug: 'textarea', papel: 'O campo de envio, que cresce até 5 linhas.' },
             { nome: 'Button', slug: 'button', papel: 'O botão de enviar.' },
@@ -533,6 +555,7 @@ const [digitando, setDigitando] = useState(false)
             { nome: 'onReject', tipo: '(id: string) => void', descricao: 'Clique em Recusar numa sugestão pendente.' },
             { nome: 'title', tipo: 'string', padrao: "'Edição por chat'", descricao: 'Título do cabeçalho.' },
             { nome: 'subtitle', tipo: 'string', descricao: 'Linha de apoio, como o cargo e a empresa da vaga.' },
+            { nome: 'meta', tipo: 'string', descricao: 'Metadado em mono à direita do cabeçalho, como "CV-0427 · v3". Some abaixo de 420px.' },
             { nome: 'userAvatar', tipo: 'string', descricao: 'Foto usada nos balões do usuário.' },
             { nome: 'userName', tipo: 'string', descricao: 'Nome mostrado acima dos balões do usuário.' },
             { nome: 'placeholder', tipo: 'string', padrao: "'Peça um ajuste no currículo'", descricao: 'Texto do campo vazio.' },
@@ -570,7 +593,7 @@ function PaginaComparacao() {
       <Exemplo
         disposicao="livre"
         fundo="suave"
-        descricao="Com animated, as etiquetas acendem em sequência quando a comparação entra na tela."
+        descricao="Com animated, o feixe de leitura varre o painel genérico e depois o ajustado quando a comparação entra na tela. Cada palavra ganha o seu status quando o feixe passa."
         codigo={`
 import { ComparacaoCurriculos } from '@/ds/patterns/ComparacaoCurriculos'
 
@@ -585,14 +608,23 @@ import { ComparacaoCurriculos } from '@/ds/patterns/ComparacaoCurriculos'
     'Acessibilidade',
   ]}
   genericMatches={['Figma', 'Design system']}
+  genericMeta="CV-0427 · v1"
+  fitcheckMeta="CV-0427 · v3"
 />
 `}
       >
         <div className="flex flex-col gap-16">
           <Button variant="tertiary" size="sm" leftIcon={Refresh2} onClick={() => setRodada((atual) => atual + 1)} className="self-start">
-            Repetir animação
+            Repetir leitura
           </Button>
-          <ComparacaoCurriculos key={rodada} animated keywords={PALAVRAS_DA_VAGA} genericMatches={['Figma', 'Design system']} />
+          <ComparacaoCurriculos
+            key={rodada}
+            animated
+            keywords={PALAVRAS_DA_VAGA}
+            genericMatches={['Figma', 'Design system']}
+            genericMeta="CV-0427 · v1"
+            fitcheckMeta="CV-0427 · v3"
+          />
         </div>
       </Exemplo>
 
@@ -621,7 +653,7 @@ import { ComparacaoCurriculos } from '@/ds/patterns/ComparacaoCurriculos'
             fitcheckDescription="A versão desta vaga."
           />
         </Exemplo>
-        <Exemplo titulo="Em contêiner estreito" descricao="Abaixo de 680px os painéis empilham e a costura deita." fundo="suave">
+        <Exemplo titulo="Em contêiner estreito" descricao="Abaixo de 680px os painéis empilham e o divisor tracejado deita." fundo="suave">
           <div className="w-full max-w-ds-prosa" style={{ maxWidth: 380 }}>
             <ComparacaoCurriculos keywords={PALAVRAS_DA_VAGA} genericMatches={['Figma', 'Design system']} />
           </div>
@@ -631,11 +663,11 @@ import { ComparacaoCurriculos } from '@/ds/patterns/ComparacaoCurriculos'
       <Secao titulo="Composição">
         <Composicao
           pecas={[
-            { nome: 'Card', slug: 'card', papel: 'Painel simples no genérico e destaque no Fitcheck.' },
-            { nome: 'TagEtiqueta', slug: 'tag-etiqueta', papel: 'As mesmas palavras-chave nos dois lados, apagadas ou acesas.' },
-            { nome: 'Badge', slug: 'badge', papel: 'Os selos "Barrado" e "Aprovado". O aprovado é o único uso do acento linha.' },
+            { nome: 'Card', slug: 'card', papel: 'Painel simples no genérico e destaque, com borda em espectro, no Fitcheck.' },
+            { nome: 'TagEtiqueta', slug: 'tag-etiqueta', papel: 'As mesmas palavras nos dois lados: neutras antes da leitura, depois com status.' },
+            { nome: 'Badge', slug: 'badge', papel: 'Os selos em mono: "Barrado · 2 de 6" em vermelho e "Aprovado · 6 de 6" em verde.' },
             { nome: 'Progress', slug: 'progress', papel: 'Quanto da vaga cada currículo cobre.' },
-            { nome: 'Divider', slug: 'divider', papel: 'A costura entre os dois painéis.' },
+            { nome: 'Cores', slug: 'cores', papel: 'O espectro aparece só no feixe de leitura e na borda do painel ajustado.' },
           ]}
         />
       </Secao>
@@ -645,11 +677,13 @@ import { ComparacaoCurriculos } from '@/ds/patterns/ComparacaoCurriculos'
           linhas={[
             { nome: 'keywords', tipo: 'string[]', obrigatoria: true, descricao: 'Palavras-chave da vaga, as mesmas nos dois lados.' },
             { nome: 'genericMatches', tipo: 'string[]', obrigatoria: true, descricao: 'Quais delas o currículo genérico já traz.' },
-            { nome: 'animated', tipo: 'boolean', padrao: 'false', descricao: 'Acende as etiquetas em sequência ao entrar na tela, uma única vez.' },
+            { nome: 'animated', tipo: 'boolean', padrao: 'false', descricao: 'O feixe de leitura varre um painel e depois o outro ao entrar na tela, uma única vez.' },
             { nome: 'genericTitle', tipo: 'string', padrao: "'Currículo genérico'", descricao: 'Título do painel da esquerda.' },
             { nome: 'fitcheckTitle', tipo: 'string', padrao: "'Com o Fitcheck'", descricao: 'Título do painel da direita.' },
             { nome: 'genericDescription', tipo: 'string', padrao: "'O mesmo arquivo para todas as vagas.'", descricao: 'Apoio do painel da esquerda.' },
             { nome: 'fitcheckDescription', tipo: 'string', padrao: "'Uma versão ajustada para esta vaga.'", descricao: 'Apoio do painel da direita.' },
+            { nome: 'genericMeta', tipo: 'string', padrao: "'Versão base'", descricao: 'Metadado em mono acima do título da esquerda.' },
+            { nome: 'fitcheckMeta', tipo: 'string', padrao: "'Versão da vaga'", descricao: 'Metadado em mono acima do título da direita.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes do contêiner.' },
           ]}
         />
@@ -688,7 +722,7 @@ const [periodo, setPeriodo] = useState<PeriodoPlano>('mensal')
         </div>
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="O plano recomendado usa o Card destaque, o selo e o CTA no acento linha. Só um plano por grade deve ser recomendado.">
+      <Secao titulo="Variantes" descricao="O plano recomendado se destaca pela borda em espectro, pelo selo em mono e pelo CTA principal. Só um plano por grade deve ser recomendado.">
         <Exemplo
           disposicao="livre"
           fundo="suave"
@@ -701,7 +735,7 @@ import { CardPlano } from '@/ds/patterns/CardPlano'
         >
           <div className="grid grid-cols-1 gap-20 md:grid-cols-2">
             <CardPlano name="Sob medida" description="Padrão, sem destaque." priceMonthly={29} priceYearly={19} features={RECURSOS} ctaLabel="Assinar" />
-            <CardPlano recommended name="Sob medida" description="Recomendado, com selo e acento." priceMonthly={29} priceYearly={19} features={RECURSOS} ctaLabel="Assinar" />
+            <CardPlano recommended name="Sob medida" description="Recomendado, com borda em espectro e selo." priceMonthly={29} priceYearly={19} features={RECURSOS} ctaLabel="Assinar" />
           </div>
         </Exemplo>
       </Secao>
@@ -719,11 +753,10 @@ import { CardPlano } from '@/ds/patterns/CardPlano'
       <Secao titulo="Composição">
         <Composicao
           pecas={[
-            { nome: 'Card', slug: 'card', papel: 'Simples nos planos comuns, destaque no recomendado.' },
-            { nome: 'Button', slug: 'button', papel: 'CTA: tertiary, ou accent no plano recomendado.' },
-            { nome: 'Badge', slug: 'badge', papel: 'O selo do plano recomendado, preso à borda de cima.' },
+            { nome: 'Card', slug: 'card', papel: 'Simples nos planos comuns, destaque com borda em espectro no recomendado.' },
+            { nome: 'Button', slug: 'button', papel: 'CTA: tertiary, ou primary no plano recomendado.' },
             { nome: 'SegmentedControl', slug: 'segmented-control', papel: 'Mensal ou anual, na GradePlanos.' },
-            { nome: 'Divider', slug: 'divider', papel: 'A costura antes da lista de recursos.' },
+            { nome: 'Tipografia', slug: 'tipografia', papel: 'Preço, selo e o contador de recursos em mono.' },
             { nome: 'Icon', slug: 'visao-geral', papel: 'A marca de cada recurso.' },
           ]}
         />
@@ -741,8 +774,8 @@ import { CardPlano } from '@/ds/patterns/CardPlano'
             { nome: 'features', tipo: '(string | { label: string; included?: boolean })[]', obrigatoria: true, descricao: 'Recursos. Com included false, o item aparece apagado.' },
             { nome: 'ctaLabel', tipo: 'string', obrigatoria: true, descricao: 'Texto do botão.' },
             { nome: 'onSelect', tipo: '() => void', descricao: 'Clique no botão.' },
-            { nome: 'recommended', tipo: 'boolean', padrao: 'false', descricao: 'Card destaque, selo e CTA accent.' },
-            { nome: 'badge', tipo: 'string', padrao: "'Mais escolhido'", descricao: 'Texto do selo do recomendado.' },
+            { nome: 'recommended', tipo: 'boolean', padrao: 'false', descricao: 'Borda em espectro, selo em mono e CTA primary.' },
+            { nome: 'badge', tipo: 'string', padrao: "'Recomendado'", descricao: 'Texto do selo do recomendado.' },
             { nome: 'current', tipo: 'boolean', padrao: 'false', descricao: 'Plano que a pessoa já tem: desabilita o CTA.' },
             { nome: 'loading', tipo: 'boolean', padrao: 'false', descricao: 'Indicador no CTA.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes do card.' },
@@ -861,8 +894,8 @@ import { FAQ } from '@/ds/patterns/FAQ'
       <Secao titulo="Composição">
         <Composicao
           pecas={[
-            { nome: 'Accordion', slug: 'accordion', papel: 'As perguntas, separadas por costura.' },
-            { nome: 'Card', slug: 'card', papel: 'A chamada de contato, costurada.' },
+            { nome: 'Accordion', slug: 'accordion', papel: 'As perguntas, numeradas em mono.' },
+            { nome: 'Card', slug: 'card', papel: 'A chamada de contato.' },
             { nome: 'AvatarGroup', slug: 'avatar-group', papel: 'Quem responde.' },
             { nome: 'Button', slug: 'button', papel: 'A ação de contato.' },
           ]}
@@ -874,7 +907,8 @@ import { FAQ } from '@/ds/patterns/FAQ'
           linhas={[
             { nome: 'items', tipo: '{ question: string; answer: ReactNode }[]', obrigatoria: true, descricao: 'Perguntas e respostas.' },
             { nome: 'title', tipo: 'string', padrao: "'Perguntas frequentes'", descricao: 'Título da seção.' },
-            { nome: 'highlight', tipo: 'string', padrao: "'frequentes'", descricao: 'Trecho do título em serifa itálica. Precisa estar contido no título.' },
+            { nome: 'eyebrow', tipo: 'string', padrao: 'contagem de perguntas', descricao: 'Rótulo em mono acima do título, como "FAQ · 5 perguntas".' },
+            { nome: 'highlight', tipo: 'string', padrao: "'frequentes'", descricao: 'Trecho do título que recebe o destaque. Precisa estar contido no título.' },
             { nome: 'description', tipo: 'ReactNode', descricao: 'Texto de apoio abaixo do título.' },
             { nome: 'contact', tipo: '{ title: string; description?: string; actionLabel: string; onAction?: () => void; people?: { name: string; src?: string }[] }', descricao: 'Chamada de contato. Sem ela, só as perguntas aparecem.' },
             { nome: 'layout', tipo: "'lado' | 'empilhado'", padrao: "'lado'", descricao: 'Título ao lado das perguntas ou tudo em uma coluna.' },
@@ -890,7 +924,7 @@ import { FAQ } from '@/ds/patterns/FAQ'
 
 /* ---------- Faixa de CTA ---------- */
 
-const NOMES_DAS_FAIXAS: Record<FaixaCTAVariant, string> = { clara: 'Clara', indigo: 'Índigo', inversa: 'Inversa' }
+const NOMES_DAS_FAIXAS: Record<FaixaCTAVariant, string> = { clara: 'Clara', escura: 'Escura', grade: 'Grade' }
 
 function PaginaFaixaCTA() {
   const [variante, setVariante] = useState<FaixaCTAVariant>('clara')
@@ -905,6 +939,7 @@ import { FaixaCTA } from '@/ds/patterns/FaixaCTA'
 
 <FaixaCTA
   variant="${variante}"
+  eyebrow="Análise grátis · 10 s"
   title="Seu currículo, sob medida para cada vaga"
   highlight="sob medida"
   description="Cole a vaga, envie o currículo e veja a nota de aderência em 10 segundos."
@@ -926,6 +961,7 @@ import { FaixaCTA } from '@/ds/patterns/FaixaCTA'
           />
           <FaixaCTA
             variant={variante}
+            eyebrow="Análise grátis · 10 s"
             title="Seu currículo, sob medida para cada vaga"
             highlight="sob medida"
             description="Cole a vaga, envie o currículo e veja a nota de aderência em 10 segundos."
@@ -937,7 +973,7 @@ import { FaixaCTA } from '@/ds/patterns/FaixaCTA'
         </div>
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="Clara para o meio da página, índigo para o fechamento, inversa quando a página já tem um bloco índigo por perto.">
+      <Secao titulo="Variantes" descricao="Clara para o meio da página, escura para o fechamento e grade para páginas de produto. O fundo é sempre neutro: a escura leva um único fio em espectro na borda de cima.">
         <div className="flex flex-col gap-16">
           {(Object.keys(NOMES_DAS_FAIXAS) as FaixaCTAVariant[]).map((valor) => (
             <Exemplo key={valor} titulo={NOMES_DAS_FAIXAS[valor]} disposicao="livre" codigo={`
@@ -974,9 +1010,9 @@ import { FaixaCTA } from '@/ds/patterns/FaixaCTA'
       <Secao titulo="Composição">
         <Composicao
           pecas={[
-            { nome: 'Button', slug: 'button', papel: 'O principal usa accent, único acento linha da faixa. O secundário é tertiary ou ghost.' },
-            { nome: 'Tipografia', slug: 'tipografia', papel: 'Título em h2 com a palavra de destaque em serifa itálica.' },
-            { nome: 'Cores', slug: 'cores', papel: 'Auras com os pastéis desfocados e o pesponto por dentro da borda.' },
+            { nome: 'Button', slug: 'button', papel: 'O principal é primary e o secundário, tertiary.' },
+            { nome: 'Tipografia', slug: 'tipografia', papel: 'Título em h2 com a palavra de destaque, rótulo e nota em mono.' },
+            { nome: 'Cores', slug: 'cores', papel: 'Fundos neutros. A escura usa #09090B nos dois temas e um fio em espectro.' },
           ]}
         />
       </Secao>
@@ -986,13 +1022,14 @@ import { FaixaCTA } from '@/ds/patterns/FaixaCTA'
           linhas={[
             { nome: 'title', tipo: 'string', obrigatoria: true, descricao: 'A frase da faixa.' },
             { nome: 'primaryLabel', tipo: 'string', obrigatoria: true, descricao: 'Texto do botão principal.' },
-            { nome: 'variant', tipo: "'clara' | 'indigo' | 'inversa'", padrao: "'clara'", descricao: 'Fundo da faixa.' },
-            { nome: 'highlight', tipo: 'string', descricao: 'Trecho do título em serifa itálica. Precisa estar contido no título.' },
+            { nome: 'variant', tipo: "'clara' | 'escura' | 'grade'", padrao: "'clara'", descricao: 'Fundo da faixa: superfície clara, preto fixo ou grade técnica.' },
+            { nome: 'eyebrow', tipo: 'string', descricao: 'Rótulo em mono acima do título.' },
+            { nome: 'highlight', tipo: 'string', descricao: 'Trecho do título que recebe o destaque. Precisa estar contido no título.' },
             { nome: 'description', tipo: 'ReactNode', descricao: 'Texto de apoio.' },
             { nome: 'onPrimaryClick', tipo: '() => void', descricao: 'Clique no botão principal.' },
             { nome: 'secondaryLabel', tipo: 'string', descricao: 'Texto do botão secundário. Sem ele, o botão não aparece.' },
             { nome: 'onSecondaryClick', tipo: '() => void', descricao: 'Clique no botão secundário.' },
-            { nome: 'note', tipo: 'ReactNode', descricao: 'Linha pequena abaixo dos botões.' },
+            { nome: 'note', tipo: 'ReactNode', descricao: 'Linha pequena em mono abaixo dos botões.' },
             { nome: 'align', tipo: "'centro' | 'esquerda'", padrao: "'centro'", descricao: 'Alinhamento do conteúdo.' },
             { nome: 'headingLevel', tipo: '2 | 3 | 4', padrao: '2', descricao: 'Nível do título.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes da faixa.' },
@@ -1011,7 +1048,7 @@ const DEPOIMENTOS = [
     name: 'Júlia Andrade',
     role: 'Designer de produto',
     avatar: '/avatares/julia.webp',
-    result: 'Aderência de 54 para 88',
+    result: 'Aderência 54 → 88',
   },
   {
     quote: 'O que me ganhou foi não inventar nada. Ele perguntou se eu já tinha feito teste A/B antes de escrever.',
@@ -1021,7 +1058,7 @@ const DEPOIMENTOS = [
     result: '3 entrevistas em um mês',
   },
   {
-    quote: 'As etiquetas mostram na hora o que falta. Parei de adivinhar o que o recrutador queria ler.',
+    quote: 'As tags mostram na hora o que falta. Parei de adivinhar o que o recrutador queria ler.',
     name: 'Camila Rocha',
     role: 'Gerente de marketing',
     avatar: '/avatares/camila.webp',
@@ -1031,7 +1068,7 @@ const DEPOIMENTOS = [
     name: 'Lucas Prado',
     role: 'Desenvolvedor front-end',
     avatar: '/avatares/lucas.webp',
-    result: 'Aderência de 61 para 92',
+    result: 'Aderência 61 → 92',
   },
   {
     quote: 'Estava mudando de área e não sabia como contar a minha história. Hoje tenho uma versão para cada tipo de vaga.',
@@ -1065,7 +1102,7 @@ import { Depoimento } from '@/ds/patterns/Depoimento'
   name="Júlia Andrade"
   role="Designer de produto"
   avatar="/avatares/julia.webp"
-  result="Aderência de 54 para 88"
+  result="Aderência 54 → 88"
 />
 `}
       >
@@ -1082,7 +1119,7 @@ import { Depoimento } from '@/ds/patterns/Depoimento'
         </div>
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="Card para grades e murais; destaque para abrir uma seção. No destaque o selo de resultado usa o acento linha, uma vez só.">
+      <Secao titulo="Variantes" descricao="Card para grades e murais; destaque para abrir uma seção. Os dois são neutros, e o resultado entra como metadado em mono.">
         <Exemplo
           titulo="Card"
           disposicao="livre"
@@ -1099,12 +1136,12 @@ import { Depoimento } from '@/ds/patterns/Depoimento'
         >
           <div className="grid grid-cols-1 gap-20 md:grid-cols-2">
             <Depoimento {...DEPOIMENTOS[1]} />
-            <Depoimento {...DEPOIMENTOS[2]} tilt={1} />
+            <Depoimento {...DEPOIMENTOS[2]} />
           </div>
         </Exemplo>
         <Exemplo
           titulo="Mural"
-          descricao="Colunas de alturas livres. Passe o mouse: cada cartão inclina um grau para um lado."
+          descricao="Colunas de alturas livres. Passe o mouse: o cartão sobe 2px e ganha sombra."
           disposicao="livre"
           fundo="suave"
           codigo={`
@@ -1130,8 +1167,8 @@ import { MuralDepoimentos } from '@/ds/patterns/Depoimento'
         <Composicao
           pecas={[
             { nome: 'Avatar', slug: 'avatar', papel: 'A foto de quem fala, com iniciais de reserva.' },
-            { nome: 'Badge', slug: 'badge', papel: 'O selo de resultado: success no card, accent no destaque.' },
-            { nome: 'Tipografia', slug: 'tipografia', papel: 'As aspas em serifa itálica; a fala em sans.' },
+            { nome: 'Tipografia', slug: 'tipografia', papel: 'A fala em sans e o resultado em mono, caixa alta.' },
+            { nome: 'Movimento', slug: 'movimento', papel: 'Mola suave na elevação do hover, desligada com menos movimento.' },
           ]}
         />
       </Secao>
@@ -1145,8 +1182,7 @@ import { MuralDepoimentos } from '@/ds/patterns/Depoimento'
             { nome: 'role', tipo: 'string', obrigatoria: true, descricao: 'Cargo, e empresa se fizer sentido.' },
             { nome: 'variant', tipo: "'card' | 'destaque'", padrao: "'card'", descricao: 'Cartão de mural ou bloco grande.' },
             { nome: 'avatar', tipo: 'string', descricao: 'Endereço da foto.' },
-            { nome: 'result', tipo: 'string', descricao: 'Selo de resultado, como "Aderência de 54 para 88".' },
-            { nome: 'tilt', tipo: 'number', padrao: '-1', descricao: 'Inclinação do card no hover, em graus.' },
+            { nome: 'result', tipo: 'string', descricao: 'Resultado medido, mostrado em mono: "Aderência 54 → 88".' },
             { nome: 'className', tipo: 'string', descricao: 'Classes do contêiner.' },
           ]}
         />
@@ -1173,7 +1209,7 @@ function PaginaGridBento() {
     <>
       <Exemplo
         disposicao="livre"
-        descricao="Passe o mouse em cada célula: ela inclina um grau e o objeto de dentro reage. Os loops só rodam com a célula na tela."
+        descricao="Passe o mouse em cada célula: ela sobe 2px e o objeto de dentro vai para o estado final. Os loops só rodam com a célula na tela."
         codigo={`
 import { BentoFitcheck } from '@/ds/patterns/GridBento'
 
@@ -1196,49 +1232,49 @@ import { BentoFitcheck } from '@/ds/patterns/GridBento'
           disposicao="livre"
           codigo={`
 import { GridBento, CelulaBento } from '@/ds/patterns/GridBento'
-import { BarrasSubindo, FitaMedindo } from '@/ds/patterns/bentoAnimacoes'
+import { BarrasSubindo, ReguaMedindo } from '@/ds/patterns/bentoAnimacoes'
 
 <GridBento columns={6} rowHeight={200}>
-  <CelulaBento colSpan={3} title="Nota em 10 segundos" visual={<BarrasSubindo />} />
-  <CelulaBento colSpan={3} tone="suave" title="Medida de aderência" visual={<FitaMedindo />} />
-  <CelulaBento colSpan={2} tone="marca" title="Tom marca" />
+  <CelulaBento colSpan={3} label="01 · Nota" title="Nota em 10 segundos" visual={<BarrasSubindo />} />
+  <CelulaBento colSpan={3} tone="suave" label="02 · Aderência" title="Medida de aderência" visual={<ReguaMedindo />} />
   <CelulaBento colSpan={2} title="Tom surface" />
-  <CelulaBento colSpan={2} tone="indigo" title="Tom índigo" />
+  <CelulaBento colSpan={2} tone="grade" title="Tom grade" />
+  <CelulaBento colSpan={2} tone="escura" title="Tom escura" />
 </GridBento>
 `}
         >
           <GridBento columns={6} rowHeight={200}>
-            <CelulaBento colSpan={3} title="Nota em 10 segundos" description="colSpan 3, com BarrasSubindo." visual={<BarrasSubindo />} />
-            <CelulaBento colSpan={3} tone="suave" tilt={-1} title="Medida de aderência" description="colSpan 3, com FitaMedindo." visual={<FitaMedindo />} />
-            <CelulaBento colSpan={2} tone="marca" title="Tom marca" description="colSpan 2, sem objeto." />
-            <CelulaBento colSpan={2} tilt={-1} title="Tom surface" description="colSpan 2, o padrão." />
-            <CelulaBento colSpan={2} tone="indigo" title="Tom índigo" description="colSpan 2, escuro nos dois temas." />
+            <CelulaBento colSpan={3} label="01 · Nota" title="Nota em 10 segundos" description="colSpan 3, com BarrasSubindo." visual={<BarrasSubindo />} />
+            <CelulaBento colSpan={3} tone="suave" label="02 · Aderência" title="Medida de aderência" description="colSpan 3, tom suave, com ReguaMedindo." visual={<ReguaMedindo />} />
+            <CelulaBento colSpan={2} title="Tom surface" description="colSpan 2, o padrão." />
+            <CelulaBento colSpan={2} tone="grade" title="Tom grade" description="colSpan 2, com a grade técnica ao fundo." />
+            <CelulaBento colSpan={2} tone="escura" title="Tom escura" description="colSpan 2, #09090B nos dois temas." />
           </GridBento>
         </Exemplo>
       </Secao>
 
       <Secao
         titulo="Microanimações"
-        descricao="Cinco objetos prontos, cada um com o seu loop e a sua reação ao hover. Com a preferência por menos movimento, todos ficam parados no estado de repouso."
+        descricao="Cinco objetos prontos, cada um com o seu loop e a sua reação ao hover. Barras e linhas são neutras; o espectro marca só a nota, as tags adicionadas pelo Fitcheck, o feixe de leitura e o trecho reescrito. Com a preferência por menos movimento, todos ficam parados no estado final."
       >
         <GridBento columns={6} rowHeight={220}>
-          <CelulaBento colSpan={2} title="BarrasSubindo" description="Onda contínua. No hover, vira escada." visual={<BarrasSubindo />} />
-          <CelulaBento colSpan={2} tilt={-1} visualPosition="topo" title="EtiquetasBalancando" description="Balanço leve. No hover, todas acendem." visual={<EtiquetasBalancando labels={['Figma', 'SQL']} />} />
-          <CelulaBento colSpan={2} title="FitaMedindo" description="Para em valores diferentes. No hover, vai à maior medida." visual={<FitaMedindo />} />
-          <CelulaBento colSpan={3} tilt={-1} title="CosturaDesenhando" description="A linha se desenha ponto a ponto. No hover, ganha a cor da marca." visual={<CosturaDesenhando />} />
-          <CelulaBento colSpan={3} title="DiffTrocando" description="A palavra antiga é riscada e a nova entra. No hover, a troca fica à mostra." visual={<DiffTrocando className="w-full" />} />
+          <CelulaBento colSpan={2} title="BarrasSubindo" description="Sobem em sequência; a última é a nota. No hover, ficam no topo." visual={<BarrasSubindo />} />
+          <CelulaBento colSpan={2} title="TagsEntrando" description="Entram uma a uma, com o contador. No hover, todas à mostra." visual={<TagsEntrando size="sm" tags={[{ label: 'Figma' }, { label: 'SQL' }, { label: 'Métricas', added: true }]} />} />
+          <CelulaBento colSpan={2} title="ReguaMedindo" description="O ponteiro para em valores diferentes. No hover, vai à maior medida." visual={<ReguaMedindo />} />
+          <CelulaBento colSpan={3} title="FeixeLendo" description="O feixe desce pelas linhas e marca as reescritas. No hover, a leitura fica completa." visual={<FeixeLendo />} />
+          <CelulaBento colSpan={3} title="DiffReescrevendo" description="O trecho antigo é riscado e o novo entra marcado. No hover, a troca fica à mostra." visual={<DiffReescrevendo className="w-full" />} />
         </GridBento>
       </Secao>
 
       <Secao titulo="Composição">
         <Composicao
           pecas={[
-            { nome: 'TagEtiqueta', slug: 'tag-etiqueta', papel: 'As etiquetas penduradas no fio.' },
-            { nome: 'MedidorFita', slug: 'medidor-fita', papel: 'A fita que desliza entre medidas.' },
-            { nome: 'CartaoCurriculo3D', slug: 'cartao-curriculo-3d', papel: 'O objeto da célula "Uma versão por vaga".' },
+            { nome: 'TagEtiqueta', slug: 'tag-etiqueta', papel: 'As tags que entram uma a uma, com as adicionadas pelo Fitcheck em espectro.' },
+            { nome: 'MedidorFita', slug: 'medidor-fita', papel: 'A régua cujo ponteiro vai de uma medida a outra.' },
+            { nome: 'CartaoCurriculo3D', slug: 'cartao-curriculo-3d', papel: 'O objeto da célula escura "Uma versão por vaga", no acabamento espectro.' },
             { nome: 'ChatBubble', slug: 'chat-bubble', papel: 'Os balões da célula "Edição por chat".' },
-            { nome: 'Button', slug: 'button', papel: 'O CTA accent da célula "R$ 0 para começar", único acento linha da grade.' },
-            { nome: 'Movimento', slug: 'movimento', papel: 'Mola brincalhona no hover das células.' },
+            { nome: 'Button', slug: 'button', papel: 'O CTA primary da célula "R$ 0 para começar".' },
+            { nome: 'Movimento', slug: 'movimento', papel: 'Mola suave na elevação do hover das células.' },
           ]}
         />
       </Secao>
@@ -1246,7 +1282,7 @@ import { BarrasSubindo, FitaMedindo } from '@/ds/patterns/bentoAnimacoes'
       <Secao titulo="Acessibilidade">
         <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-secondary">
           As microanimações são decorativas e ficam fora da leitura de tela: o que conta está no título e na descrição de cada célula. Os loops param
-          quando a célula sai da tela e não rodam com a preferência por menos movimento, caso em que a célula também não inclina no hover.
+          quando a célula sai da tela e não rodam com a preferência por menos movimento, caso em que a célula também não se eleva no hover.
         </p>
       </Secao>
 
@@ -1268,10 +1304,10 @@ import { BarrasSubindo, FitaMedindo } from '@/ds/patterns/bentoAnimacoes'
             { nome: 'colSpan', tipo: '1 | 2 | 3 | 4 | 6', padrao: '1', descricao: 'Colunas ocupadas na largura cheia.' },
             { nome: 'rowSpan', tipo: '1 | 2', padrao: '1', descricao: 'Linhas ocupadas, a partir de 2 colunas.' },
             { nome: 'tabletColSpan', tipo: '1 | 2', descricao: 'Colunas na grade de 2 colunas. Por padrão, 2 quando colSpan passa de 1.' },
-            { nome: 'tone', tipo: "'surface' | 'suave' | 'marca' | 'indigo'", padrao: "'surface'", descricao: 'Fundo da célula.' },
+            { nome: 'tone', tipo: "'surface' | 'suave' | 'grade' | 'escura'", padrao: "'surface'", descricao: 'Fundo da célula. A escura é #09090B nos dois temas.' },
+            { nome: 'label', tipo: 'string', descricao: 'Rótulo em mono acima do título, como "01 · Nota".' },
             { nome: 'visual', tipo: 'ReactNode', descricao: 'O objeto da célula: uma microanimação, uma ilustração, um número.' },
             { nome: 'visualPosition', tipo: "'base' | 'topo' | 'lado'", padrao: "'base'", descricao: 'Onde o objeto fica em relação ao texto.' },
-            { nome: 'tilt', tipo: 'number', padrao: '1', descricao: 'Inclinação no hover, em graus. Alterne o sinal entre vizinhas.' },
             { nome: 'headingLevel', tipo: '2 | 3 | 4', padrao: '3', descricao: 'Nível do título.' },
             { nome: 'children', tipo: 'ReactNode', descricao: 'Conteúdo extra abaixo da descrição, como um botão.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes da célula.' },
@@ -1281,12 +1317,17 @@ import { BarrasSubindo, FitaMedindo } from '@/ds/patterns/bentoAnimacoes'
           titulo="Microanimações"
           linhas={[
             { nome: 'BarrasSubindo.bars', tipo: 'number', padrao: '7', descricao: 'Quantidade de barras, de 3 a 9.' },
-            { nome: 'EtiquetasBalancando.labels', tipo: 'string[]', padrao: "['Figma', 'Pesquisa', 'SQL']", descricao: 'Duas ou três palavras curtas.' },
-            { nome: 'EtiquetasBalancando.size', tipo: "'sm' | 'md' | 'lg'", padrao: "'md'", descricao: 'Tamanho das etiquetas.' },
-            { nome: 'FitaMedindo.values', tipo: 'number[]', padrao: '[62, 88, 47, 94, 76]', descricao: 'Valores em que a fita para.' },
-            { nome: 'FitaMedindo.interval', tipo: 'number', padrao: '2400', descricao: 'Tempo parado em cada valor, em ms.' },
-            { nome: 'DiffTrocando.swaps', tipo: '{ before: string; after: string; rest: string }[]', padrao: '3 trocas de exemplo', descricao: 'Trocas mostradas em sequência.' },
-            { nome: 'DiffTrocando.interval', tipo: 'number', padrao: '1700', descricao: 'Tempo de cada passo, em ms.' },
+            { nome: 'BarrasSubindo.value', tipo: 'number', padrao: '88', descricao: 'Nota mostrada em mono sobre a última barra.' },
+            { nome: 'TagsEntrando.tags', tipo: '{ label: string; added?: boolean }[]', padrao: '5 palavras de exemplo', descricao: 'Palavras da vaga, na ordem em que entram. Com added, a tag entra com o contorno em espectro.' },
+            { nome: 'TagsEntrando.interval', tipo: 'number', padrao: '700', descricao: 'Tempo entre uma tag e a próxima, em ms.' },
+            { nome: 'TagsEntrando.size', tipo: "'sm' | 'md' | 'lg'", padrao: "'md'", descricao: 'Tamanho das tags.' },
+            { nome: 'ReguaMedindo.values', tipo: 'number[]', padrao: '[62, 88, 47, 94, 76]', descricao: 'Valores em que o ponteiro para.' },
+            { nome: 'ReguaMedindo.interval', tipo: 'number', padrao: '2400', descricao: 'Tempo parado em cada valor, em ms.' },
+            { nome: 'FeixeLendo.lines', tipo: 'number[]', padrao: '[0.92, 0.74, 0.86, 0.6, 0.8]', descricao: 'Largura de cada linha do documento, de 0 a 1.' },
+            { nome: 'FeixeLendo.rewritten', tipo: 'number[]', padrao: '[1, 3]', descricao: 'Posições das linhas reescritas, que ficam marcadas em espectro.' },
+            { nome: 'FeixeLendo.interval', tipo: 'number', padrao: '520', descricao: 'Tempo de leitura de cada linha, em ms.' },
+            { nome: 'DiffReescrevendo.swaps', tipo: '{ before: string; after: string; rest: string }[]', padrao: '3 trocas de exemplo', descricao: 'Trocas mostradas em sequência.' },
+            { nome: 'DiffReescrevendo.interval', tipo: 'number', padrao: '1700', descricao: 'Tempo de cada passo, em ms.' },
             { nome: 'BentoFitcheck.onStart', tipo: '() => void', descricao: 'Clique no botão da célula "R$ 0 para começar".' },
           ]}
         />
@@ -1300,14 +1341,14 @@ export const paginas: PaginaDoc[] = [
     slug: 'card-analise',
     titulo: 'Card de análise',
     grupo: 'Patterns',
-    descricao: 'Resume uma análise: nota de aderência, palavras-chave da vaga e o que ajustar.',
+    descricao: 'Resume uma análise: nota de aderência, palavras da vaga com status e os pontos a ajustar, numerados.',
     Conteudo: PaginaCardAnalise,
   },
   {
     slug: 'preview-curriculo',
     titulo: 'Preview de currículo',
     grupo: 'Patterns',
-    descricao: 'A folha do currículo em miniatura, com os trechos ajustados em destaque e a origem de cada mudança.',
+    descricao: 'A folha do currículo como documento técnico, com os trechos reescritos marcados e a origem de cada mudança na margem.',
     Conteudo: PaginaPreviewCurriculo,
   },
   {
@@ -1321,7 +1362,7 @@ export const paginas: PaginaDoc[] = [
     slug: 'comparacao-curriculos',
     titulo: 'Comparação de currículos',
     grupo: 'Patterns',
-    descricao: 'O currículo genérico e a versão do Fitcheck lado a lado, lidos pelas mesmas palavras-chave.',
+    descricao: 'O currículo genérico e a versão do Fitcheck lado a lado, varridos pelo mesmo feixe de leitura.',
     Conteudo: PaginaComparacao,
   },
   {
@@ -1342,21 +1383,21 @@ export const paginas: PaginaDoc[] = [
     slug: 'faixa-cta',
     titulo: 'Faixa de CTA',
     grupo: 'Patterns',
-    descricao: 'Fecha uma página com uma frase, um botão no acento linha e auras pastel ao fundo.',
+    descricao: 'Fecha uma página com uma frase e um botão principal, sobre fundo claro, escuro ou com grade técnica.',
     Conteudo: PaginaFaixaCTA,
   },
   {
     slug: 'depoimento',
     titulo: 'Depoimento',
     grupo: 'Patterns',
-    descricao: 'A fala de quem usou o Fitcheck, com foto, cargo e o resultado que a pessoa teve.',
+    descricao: 'A fala de quem usou o Fitcheck, com foto, cargo e o resultado medido em mono.',
     Conteudo: PaginaDepoimento,
   },
   {
     slug: 'grid-bento',
     titulo: 'Grid bento',
     grupo: 'Patterns',
-    descricao: 'Grade de células de tamanhos variados, cada uma com a sua microanimação em loop.',
+    descricao: 'Grade de células de tamanhos variados, cada uma com a sua microanimação técnica em loop.',
     Conteudo: PaginaGridBento,
   },
 ]

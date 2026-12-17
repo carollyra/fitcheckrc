@@ -1,19 +1,18 @@
-import { ArrowRight, Briefcase } from 'iconsax-react'
+import { ArrowRight } from 'iconsax-react'
 import { cn } from '../../lib/cn'
-import { Badge } from '../components/Badge'
 import { Button } from '../components/Button'
 import { Card } from '../components/Card'
-import { Divider } from '../components/Divider'
-import { Icon } from '../components/Icon'
 import { MedidorFita } from '../components/MedidorFita'
 import { ScoreRing } from '../components/ScoreRing'
 import { Skeleton } from '../components/Skeleton'
 import { TagEtiqueta, type TagEtiquetaState } from '../components/TagEtiqueta'
 
+export type CardAnaliseKeywordState = 'tem' | 'parcial' | 'faltando' | 'sugerida'
+
 export type CardAnaliseKeyword = {
   label: string
-  /** `acesa`: está no currículo. `faltando`: a vaga pede e não está. `sugerida`: dá para incluir com um toque. */
-  state: Extract<TagEtiquetaState, 'acesa' | 'faltando' | 'sugerida'>
+  /** `tem`: está no currículo. `parcial`: aparece em parte. `faltando`: a vaga pede e não está. `sugerida`: o Fitcheck propõe incluir. */
+  state: CardAnaliseKeywordState
 }
 
 export type CardAnaliseImprovement = {
@@ -30,40 +29,51 @@ export type CardAnaliseProps = {
   /** Cargo da vaga. */
   role: string
   company: string
-  /** Como a nota aparece: fita métrica ou anel. A variante compacta usa sempre o anel. */
-  meter?: 'fita' | 'anel'
+  /** Identificador e versão da análise, em mono: "CV-0427 · v3". */
+  analysisId?: string
+  /** Quando a análise rodou, já formatado: "Atualizado há 2 min". */
+  updatedAt?: string
+  /** Como a nota aparece: régua ou anel. A variante compacta usa sempre o anel. */
+  meter?: 'regua' | 'anel'
   keywords: CardAnaliseKeyword[]
   improvements?: CardAnaliseImprovement[]
   /** Clique na ação de um ponto a melhorar. Sem ele, os botões não aparecem. */
   onImprove?: (id: string) => void
-  /** Clique numa etiqueta sugerida, para incluir a palavra no currículo. */
+  /** Clique numa tag sugerida, para incluir a palavra no currículo. */
   onKeywordAdd?: (label: string) => void
   /** Versão de uma linha, para listas de análises. */
   compact?: boolean
   /** Mostra o esqueleto enquanto a análise não chega. */
   loading?: boolean
-  /** Desenrola a fita (ou o anel) a partir do zero ao aparecer. */
+  /** Leva a régua (ou o anel) do zero até a nota ao aparecer. */
   animateOnMount?: boolean
   className?: string
 }
 
-const ordem: Record<CardAnaliseKeyword['state'], number> = { acesa: 0, faltando: 1, sugerida: 2 }
+const ordem: Record<CardAnaliseKeywordState, number> = { tem: 0, parcial: 1, faltando: 2, sugerida: 3 }
 
-const legenda: Array<{ estado: CardAnaliseKeyword['state']; rotulo: string; ponto: string }> = [
-  { estado: 'acesa', rotulo: 'No currículo', ponto: 'bg-ds-brand' },
+const estadoDaTag: Record<CardAnaliseKeywordState, TagEtiquetaState> = { tem: 'acesa', parcial: 'parcial', faltando: 'faltando', sugerida: 'sugerida' }
+
+const legenda: Array<{ estado: CardAnaliseKeywordState; rotulo: string; ponto: string }> = [
+  { estado: 'tem', rotulo: 'Tem', ponto: 'bg-ds-success-solid' },
+  { estado: 'parcial', rotulo: 'Parcial', ponto: 'bg-ds-warning-solid' },
   { estado: 'faltando', rotulo: 'Faltando', ponto: 'bg-ds-danger-solid' },
-  { estado: 'sugerida', rotulo: 'Sugeridas', ponto: 'border border-ds-brand' },
+  { estado: 'sugerida', rotulo: 'Sugerida', ponto: 'bg-ds-espectro-diagonal' },
 ]
 
+const numero = (posicao: number) => String(posicao).padStart(2, '0')
+
 /**
- * Resumo de uma análise de currículo contra uma vaga: nota, palavras-chave e o que ajustar.
+ * Resumo de uma análise de currículo contra uma vaga: nota, palavras da vaga e o que ajustar.
  * A disposição segue a largura do próprio card, não a da janela.
  */
 export function CardAnalise({
   score,
   role,
   company,
-  meter = 'fita',
+  analysisId,
+  updatedAt,
+  meter = 'regua',
   keywords,
   improvements = [],
   onImprove,
@@ -75,9 +85,10 @@ export function CardAnalise({
 }: CardAnaliseProps) {
   if (loading) return <Esqueleto compact={compact} className={className} />
 
-  const etiquetas = [...keywords].sort((a, b) => ordem[a.state] - ordem[b.state])
-  const acesas = keywords.filter((palavra) => palavra.state === 'acesa').length
-  const contagem = `${acesas} de ${keywords.length}`
+  const tags = [...keywords].sort((a, b) => ordem[a.state] - ordem[b.state])
+  const encontradas = keywords.filter((palavra) => palavra.state === 'tem').length
+  const contagem = `${encontradas}/${keywords.length}`
+  const presentes = legenda.filter((item) => keywords.some((palavra) => palavra.state === item.estado))
 
   if (compact) {
     return (
@@ -87,21 +98,24 @@ export function CardAnalise({
             <ScoreRing value={score} size="sm" aria-label={`Aderência à vaga de ${role}`} animateOnMount={animateOnMount} />
             <div className="flex min-w-0 flex-1 flex-col gap-2">
               <h3 className="truncate text-ds-headline text-ds-fg">{role}</h3>
-              <p className="truncate text-ds-footnote text-ds-fg-muted">{company}</p>
+              <p className="truncate text-ds-footnote text-ds-fg-muted">
+                {analysisId && <span className="font-ds-mono text-ds-caption1 text-ds-fg-subtle">{analysisId} · </span>}
+                {company}
+              </p>
             </div>
-            <ul role="list" aria-label="Palavras-chave" className="hidden shrink-0 items-center gap-6 @min-[560px]:flex">
-              {etiquetas.slice(0, 3).map((palavra) => (
+            <ul role="list" aria-label="Palavras da vaga" className="hidden shrink-0 items-center gap-6 @min-[600px]:flex">
+              {tags.slice(0, 3).map((palavra) => (
                 <li key={palavra.label} className="flex">
-                  <TagEtiqueta size="sm" state={palavra.state}>
+                  <TagEtiqueta size="sm" state={estadoDaTag[palavra.state]}>
                     {palavra.label}
                   </TagEtiqueta>
                 </li>
               ))}
             </ul>
-            <Badge variant={acesas === keywords.length ? 'success' : 'neutral'} className="shrink-0">
+            <p className="shrink-0 font-ds-mono text-ds-footnote font-medium text-ds-fg-secondary">
               {contagem}
-              <span className="sr-only"> palavras-chave encontradas</span>
-            </Badge>
+              <span className="sr-only"> palavras da vaga encontradas</span>
+            </p>
           </div>
         </Card>
       </div>
@@ -114,15 +128,13 @@ export function CardAnalise({
         <div className="flex flex-col gap-24">
           <div className="flex flex-col gap-24 @min-[600px]:flex-row @min-[600px]:items-center @min-[600px]:justify-between">
             <div className="flex min-w-0 flex-col gap-8">
-              <p className="flex items-center gap-6 text-ds-footnote font-medium text-ds-fg-muted">
-                <Icon icon={Briefcase} size={14} />
-                Análise da vaga
-              </p>
+              <p className="ds-rotulo">{['Análise', analysisId].filter(Boolean).join(' · ')}</p>
               <h3 className="text-ds-title2 text-ds-fg @min-[600px]:text-ds-title1">{role}</h3>
               <p className="text-ds-subheadline text-ds-fg-muted">{company}</p>
+              {updatedAt && <p className="font-ds-mono text-ds-caption1 text-ds-fg-subtle">{updatedAt}</p>}
             </div>
             <div className="flex shrink-0 justify-center @min-[600px]:justify-end">
-              {meter === 'fita' ? (
+              {meter === 'regua' ? (
                 <MedidorFita value={score} size="sm" label="Aderência" animateOnMount={animateOnMount} />
               ) : (
                 <ScoreRing value={score} size="lg" label="Aderência" animateOnMount={animateOnMount} />
@@ -130,18 +142,16 @@ export function CardAnalise({
             </div>
           </div>
 
-          <Divider variant="costura" decorative />
+          <div aria-hidden="true" className="ds-costura w-full" />
 
-          <section aria-label="Palavras-chave" className="flex flex-col gap-14">
+          <section aria-label="Palavras da vaga" className="flex flex-col gap-14">
             <div className="flex flex-wrap items-center justify-between gap-x-16 gap-y-8">
-              <h4 className="flex items-center gap-8 text-ds-headline text-ds-fg">
-                Palavras-chave
-                <Badge variant="brand" size="sm">
-                  {contagem}
-                </Badge>
+              <h4 className="ds-rotulo">
+                Palavras da vaga · <span className="text-ds-fg">{contagem}</span>
+                <span className="sr-only"> encontradas</span>
               </h4>
-              <ul role="list" aria-hidden="true" className="flex flex-wrap items-center gap-x-12 gap-y-4 text-ds-caption1 text-ds-fg-muted">
-                {legenda.map((item) => (
+              <ul role="list" aria-hidden="true" className="ds-rotulo flex flex-wrap items-center gap-x-12 gap-y-4">
+                {presentes.map((item) => (
                   <li key={item.estado} className="flex items-center gap-6">
                     <span className={cn('size-6 rounded-ds-full', item.ponto)} />
                     {item.rotulo}
@@ -150,10 +160,10 @@ export function CardAnalise({
               </ul>
             </div>
             <ul role="list" className="flex flex-wrap gap-8">
-              {etiquetas.map((palavra) => (
+              {tags.map((palavra) => (
                 <li key={palavra.label} className="flex">
                   <TagEtiqueta
-                    state={palavra.state}
+                    state={estadoDaTag[palavra.state]}
                     onClick={palavra.state === 'sugerida' && onKeywordAdd ? () => onKeywordAdd(palavra.label) : undefined}
                   >
                     {palavra.label}
@@ -164,8 +174,10 @@ export function CardAnalise({
           </section>
 
           {improvements.length > 0 && (
-            <section aria-label="Pontos a melhorar" className="flex flex-col gap-8">
-              <h4 className="text-ds-headline text-ds-fg">Pontos a melhorar</h4>
+            <section aria-label="Pontos a melhorar" className="flex flex-col gap-4">
+              <h4 className="ds-rotulo">
+                Pontos a melhorar · <span className="text-ds-fg">{improvements.length}</span>
+              </h4>
               <ol role="list" className="flex flex-col">
                 {improvements.map((ponto, indice) => (
                   <li
@@ -176,11 +188,8 @@ export function CardAnalise({
                     )}
                   >
                     <div className="flex min-w-0 flex-1 gap-12">
-                      <span
-                        aria-hidden="true"
-                        className="flex size-24 shrink-0 items-center justify-center rounded-ds-full bg-ds-bg-muted text-ds-caption1 font-semibold text-ds-fg-secondary"
-                      >
-                        {indice + 1}
+                      <span aria-hidden="true" className="w-20 shrink-0 pt-2 font-ds-mono text-ds-footnote font-medium text-ds-fg-subtle">
+                        {numero(indice + 1)}
                       </span>
                       <div className="flex min-w-0 flex-col gap-2">
                         <p className="text-ds-subheadline font-medium text-ds-fg">{ponto.title}</p>
@@ -194,7 +203,7 @@ export function CardAnalise({
                         rightIcon={ArrowRight}
                         onClick={() => onImprove(ponto.id)}
                         aria-label={`${ponto.actionLabel ?? 'Ajustar'}: ${ponto.title}`}
-                        className="ml-36 self-start @min-[600px]:ml-0 @min-[600px]:self-center"
+                        className="ml-32 self-start @min-[600px]:ml-0 @min-[600px]:self-center"
                       >
                         {ponto.actionLabel ?? 'Ajustar'}
                       </Button>
@@ -242,17 +251,17 @@ function Esqueleto({ compact, className }: { compact: boolean; className?: strin
               <Skeleton variant="block" width={200} height={96} />
             </span>
           </div>
-          <Divider variant="costura" decorative />
+          <div aria-hidden="true" className="ds-costura w-full" />
           <div className="flex flex-col gap-14">
-            <Skeleton width={140} height={14} />
+            <Skeleton width={140} height={12} />
             <div className="flex flex-wrap gap-8">
               {[88, 64, 112, 72, 96, 80].map((largura, indice) => (
-                <Skeleton key={indice} width={largura} height={32} />
+                <Skeleton key={indice} width={largura} height={28} />
               ))}
             </div>
           </div>
           <div className="flex flex-col gap-16">
-            <Skeleton width={160} height={14} />
+            <Skeleton width={160} height={12} />
             <Skeleton lines={3} />
           </div>
         </div>

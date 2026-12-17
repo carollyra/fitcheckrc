@@ -1,9 +1,9 @@
-import { AnimatePresence, motion, useInView, useReducedMotion, type Transition } from 'framer-motion'
-import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode, type RefObject } from 'react'
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { cn } from '../../lib/cn'
 import { MedidorFita, type MedidorFitaSize } from '../components/MedidorFita'
-import { TagEtiqueta, type TagEtiquetaSize, type TagEtiquetaState } from '../components/TagEtiqueta'
-import { molaBrincalhona, molaSuave } from '../tokens/motion'
+import { TagEtiqueta, type TagEtiquetaSize } from '../components/TagEtiqueta'
+import { molaSuave } from '../tokens/motion'
 
 type EstadoDaCelula = { ativa: boolean; hover: boolean }
 
@@ -25,88 +25,129 @@ function useCelula(alvo: RefObject<Element | null>) {
   return { rodando: !reduzir && (celula ? celula.ativa : naTela), hover: celula?.hover ?? false }
 }
 
-const ALTURAS = [0.42, 0.68, 0.5, 0.86, 0.6, 1, 0.76, 0.54, 0.9]
+/** Conta passos de 0 a `total - 1` em loop enquanto `ligado`. */
+function usePassos(total: number, intervalo: number, ligado: boolean) {
+  const [passo, setPasso] = useState(0)
+  useEffect(() => {
+    if (!ligado || total < 2) return
+    const relogio = window.setInterval(() => setPasso((atual) => (atual + 1) % total), intervalo)
+    return () => window.clearInterval(relogio)
+  }, [ligado, total, intervalo])
+  return passo
+}
+
+const numero = (posicao: number) => String(posicao).padStart(2, '0')
+
+const ALTURAS = [0.34, 0.52, 0.44, 0.66, 0.58, 0.8, 0.7, 0.88]
 
 export type BarrasSubindoProps = {
   /** Quantidade de barras, de 3 a 9. */
   bars?: number
+  /** Nota mostrada em mono sobre a última barra. */
+  value?: number
   className?: string
 }
 
-/** Barras que sobem e descem em onda. No hover, arrumam-se em escada. */
-export function BarrasSubindo({ bars = 7, className }: BarrasSubindoProps) {
+/** Barras neutras que sobem em sequência; a última, em espectro, é a nota. No hover, ficam no topo. */
+export function BarrasSubindo({ bars = 7, value = 88, className }: BarrasSubindoProps) {
   const raiz = useRef<HTMLDivElement>(null)
   const { rodando, hover } = useCelula(raiz)
   const total = Math.min(9, Math.max(3, bars))
+  // A última barra é a nota e fica sempre no topo; as outras ocupam no máximo 84% da altura.
+  const anteriores = ALTURAS.slice(0, total - 1)
+  const alturas = [...anteriores.map((altura) => (altura / Math.max(...anteriores)) * 0.84), 1]
+  const ciclo = rodando && !hover
+
+  const noCiclo = { duration: 4.2, times: [0, 0.22, 0.9, 1], ease: [0.22, 1, 0.36, 1] as const, repeat: Infinity }
 
   return (
-    <div ref={raiz} aria-hidden="true" className={cn('flex h-full min-h-64 w-full items-end gap-6', className)}>
-      {ALTURAS.slice(0, total).map((altura, indice) => {
-        const escada = 0.3 + (0.7 * indice) / (total - 1)
-        const baixa = Math.max(0.18, altura - 0.3)
-        return (
+    <div ref={raiz} aria-hidden="true" className={cn('flex h-full min-h-76 w-full flex-col gap-4', className)}>
+      <motion.span
+        className="self-end font-ds-mono text-ds-caption1 font-medium text-ds-fg"
+        initial={false}
+        animate={{ opacity: ciclo ? [0, 1, 1, 0] : 1 }}
+        transition={ciclo ? { ...noCiclo, delay: (total - 1) * 0.09 } : { duration: 0.2 }}
+      >
+        {value}
+      </motion.span>
+      <div className="relative flex min-h-0 flex-1 items-end gap-6 border-b border-ds-border-strong">
+        {/* Linhas de referência atrás das barras. */}
+        <span className="ds-costura absolute inset-x-0 top-0" />
+        <span className="ds-costura absolute inset-x-0 top-1/2" />
+        {alturas.map((altura, indice) => (
           <motion.span
             key={indice}
-            className={cn('h-full flex-1 rounded-ds-xs', indice === total - 1 ? 'bg-ds-brand' : 'bg-ds-brand/25')}
+            className={cn('relative h-full flex-1 rounded-t-ds-xs', indice === total - 1 ? 'bg-ds-espectro-diagonal' : 'bg-ds-border-strong')}
             style={{ originY: 1 }}
             initial={false}
-            animate={{ scaleY: hover ? escada : rodando ? [altura, baixa, altura] : altura }}
-            transition={
-              hover || !rodando
-                ? { ...molaBrincalhona, delay: hover ? indice * 0.03 : 0 }
-                : { duration: 2.8, ease: 'easeInOut', repeat: Infinity, delay: indice * 0.18 }
-            }
+            animate={{ scaleY: ciclo ? [0.06, altura, altura, 0.06] : altura }}
+            transition={ciclo ? { ...noCiclo, delay: indice * 0.09 } : { ...molaSuave, delay: indice * 0.02 }}
           />
-        )
-      })}
-    </div>
-  )
-}
-
-export type EtiquetasBalancandoProps = {
-  /** Duas ou três palavras-chave curtas. */
-  labels?: string[]
-  size?: TagEtiquetaSize
-  className?: string
-}
-
-const ESTADOS: TagEtiquetaState[] = ['acesa', 'apagada', 'faltando']
-
-/** Etiquetas penduradas num fio, balançando de leve. No hover, todas acendem e o balanço cresce. */
-export function EtiquetasBalancando({ labels = ['Figma', 'Pesquisa', 'SQL'], size = 'md', className }: EtiquetasBalancandoProps) {
-  const raiz = useRef<HTMLDivElement>(null)
-  const { rodando, hover } = useCelula(raiz)
-  const amplitude = hover ? 7 : 2.5
-
-  return (
-    <div ref={raiz} aria-hidden="true" className={cn('@container relative flex w-full justify-center', className)}>
-      {/* O fio passa pelo nó dos cordões e segue até as beiradas da célula. */}
-      <span className="absolute h-px bg-ds-fg-subtle" style={{ top: 3, left: -48, right: -48 }} />
-      <div className="flex max-w-full items-start justify-center gap-16">
-        {labels.slice(0, 3).map((palavra, indice) => (
-          <motion.span
-            key={palavra}
-            // A terceira etiqueta só entra quando há largura para as três.
-            className={indice === 2 ? 'hidden @min-[290px]:flex' : 'flex'}
-            style={{ transformOrigin: '13px 3px' }}
-            initial={false}
-            animate={{ rotate: rodando ? [-amplitude, amplitude, -amplitude] : 0 }}
-            transition={
-              rodando ? { duration: (hover ? 1.4 : 3.4) + indice * 0.5, ease: 'easeInOut', repeat: Infinity, delay: indice * -0.9 } : molaSuave
-            }
-          >
-            <TagEtiqueta cord size={size} state={hover ? 'acesa' : ESTADOS[indice % ESTADOS.length]}>
-              {palavra}
-            </TagEtiqueta>
-          </motion.span>
         ))}
       </div>
     </div>
   )
 }
 
-export type FitaMedindoProps = {
-  /** Valores em que a fita para, em sequência. */
+export type TagEntrando = { label: string; /** Adicionada pelo Fitcheck: entra com o contorno em espectro. */ added?: boolean }
+
+export type TagsEntrandoProps = {
+  /** Palavras da vaga, na ordem em que entram. */
+  tags?: TagEntrando[]
+  /** Tempo entre uma tag e a próxima, em ms. */
+  interval?: number
+  size?: TagEtiquetaSize
+  className?: string
+}
+
+const TAGS: TagEntrando[] = [
+  { label: 'Figma' },
+  { label: 'Pesquisa' },
+  { label: 'SQL' },
+  { label: 'Métricas', added: true },
+  { label: 'Testes A/B', added: true },
+]
+
+/** Tags entrando uma a uma, com o contador em mono acompanhando. No hover, todas ficam à mostra. */
+export function TagsEntrando({ tags = TAGS, interval = 700, size = 'md', className }: TagsEntrandoProps) {
+  const raiz = useRef<HTMLDivElement>(null)
+  const { rodando, hover } = useCelula(raiz)
+  // Depois da última tag o conjunto fica dois passos parado antes de recomeçar.
+  const passo = usePassos(tags.length + 3, interval, rodando && !hover)
+  const visiveis = rodando && !hover ? Math.min(passo, tags.length) : tags.length
+
+  return (
+    <div ref={raiz} aria-hidden="true" className={cn('flex w-full flex-col gap-12', className)}>
+      <p className="ds-rotulo">
+        Palavras da vaga ·{' '}
+        <span className="text-ds-fg">
+          {visiveis}/{tags.length}
+        </span>
+      </p>
+      <div className="flex flex-wrap gap-8">
+        {tags.map((tag, indice) => {
+          const dentro = indice < visiveis
+          return (
+            <motion.span
+              key={tag.label}
+              className="flex"
+              initial={false}
+              animate={{ opacity: dentro ? 1 : 0, y: dentro ? 0 : 6, scale: dentro ? 1 : 0.96 }}
+              transition={rodando ? molaSuave : { duration: 0 }}
+            >
+              <TagEtiqueta size={size} state={tag.added ? 'sugerida' : 'acesa'}>
+                {tag.label}
+              </TagEtiqueta>
+            </motion.span>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+export type ReguaMedindoProps = {
+  /** Valores em que o ponteiro para, em sequência. */
   values?: number[]
   /** Tempo parado em cada valor, em ms. */
   interval?: number
@@ -114,19 +155,12 @@ export type FitaMedindoProps = {
   className?: string
 }
 
-/** Fita métrica que desliza de uma medida a outra. No hover, vai até a maior e fica. */
-export function FitaMedindo({ values = [62, 88, 47, 94, 76], interval = 2400, size = 'sm', className }: FitaMedindoProps) {
+/** Régua cujo ponteiro vai de uma medida a outra. No hover, vai até a maior e fica. */
+export function ReguaMedindo({ values = [62, 88, 47, 94, 76], interval = 2400, size = 'sm', className }: ReguaMedindoProps) {
   const raiz = useRef<HTMLDivElement>(null)
   const { rodando, hover } = useCelula(raiz)
-  const [indice, setIndice] = useState(0)
-
-  useEffect(() => {
-    if (!rodando || hover || values.length < 2) return
-    const relogio = window.setInterval(() => setIndice((atual) => (atual + 1) % values.length), interval)
-    return () => window.clearInterval(relogio)
-  }, [rodando, hover, values.length, interval])
-
-  const valor = hover ? Math.max(...values) : (values[indice % values.length] ?? 0)
+  const passo = usePassos(values.length, interval, rodando && !hover)
+  const valor = hover ? Math.max(...values) : (values[passo % values.length] ?? 0)
 
   return (
     <div ref={raiz} aria-hidden="true" className={cn('flex w-full justify-center', className)}>
@@ -135,65 +169,77 @@ export function FitaMedindo({ values = [62, 88, 47, 94, 76], interval = 2400, si
   )
 }
 
-const CAMINHO = 'M12 62 C 52 8, 84 8, 120 44 S 188 88, 228 30'
+export type FeixeLendoProps = {
+  /** Largura de cada linha do documento, de 0 a 1. */
+  lines?: number[]
+  /** Posições (a partir de 0) das linhas que o Fitcheck reescreveu. */
+  rewritten?: number[]
+  /** Tempo de leitura de cada linha, em ms. */
+  interval?: number
+  className?: string
+}
 
-export type CosturaDesenhandoProps = { className?: string }
-
-/** Uma linha de costura que se desenha ponto a ponto, com a agulha na frente. No hover, a linha ganha a cor da marca. */
-export function CosturaDesenhando({ className }: CosturaDesenhandoProps) {
+/** Feixe de leitura descendo pelas linhas de um documento; as reescritas ficam marcadas em espectro. No hover, a leitura fica completa. */
+export function FeixeLendo({ lines = [0.92, 0.74, 0.86, 0.6, 0.8], rewritten = [1, 3], interval = 520, className }: FeixeLendoProps) {
   const raiz = useRef<HTMLDivElement>(null)
   const { rodando, hover } = useCelula(raiz)
-  const mascara = useId()
-  const ciclo: Transition = { duration: 4.6, ease: 'easeInOut', times: [0, 0.72, 0.9, 1], repeat: Infinity }
+  const ciclo = rodando && !hover
+  // Duas pausas no fim, com tudo lido, antes de o feixe voltar ao topo.
+  const passo = usePassos(lines.length + 3, interval, ciclo)
+  const lidas = ciclo ? Math.min(passo, lines.length) : lines.length
 
   return (
-    <div ref={raiz} aria-hidden="true" className={cn('flex h-full min-h-64 w-full items-center', className)}>
-      <svg viewBox="0 0 240 96" fill="none" className="h-auto w-full overflow-visible">
-        <defs>
-          <mask id={mascara} maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="96">
-            <motion.path
-              d={CAMINHO}
-              stroke="#fff"
-              strokeWidth={8}
-              strokeLinecap="round"
-              initial={false}
-              animate={{ pathLength: rodando ? [0, 1, 1, 1] : 1 }}
-              transition={rodando ? ciclo : { duration: 0 }}
-            />
-          </mask>
-        </defs>
-        {/* Trilho apagado: por onde a costura vai passar. */}
-        <path d={CAMINHO} strokeWidth={1} className="stroke-ds-border" />
-        <motion.g initial={false} animate={{ opacity: rodando ? [1, 1, 1, 0] : 1 }} transition={rodando ? ciclo : { duration: 0 }}>
-          <path
-            d={CAMINHO}
-            mask={`url(#${mascara})`}
-            strokeWidth={2}
-            strokeLinecap="round"
-            strokeDasharray="7 6"
-            className={cn('transition-colors duration-300 ease-ds', hover ? 'stroke-ds-brand' : 'stroke-ds-fg-secondary')}
-          />
-          {rodando && (
-            <motion.g
-              style={{ offsetPath: `path('${CAMINHO}')`, offsetRotate: 'auto' }}
-              initial={false}
-              animate={{ offsetDistance: ['0%', '100%', '100%', '100%'] }}
-              transition={ciclo}
-            >
-              <path d="M-3 0h24" strokeWidth={1.75} strokeLinecap="round" className="stroke-ds-fg" />
-              <circle cx="1" cy="0" r="1.6" className="fill-ds-surface stroke-ds-fg" strokeWidth={1} />
-            </motion.g>
-          )}
-        </motion.g>
-        <circle cx="12" cy="62" r="3.5" className={cn('transition-colors duration-300 ease-ds', hover ? 'fill-ds-brand' : 'fill-ds-fg-secondary')} />
-      </svg>
+    <div ref={raiz} aria-hidden="true" className={cn('relative flex w-full flex-col gap-10', className)}>
+      {lines.map((largura, indice) => {
+        const lida = indice < lidas
+        const reescrita = rewritten.includes(indice)
+        return (
+          <div key={indice} className="flex items-center gap-10">
+            <span className={cn('font-ds-mono text-ds-caption2 transition-colors duration-200 ease-ds', lida ? 'text-ds-fg-muted' : 'text-ds-fg-disabled')}>
+              {numero(indice + 1)}
+            </span>
+            <span className="relative h-8 flex-1">
+              <span
+                className={cn(
+                  'absolute inset-y-0 left-0 rounded-ds-full transition-colors duration-300 ease-ds',
+                  lida && !reescrita ? 'bg-ds-border-strong' : 'bg-ds-border',
+                )}
+                style={{ width: `${largura * 100}%` }}
+              />
+              {reescrita && (
+                <span
+                  className={cn(
+                    'absolute inset-y-0 left-0 rounded-ds-full bg-ds-espectro transition-opacity duration-300 ease-ds',
+                    lida ? 'opacity-100' : 'opacity-0',
+                  )}
+                  style={{ width: `${largura * 100}%` }}
+                />
+              )}
+            </span>
+          </div>
+        )
+      })}
+      <AnimatePresence>
+        {ciclo && passo <= lines.length && (
+          <motion.span
+            key="feixe"
+            className="pointer-events-none absolute -inset-x-4 h-px bg-ds-espectro"
+            initial={{ top: '0%', opacity: 0 }}
+            animate={{ top: `${(lidas / lines.length) * 100}%`, opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ top: { duration: interval / 1000, ease: 'linear' }, opacity: { duration: 0.2 } }}
+          >
+            <span className="absolute inset-x-0 -top-2 h-4 bg-ds-espectro opacity-60 blur-ds-sm" />
+          </motion.span>
+        )}
+      </AnimatePresence>
     </div>
   )
 }
 
 export type TrocaDeDiff = { before: string; after: string; rest: string }
 
-export type DiffTrocandoProps = {
+export type DiffReescrevendoProps = {
   /** Trocas mostradas em sequência: o começo da frase muda, o resto fica. */
   swaps?: TrocaDeDiff[]
   /** Tempo de cada passo, em ms. */
@@ -207,8 +253,8 @@ const TROCAS: TrocaDeDiff[] = [
   { before: 'Fiz', after: 'Conduzi', rest: 'entrevistas com clientes' },
 ]
 
-/** Palavras de uma linha do currículo sendo trocadas: a antiga é riscada e a nova entra. No hover, a troca fica à mostra. */
-export function DiffTrocando({ swaps = TROCAS, interval = 1700, className }: DiffTrocandoProps) {
+/** Uma linha do currículo sendo reescrita: o trecho antigo é riscado e o novo entra marcado em espectro. No hover, a troca fica à mostra. */
+export function DiffReescrevendo({ swaps = TROCAS, interval = 1700, className }: DiffReescrevendoProps) {
   const raiz = useRef<HTMLParagraphElement>(null)
   const { rodando, hover } = useCelula(raiz)
   const [passo, setPasso] = useState(1)
@@ -235,16 +281,13 @@ export function DiffTrocando({ swaps = TROCAS, interval = 1700, className }: Dif
           transition={{ duration: 0.2 }}
         >
           <span
-            className={cn(
-              'decoration-ds-danger-solid transition-colors duration-300 ease-ds',
-              trocada ? 'text-ds-fg-subtle line-through' : 'text-ds-fg',
-            )}
+            className={cn('decoration-ds-fg-subtle transition-colors duration-300 ease-ds', trocada ? 'text-ds-fg-subtle line-through' : 'text-ds-fg')}
           >
             {troca.before}
           </span>{' '}
           {trocada && (
             <motion.span
-              className="inline-block rounded-ds-xs bg-ds-success-bg px-4 font-medium text-ds-success-fg"
+              className="ds-espectro-trecho inline-block px-4 font-medium text-ds-fg"
               initial={rodando ? { opacity: 0, y: 6 } : false}
               animate={{ opacity: 1, y: 0 }}
               transition={molaSuave}

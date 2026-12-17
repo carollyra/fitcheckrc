@@ -1,9 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { TrendUp } from 'iconsax-react'
 import { cn } from '../../lib/cn'
 import { Avatar } from '../components/Avatar'
-import { Badge } from '../components/Badge'
-import { molaBrincalhona } from '../tokens/motion'
+import { molaSuave } from '../tokens/motion'
 
 export type DepoimentoVariant = 'card' | 'destaque'
 
@@ -15,23 +13,31 @@ export type DepoimentoProps = {
   /** Cargo, e empresa se fizer sentido. */
   role: string
   avatar?: string
-  /** Selo de resultado, como "Aderência de 54 para 88". */
+  /** Resultado medido, mostrado como metadado em mono: "Aderência 54 → 88". */
   result?: string
-  /** Inclinação no hover, em graus. Alterne o sinal entre cartões vizinhos. */
-  tilt?: number
   className?: string
 }
 
-function Aspas({ className }: { className?: string }) {
+function Aspas({ size }: { size: number }) {
   return (
-    <span aria-hidden="true" className={cn('block font-ds-serif text-ds-brand italic select-none', className)}>
-      “
-    </span>
+    <svg aria-hidden="true" width={size} height={size * 0.75} viewBox="0 0 24 18" className="shrink-0 fill-ds-border-strong">
+      <path d="M0 18V9.6C0 4 3 .9 9 0v3.6C6.4 4.2 5.1 5.7 5.1 8H9v10H0Zm15 0V9.6C15 4 18 .9 24 0v3.6c-2.6.6-3.9 2.1-3.9 4.4H24v10h-9Z" />
+    </svg>
+  )
+}
+
+function Resultado({ children, className }: { children: string; className?: string }) {
+  return (
+    <p className={cn('ds-rotulo flex items-center gap-8', className)}>
+      <span aria-hidden="true" className="size-6 shrink-0 rounded-ds-full bg-ds-success-solid" />
+      <span className="sr-only">Resultado: </span>
+      <span className="text-ds-fg-muted">{children}</span>
+    </p>
   )
 }
 
 /** Fala de quem usou o Fitcheck, com o resultado que a pessoa teve. */
-export function Depoimento({ variant = 'card', quote, name, role, avatar, result, tilt = -1, className }: DepoimentoProps) {
+export function Depoimento({ variant = 'card', quote, name, role, avatar, result, className }: DepoimentoProps) {
   const reduzir = useReducedMotion()
 
   const autoria = (tamanho: 'md' | 'lg') => (
@@ -46,26 +52,14 @@ export function Depoimento({ variant = 'card', quote, name, role, avatar, result
 
   if (variant === 'destaque') {
     return (
-      <figure className={cn('@container relative isolate w-full overflow-hidden rounded-ds-xl border border-ds-border bg-ds-bg-subtle', className)}>
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-1/3 -right-1/12 -z-10 h-4/5 w-1/2 rounded-ds-full bg-ds-lilas opacity-60 blur-ds-aura"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-1/2 -left-1/12 -z-10 h-4/5 w-2/5 rounded-ds-full bg-ds-ceu opacity-50 blur-ds-aura"
-        />
-        <div className="flex flex-col gap-28 px-28 py-40 @min-[640px]:px-64 @min-[640px]:py-64">
-          <Aspas className="-mb-28 h-52 text-ds-display" />
+      <figure className={cn('@container w-full rounded-ds-lg border border-ds-border bg-ds-surface', className)}>
+        <div className="flex flex-col gap-24 px-24 py-32 @min-[640px]:gap-28 @min-[640px]:px-56 @min-[640px]:py-56">
+          <Aspas size={32} />
           <blockquote className="max-w-ds-conteudo text-ds-title2 font-medium text-balance text-ds-fg @min-[640px]:text-ds-h4">{quote}</blockquote>
           <div aria-hidden="true" className="ds-costura w-full" />
           <div className="flex flex-col gap-16 @min-[640px]:flex-row @min-[640px]:items-center @min-[640px]:justify-between">
             {autoria('lg')}
-            {result && (
-              <Badge variant="accent" appearance="solid" size="lg" icon={TrendUp} className="self-start @min-[640px]:self-auto">
-                {result}
-              </Badge>
-            )}
+            {result && <Resultado>{result}</Resultado>}
           </div>
         </div>
       </figure>
@@ -74,26 +68,31 @@ export function Depoimento({ variant = 'card', quote, name, role, avatar, result
 
   return (
     <motion.figure
-      whileHover={reduzir ? undefined : { rotate: tilt, y: -4 }}
-      transition={molaBrincalhona}
-      className={cn('flex w-full flex-col gap-20 rounded-ds-lg border border-ds-border bg-ds-surface p-24', className)}
+      whileHover={reduzir ? undefined : { y: -2 }}
+      transition={molaSuave}
+      className={cn(
+        'flex w-full flex-col gap-16 rounded-ds-lg border border-ds-border bg-ds-surface p-24',
+        'transition-[box-shadow,border-color] duration-200 ease-ds hover:border-ds-border-strong hover:shadow-ds-2',
+        className,
+      )}
     >
-      <div className="flex items-start justify-between gap-12">
-        <Aspas className="-mb-20 h-40 text-ds-h1" />
-        {result && (
-          <Badge variant="success" icon={TrendUp}>
-            {result}
-          </Badge>
-        )}
-      </div>
+      <Aspas size={20} />
       <blockquote className="text-ds-callout text-pretty text-ds-fg-secondary">{quote}</blockquote>
-      <div className="mt-auto">{autoria('md')}</div>
+      <div className="mt-auto flex flex-col gap-16 pt-4">
+        {result && (
+          <>
+            <div aria-hidden="true" className="ds-costura w-full" />
+            <Resultado>{result}</Resultado>
+          </>
+        )}
+        {autoria('md')}
+      </div>
     </motion.figure>
   )
 }
 
 export type MuralDepoimentosProps = {
-  items: Array<Omit<DepoimentoProps, 'variant' | 'tilt' | 'className'>>
+  items: Array<Omit<DepoimentoProps, 'variant' | 'className'>>
   /** Colunas na largura máxima. Em telas estreitas o mural cai para 2 e depois 1. */
   columns?: 2 | 3
   'aria-label'?: string
@@ -105,14 +104,14 @@ const colunasDoMural: Record<2 | 3, string> = {
   3: '@min-[600px]:columns-2 @min-[900px]:columns-3',
 }
 
-/** Vários depoimentos em colunas de alturas livres, como recortes presos num mural. */
+/** Vários depoimentos em colunas de alturas livres. */
 export function MuralDepoimentos({ items, columns = 3, className, ...resto }: MuralDepoimentosProps) {
   return (
     <div className={cn('@container w-full', className)}>
-      <ul role="list" aria-label={resto['aria-label'] ?? 'Depoimentos'} className={cn('columns-1 gap-20', colunasDoMural[columns])}>
+      <ul role="list" aria-label={resto['aria-label'] ?? 'Depoimentos'} className={cn('columns-1 gap-16', colunasDoMural[columns])}>
         {items.map((item, indice) => (
-          <li key={`${item.name}-${indice}`} className="mb-20 break-inside-avoid">
-            <Depoimento {...item} tilt={indice % 2 === 0 ? -1 : 1} />
+          <li key={`${item.name}-${indice}`} className="mb-16 break-inside-avoid">
+            <Depoimento {...item} />
           </li>
         ))}
       </ul>

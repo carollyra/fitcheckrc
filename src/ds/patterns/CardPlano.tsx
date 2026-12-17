@@ -1,11 +1,9 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { Minus, TickCircle } from 'iconsax-react'
+import { Minus, TickSquare } from 'iconsax-react'
 import { useId, useState } from 'react'
 import { cn } from '../../lib/cn'
-import { Badge } from '../components/Badge'
 import { Button } from '../components/Button'
 import { Card } from '../components/Card'
-import { Divider } from '../components/Divider'
 import { Icon } from '../components/Icon'
 import { SegmentedControl } from '../components/SegmentedControl'
 import { molaSuave } from '../tokens/motion'
@@ -25,7 +23,7 @@ export type CardPlanoProps = {
   features: RecursoPlano[]
   ctaLabel: string
   onSelect?: () => void
-  /** Plano em destaque: borda viva, selo e CTA no acento linha. */
+  /** Plano em destaque: borda em espectro, selo em mono e CTA principal. */
   recommended?: boolean
   /** Texto do selo do plano recomendado. */
   badge?: string
@@ -49,7 +47,7 @@ export function CardPlano({
   ctaLabel,
   onSelect,
   recommended = false,
-  badge = 'Mais escolhido',
+  badge = 'Recomendado',
   current = false,
   loading = false,
   className,
@@ -59,6 +57,7 @@ export function CardPlano({
   const preco = period === 'anual' ? priceYearly : priceMonthly
   const gratis = priceMonthly === 0
   const economia = priceMonthly > 0 ? Math.round((1 - priceYearly / priceMonthly) * 100) : 0
+  const incluidos = features.filter((recurso) => typeof recurso === 'string' || recurso.included !== false).length
   const apoio = gratis
     ? 'Para sempre, sem cartão'
     : period === 'anual'
@@ -68,11 +67,9 @@ export function CardPlano({
   return (
     <div className={cn('@container h-full w-full', className)}>
       <Card variant={recommended ? 'destaque' : 'simples'} padding="md" className="h-full w-full">
-        {/* O selo fica preso à borda de cima, como uma etiqueta costurada na peça. */}
+        {/* O selo fica sobre a borda de cima e repete o espectro dela. */}
         {recommended && (
-          <Badge variant="brand" appearance="solid" className="absolute -top-12 right-24">
-            {badge}
-          </Badge>
+          <span className="ds-espectro-borda ds-rotulo absolute -top-12 right-24 flex h-24 items-center rounded-ds-xs px-8 text-ds-fg">{badge}</span>
         )}
         {/* Com espaço, o respiro interno sobe de 24 para 32px. */}
         <article aria-labelledby={idNome} className="flex h-full flex-col gap-24 @min-[300px]:p-8">
@@ -85,8 +82,8 @@ export function CardPlano({
 
           <div className="flex flex-col gap-6">
             <p className="flex items-baseline gap-6 text-ds-fg">
-              <span className="text-ds-headline text-ds-fg-muted">R$</span>
-              <span className="relative inline-flex shrink-0 overflow-hidden text-ds-h2 tabular-nums">
+              <span className="font-ds-mono text-ds-subheadline text-ds-fg-muted">R$</span>
+              <span className="relative inline-flex shrink-0 overflow-hidden font-ds-mono text-ds-h2 font-medium tabular-nums">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span
                     key={preco}
@@ -100,16 +97,16 @@ export function CardPlano({
                   </motion.span>
                 </AnimatePresence>
               </span>
-              <span className="text-ds-subheadline text-ds-fg-muted">/mês</span>
+              <span className="font-ds-mono text-ds-footnote text-ds-fg-muted">/mês</span>
             </p>
             <p className="min-h-36 text-ds-footnote text-ds-fg-muted">
               {apoio}
-              {period === 'anual' && economia > 0 && <span className="font-medium text-ds-success-fg"> · {economia}% a menos</span>}
+              {period === 'anual' && economia > 0 && <span className="font-ds-mono font-medium text-ds-success-fg"> · -{economia}%</span>}
             </p>
           </div>
 
           <Button
-            variant={recommended ? 'accent' : 'tertiary'}
+            variant={recommended ? 'primary' : 'tertiary'}
             size="lg"
             fullWidth
             disabled={current}
@@ -120,18 +117,20 @@ export function CardPlano({
             {current ? 'Seu plano atual' : ctaLabel}
           </Button>
 
-          <Divider variant="costura" decorative />
+          <div aria-hidden="true" className="ds-costura w-full" />
 
+          <p className="ds-rotulo -mb-8">
+            Recursos · {incluidos}/{features.length}
+          </p>
           <ul role="list" className="flex flex-col gap-12">
             {features.map((recurso) => {
               const { label, included = true } = typeof recurso === 'string' ? { label: recurso } : recurso
               return (
                 <li key={label} className={cn('flex gap-10 text-ds-subheadline', included ? 'text-ds-fg-secondary' : 'text-ds-fg-disabled')}>
                   <Icon
-                    icon={included ? TickCircle : Minus}
+                    icon={included ? TickSquare : Minus}
                     size={20}
-                    variant={included ? 'Bold' : 'Linear'}
-                    className={included ? 'text-ds-brand' : undefined}
+                    className={included ? 'text-ds-fg' : undefined}
                   />
                   <span>
                     {!included && <span className="sr-only">Não inclui: </span>}
@@ -152,14 +151,14 @@ export type PlanoDaGrade = Omit<CardPlanoProps, 'period' | 'onSelect' | 'classNa
 const PLANOS_EXEMPLO: PlanoDaGrade[] = [
   {
     id: 'gratis',
-    name: 'Provador',
+    name: 'Inicial',
     description: 'Para conhecer a sua nota antes de se candidatar.',
     priceMonthly: 0,
     priceYearly: 0,
     ctaLabel: 'Começar de graça',
     features: [
       '3 análises por mês',
-      'Etiquetas de palavras-chave da vaga',
+      'Palavras-chave da vaga com status',
       'Nota de aderência em 10 segundos',
       { label: 'Edição por chat', included: false },
       { label: 'Uma versão por vaga', included: false },
@@ -176,12 +175,12 @@ const PLANOS_EXEMPLO: PlanoDaGrade[] = [
     features: ['Análises ilimitadas', 'Edição por chat', 'Uma versão do currículo por vaga', 'Download em PDF', 'Histórico de versões'],
   },
   {
-    id: 'atelie',
-    name: 'Ateliê',
+    id: 'carreira',
+    name: 'Carreira',
     description: 'Para transição de carreira, com acompanhamento.',
     priceMonthly: 59,
     priceYearly: 39,
-    ctaLabel: 'Assinar Ateliê',
+    ctaLabel: 'Assinar Carreira',
     features: ['Tudo do Sob medida', 'Carta de apresentação por vaga', 'Revisão do LinkedIn', 'Prioridade no suporte', 'Até 3 perfis de currículo'],
   },
 ]

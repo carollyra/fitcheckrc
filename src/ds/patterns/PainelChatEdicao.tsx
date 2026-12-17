@@ -1,4 +1,4 @@
-import { ArrowUp, CloseCircle, Scissor, TickCircle } from 'iconsax-react'
+import { ArrowUp, CloseCircle, MessageEdit, TickCircle } from 'iconsax-react'
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 import { Badge } from '../components/Badge'
@@ -31,6 +31,8 @@ export type PainelChatEdicaoProps = {
   title?: string
   /** Linha de apoio do cabeçalho, como o cargo e a empresa da vaga. */
   subtitle?: string
+  /** Metadado em mono à direita do cabeçalho, como "CV-0427 · v3". */
+  meta?: string
   messages: MensagemChat[]
   /** O assistente está escrevendo: mostra os três pontos e segura o envio. */
   typing?: boolean
@@ -61,6 +63,7 @@ export type PainelChatEdicaoProps = {
 export function PainelChatEdicao({
   title = 'Edição por chat',
   subtitle,
+  meta,
   messages,
   typing = false,
   shortcuts = [],
@@ -111,11 +114,14 @@ export function PainelChatEdicao({
   return (
     <section
       aria-labelledby={idTitulo}
-      className={cn('flex w-full min-w-0 flex-col overflow-hidden rounded-ds-lg border border-ds-border bg-ds-surface text-ds-fg', className)}
+      className={cn('@container flex w-full min-w-0 flex-col overflow-hidden rounded-ds-lg border border-ds-border bg-ds-surface text-ds-fg', className)}
     >
       <header className="flex items-center gap-12 border-b border-ds-border px-16 py-12">
-        <span aria-hidden="true" className="flex size-36 shrink-0 items-center justify-center rounded-ds-full bg-ds-brand-subtle text-ds-brand-fg">
-          <Icon icon={Scissor} size={16} />
+        <span
+          aria-hidden="true"
+          className="flex size-36 shrink-0 items-center justify-center rounded-ds-sm border border-ds-border bg-ds-bg-subtle text-ds-fg-secondary"
+        >
+          <Icon icon={MessageEdit} size={16} />
         </span>
         <div className="flex min-w-0 flex-1 flex-col">
           <h3 id={idTitulo} className="truncate text-ds-headline text-ds-fg">
@@ -123,6 +129,7 @@ export function PainelChatEdicao({
           </h3>
           {subtitle && <p className="truncate text-ds-footnote text-ds-fg-muted">{subtitle}</p>}
         </div>
+        {meta && <p className="ds-rotulo hidden shrink-0 @min-[420px]:block">{meta}</p>}
         {headerAction}
       </header>
 
