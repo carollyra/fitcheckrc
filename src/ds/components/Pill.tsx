@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import type { MouseEventHandler, ReactNode } from 'react'
 import { cn } from '../../lib/cn'
-import { molaBrincalhona, pressionar } from '../tokens/motion'
+import { pressionar } from '../tokens/motion'
 import { Icon, type Glifo } from './Icon'
 
 export type PillVariant = 'surface' | 'muted' | 'brand' | 'glass'
@@ -9,8 +9,8 @@ export type PillSize = 'sm' | 'md' | 'lg'
 
 const variantes: Record<PillVariant, { base: string; clicavel: string; selecionada: string }> = {
   surface: {
-    base: 'border border-ds-border bg-ds-surface text-ds-fg shadow-ds-1',
-    clicavel: 'hover:bg-ds-bg-muted active:bg-ds-border',
+    base: 'border border-ds-border bg-ds-surface text-ds-fg',
+    clicavel: 'hover:border-ds-border-strong hover:bg-ds-bg-subtle active:bg-ds-bg-muted',
     selecionada: 'border border-ds-fg bg-ds-fg text-ds-fg-inverse hover:bg-ds-fg-secondary active:bg-ds-fg-secondary',
   },
   muted: {
@@ -35,6 +35,9 @@ const tamanhos: Record<PillSize, { caixa: string; comRemover: string; icone: 14 
   md: { caixa: 'h-32 gap-6 px-12 text-ds-footnote', comRemover: 'pr-6', icone: 14, remover: 'size-20' },
   lg: { caixa: 'h-40 gap-8 px-16 text-ds-subheadline', comRemover: 'pr-8', icone: 16, remover: 'size-24' },
 }
+
+// Mola curta e seca: o toque responde sem quicar.
+const molaCurta = { type: 'spring', stiffness: 520, damping: 32 } as const
 
 export type PillProps = {
   variant?: PillVariant
@@ -88,7 +91,7 @@ export function Pill({
         aria-pressed={selected}
         aria-disabled={disabled || undefined}
         whileTap={disabled || reduzir ? undefined : pressionar}
-        transition={molaBrincalhona}
+        transition={molaCurta}
         onClick={disabled ? (evento) => evento.preventDefault() : onClick}
         className={cn(
           forma,

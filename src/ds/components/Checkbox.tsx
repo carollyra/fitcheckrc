@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useId, useRef, useState, type ChangeEvent, type InputHTMLAttributes, type ReactNode, type Ref } from 'react'
 import { cn } from '../../lib/cn'
-import { duracao, molaBrincalhona, transicao } from '../tokens/motion'
+import { duracao, molaSuave, transicao } from '../tokens/motion'
 
 export type CheckboxSize = 'sm' | 'md' | 'lg'
 
@@ -103,8 +103,8 @@ export function Checkbox({
         />
         <motion.span
           aria-hidden="true"
-          animate={{ scale: apertado && !disabled && !reduzir ? 0.86 : 1 }}
-          transition={molaBrincalhona}
+          animate={{ scale: apertado && !disabled && !reduzir ? 0.92 : 1 }}
+          transition={molaSuave}
           className={cn(
             'pointer-events-none flex size-full items-center justify-center rounded-ds-xs border transition-colors duration-200 ease-ds',
             'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ds-focus',

@@ -1,4 +1,4 @@
-import { motion, useReducedMotion, useSpring, useTransform } from 'framer-motion'
+import { motion, useMotionTemplate, useReducedMotion, useSpring, useTransform } from 'framer-motion'
 import { useEffect, useMemo, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 
@@ -6,56 +6,61 @@ export type MedidorFitaSize = 'sm' | 'md' | 'lg'
 type Nivel = 'baixa' | 'media' | 'alta'
 
 type Medida = {
-  /** Distância, em px, entre duas marcas da fita. */
-  passo: number
-  altura: number
   largura: number
+  /** Espessura da faixa preenchida. */
   faixa: number
-  fonte: number
+  /** Altura da maior marcação. */
+  marca: number
+  /** De quantos em quantos pontos sai uma marcação e um número. */
+  passo: number
+  numerar: number
   numero: string
   apoio: string
+  escala: string
 }
 
 const tamanhos: Record<MedidorFitaSize, Medida> = {
-  sm: { passo: 5, altura: 36, largura: 200, faixa: 3, fonte: 8, numero: 'text-ds-title1', apoio: 'text-ds-caption1' },
-  md: { passo: 7, altura: 48, largura: 280, faixa: 4, fonte: 9.5, numero: 'text-ds-h3', apoio: 'text-ds-footnote' },
-  lg: { passo: 9, altura: 64, largura: 360, faixa: 5, fonte: 11, numero: 'text-ds-h2', apoio: 'text-ds-subheadline' },
+  sm: { largura: 200, faixa: 4, marca: 8, passo: 5, numerar: 25, numero: 'text-ds-title1', apoio: 'text-ds-caption1', escala: 'text-ds-caption2' },
+  md: { largura: 280, faixa: 6, marca: 10, passo: 2, numerar: 20, numero: 'text-ds-h4', apoio: 'text-ds-footnote', escala: 'text-ds-caption2' },
+  lg: { largura: 360, faixa: 8, marca: 12, passo: 2, numerar: 10, numero: 'text-ds-h2', apoio: 'text-ds-footnote', escala: 'text-ds-caption2' },
 }
 
-const niveis: Record<Nivel, { faixa: string; texto: string; ponto: string }> = {
-  baixa: { faixa: 'fill-ds-danger-solid', texto: 'text-ds-danger-fg', ponto: 'bg-ds-danger-solid' },
-  media: { faixa: 'fill-ds-warning-solid', texto: 'text-ds-warning-fg', ponto: 'bg-ds-warning-solid' },
-  alta: { faixa: 'fill-ds-success-solid', texto: 'text-ds-success-fg', ponto: 'bg-ds-success-solid' },
+const niveis: Record<Nivel, { texto: string; ponto: string }> = {
+  baixa: { texto: 'text-ds-danger-fg', ponto: 'bg-ds-danger-solid' },
+  media: { texto: 'text-ds-warning-fg', ponto: 'bg-ds-warning-solid' },
+  alta: { texto: 'text-ds-success-fg', ponto: 'bg-ds-success-solid' },
 }
 
-// Sobra de fita em branco antes do 0 e depois do 100.
-const FOLGA = 20
-// Mais lenta que a mola dos controles: a fita tem peso.
-const molaDaFita = { stiffness: 110, damping: 20, mass: 1 }
+// Recuo lateral da régua, para o 0 e o 100 não serem cortados.
+const RECUO = 10
+// Altura da seta do ponteiro, acima da faixa.
+const SETA = 6
+// Assenta sem passar do ponto: é uma leitura, não um brinquedo.
+const molaDoPonteiro = { stiffness: 170, damping: 26, mass: 1 }
 
 export type MedidorFitaProps = {
   /** Aderência de 0 a 100. */
   value: number
   size?: MedidorFitaSize
-  /** Texto acima do número. Também nomeia o medidor para leitores de tela. */
+  /** Rótulo em mono acima do número. Também nomeia o medidor para leitores de tela. */
   label?: ReactNode
   /** Limites entre aderência baixa, média e alta. */
   thresholds?: [number, number]
-  /** Nome de cada nível, mostrado abaixo da fita e lido em `aria-valuetext`. */
+  /** Nome de cada faixa, mostrado ao lado do número e lido em `aria-valuetext`. */
   levelLabels?: [string, string, string]
-  /** Esconde o texto do nível abaixo da fita. */
+  /** Esconde o nome da faixa. */
   hideLevel?: boolean
   /** Ocupa a largura do contêiner em vez da largura padrão do tamanho. */
   fullWidth?: boolean
-  /** Desenrola a fita a partir do zero quando o medidor aparece. */
+  /** Preenche a régua a partir do zero quando o medidor aparece. */
   animateOnMount?: boolean
   className?: string
   'aria-label'?: string
 }
 
 /**
- * Medidor de aderência em fita métrica: a fita desliza sob um ponteiro fixo, como a leitura
- * de uma trena, e o número acompanha contando.
+ * Medidor de aderência em régua técnica: escala fixa de 0 a 100, faixa preenchida com o espectro
+ * até o valor e um ponteiro que anda junto com a contagem.
  */
 export function MedidorFita({
   value,
@@ -71,54 +76,51 @@ export function MedidorFita({
 }: MedidorFitaProps) {
   const reduzir = useReducedMotion()
   const medida = tamanhos[size]
-  const { passo, altura, faixa } = medida
+  const { faixa, marca, passo, numerar } = medida
   const valor = Math.min(100, Math.max(0, Math.round(value)))
   const [limiteMedio, limiteAlto] = thresholds
   const nivel: Nivel = valor < limiteMedio ? 'baixa' : valor < limiteAlto ? 'media' : 'alta'
   const nomeDoNivel = levelLabels[nivel === 'baixa' ? 0 : nivel === 'media' ? 1 : 2]
 
-  const mola = useSpring(animateOnMount && !reduzir ? 0 : valor, molaDaFita)
+  const mola = useSpring(animateOnMount && !reduzir ? 0 : valor, molaDoPonteiro)
   useEffect(() => {
     if (reduzir) mola.jump(valor)
     else mola.set(valor)
   }, [mola, valor, reduzir])
 
-  const deslize = useTransform(mola, (atual) => -(FOLGA + atual * passo))
-  const contagem = useTransform(mola, (atual) => Math.min(100, Math.max(0, Math.round(atual))))
+  const limitado = useTransform(mola, (atual) => Math.min(100, Math.max(0, atual)))
+  const contagem = useTransform(limitado, (atual) => Math.round(atual))
+  const posicao = useMotionTemplate`${limitado}%`
+  // O espectro cobre a escala inteira e é só revelado até o valor: cada cor fica presa a um ponto da régua.
+  const recorte = useTransform(limitado, (atual) => `inset(0 ${100 - atual}% 0 0)`)
 
-  const comprimento = 100 * passo + FOLGA * 2
-  const fita = useMemo(() => {
+  const escala = useMemo(() => {
     const marcas = []
     const numeros = []
-    for (let ponto = 0; ponto <= 100; ponto += 1) {
-      const x = FOLGA + ponto * passo
+    for (let ponto = 0; ponto <= 100; ponto += passo) {
       const dezena = ponto % 10 === 0
-      const tamanho = altura * (dezena ? 0.4 : ponto % 5 === 0 ? 0.28 : 0.17)
       marcas.push(
         <line
           key={ponto}
-          x1={x}
-          x2={x}
+          x1={ponto}
+          x2={ponto}
           y1={0}
-          y2={tamanho}
-          strokeWidth={dezena ? 1.5 : 1}
-          className={dezena ? 'stroke-ds-fg-secondary' : 'stroke-ds-fg-subtle'}
+          y2={dezena ? marca : marca * 0.5}
+          vectorEffect="non-scaling-stroke"
+          strokeWidth={1}
+          className={dezena ? 'stroke-ds-fg-subtle' : 'stroke-ds-border-strong'}
         />,
       )
-      if (dezena) {
-        numeros.push(
-          <text key={ponto} x={x} y={altura - faixa - altura * 0.14} textAnchor="middle" fontSize={medida.fonte} className="fill-ds-fg-muted font-medium">
-            {ponto}
-          </text>,
-        )
-      }
+    }
+    for (let ponto = 0; ponto <= 100; ponto += numerar) {
+      numeros.push(
+        <span key={ponto} className="absolute top-0 -translate-x-1/2" style={{ left: `${ponto}%` }}>
+          {ponto}
+        </span>,
+      )
     }
     return { marcas, numeros }
-  }, [passo, altura, faixa, medida.fonte])
-
-  const trecho = (inicio: number, fim: number, classe: string) => (
-    <rect x={FOLGA + inicio * passo + 1} y={altura - faixa} width={(fim - inicio) * passo - 2} height={faixa} rx={faixa / 2} className={classe} />
-  )
+  }, [passo, numerar, marca])
 
   return (
     <div
@@ -129,56 +131,49 @@ export function MedidorFita({
       aria-valuenow={valor}
       aria-valuetext={`${valor} de 100, ${nomeDoNivel.toLowerCase()}`}
       style={fullWidth ? undefined : { width: medida.largura }}
-      className={cn('inline-flex max-w-full flex-col items-center', fullWidth && 'w-full', className)}
+      className={cn('inline-flex max-w-full flex-col', fullWidth && 'w-full', className)}
     >
-      {label && <span className={cn('font-medium text-ds-fg-muted', medida.apoio)}>{label}</span>}
-      <motion.span aria-hidden="true" className={cn('text-ds-fg tabular-nums', medida.numero)}>
-        {contagem}
-      </motion.span>
-
-      <div aria-hidden="true" className="relative mt-6 w-full">
-        <div className="relative w-full overflow-hidden rounded-ds-sm border border-ds-border bg-ds-bg-muted" style={{ height: altura }}>
-          <div
-            className="absolute inset-0"
-            style={{
-              maskImage: 'linear-gradient(to right, transparent, #000 22%, #000 78%, transparent)',
-              WebkitMaskImage: 'linear-gradient(to right, transparent, #000 22%, #000 78%, transparent)',
-            }}
-          >
-            <motion.svg
-              width={comprimento}
-              height={altura}
-              viewBox={`0 0 ${comprimento} ${altura}`}
-              className="absolute top-0 left-1/2 max-w-none font-ds-sans"
-              style={{ x: deslize }}
-            >
-              <rect x={0.5} y={-1} width={comprimento - 1} height={altura + 2} rx={3} className="fill-ds-surface-raised stroke-ds-border-strong" />
-              {fita.marcas}
-              {fita.numeros}
-              {trecho(0, limiteMedio, niveis.baixa.faixa)}
-              {trecho(limiteMedio, limiteAlto, niveis.media.faixa)}
-              {trecho(limiteAlto, 100, niveis.alta.faixa)}
-            </motion.svg>
-          </div>
-        </div>
-        {/* Ponteiro fixo: a seta entra pela borda de cima e o fio cobre só a zona das marcas. */}
-        <svg
-          width="12"
-          height={altura * 0.5 + 5}
-          viewBox={`0 0 12 ${altura * 0.5 + 5}`}
-          className="absolute -top-4 left-1/2 -ml-6 fill-ds-fg"
-        >
-          <path d="M1.2 0h9.6a1 1 0 0 1 .8 1.6L6.8 7.4a1 1 0 0 1-1.6 0L.4 1.6A1 1 0 0 1 1.2 0Z" />
-          <rect x="5.25" y="6" width="1.5" height={altura * 0.5 - 1} rx="0.75" />
-        </svg>
+      {label && <span className="ds-rotulo mb-4">{label}</span>}
+      <div className="flex flex-wrap items-baseline justify-between gap-x-12 gap-y-2">
+        <span aria-hidden="true" className="inline-flex items-baseline gap-4 font-ds-mono">
+          <motion.span className={cn('font-medium text-ds-fg tabular-nums', medida.numero)}>{contagem}</motion.span>
+          <span className={cn('text-ds-fg-subtle', medida.apoio)}>/100</span>
+        </span>
+        {!hideLevel && (
+          <span className={cn('inline-flex items-center gap-6 font-medium transition-colors duration-300 ease-ds', medida.apoio, niveis[nivel].texto)}>
+            <span className={cn('size-6 shrink-0 rounded-ds-full transition-colors duration-300 ease-ds', niveis[nivel].ponto)} />
+            {nomeDoNivel}
+          </span>
+        )}
       </div>
 
-      {!hideLevel && (
-        <span className={cn('mt-10 inline-flex items-center gap-6 font-medium transition-colors duration-300 ease-ds', medida.apoio, niveis[nivel].texto)}>
-          <span className={cn('size-6 rounded-ds-full transition-colors duration-300 ease-ds', niveis[nivel].ponto)} />
-          {nomeDoNivel}
-        </span>
-      )}
+      <div aria-hidden="true" className="mt-8 w-full" style={{ paddingInline: RECUO }}>
+        <div className="relative w-full" style={{ paddingTop: SETA }}>
+          <div className="relative w-full overflow-hidden rounded-ds-full bg-ds-bg-muted" style={{ height: faixa }}>
+            <motion.div className="absolute inset-0 bg-ds-espectro" style={{ clipPath: recorte }} />
+          </div>
+          <svg
+            width="100%"
+            height={marca}
+            viewBox={`0 0 100 ${marca}`}
+            preserveAspectRatio="none"
+            shapeRendering="crispEdges"
+            fill="none"
+            className="mt-4 block overflow-visible"
+          >
+            {escala.marcas}
+          </svg>
+          <div className={cn('relative mt-4 h-14 font-ds-mono text-ds-fg-subtle', medida.escala)}>{escala.numeros}</div>
+
+          {/* Ponteiro: a seta pousa na faixa e o fio desce até o fim das marcações. */}
+          <motion.div className="absolute top-0 -ml-px w-2" style={{ left: posicao, height: SETA + faixa + 4 + marca }}>
+            <svg width="10" height={SETA} viewBox={`0 0 10 ${SETA}`} className="absolute top-0 -left-4 fill-ds-fg">
+              <path d={`M0 0h10L5 ${SETA}Z`} />
+            </svg>
+            <span className="absolute inset-x-0 bottom-0 rounded-ds-full bg-ds-fg" style={{ top: SETA - 1 }} />
+          </motion.div>
+        </div>
+      </div>
     </div>
   )
 }

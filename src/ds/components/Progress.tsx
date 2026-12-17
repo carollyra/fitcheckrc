@@ -3,16 +3,18 @@ import { useId, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 import { curvaVaiEVolta, molaSuave } from '../tokens/motion'
 
-export type ProgressTone = 'brand' | 'neutral' | 'success' | 'warning' | 'danger' | 'accent'
+/** `accent` é obsoleto e cai no tom `brand`. */
+export type ProgressTone = 'neutral' | 'brand' | 'espectro' | 'success' | 'warning' | 'danger' | 'accent'
 export type ProgressSize = 'sm' | 'md' | 'lg'
 
 const tons: Record<ProgressTone, string> = {
-  brand: 'bg-ds-brand',
   neutral: 'bg-ds-fg',
+  brand: 'bg-ds-brand',
+  espectro: 'bg-ds-espectro',
   success: 'bg-ds-success-solid',
   warning: 'bg-ds-warning-solid',
   danger: 'bg-ds-danger-solid',
-  accent: 'bg-ds-linha-pressed',
+  accent: 'bg-ds-brand',
 }
 
 const alturas: Record<ProgressSize, string> = { sm: 'h-4', md: 'h-8', lg: 'h-12' }
@@ -25,6 +27,7 @@ export type ProgressProps = {
   /** Divide a barra em segmentos; `value` passa a ser o número de passos concluídos. */
   steps?: number
   size?: ProgressSize
+  /** `neutral` para progresso comum; `espectro` só para o progresso de uma análise do Fitcheck. */
   tone?: ProgressTone
   /** Rótulo visível acima da barra. Sem ele, informe `aria-label`. */
   label?: ReactNode
@@ -35,7 +38,7 @@ export type ProgressProps = {
 }
 
 /** Barra de progresso: determinada, indeterminada ou em passos. */
-export function Progress({ value, max = 100, steps, size = 'md', tone = 'brand', label, showValue = false, className, ...resto }: ProgressProps) {
+export function Progress({ value, max = 100, steps, size = 'md', tone = 'neutral', label, showValue = false, className, ...resto }: ProgressProps) {
   const reduzir = useReducedMotion()
   const idRotulo = useId()
   const total = steps ?? max
@@ -52,7 +55,7 @@ export function Progress({ value, max = 100, steps, size = 'md', tone = 'brand',
             {label}
           </span>
           {showValue && !indeterminada && (
-            <span aria-hidden="true" className="text-ds-fg-muted tabular-nums">
+            <span aria-hidden="true" className="font-ds-mono text-ds-caption1 text-ds-fg-muted tabular-nums">
               {texto}
             </span>
           )}
@@ -66,15 +69,21 @@ export function Progress({ value, max = 100, steps, size = 'md', tone = 'brand',
         aria-valuemax={total}
         aria-valuenow={indeterminada ? undefined : atual}
         aria-valuetext={indeterminada ? undefined : texto}
-        className={cn('relative w-full', alturas[size], steps ? 'flex gap-4' : 'overflow-hidden rounded-ds-full bg-ds-border')}
+        className={cn('relative w-full', alturas[size], steps ? 'flex gap-4' : 'overflow-hidden rounded-ds-full bg-ds-bg-muted')}
       >
         {steps ? (
           Array.from({ length: steps }, (_, indice) => (
             <span
               key={indice}
+              // No espectro, cada segmento mostra só o seu pedaço do gradiente, que atravessa a barra inteira.
+              style={
+                tone === 'espectro' && indice < atual && steps > 1
+                  ? { backgroundSize: `${steps * 100}% 100%`, backgroundPosition: `${(indice / (steps - 1)) * 100}% 0` }
+                  : undefined
+              }
               className={cn(
                 'h-full flex-1 rounded-ds-full transition-colors duration-300 ease-ds motion-reduce:transition-none',
-                indice < atual ? tons[tone] : 'bg-ds-border',
+                indice < atual ? tons[tone] : 'bg-ds-bg-muted',
               )}
             />
           ))

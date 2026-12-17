@@ -10,7 +10,7 @@ const tamanhos: Record<KbdSize, string> = {
 }
 
 const tecla =
-  'inline-flex items-center justify-center rounded-ds-xs border border-b-2 border-ds-border-strong bg-ds-bg-subtle font-ds-sans font-medium whitespace-nowrap text-ds-fg-secondary'
+  'inline-flex items-center justify-center rounded-ds-xs border border-ds-border-strong bg-ds-surface font-ds-mono font-medium whitespace-nowrap text-ds-fg-secondary'
 
 export type KbdProps = {
   size?: KbdSize
@@ -22,12 +22,12 @@ export type KbdProps = {
   children?: ReactNode
 }
 
-/** Tecla de atalho. Com `keys`, desenha a combinação inteira dentro de um único `<kbd>`. */
+/** Tecla de atalho, em mono. Com `keys`, desenha a combinação inteira dentro de um único `<kbd>`. */
 export function Kbd({ size = 'md', keys, separator, className, children }: KbdProps) {
   if (!keys) return <kbd className={cn(tecla, tamanhos[size], className)}>{children}</kbd>
 
   return (
-    <kbd className={cn('inline-flex items-center gap-4 font-ds-sans', className)}>
+    <kbd className={cn('inline-flex items-center gap-4 font-ds-mono', className)}>
       {keys.map((nome, indice) => (
         <Fragment key={`${nome}-${indice}`}>
           {indice > 0 && separator && (

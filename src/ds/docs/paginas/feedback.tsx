@@ -928,9 +928,9 @@ const [aberto, setAberto] = useState(false)
 /* -------------------------------- Empty state -------------------------------- */
 
 const VAZIOS: Record<EmptyStateVariant, { title: string; description: string; acao: string }> = {
-  'no-data': { title: 'Nenhuma análise ainda', description: 'Envie seu currículo e a descrição de uma vaga para ver como ele veste.', acao: 'Analisar currículo' },
+  'no-data': { title: 'Nenhuma análise ainda', description: 'Envie seu currículo e a descrição de uma vaga para medir a aderência.', acao: 'Analisar currículo' },
   'no-results': { title: 'Nada com "kubernetes"', description: 'Nenhuma etiqueta bate com a busca. Tente outro termo ou limpe os filtros.', acao: 'Limpar busca' },
-  error: { title: 'Um ponto se soltou', description: 'Não conseguimos carregar suas análises. Seus dados estão guardados, tente de novo.', acao: 'Tentar de novo' },
+  error: { title: 'Conexão interrompida', description: 'Não foi possível carregar suas análises. Seus dados estão salvos, tente de novo.', acao: 'Tentar de novo' },
 }
 
 function PaginaEmptyState() {
@@ -941,13 +941,13 @@ function PaginaEmptyState() {
   return (
     <>
       <Exemplo
-        descricao="Passe o mouse sobre o bloco: a ilustração reage. O botão principal troca a variante."
+        descricao="Passe o mouse sobre o bloco: o detalhe no espectro reage. O botão principal troca a variante."
         codigo={`
 import { EmptyState } from '@/ds/components/EmptyState'
 
 <EmptyState
   title="Nenhuma análise ainda"
-  description="Envie seu currículo e a descrição de uma vaga para ver como ele veste."
+  description="Envie seu currículo e a descrição de uma vaga para medir a aderência."
   actions={
     <>
       <Button>Analisar currículo</Button>
@@ -970,7 +970,7 @@ import { EmptyState } from '@/ds/components/EmptyState'
         />
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="Cada situação tem a sua ilustração: um cabide vazio, uma etiqueta em branco sob a lupa, um botão que se soltou.">
+      <Secao titulo="Variantes" descricao="Cada situação tem um desenho em traço fino: documento vazio em moldura tracejada, lupa sobre linhas sem correspondência, conexão interrompida. Só um detalhe usa o espectro, e é ele que reage.">
         <Variantes colunas={3}>
           {ordem.map((item) => (
             <Variante key={item} rotulo={item}>
@@ -999,7 +999,7 @@ import { EmptyState } from '@/ds/components/EmptyState'
             <EmptyState
               size="sm"
               variant="error"
-              title="Um ponto se soltou"
+              title="Conexão interrompida"
               description="Não foi possível carregar."
               actions={
                 <Button size="sm" variant="secondary" leftIcon={Refresh}>

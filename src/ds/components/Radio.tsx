@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { createContext, useContext, useId, useState, type InputHTMLAttributes, type ReactNode, type Ref } from 'react'
 import { cn } from '../../lib/cn'
-import { molaBrincalhona } from '../tokens/motion'
+import { molaSuave } from '../tokens/motion'
 import { Field } from './Field'
 
 export type RadioSize = 'sm' | 'md' | 'lg'
@@ -167,8 +167,8 @@ export function Radio({
         />
         <motion.span
           aria-hidden="true"
-          animate={{ scale: apertado && !disabled && !reduzir ? 0.86 : 1 }}
-          transition={molaBrincalhona}
+          animate={{ scale: apertado && !disabled && !reduzir ? 0.92 : 1 }}
+          transition={molaSuave}
           className={cn(
             'pointer-events-none flex size-full items-center justify-center rounded-ds-full border transition-colors duration-200 ease-ds',
             'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ds-focus',
@@ -187,7 +187,7 @@ export function Radio({
           <motion.span
             initial={false}
             animate={{ scale: marcado ? 1 : 0 }}
-            transition={reduzir ? { duration: 0 } : molaBrincalhona}
+            transition={reduzir ? { duration: 0 } : molaSuave}
             className={cn('rounded-ds-full bg-current', medida.miolo)}
           />
         </motion.span>

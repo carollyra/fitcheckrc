@@ -28,7 +28,7 @@ export function Skeleton({ variant = 'text', lines = 1, width, height, className
 
   if (variant === 'block') {
     const estilo: CSSProperties = { width: width ?? '100%', height: height ?? 96 }
-    return <span aria-hidden="true" style={estilo} className={cn('block rounded-ds-md', brilho, className)} />
+    return <span aria-hidden="true" style={estilo} className={cn('block rounded-ds-sm', brilho, className)} />
   }
 
   return (

@@ -398,7 +398,7 @@ const [tipo, setTipo] = useState<VagaKind | null>(null)
 
       <Secao
         titulo="Variantes"
-        descricao="O campo decide sozinho: um endereço sem espaços vira Link, qualquer outra coisa vira Texto. O contador só aparece no texto."
+        descricao="O campo decide sozinho: um endereço sem espaços recebe o selo LINK, qualquer outra coisa recebe TEXTO. Selo e contador ficam em mono, e o contador só aparece no texto."
       >
         <Variantes colunas={2}>
           <Variante className={TOPO} rotulo="link">
@@ -410,7 +410,7 @@ const [tipo, setTipo] = useState<VagaKind | null>(null)
         </Variantes>
       </Secao>
 
-      <Secao titulo="Estados">
+      <Secao titulo="Estados" descricao="No carregamento, um feixe fino com o espectro varre o campo de um lado ao outro. Com movimento reduzido, o divisor do rodapé acende no lugar.">
         <Variantes colunas={2}>
           <Variante className={TOPO} rotulo="vazio">
             <CampoVaga />
@@ -437,14 +437,14 @@ const [tipo, setTipo] = useState<VagaKind | null>(null)
         <Exemplo
           codigo={`
 <CampoVaga
-  label="Vaga dos sonhos"
+  label="Vaga"
   hint="Copie o link do anúncio e toque em Colar."
   maxLength={4000}
 />
 `}
         >
           <Coluna largura={520}>
-            <CampoVaga label="Vaga dos sonhos" hint="Copie o link do anúncio e toque em Colar." maxLength={4000} />
+            <CampoVaga label="Vaga" hint="Copie o link do anúncio e toque em Colar." maxLength={4000} />
           </Coluna>
         </Exemplo>
       </Secao>
@@ -463,7 +463,7 @@ const [tipo, setTipo] = useState<VagaKind | null>(null)
             { nome: 'label', tipo: 'ReactNode', padrao: "'Vaga'", descricao: 'Rótulo do campo.' },
             { nome: 'hint', tipo: 'ReactNode', descricao: 'Texto de apoio embaixo.' },
             { nome: 'error', tipo: 'ReactNode | true', descricao: 'Erro vindo de fora, como vaga fora do ar. Link incompleto o campo acusa sozinho.' },
-            { nome: 'loading', tipo: 'boolean', padrao: 'false', descricao: 'Trava a edição e mostra "Lendo a vaga…".' },
+            { nome: 'loading', tipo: 'boolean', padrao: 'false', descricao: 'Trava a edição, mostra "Lendo a vaga…" e passa o feixe de leitura sobre o campo.' },
             { nome: 'disabled', tipo: 'boolean', padrao: 'false', descricao: 'Bloqueia o campo e os botões.' },
             { nome: 'required', tipo: 'boolean', descricao: 'Marca o campo como obrigatório.' },
             { nome: 'placeholder', tipo: 'string', padrao: "'Cole o link ou o texto da vaga'", descricao: 'Texto do campo vazio.' },
@@ -548,7 +548,7 @@ const [estado, setEstado] = useState<DropzoneStatus>('idle')
 
       <Secao
         titulo="Estados"
-        descricao="A prop status controla o estado de fora. Ao arrastar um arquivo sobre a área, o pesponto da borda começa a costurar e o ícone se inclina."
+        descricao="A prop status controla o estado de fora. Com um arquivo sobre a área, a borda tracejada fecha em linha contínua e o ícone sobe 4px. No envio, a barra fina de progresso usa o espectro, e nome e tamanho do arquivo ficam em mono."
       >
         <Variantes colunas={2}>
           <Variante rotulo="idle">
@@ -1229,7 +1229,7 @@ const [aderencia, setAderencia] = useState(70)
         </Coluna>
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="As marcas lembram uma fita métrica: um traço por passo e, em réguas longas, um mais comprido a cada cinco.">
+      <Secao titulo="Variantes" descricao="As marcas formam uma régua com os números em mono: um traço por passo e, em réguas longas, um traço comprido com número a cada cinco.">
         <Variantes colunas={2}>
           <Variante rotulo="contínuo">
             <Slider aria-label="Aderência" defaultValue={40} formatValue={porcento} />
@@ -1305,7 +1305,7 @@ const [aderencia, setAderencia] = useState(70)
             { nome: 'max', tipo: 'number', padrao: '100', descricao: 'Maior valor.' },
             { nome: 'step', tipo: 'number', padrao: '1', descricao: 'Tamanho do passo.' },
             { nome: 'size', tipo: "'sm' | 'md' | 'lg'", padrao: "'md'", descricao: 'Miolo de 16, 20 ou 24px.' },
-            { nome: 'marks', tipo: 'boolean | Array<number | { value: number; label?: ReactNode }>', padrao: 'false', descricao: 'Régua embaixo do trilho: um traço por passo, ou só nos valores listados.' },
+            { nome: 'marks', tipo: 'boolean | Array<number | { value: number; label?: ReactNode }>', padrao: 'false', descricao: 'Régua embaixo do trilho, com números em mono: um traço por passo, ou só nos valores listados. O objeto troca o número por um rótulo ou, sem label, deixa só o traço.' },
             { nome: 'showValue', tipo: "'drag' | 'always' | 'never'", padrao: "'drag'", descricao: 'Quando o balão com o valor aparece.' },
             { nome: 'formatValue', tipo: '(value: number) => string', padrao: 'String', descricao: 'Formata o valor no balão e no aria-valuetext.' },
             { nome: 'label', tipo: 'ReactNode', descricao: 'Rótulo acima do controle.' },

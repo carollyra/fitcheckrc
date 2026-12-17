@@ -51,15 +51,9 @@ const acoesDaBarra = (
   </>
 )
 
-/** Fundo com manchas de cor, para o vidro da barra ter o que desfocar. */
+/** Fundo com a grade técnica, para o vidro da barra ter o que desfocar. */
 function Palco({ className, children }: { className?: string; children: ReactNode }) {
-  return (
-    <div className={`relative isolate overflow-hidden bg-ds-bg-subtle ${className ?? ''}`}>
-      <div aria-hidden="true" className="absolute -top-40 left-1/4 -z-10 size-240 rounded-ds-full bg-ds-lilas opacity-70 blur-ds-lg" />
-      <div aria-hidden="true" className="absolute top-20 right-1/4 -z-10 size-200 rounded-ds-full bg-ds-ceu opacity-70 blur-ds-lg" />
-      {children}
-    </div>
-  )
+  return <div className={`ds-grade relative isolate overflow-hidden bg-ds-bg ${className ?? ''}`}>{children}</div>
 }
 
 function PaginaNavbar() {
@@ -68,7 +62,7 @@ function PaginaNavbar() {
       <Exemplo
         disposicao="livre"
         className="p-0!"
-        descricao="Role dentro da moldura: a barra começa transparente e, depois de 8px, vira vidro, encolhe e ganha borda e sombra."
+        descricao="Role dentro da moldura: a barra começa transparente e, depois de 8px, vira uma pílula de vidro com borda fina."
         codigo={`
 import { Navbar } from '@/ds/components/Navbar'
 import { Button } from '@/ds/components/Button'
@@ -509,7 +503,7 @@ const [aba, setAba] = useState('aderencia')
             { nome: 'value', tipo: 'string', obrigatoria: true, descricao: 'Identificador da aba.' },
             { nome: 'label', tipo: 'string', obrigatoria: true, descricao: 'Texto da aba.' },
             { nome: 'icon', tipo: 'Icon', descricao: 'Ícone iconsax antes do texto.' },
-            { nome: 'count', tipo: 'number', descricao: 'Contador ao lado do texto.' },
+            { nome: 'count', tipo: 'number', descricao: 'Contador em mono ao lado do texto.' },
             { nome: 'disabled', tipo: 'boolean', padrao: 'false', descricao: 'Aba indisponível: não recebe clique e é pulada pelas setas.' },
             { nome: 'content', tipo: 'ReactNode', descricao: 'Conteúdo do painel. Sem ele, o painel fica por conta de quem usa.' },
           ]}
@@ -799,7 +793,7 @@ const [recolhida, setRecolhida] = useState(false)
             { nome: 'collapsed', tipo: 'boolean', padrao: 'false', descricao: 'Só os ícones, com o nome numa dica.' },
             { nome: 'onCollapsedChange', tipo: '(collapsed: boolean) => void', descricao: 'Com esta prop, a barra mostra o botão de recolher.' },
             { nome: 'header', tipo: 'ReactNode', descricao: 'Topo da barra: marca ou seletor de conta. Some no modo recolhido.' },
-            { nome: 'footer', tipo: 'ReactNode', descricao: 'Rodapé fixo no fim da barra, depois de uma linha de costura.' },
+            { nome: 'footer', tipo: 'ReactNode', descricao: 'Rodapé fixo no fim da barra, depois de um divisor tracejado.' },
             { nome: 'label', tipo: 'string', padrao: "'Seções'", descricao: 'Nome da navegação para leitores de tela.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes extras no aside.' },
           ]}
@@ -823,7 +817,7 @@ const [recolhida, setRecolhida] = useState(false)
             { nome: 'onClick', tipo: '() => void', descricao: 'Sem to nem href, o item é um botão.' },
             { nome: 'active', tipo: 'boolean', padrao: 'false', descricao: 'Página atual.' },
             { nome: 'disabled', tipo: 'boolean', padrao: 'false', descricao: 'Item indisponível.' },
-            { nome: 'badge', tipo: 'number | string', descricao: 'Contador (número) ou selo curto (texto).' },
+            { nome: 'badge', tipo: 'number | string', descricao: 'Contador (número) ou selo curto (texto), em mono.' },
           ]}
         />
       </Secao>
@@ -859,7 +853,7 @@ import { Footer } from '@/ds/components/Footer'
 
 <Footer
   brand={<Logo />}
-  tagline="O provador do seu currículo."
+  tagline="Seu currículo medido contra cada vaga."
   columns={[
     {
       title: 'Produto',
@@ -880,7 +874,9 @@ import { Footer } from '@/ds/components/Footer'
     { label: 'Termos de uso', to: '/termos' },
     { label: 'Privacidade', to: '/privacidade' },
   ]}
-  copyright="© 2026 Fitcheck. Todos os direitos reservados."
+  copyright="© 2026 Fitcheck"
+  version="v2.4.0"
+  status={{ label: 'Operacional' }}
 />
 `}
       >
@@ -901,10 +897,12 @@ import { Footer } from '@/ds/components/Footer'
           <Footer
             variant={variante === 'simples' ? 'simples' : 'completo'}
             brand={marcaDoRodape}
-            tagline="O provador do seu currículo: veja como ele veste cada vaga antes de enviar."
+            tagline="Seu currículo medido contra cada vaga, antes de enviar."
             columns={colunasDoRodape}
             legal={legais}
-            copyright="© 2026 Fitcheck. Todos os direitos reservados."
+            copyright="© 2026 Fitcheck"
+            version="v2.4.0"
+            status={{ label: 'Operacional' }}
           />
         </div>
       </Exemplo>
@@ -912,14 +910,30 @@ import { Footer } from '@/ds/components/Footer'
       <Secao titulo="Variantes" descricao="Completo para páginas públicas. Simples para telas do app, onde o rodapé só precisa dos links legais.">
         <Exemplo titulo="completo" disposicao="livre" className="p-0!">
           <div onClick={anular}>
-            <Footer brand={marcaDoRodape} tagline="O provador do seu currículo." columns={colunasDoRodape} legal={legais} copyright="© 2026 Fitcheck" />
+            <Footer brand={marcaDoRodape} tagline="Seu currículo medido contra cada vaga." columns={colunasDoRodape} legal={legais} copyright="© 2026 Fitcheck" version="v2.4.0" status={{ label: 'Operacional' }} />
           </div>
         </Exemplo>
-        <Exemplo titulo="simples" disposicao="livre" className="p-0!" codigo={`<Footer variant="simples" brand={<Logo />} legal={legais} copyright="© 2026 Fitcheck" />`}>
+        <Exemplo titulo="simples" disposicao="livre" className="p-0!" codigo={`<Footer variant="simples" brand={<Logo />} legal={legais} copyright="© 2026 Fitcheck" version="v2.4.0" />`}>
           <div onClick={anular}>
-            <Footer variant="simples" brand={marcaDoRodape} legal={legais} copyright="© 2026 Fitcheck" />
+            <Footer variant="simples" brand={marcaDoRodape} legal={legais} copyright="© 2026 Fitcheck" version="v2.4.0" />
           </div>
         </Exemplo>
+      </Secao>
+
+      <Secao titulo="Metadados" descricao="Versão e estado do serviço ficam em mono na linha final. O ponto do estado segue o tom: success, warning ou danger.">
+        <Variantes colunas={3}>
+          {(
+            [
+              { label: 'Operacional', tone: 'success' },
+              { label: 'Instabilidade', tone: 'warning' },
+              { label: 'Fora do ar', tone: 'danger' },
+            ] as const
+          ).map((estado) => (
+            <Variante key={estado.tone} rotulo={`status ${estado.tone}`}>
+              <Footer variant="simples" className="bg-transparent" brand={null} version="v2.4.0" status={estado} />
+            </Variante>
+          ))}
+        </Variantes>
       </Secao>
 
       <Secao titulo="Estados" descricao="Os links do rodapé usam o Link na variante muted.">
@@ -943,7 +957,7 @@ import { Footer } from '@/ds/components/Footer'
         </Variantes>
         <Exemplo titulo="Em contêiner estreito" descricao="As colunas se reorganizam pela largura do próprio rodapé." fundo="suave">
           <div style={{ width: 360 }} className="max-w-full overflow-hidden rounded-ds-lg border border-ds-border" onClick={anular}>
-            <Footer brand={marcaDoRodape} tagline="O provador do seu currículo." columns={colunasDoRodape} legal={legais} copyright="© 2026 Fitcheck" />
+            <Footer brand={marcaDoRodape} tagline="Seu currículo medido contra cada vaga." columns={colunasDoRodape} legal={legais} copyright="© 2026 Fitcheck" version="v2.4.0" status={{ label: 'Operacional' }} />
           </div>
         </Exemplo>
       </Secao>
@@ -956,7 +970,9 @@ import { Footer } from '@/ds/components/Footer'
             { nome: 'tagline', tipo: 'ReactNode', descricao: 'Frase curta embaixo da marca. Só na variante completa.' },
             { nome: 'columns', tipo: '{ title: string; links: FooterLink[] }[]', padrao: '[]', descricao: 'Colunas de links. Só na variante completa.' },
             { nome: 'legal', tipo: 'FooterLink[]', padrao: '[]', descricao: 'Links legais da linha final. FooterLink é { label, href?, to?, external? }.' },
-            { nome: 'copyright', tipo: 'ReactNode', descricao: 'Texto de direitos.' },
+            { nome: 'copyright', tipo: 'ReactNode', descricao: 'Texto de direitos, em mono.' },
+            { nome: 'version', tipo: 'string', descricao: 'Versão do produto, em mono na linha final.' },
+            { nome: 'status', tipo: "{ label: string; tone?: 'success' | 'warning' | 'danger' }", descricao: 'Estado do serviço, em mono com um ponto colorido. O tom padrão é success.' },
             { nome: 'extra', tipo: 'ReactNode', descricao: 'Espaço livre na linha final: redes sociais, seletor de idioma.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes extras no footer.' },
           ]}
@@ -1127,6 +1143,6 @@ export const paginas: PaginaDoc[] = [
   { slug: 'tabs', titulo: 'Tabs', grupo: 'Componentes', secao: 'Navegação', descricao: 'Abas que alternam painéis de um mesmo contexto, com indicador que desliza.', Conteudo: PaginaTabs },
   { slug: 'pagination', titulo: 'Pagination', grupo: 'Componentes', secao: 'Navegação', descricao: 'Navega entre páginas de uma lista longa.', Conteudo: PaginaPagination },
   { slug: 'sidebar', titulo: 'Sidebar', grupo: 'Componentes', secao: 'Navegação', descricao: 'Navegação lateral agrupada, com grupos que recolhem e modo só de ícones.', Conteudo: PaginaSidebar },
-  { slug: 'footer', titulo: 'Footer', grupo: 'Componentes', secao: 'Navegação', descricao: 'Rodapé da página, separado do conteúdo por uma linha de costura.', Conteudo: PaginaFooter },
+  { slug: 'footer', titulo: 'Footer', grupo: 'Componentes', secao: 'Navegação', descricao: 'Rodapé da página, com divisor tracejado no topo e metadados em mono.', Conteudo: PaginaFooter },
   { slug: 'link', titulo: 'Link', grupo: 'Componentes', secao: 'Navegação', descricao: 'Link de texto para rotas do app e endereços externos.', Conteudo: PaginaLink },
 ]

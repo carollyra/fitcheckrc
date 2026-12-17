@@ -1,10 +1,11 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useId, useState, type ChangeEvent, type InputHTMLAttributes, type ReactNode, type Ref } from 'react'
 import { cn } from '../../lib/cn'
-import { duracao, molaBrincalhona, transicao } from '../tokens/motion'
+import { duracao, molaSuave, transicao } from '../tokens/motion'
 import { Field } from './Field'
 
 export type SliderSize = 'sm' | 'md' | 'lg'
+/** Um número marca o valor e o escreve na régua; o objeto troca o rótulo ou, sem `label`, deixa só o traço. */
 export type SliderMark = number | { value: number; label?: ReactNode }
 
 /* O miolo nativo (invisível) recebe o mesmo diâmetro do desenhado, para o clique cair onde o olho espera. */
@@ -24,7 +25,7 @@ export type SliderProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | '
   max?: number
   step?: number
   size?: SliderSize
-  /** Régua embaixo do trilho. `true` marca cada passo; uma lista marca valores escolhidos, com rótulo opcional. */
+  /** Régua embaixo do trilho, com os números em mono. `true` marca cada passo; uma lista marca valores escolhidos. */
   marks?: boolean | SliderMark[]
   /** Quando o balão com o valor aparece: ao arrastar e no foco por teclado, sempre ou nunca. */
   showValue?: 'drag' | 'always' | 'never'
@@ -96,11 +97,13 @@ export function Slider({
   const passos = Math.round((max - min) / step)
   const lista: SliderMark[] =
     marks === true ? (passos <= MAXIMO_DE_MARCAS ? Array.from({ length: passos + 1 }, (_, i) => min + i * step) : [min, max]) : marks || []
-  const regua = lista.map((marca) => (typeof marca === 'number' ? { value: marca, label: undefined } : marca))
+  // Numa régua de muitos passos, só um traço a cada cinco é comprido e leva número.
+  const densa = marks === true && passos > 10
+  const regua = lista.map((marca, indice): { value: number; label?: ReactNode } =>
+    typeof marca === 'number' ? { value: marca, label: !densa || indice % 5 === 0 ? marca : undefined } : marca,
+  )
   const comRotulos = regua.some((marca) => marca.label !== undefined)
-  // Numa régua de muitos passos, a cada cinco um traço mais comprido, como na fita métrica.
-  const comprido = (indice: number, marca: { label?: ReactNode }) =>
-    marca.label !== undefined || (marks === true && regua.length > 10 && indice % 5 === 0)
+  const comprido = (marca: { label?: ReactNode }) => marca.label !== undefined
 
   const balao = !disabled && (showValue === 'always' || (showValue === 'drag' && (arrastando || focoNoTeclado)))
 
@@ -140,14 +143,14 @@ export function Slider({
             <div style={{ width: posicao(atual) }} className={cn('h-full', disabled ? 'bg-ds-fg-disabled' : 'bg-ds-brand')} />
           </div>
 
-          {regua.map((marca, indice) => (
+          {regua.map((marca) => (
             <span
               key={marca.value}
               aria-hidden="true"
               style={{ left: posicao(marca.value), top: `calc(50% + ${medida.miolo / 2 - 2}px)` }}
               className={cn(
                 'pointer-events-none absolute w-px -translate-x-1/2 rounded-ds-full',
-                comprido(indice, marca) ? 'h-6 bg-ds-fg-subtle' : 'h-4 bg-ds-border-strong',
+                comprido(marca) ? 'h-6 bg-ds-fg-subtle' : 'h-4 bg-ds-border-strong',
               )}
             />
           ))}
@@ -159,7 +162,7 @@ export function Slider({
           >
             <motion.div
               animate={{ scale: arrastando && !disabled && !reduzir ? 1.15 : 1 }}
-              transition={molaBrincalhona}
+              transition={molaSuave}
               className={cn(
                 'size-full rounded-ds-full border',
                 disabled ? 'border-ds-border-strong bg-ds-bg-muted' : 'border-ds-border-strong bg-ds-gray-0 shadow-ds-2',
@@ -170,12 +173,12 @@ export function Slider({
               {balao && (
                 <motion.output
                   htmlFor={id}
-                  initial={reduzir ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.6 }}
+                  initial={reduzir ? { opacity: 0 } : { opacity: 0, y: 4, scale: 0.9 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, scale: reduzir ? 1 : 0.8, transition: transicao(duracao.instante) }}
-                  transition={reduzir ? { duration: 0 } : molaBrincalhona}
+                  exit={{ opacity: 0, scale: reduzir ? 1 : 0.9, transition: transicao(duracao.instante) }}
+                  transition={reduzir ? { duration: 0 } : molaSuave}
                   style={{ x: '-50%' }}
-                  className="absolute bottom-full left-1/2 mb-8 flex h-24 origin-bottom items-center rounded-ds-xs bg-ds-surface-inverse px-8 text-ds-caption1 font-medium whitespace-nowrap text-ds-fg-inverse shadow-ds-2"
+                  className="absolute bottom-full left-1/2 mb-8 flex h-24 origin-bottom items-center rounded-ds-xs bg-ds-surface-inverse px-8 font-ds-mono text-ds-caption1 font-medium whitespace-nowrap text-ds-fg-inverse shadow-ds-2"
                 >
                   {formatValue(atual)}
                   <span className="absolute top-full left-1/2 -mt-4 size-6 -translate-x-1/2 rotate-45 bg-ds-surface-inverse" />
@@ -186,7 +189,7 @@ export function Slider({
         </div>
 
         {comRotulos && (
-          <div aria-hidden="true" className="relative h-16">
+          <div aria-hidden="true" className="relative mt-2 h-16">
             {regua.map(
               (marca) =>
                 marca.label !== undefined && (
@@ -194,7 +197,7 @@ export function Slider({
                     key={marca.value}
                     style={{ left: posicao(marca.value) }}
                     className={cn(
-                      'absolute top-0 -translate-x-1/2 text-ds-caption1 whitespace-nowrap',
+                      'absolute top-0 -translate-x-1/2 font-ds-mono text-ds-caption2 whitespace-nowrap',
                       disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-muted',
                     )}
                   >

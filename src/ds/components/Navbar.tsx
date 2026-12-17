@@ -68,7 +68,7 @@ function ItemDeLink({ link, className, aoClicar }: { link: NavbarLink; className
 }
 
 /**
- * Barra superior. Transparente no topo; ao rolar vira vidro, encolhe e ganha borda e sombra.
+ * Barra superior. Transparente no topo; ao rolar vira uma pílula de vidro com borda fina.
  * A troca para o menu mobile segue a largura do próprio contêiner, não a da janela.
  */
 export function Navbar({ brand, links = [], actions, scrolled, scrollContainer, sticky = true, label = 'Principal', className }: NavbarProps) {
@@ -122,7 +122,7 @@ export function Navbar({ brand, links = [], actions, scrolled, scrollContainer, 
         <div
           className={cn(
             'mx-auto flex max-w-ds-conteudo items-center gap-8 rounded-ds-full transition-all duration-300 ease-ds motion-reduce:transition-none',
-            vidro ? 'ds-vidro h-52 pr-8 pl-20 shadow-ds-2' : 'h-64 border border-transparent px-20',
+            vidro ? 'ds-vidro h-52 pr-8 pl-20 shadow-ds-1' : 'h-64 border border-transparent px-20',
           )}
         >
           <div className="flex shrink-0 items-center">{brand}</div>

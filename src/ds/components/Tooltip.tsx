@@ -18,8 +18,10 @@ import { molaSuave, transicao } from '../tokens/motion'
 export type TooltipPlacement = 'top' | 'bottom' | 'left' | 'right'
 
 export type TooltipProps = {
-  /** Texto da dica. Curto: uma frase ou um atalho. */
+  /** Texto da dica. Curto: uma frase. */
   content: ReactNode
+  /** Atalho de teclado mostrado em mono depois do texto: `['⌘', 'K']`. */
+  shortcut?: string[]
   placement?: TooltipPlacement
   /** Espera, em ms, antes de abrir no hover. No foco abre na hora. */
   delay?: number
@@ -72,6 +74,7 @@ function posicionar(ancora: DOMRect, largura: number, altura: number, pedido: To
 /** Dica curta sobre um controle. Abre no hover e no foco, fecha com Esc e nunca sai da tela. */
 export function Tooltip({
   content,
+  shortcut,
   placement = 'top',
   delay = 400,
   open: controlado,
@@ -123,7 +126,7 @@ export function Tooltip({
       window.removeEventListener('scroll', medir, true)
       window.removeEventListener('resize', medir)
     }
-  }, [aberto, placement, content])
+  }, [aberto, placement, content, shortcut])
 
   useEffect(() => {
     if (!aberto) return
@@ -137,8 +140,8 @@ export function Tooltip({
   const lado = posicao?.lado ?? placement
   const seta: CSSProperties =
     lado === 'top' || lado === 'bottom'
-      ? { left: posicao?.seta, [lado === 'top' ? 'bottom' : 'top']: -4, marginLeft: -4, borderRadius: 2 }
-      : { top: posicao?.seta, [lado === 'left' ? 'right' : 'left']: -4, marginTop: -4, borderRadius: 2 }
+      ? { left: posicao?.seta, [lado === 'top' ? 'bottom' : 'top']: -4, marginLeft: -4, borderRadius: 1 }
+      : { top: posicao?.seta, [lado === 'left' ? 'right' : 'left']: -4, marginTop: -4, borderRadius: 1 }
 
   return (
     <>
@@ -171,11 +174,20 @@ export function Tooltip({
                 exit={{ opacity: 0, transition: transicao(0.12) }}
                 transition={reduzir ? { duration: 0 } : molaSuave}
                 className={cn(
-                  'relative max-w-240 rounded-ds-sm bg-ds-surface-inverse px-10 py-6 text-ds-footnote font-medium text-ds-fg-inverse shadow-ds-2',
+                  'relative flex max-w-240 items-center gap-8 rounded-ds-xs bg-ds-surface-inverse px-8 py-4 text-ds-caption1 font-medium text-ds-fg-inverse shadow-ds-2',
                   className,
                 )}
               >
-                {content}
+                <span className="min-w-0">{content}</span>
+                {shortcut && shortcut.length > 0 && (
+                  <kbd className="inline-flex shrink-0 items-center gap-2 font-ds-mono text-ds-caption2">
+                    {shortcut.map((tecla, indice) => (
+                      <kbd key={`${tecla}-${indice}`} className="inline-flex h-16 min-w-16 items-center justify-center border border-ds-fg-inverse/25 px-4 text-ds-fg-inverse/80" style={{ borderRadius: 4 }}>
+                        {tecla}
+                      </kbd>
+                    ))}
+                  </kbd>
+                )}
                 <span aria-hidden="true" style={seta} className="absolute size-8 rotate-45 bg-ds-surface-inverse" />
               </motion.div>
             </div>

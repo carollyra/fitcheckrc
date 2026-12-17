@@ -3,33 +3,34 @@ import type { ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 import { curva, duracao } from '../tokens/motion'
 
-export type DividerVariant = 'linha' | 'costura'
+/** `linha` e `costura` são os nomes antigos de `liso` e `tracejado` e continuam aceitos. */
+export type DividerVariant = 'liso' | 'tracejado' | 'linha' | 'costura'
 export type DividerOrientation = 'horizontal' | 'vertical'
 
 export type DividerProps = {
-  /** `linha` é o fio contínuo; `costura` é o pesponto tracejado. */
+  /** `liso` é o fio contínuo; `tracejado` é o divisor técnico. */
   variant?: DividerVariant
   orientation?: DividerOrientation
-  /** Só na costura: os pontos aparecem em sequência quando o divisor entra na tela, uma única vez. */
+  /** O traço se desenha quando o divisor entra na tela, uma única vez. */
   animated?: boolean
   /** Sem valor semântico: some dos leitores de tela. */
   decorative?: boolean
   className?: string
-  /** Rótulo no meio do divisor. */
+  /** Rótulo em mono no meio do divisor. */
   children?: ReactNode
 }
 
-type TracoProps = { variant: DividerVariant; vertical: boolean; animar: boolean; atraso?: number }
+type TracoProps = { tracejado: boolean; vertical: boolean; animar: boolean; atraso?: number }
 
-function Traco({ variant, vertical, animar, atraso = 0 }: TracoProps) {
+function Traco({ tracejado, vertical, animar, atraso = 0 }: TracoProps) {
   const classes = cn(
     'block flex-1',
     vertical ? 'w-px' : 'h-px',
-    variant === 'linha' ? 'bg-ds-border' : vertical ? 'ds-costura-vertical' : 'ds-costura',
+    !tracejado ? 'bg-ds-border' : vertical ? 'ds-costura-vertical' : 'ds-costura',
   )
   if (!animar) return <span className={classes} />
 
-  // O recorte se abre no sentido da costura, revelando ponto a ponto.
+  // O recorte se abre no sentido do traço.
   const fechado = vertical ? 'inset(0 0 100% 0)' : 'inset(0 100% 0 0)'
   return (
     <motion.span
@@ -37,16 +38,17 @@ function Traco({ variant, vertical, animar, atraso = 0 }: TracoProps) {
       initial={{ clipPath: fechado }}
       whileInView={{ clipPath: 'inset(0 0 0 0)' }}
       viewport={{ once: true }}
-      transition={{ duration: duracao.cena * 1.5, ease: curva, delay: atraso }}
+      transition={{ duration: duracao.cena, ease: curva, delay: atraso }}
     />
   )
 }
 
-/** Divisor de conteúdo, em fio contínuo ou em costura. */
-export function Divider({ variant = 'linha', orientation = 'horizontal', animated = false, decorative = false, className, children }: DividerProps) {
+/** Divisor de conteúdo, em fio contínuo ou tracejado. */
+export function Divider({ variant = 'liso', orientation = 'horizontal', animated = false, decorative = false, className, children }: DividerProps) {
   const reduzir = useReducedMotion()
   const vertical = orientation === 'vertical'
-  const animar = animated && variant === 'costura' && !reduzir
+  const tracejado = variant === 'tracejado' || variant === 'costura'
+  const animar = animated && !reduzir
 
   return (
     <div
@@ -55,11 +57,11 @@ export function Divider({ variant = 'linha', orientation = 'horizontal', animate
       aria-orientation={decorative ? undefined : orientation}
       className={cn('flex shrink-0 items-center', vertical ? 'min-h-16 flex-col self-stretch' : 'w-full', className)}
     >
-      <Traco variant={variant} vertical={vertical} animar={animar} />
+      <Traco tracejado={tracejado} vertical={vertical} animar={animar} />
       {children && (
         <>
-          <span className={cn('shrink-0 text-ds-caption1 font-medium text-ds-fg-subtle', vertical ? 'py-8' : 'px-12')}>{children}</span>
-          <Traco variant={variant} vertical={vertical} animar={animar} atraso={duracao.media} />
+          <span className={cn('ds-rotulo shrink-0', vertical ? 'py-8' : 'px-12')}>{children}</span>
+          <Traco tracejado={tracejado} vertical={vertical} animar={animar} atraso={duracao.media} />
         </>
       )}
     </div>

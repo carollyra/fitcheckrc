@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { useState } from 'react'
 import { cn } from '../../lib/cn'
-import { molaBrincalhona, pressionar } from '../tokens/motion'
+import { molaSuave, pressionar } from '../tokens/motion'
 import { Icon, type Glifo } from './Icon'
 
 export type ToggleGroupSize = 'sm' | 'md' | 'lg'
@@ -86,7 +86,7 @@ export function ToggleGroup(props: ToggleGroupProps) {
             aria-label={opcao.iconOnly ? opcao.label : undefined}
             aria-disabled={parado || undefined}
             whileTap={parado || reduzir ? undefined : pressionar}
-            transition={molaBrincalhona}
+            transition={molaSuave}
             onClick={() => !parado && alternar(opcao.value)}
             className={cn(
               'ds-foco inline-flex shrink-0 items-center justify-center rounded-ds-sm border font-medium whitespace-nowrap select-none',
@@ -100,14 +100,7 @@ export function ToggleGroup(props: ToggleGroupProps) {
             )}
           >
             {opcao.icon && (
-              <motion.span
-                initial={false}
-                animate={{ rotate: ligado && !reduzir ? [0, -12, 0] : 0 }}
-                transition={molaBrincalhona}
-                className="flex"
-              >
-                <Icon icon={opcao.icon} size={medida.icone} variant={ligado ? 'Bold' : 'Linear'} />
-              </motion.span>
+              <Icon icon={opcao.icon} size={medida.icone} variant={ligado ? 'Bold' : 'Linear'} />
             )}
             {!opcao.iconOnly && opcao.label}
           </motion.button>

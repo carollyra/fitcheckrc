@@ -3,7 +3,7 @@ import { useState, type ReactNode } from 'react'
 import { Avatar, AvatarGroup, type AvatarSize, type AvatarStatus } from '../../components/Avatar'
 import { Badge, type BadgeAppearance, type BadgeSize, type BadgeVariant } from '../../components/Badge'
 import { Button } from '../../components/Button'
-import { Divider } from '../../components/Divider'
+import { Divider, type DividerVariant } from '../../components/Divider'
 import { Kbd, type KbdSize } from '../../components/Kbd'
 import { MedidorFita, type MedidorFitaSize } from '../../components/MedidorFita'
 import { Pill, type PillSize, type PillVariant } from '../../components/Pill'
@@ -57,7 +57,7 @@ function Deslizador({ rotulo, valor, aoMudar }: { rotulo: string; valor: number;
 
 /* ------------------------------------------------------------------ Badge */
 
-const BADGES: BadgeVariant[] = ['neutral', 'brand', 'success', 'warning', 'danger', 'info', 'accent']
+const BADGES: BadgeVariant[] = ['neutral', 'brand', 'success', 'warning', 'danger', 'info']
 const APARENCIAS: BadgeAppearance[] = ['soft', 'solid', 'outline']
 
 function PaginaBadge() {
@@ -72,7 +72,7 @@ import { Badge } from '@/ds/components/Badge'
 
 <Badge variant="success" dot>Aderência alta</Badge>
 <Badge variant="warning" dot>3 ajustes pendentes</Badge>
-<Badge variant="brand" icon={MagicStar}>Sugestão do assistente</Badge>
+<Badge variant="brand" icon={MagicStar}>Sugestão do Fitcheck</Badge>
 `}
       >
         <Palco
@@ -92,14 +92,14 @@ import { Badge } from '@/ds/components/Badge'
             3 ajustes pendentes
           </Badge>
           <Badge variant="brand" appearance={aparencia} icon={MagicStar}>
-            Sugestão do assistente
+            Sugestão do Fitcheck
           </Badge>
         </Palco>
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="Sete tons em três estilos. O tom accent usa o acento linha e fica para um único destaque por tela.">
+      <Secao titulo="Variantes" descricao="Seis tons em três estilos. No sólido, verde e âmbar levam texto escuro para manter o contraste.">
         {APARENCIAS.map((estilo) => (
-          <Variantes key={estilo} colunas={4}>
+          <Variantes key={estilo} colunas={6}>
             {BADGES.map((variante) => (
               <Variante key={variante} rotulo={`${variante} ${estilo}`}>
                 <Badge variant={variante} appearance={estilo}>
@@ -109,6 +109,33 @@ import { Badge } from '@/ds/components/Badge'
             ))}
           </Variantes>
         ))}
+      </Secao>
+
+      <Secao titulo="Com ponto de status" descricao="O ponto leva a cor cheia do tom nos estilos soft e outline, e a cor do texto no sólido.">
+        <Exemplo
+          codigo={`
+<Badge variant="success" dot>Tem</Badge>
+<Badge variant="warning" dot>Parcial</Badge>
+<Badge variant="danger" dot>Falta</Badge>
+<Badge variant="neutral" appearance="outline" dot>Não avaliada</Badge>
+`}
+        >
+          <Badge variant="success" dot>
+            Tem
+          </Badge>
+          <Badge variant="warning" dot>
+            Parcial
+          </Badge>
+          <Badge variant="danger" dot>
+            Falta
+          </Badge>
+          <Badge variant="neutral" appearance="outline" dot>
+            Não avaliada
+          </Badge>
+          <Badge variant="success" appearance="solid" dot>
+            Análise pronta
+          </Badge>
+        </Exemplo>
       </Secao>
 
       <Secao titulo="Tamanhos">
@@ -160,7 +187,7 @@ import { Badge } from '@/ds/components/Badge'
           codigo={`
 <Badge variant="success" icon={TickCircle}>Encontrada</Badge>
 <Badge variant="danger" icon={Warning2}>Falta no currículo</Badge>
-<Badge variant="accent" appearance="solid" icon={Flash}>Pro</Badge>
+<Badge appearance="solid" icon={Flash}>Pro</Badge>
 `}
         >
           <Badge variant="success" icon={TickCircle}>
@@ -169,7 +196,7 @@ import { Badge } from '@/ds/components/Badge'
           <Badge variant="danger" icon={Warning2}>
             Falta no currículo
           </Badge>
-          <Badge variant="accent" appearance="solid" icon={Flash}>
+          <Badge appearance="solid" icon={Flash}>
             Pro
           </Badge>
         </Exemplo>
@@ -178,10 +205,10 @@ import { Badge } from '@/ds/components/Badge'
       <Secao titulo="Props">
         <Props
           linhas={[
-            { nome: 'variant', tipo: "'neutral' | 'brand' | 'success' | 'warning' | 'danger' | 'info' | 'accent'", padrao: "'neutral'", descricao: 'Tom do selo.' },
+            { nome: 'variant', tipo: "'neutral' | 'brand' | 'success' | 'warning' | 'danger' | 'info'", padrao: "'neutral'", descricao: 'Tom do selo.' },
             { nome: 'appearance', tipo: "'soft' | 'solid' | 'outline'", padrao: "'soft'", descricao: 'Fundo suave, cor cheia ou só o contorno.' },
             { nome: 'size', tipo: "'sm' | 'md' | 'lg'", padrao: "'md'", descricao: 'Altura de 20, 24 ou 28px.' },
-            { nome: 'dot', tipo: 'boolean', padrao: 'false', descricao: 'Ponto de status antes do texto.' },
+            { nome: 'dot', tipo: 'boolean', padrao: 'false', descricao: 'Ponto de status antes do texto, na cor do tom.' },
             { nome: 'icon', tipo: 'Icon', descricao: 'Ícone iconsax antes do texto.' },
             { nome: 'children', tipo: 'ReactNode', obrigatoria: true, descricao: 'Texto do selo.' },
             { nome: '...span', tipo: 'HTMLAttributes', descricao: 'Aceita os atributos nativos de span.' },
@@ -208,7 +235,7 @@ function PaginaPill() {
         codigo={`
 import { Pill } from '@/ds/components/Pill'
 
-<Pill variant="brand">✦ Por que o Fitcheck</Pill>
+<Pill variant="brand">Por que o Fitcheck</Pill>
 
 <Pill variant="muted" selected={filtro === 'Faltando'} onClick={() => setFiltro('Faltando')}>
   Faltando
@@ -218,7 +245,7 @@ import { Pill } from '@/ds/components/Pill'
 `}
       >
         <div className="flex w-full flex-col items-center gap-20">
-          <Pill variant="brand">✦ Por que o Fitcheck</Pill>
+          <Pill variant="brand">Por que o Fitcheck</Pill>
           <div role="group" aria-label="Filtrar etiquetas" className="flex flex-wrap justify-center gap-8">
             {FILTROS.map((nome) => (
               <Pill key={nome} variant="muted" selected={filtro === nome} onClick={() => setFiltro(nome)}>
@@ -241,11 +268,11 @@ import { Pill } from '@/ds/components/Pill'
         </div>
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="A variante glass é para cima de fotos e auras; nas outras superfícies, prefira surface ou muted.">
+      <Secao titulo="Variantes" descricao="A variante glass é para cima de fotos e de fundos com grade. Nas outras superfícies, prefira surface ou muted.">
         <Variantes colunas={4}>
           {PILLS.map((variante) => (
-            <Variante key={variante} rotulo={variante} className={variante === 'glass' ? 'rounded-ds-sm bg-linear-to-br from-ds-lilas via-ds-ceu to-ds-pessego' : undefined}>
-              <Pill variant={variante}>✦ Sob medida</Pill>
+            <Variante key={variante} rotulo={variante} className={variante === 'glass' ? 'ds-grade rounded-ds-sm bg-ds-bg-muted' : undefined}>
+              <Pill variant={variante}>Sob medida</Pill>
             </Variante>
           ))}
         </Variantes>
@@ -275,12 +302,12 @@ import { Pill } from '@/ds/components/Pill'
             </Pill>
           </Variante>
           <Variante rotulo="hover">
-            <Pill variant="muted" onClick={() => {}} className="bg-ds-border">
+            <Pill variant="muted" onClick={() => {}} className="bg-ds-border!">
               Faltando
             </Pill>
           </Variante>
           <Variante rotulo="pressed">
-            <Pill variant="muted" onClick={() => {}} className="scale-97 bg-ds-border-strong">
+            <Pill variant="muted" onClick={() => {}} className="scale-97 bg-ds-border-strong!">
               Faltando
             </Pill>
           </Variante>
@@ -316,12 +343,12 @@ import { Pill } from '@/ds/components/Pill'
         <Exemplo
           codigo={`
 <Pill icon={Location}>São Paulo, híbrido</Pill>
-<Pill variant="brand" icon={MagicStar}>Reescrito pelo assistente</Pill>
+<Pill variant="brand" icon={MagicStar}>Reescrito pelo Fitcheck</Pill>
 `}
         >
           <Pill icon={Location}>São Paulo, híbrido</Pill>
           <Pill variant="brand" icon={MagicStar}>
-            Reescrito pelo assistente
+            Reescrito pelo Fitcheck
           </Pill>
           <Pill variant="muted" icon={Briefcase} size="lg">
             Product Designer
@@ -339,7 +366,7 @@ import { Pill } from '@/ds/components/Pill'
       <Secao titulo="Props">
         <Props
           linhas={[
-            { nome: 'variant', tipo: "'surface' | 'muted' | 'brand' | 'glass'", padrao: "'surface'", descricao: 'Material da pílula.' },
+            { nome: 'variant', tipo: "'surface' | 'muted' | 'brand' | 'glass'", padrao: "'surface'", descricao: 'Superfície da pílula.' },
             { nome: 'size', tipo: "'sm' | 'md' | 'lg'", padrao: "'md'", descricao: 'Altura de 28, 32 ou 40px.' },
             { nome: 'icon', tipo: 'Icon', descricao: 'Ícone iconsax antes do texto.' },
             { nome: 'onClick', tipo: '(evento) => void', descricao: 'Torna a pílula um botão.' },
@@ -358,15 +385,26 @@ import { Pill } from '@/ds/components/Pill'
 
 /* ----------------------------------------------------------- Tag-etiqueta */
 
-const ESTADOS_TAG: TagEtiquetaState[] = ['apagada', 'acesa', 'faltando', 'sugerida']
-const PALAVRAS_DA_VAGA = ['Figma', 'Design system', 'Pesquisa com usuários', 'Acessibilidade', 'Prototipagem']
-const SUGESTOES = ['Testes A/B', 'Métricas de produto']
+const ESTADOS_TAG: TagEtiquetaState[] = ['apagada', 'acesa', 'parcial', 'faltando', 'sugerida']
+const PALAVRAS_DA_VAGA: { palavra: string; estado: TagEtiquetaState; vezes?: string }[] = [
+  { palavra: 'Figma', estado: 'acesa', vezes: '4x' },
+  { palavra: 'Design system', estado: 'acesa', vezes: '2x' },
+  { palavra: 'Pesquisa com usuários', estado: 'parcial', vezes: '1x' },
+  { palavra: 'Acessibilidade', estado: 'faltando' },
+  { palavra: 'Prototipagem', estado: 'acesa', vezes: '3x' },
+]
+const SUGESTOES = ['Testes A/B', 'Métricas de produto', 'Design tokens']
+const LEGENDA_TAG: Record<TagEtiquetaState, string> = {
+  apagada: 'neutra',
+  acesa: 'tem',
+  parcial: 'tem em parte',
+  faltando: 'falta',
+  sugerida: 'sugerida pelo Fitcheck',
+}
 
 function PaginaTagEtiqueta() {
-  const [estado, setEstado] = useState<TagEtiquetaState>('apagada')
-  const [acesas, setAcesas] = useState<string[]>(['Figma', 'Prototipagem'])
-  const [adicionadas, setAdicionadas] = useState<string[]>([])
-  const alternar = (palavra: string) => setAcesas(acesas.includes(palavra) ? acesas.filter((item) => item !== palavra) : [...acesas, palavra])
+  const [estado, setEstado] = useState<TagEtiquetaState>('sugerida')
+  const [aceitas, setAceitas] = useState<string[]>([])
 
   return (
     <>
@@ -374,38 +412,40 @@ function PaginaTagEtiqueta() {
         codigo={`
 import { TagEtiqueta } from '@/ds/components/TagEtiqueta'
 
-<TagEtiqueta state={encontrada ? 'acesa' : 'apagada'} onClick={alternar}>
-  Design system
-</TagEtiqueta>
-
+<TagEtiqueta state="acesa" count="4x">Figma</TagEtiqueta>
+<TagEtiqueta state="parcial" count="1x">Pesquisa com usuários</TagEtiqueta>
 <TagEtiqueta state="faltando">Acessibilidade</TagEtiqueta>
 
-<TagEtiqueta state="sugerida" onClick={adicionar}>Testes A/B</TagEtiqueta>
+<TagEtiqueta state={aceita ? 'acesa' : 'sugerida'} onClick={aceitar}>
+  Testes A/B
+</TagEtiqueta>
 `}
       >
         <Palco
           controles={
             <>
-              <Opcoes rotulo="Estado da etiqueta grande" opcoes={ESTADOS_TAG} valor={estado} aoMudar={setEstado} />
-              <p className="text-center text-ds-footnote text-ds-fg-muted">Passe o ponteiro e clique nas etiquetas: elas balançam pelo furo e trocam de estado.</p>
+              <Opcoes rotulo="Estado da tag grande" opcoes={ESTADOS_TAG} valor={estado} aoMudar={setEstado} />
+              <p className="text-center text-ds-footnote text-ds-fg-muted">
+                Clique nas sugeridas para aceitar: a borda em espectro some e o ponto vira verde.
+              </p>
             </>
           }
         >
-          <div className="flex w-full flex-col items-center gap-28">
-            <TagEtiqueta size="lg" cord state={estado} onClick={() => setEstado(ESTADOS_TAG[(ESTADOS_TAG.indexOf(estado) + 1) % ESTADOS_TAG.length])}>
+          <div className="flex w-full flex-col items-center gap-24">
+            <TagEtiqueta size="lg" state={estado} onClick={() => setEstado(ESTADOS_TAG[(ESTADOS_TAG.indexOf(estado) + 1) % ESTADOS_TAG.length])}>
               Design system
             </TagEtiqueta>
-            <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-16">
-              {PALAVRAS_DA_VAGA.map((palavra) => (
-                <TagEtiqueta key={palavra} state={acesas.includes(palavra) ? 'acesa' : 'apagada'} onClick={() => alternar(palavra)}>
-                  {palavra}
+            <div className="flex flex-wrap items-center justify-center gap-8">
+              {PALAVRAS_DA_VAGA.map((item) => (
+                <TagEtiqueta key={item.palavra} state={item.estado} count={item.vezes}>
+                  {item.palavra}
                 </TagEtiqueta>
               ))}
               {SUGESTOES.map((palavra) => (
                 <TagEtiqueta
                   key={palavra}
-                  state={adicionadas.includes(palavra) ? 'acesa' : 'sugerida'}
-                  onClick={() => setAdicionadas(adicionadas.includes(palavra) ? adicionadas.filter((item) => item !== palavra) : [...adicionadas, palavra])}
+                  state={aceitas.includes(palavra) ? 'acesa' : 'sugerida'}
+                  onClick={() => setAceitas(aceitas.includes(palavra) ? aceitas.filter((item) => item !== palavra) : [...aceitas, palavra])}
                 >
                   {palavra}
                 </TagEtiqueta>
@@ -417,17 +457,17 @@ import { TagEtiqueta } from '@/ds/components/TagEtiqueta'
 
       <Secao
         titulo="Variantes"
-        descricao="Cada estado conta uma parte da análise: o que a vaga pede e o currículo ainda não mostra (apagada), o que já foi encontrado (acesa), o que falta (faltando) e o que o Fitcheck sugere incluir (sugerida)."
+        descricao="Cada estado é uma leitura da análise: o currículo tem a palavra (acesa), tem em parte (parcial), não tem (faltando), o Fitcheck sugeriu ou adicionou (sugerida), ou ela ainda não foi avaliada (apagada)."
       >
-        <Variantes colunas={4}>
+        <Variantes colunas={5}>
           {ESTADOS_TAG.map((nome) => (
-            <Variante key={nome} rotulo={nome}>
+            <Variante key={nome} rotulo={`${nome} (${LEGENDA_TAG[nome]})`}>
               <TagEtiqueta state={nome}>Liderança</TagEtiqueta>
             </Variante>
           ))}
           {ESTADOS_TAG.map((nome) => (
-            <Variante key={nome} rotulo={`${nome} com cordão`}>
-              <TagEtiqueta state={nome} cord>
+            <Variante key={nome} rotulo={`${nome} com count`}>
+              <TagEtiqueta state={nome} count={nome === 'faltando' || nome === 'apagada' ? '0x' : '2x'}>
                 Liderança
               </TagEtiqueta>
             </Variante>
@@ -441,44 +481,38 @@ import { TagEtiqueta } from '@/ds/components/TagEtiqueta'
 <TagEtiqueta size="sm" state="acesa">SQL</TagEtiqueta>
 <TagEtiqueta size="md" state="acesa">SQL</TagEtiqueta>
 <TagEtiqueta size="lg" state="acesa">SQL</TagEtiqueta>
-<TagEtiqueta size="lg" state="sugerida" cord>Python</TagEtiqueta>
 `}
-          className="items-end"
         >
           {TAMANHOS.map((tamanho: TagEtiquetaSize) => (
-            <TagEtiqueta key={tamanho} size={tamanho} state="acesa">
+            <TagEtiqueta key={tamanho} size={tamanho} state="acesa" count="3x">
               SQL
             </TagEtiqueta>
           ))}
           {TAMANHOS.map((tamanho: TagEtiquetaSize) => (
-            <TagEtiqueta key={tamanho} size={tamanho} state="sugerida" cord>
+            <TagEtiqueta key={tamanho} size={tamanho} state="sugerida" onClick={() => {}}>
               Python
             </TagEtiqueta>
           ))}
         </Exemplo>
       </Secao>
 
-      <Secao titulo="Estados" descricao="Só a etiqueta interativa reage: no hover ela pende pelo furo com uma mola, no clique leva um puxão. Com movimento reduzido, fica parada.">
+      <Secao titulo="Estados" descricao="Só a tag clicável reage: fundo no hover e um aperto curto, com mola, no clique. Com movimento reduzido, a troca de estado é seca.">
         <Variantes colunas={4}>
           <Variante rotulo="default">
             <TagEtiqueta onClick={() => {}}>Scrum</TagEtiqueta>
           </Variante>
           <Variante rotulo="hover">
-            <span className="inline-flex rotate-4" style={{ transformOrigin: '12.5px 16px' }}>
-              <TagEtiqueta onClick={() => {}} className="[&_path:first-child]:fill-ds-border">
-                Scrum
-              </TagEtiqueta>
-            </span>
+            <TagEtiqueta onClick={() => {}} className="border-ds-border-strong! bg-ds-bg-muted!">
+              Scrum
+            </TagEtiqueta>
           </Variante>
           <Variante rotulo="pressed">
-            <span className="inline-flex scale-97 rotate-8" style={{ transformOrigin: '12.5px 16px' }}>
-              <TagEtiqueta onClick={() => {}} className="[&_path:first-child]:fill-ds-border">
-                Scrum
-              </TagEtiqueta>
-            </span>
+            <TagEtiqueta onClick={() => {}} className="scale-97 border-ds-border-strong! bg-ds-bg-muted!">
+              Scrum
+            </TagEtiqueta>
           </Variante>
           <Variante rotulo="focus-visible">
-            <TagEtiqueta onClick={() => {}} className="[&_button]:outline-2 [&_button]:outline-offset-2 [&_button]:outline-ds-focus">
+            <TagEtiqueta onClick={() => {}} className="outline-2 outline-offset-2 outline-ds-focus">
               Scrum
             </TagEtiqueta>
           </Variante>
@@ -490,12 +524,10 @@ import { TagEtiqueta } from '@/ds/components/TagEtiqueta'
           <Variante rotulo="estática">
             <TagEtiqueta state="acesa">Scrum</TagEtiqueta>
           </Variante>
-          <Variante rotulo="sugerida hover">
-            <span className="inline-flex rotate-4" style={{ transformOrigin: '12.5px 16px' }}>
-              <TagEtiqueta state="sugerida" onClick={() => {}} className="[&_path:first-child]:fill-ds-brand-subtle">
-                Scrum
-              </TagEtiqueta>
-            </span>
+          <Variante rotulo="sugerida, pronta para aceitar">
+            <TagEtiqueta state="sugerida" onClick={() => {}}>
+              Scrum
+            </TagEtiqueta>
           </Variante>
           <Variante rotulo="texto longo">
             <TagEtiqueta state="faltando" size="sm">
@@ -507,20 +539,21 @@ import { TagEtiqueta } from '@/ds/components/TagEtiqueta'
 
       <Secao titulo="Acessibilidade">
         <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-secondary">
-          O estado nunca depende só da cor: cada etiqueta leva um texto para leitores de tela ("encontrada", "não encontrada", "falta no currículo",
-          "sugestão, adicionar"), e os estados faltando e sugerida também mudam o contorno para tracejado. Com onClick a etiqueta é um button nativo,
-          com foco visível. O balanço e o puxão somem com prefers-reduced-motion.
+          O estado nunca depende só da cor: cada tag leva um texto para leitores de tela ("encontrada", "encontrada em parte", "falta no currículo",
+          "sugerida pelo Fitcheck", "não avaliada"), a faltando tem contorno tracejado e a sugerida, borda em espectro. Com onClick a tag é um button
+          nativo, com foco visível e alvo de toque de 32px mesmo no tamanho sm. As animações somem com prefers-reduced-motion.
         </p>
       </Secao>
 
       <Secao titulo="Props">
         <Props
           linhas={[
-            { nome: 'state', tipo: "'apagada' | 'acesa' | 'faltando' | 'sugerida'", padrao: "'apagada'", descricao: 'Situação da palavra-chave. A troca entre estados é animada.' },
-            { nome: 'size', tipo: "'sm' | 'md' | 'lg'", padrao: "'md'", descricao: 'Altura de 24, 32 ou 40px.' },
-            { nome: 'cord', tipo: 'boolean', padrao: 'false', descricao: 'Mostra o cordão curto preso ao furo. Reserva o espaço acima da etiqueta.' },
-            { nome: 'onClick', tipo: '(evento) => void', descricao: 'Torna a etiqueta um botão, com balanço no hover e puxão no clique.' },
+            { nome: 'state', tipo: "'apagada' | 'acesa' | 'parcial' | 'faltando' | 'sugerida'", padrao: "'apagada'", descricao: 'Situação da palavra-chave. A troca entre estados é animada.' },
+            { nome: 'size', tipo: "'sm' | 'md' | 'lg'", padrao: "'md'", descricao: 'Altura de 24, 28 ou 32px.' },
+            { nome: 'count', tipo: 'ReactNode', descricao: 'Contador ou atalho em mono depois da palavra, como "3x".' },
+            { nome: 'onClick', tipo: '(evento) => void', descricao: 'Torna a tag um botão. Na sugerida, mostra o "+" de aceitar.' },
             { nome: 'disabled', tipo: 'boolean', padrao: 'false', descricao: 'Bloqueia o clique e desliga o movimento.' },
+            { nome: 'cord', tipo: 'boolean', descricao: 'Obsoleta e sem efeito. Continua aceita só para não quebrar usos antigos.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes extras na raiz.' },
             { nome: 'children', tipo: 'ReactNode', obrigatoria: true, descricao: 'A palavra-chave.' },
           ]}
@@ -545,7 +578,7 @@ import { MedidorFita } from '@/ds/components/MedidorFita'
 
 const [aderencia, setAderencia] = useState(72)
 
-<MedidorFita value={aderencia} size="lg" label="Aderência à vaga" />
+<MedidorFita value={aderencia} size="lg" label="Aderência à vaga" animateOnMount />
 `}
       >
         <Palco
@@ -556,11 +589,11 @@ const [aderencia, setAderencia] = useState(72)
             </>
           }
         >
-          <MedidorFita value={valor} size="lg" label="Aderência à vaga" />
+          <MedidorFita value={valor} size="lg" label="Aderência à vaga" animateOnMount />
         </Palco>
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="A faixa colorida na borda da fita marca os três níveis. Os limites padrão são 50 e 75 e podem ser trocados com thresholds.">
+      <Secao titulo="Variantes" descricao="A faixa é preenchida com o espectro até o valor, e o rótulo ao lado do número diz em que faixa ele caiu, com cor semântica. Os limites padrão são 50 e 75 e podem ser trocados com thresholds.">
         <Variantes colunas={3}>
           <Variante rotulo="baixa (menor que 50)">
             <MedidorFita value={32} size="sm" />
@@ -590,7 +623,7 @@ const [aderencia, setAderencia] = useState(72)
 <MedidorFita value={64} size="md" />
 <MedidorFita value={64} size="lg" />
 `}
-          className="items-end gap-32"
+          className="items-end gap-40"
         >
           {TAMANHOS.map((tamanho: MedidorFitaSize) => (
             <MedidorFita key={tamanho} value={64} size={tamanho} />
@@ -598,7 +631,7 @@ const [aderencia, setAderencia] = useState(72)
         </Exemplo>
       </Secao>
 
-      <Secao titulo="Estados" descricao="Nas pontas a fita mostra o começo e o fim. Com movimento reduzido ela vai direto ao valor, sem deslizar nem contar.">
+      <Secao titulo="Estados" descricao="O ponteiro e o número andam juntos a cada mudança de valor. Com movimento reduzido eles vão direto ao valor, sem deslizar nem contar.">
         <Variantes colunas={3}>
           <Variante rotulo="vazio (0)">
             <MedidorFita value={0} size="sm" />
@@ -615,7 +648,7 @@ const [aderencia, setAderencia] = useState(72)
       <Secao titulo="Acessibilidade">
         <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-secondary">
           O medidor usa role="meter" com aria-valuenow, aria-valuemin e aria-valuemax, e descreve o valor em aria-valuetext, por exemplo "72 de 100,
-          aderência média". A fita e o número animado são decorativos e ficam fora da leitura. O nome vem de label ou de aria-label.
+          aderência média". A régua e o número animado são decorativos e ficam fora da leitura. O nome vem de label ou de aria-label.
         </p>
       </Secao>
 
@@ -624,12 +657,12 @@ const [aderencia, setAderencia] = useState(72)
           linhas={[
             { nome: 'value', tipo: 'number', obrigatoria: true, descricao: 'Aderência de 0 a 100.' },
             { nome: 'size', tipo: "'sm' | 'md' | 'lg'", padrao: "'md'", descricao: 'Largura padrão de 200, 280 ou 360px.' },
-            { nome: 'label', tipo: 'ReactNode', descricao: 'Texto acima do número. Também nomeia o medidor.' },
+            { nome: 'label', tipo: 'ReactNode', descricao: 'Rótulo em mono acima do número. Também nomeia o medidor.' },
             { nome: 'thresholds', tipo: '[number, number]', padrao: '[50, 75]', descricao: 'Limites entre aderência baixa, média e alta.' },
-            { nome: 'levelLabels', tipo: '[string, string, string]', padrao: "['Aderência baixa', …]", descricao: 'Nome de cada nível, abaixo da fita e em aria-valuetext.' },
-            { nome: 'hideLevel', tipo: 'boolean', padrao: 'false', descricao: 'Esconde o texto do nível.' },
+            { nome: 'levelLabels', tipo: '[string, string, string]', padrao: "['Aderência baixa', …]", descricao: 'Nome de cada faixa, ao lado do número e em aria-valuetext.' },
+            { nome: 'hideLevel', tipo: 'boolean', padrao: 'false', descricao: 'Esconde o nome da faixa.' },
             { nome: 'fullWidth', tipo: 'boolean', padrao: 'false', descricao: 'Ocupa a largura do contêiner.' },
-            { nome: 'animateOnMount', tipo: 'boolean', padrao: 'false', descricao: 'Desenrola a fita a partir do zero ao aparecer.' },
+            { nome: 'animateOnMount', tipo: 'boolean', padrao: 'false', descricao: 'Preenche a régua a partir do zero ao aparecer.' },
             { nome: 'aria-label', tipo: 'string', padrao: "'Aderência'", descricao: 'Nome acessível quando não há label em texto.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes extras na raiz.' },
           ]}
@@ -641,7 +674,7 @@ const [aderencia, setAderencia] = useState(72)
 
 /* -------------------------------------------------------------- ScoreRing */
 
-const TONS_ANEL: ScoreRingTone[] = ['auto', 'brand', 'neutral', 'success', 'warning', 'danger']
+const TONS_ANEL: ScoreRingTone[] = ['espectro', 'auto', 'neutral', 'brand', 'success', 'warning', 'danger']
 
 function PaginaScoreRing() {
   const [nota, setNota] = useState(82)
@@ -652,7 +685,7 @@ function PaginaScoreRing() {
         codigo={`
 import { ScoreRing } from '@/ds/components/ScoreRing'
 
-<ScoreRing value={nota} size="lg" label="Nota do currículo" />
+<ScoreRing value={nota} size="lg" showMax label="Nota do currículo" animateOnMount />
 `}
       >
         <Palco
@@ -663,17 +696,20 @@ import { ScoreRing } from '@/ds/components/ScoreRing'
             </>
           }
         >
-          <ScoreRing value={nota} size="lg" label="Nota do currículo" />
+          <ScoreRing value={nota} size="lg" showMax label="Nota do currículo" animateOnMount />
         </Palco>
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="O tom auto escolhe a cor pelo nível da nota. Para um anel que não julga, como o de progresso de uma seção, fixe o tom.">
-        <Variantes colunas={3}>
+      <Secao titulo="Variantes" descricao="O padrão é o espectro, reservado à nota que o Fitcheck calcula. O tom auto escolhe a cor semântica pelo nível, e os tons fixos servem para anéis que não julgam.">
+        <Variantes colunas={4}>
           {TONS_ANEL.map((tom) => (
             <Variante key={tom} rotulo={tom}>
               <ScoreRing value={tom === 'auto' ? 64 : 78} tone={tom} />
             </Variante>
           ))}
+          <Variante rotulo="showMax">
+            <ScoreRing value={78} showMax />
+          </Variante>
         </Variantes>
       </Secao>
 
@@ -682,29 +718,29 @@ import { ScoreRing } from '@/ds/components/ScoreRing'
           codigo={`
 <ScoreRing value={86} size="sm" />
 <ScoreRing value={86} size="md" />
-<ScoreRing value={86} size="lg" label="Aderência" />
+<ScoreRing value={86} size="lg" showMax label="Aderência" />
 `}
           className="items-end gap-32"
         >
           {TAMANHOS.map((tamanho: ScoreRingSize) => (
-            <ScoreRing key={tamanho} value={86} size={tamanho} label={tamanho === 'lg' ? 'Aderência' : undefined} />
+            <ScoreRing key={tamanho} value={86} size={tamanho} showMax={tamanho === 'lg'} label={tamanho === 'lg' ? 'Aderência' : undefined} />
           ))}
         </Exemplo>
       </Secao>
 
-      <Secao titulo="Estados" descricao="No tom auto: abaixo de 50 é perigo, de 50 a 74 é alerta e de 75 em diante é sucesso.">
+      <Secao titulo="Estados" descricao="O arco enche junto com a contagem. No tom auto, abaixo de 50 é perigo, de 50 a 74 é alerta e de 75 em diante é sucesso.">
         <Variantes colunas={5}>
           <Variante rotulo="vazio (0)">
             <ScoreRing value={0} />
           </Variante>
-          <Variante rotulo="baixo (28)">
-            <ScoreRing value={28} />
+          <Variante rotulo="auto baixo (28)">
+            <ScoreRing value={28} tone="auto" />
           </Variante>
-          <Variante rotulo="médio (61)">
-            <ScoreRing value={61} />
+          <Variante rotulo="auto médio (61)">
+            <ScoreRing value={61} tone="auto" />
           </Variante>
-          <Variante rotulo="alto (90)">
-            <ScoreRing value={90} />
+          <Variante rotulo="auto alto (90)">
+            <ScoreRing value={90} tone="auto" />
           </Variante>
           <Variante rotulo="cheio (100)">
             <ScoreRing value={100} />
@@ -724,10 +760,11 @@ import { ScoreRing } from '@/ds/components/ScoreRing'
           linhas={[
             { nome: 'value', tipo: 'number', obrigatoria: true, descricao: 'Nota de 0 a 100.' },
             { nome: 'size', tipo: "'sm' | 'md' | 'lg'", padrao: "'md'", descricao: 'Diâmetro de 48, 80 ou 120px.' },
-            { nome: 'tone', tipo: "'auto' | 'brand' | 'neutral' | 'success' | 'warning' | 'danger'", padrao: "'auto'", descricao: 'Cor do arco. auto escolhe pelo nível.' },
+            { nome: 'tone', tipo: "'espectro' | 'auto' | 'neutral' | 'brand' | 'success' | 'warning' | 'danger'", padrao: "'espectro'", descricao: 'Traço do arco. espectro usa o gradiente; auto escolhe a cor semântica pelo nível.' },
             { nome: 'thresholds', tipo: '[number, number]', padrao: '[50, 75]', descricao: 'Limites entre nível baixo, médio e alto no tom auto.' },
+            { nome: 'showMax', tipo: 'boolean', padrao: 'false', descricao: 'Mostra "/100" abaixo do número, nos tamanhos md e lg.' },
             { nome: 'label', tipo: 'ReactNode', descricao: 'Texto abaixo do anel. Também nomeia o medidor.' },
-            { nome: 'animateOnMount', tipo: 'boolean', padrao: 'false', descricao: 'Desenha o arco a partir do zero ao aparecer.' },
+            { nome: 'animateOnMount', tipo: 'boolean', padrao: 'false', descricao: 'Enche o arco a partir do zero ao aparecer.' },
             { nome: 'aria-label', tipo: 'string', padrao: "'Nota'", descricao: 'Nome acessível quando não há label em texto.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes extras na raiz.' },
           ]}
@@ -739,7 +776,7 @@ import { ScoreRing } from '@/ds/components/ScoreRing'
 
 /* --------------------------------------------------------------- Progress */
 
-const TONS_BARRA: ProgressTone[] = ['brand', 'neutral', 'success', 'warning', 'danger', 'accent']
+const TONS_BARRA: ProgressTone[] = ['neutral', 'brand', 'espectro', 'success', 'warning', 'danger']
 const ETAPAS = ['Lendo o currículo', 'Lendo a vaga', 'Comparando palavras-chave', 'Medindo a aderência', 'Análise pronta']
 
 function PaginaProgress() {
@@ -752,14 +789,14 @@ function PaginaProgress() {
         codigo={`
 import { Progress } from '@/ds/components/Progress'
 
-<Progress value={valor} label="Analisando o currículo" showValue />
+<Progress value={valor} label="Enviando o currículo" showValue />
 
-<Progress steps={5} value={passo} label="Lendo a vaga" showValue />
+<Progress tone="espectro" steps={5} value={passo} label="Lendo a vaga" showValue />
 `}
       >
         <div className="flex w-full max-w-ds-prosa flex-col gap-28">
           <div className="flex flex-col gap-12">
-            <Progress value={valor} label="Analisando o currículo" showValue />
+            <Progress value={valor} label="Enviando o currículo" showValue />
             <div className="flex flex-wrap gap-8">
               <Button size="sm" variant="tertiary" onClick={() => setValor(Math.max(0, valor - 20))}>
                 Voltar 20%
@@ -770,7 +807,7 @@ import { Progress } from '@/ds/components/Progress'
             </div>
           </div>
           <div className="flex flex-col gap-12">
-            <Progress steps={5} value={passo} label={ETAPAS[Math.max(0, passo - 1)]} showValue />
+            <Progress tone="espectro" steps={5} value={passo} label={ETAPAS[Math.max(0, passo - 1)]} showValue />
             <div className="flex flex-wrap gap-8">
               <Button size="sm" variant="tertiary" onClick={() => setPasso(Math.max(0, passo - 1))}>
                 Passo anterior
@@ -783,7 +820,10 @@ import { Progress } from '@/ds/components/Progress'
         </div>
       </Exemplo>
 
-      <Secao titulo="Variantes">
+      <Secao
+        titulo="Variantes"
+        descricao="A barra é neutra por padrão. O tom espectro fica só para o progresso de uma análise do Fitcheck, e os semânticos para resultado: concluído, atenção, erro."
+      >
         <Variantes colunas={3}>
           <Variante rotulo="determinada">
             <Progress value={60} aria-label="Progresso da análise" />
@@ -835,6 +875,15 @@ import { Progress } from '@/ds/components/Progress'
           <Variante rotulo="erro">
             <Progress value={45} tone="danger" label="Envio interrompido" showValue />
           </Variante>
+          <Variante rotulo="análise em andamento">
+            <Progress tone="espectro" label="Comparando palavras-chave" />
+          </Variante>
+          <Variante rotulo="análise determinada">
+            <Progress tone="espectro" value={64} label="Medindo a aderência" showValue />
+          </Variante>
+          <Variante rotulo="steps em andamento">
+            <Progress tone="espectro" steps={5} value={3} label="Comparando palavras-chave" showValue />
+          </Variante>
           <Variante rotulo="steps completo">
             <Progress steps={5} value={5} tone="success" label="Análise pronta" showValue />
           </Variante>
@@ -855,9 +904,9 @@ import { Progress } from '@/ds/components/Progress'
             { nome: 'max', tipo: 'number', padrao: '100', descricao: 'Valor máximo.' },
             { nome: 'steps', tipo: 'number', descricao: 'Divide a barra em segmentos. value passa a contar passos concluídos.' },
             { nome: 'size', tipo: "'sm' | 'md' | 'lg'", padrao: "'md'", descricao: 'Espessura de 4, 8 ou 12px.' },
-            { nome: 'tone', tipo: "'brand' | 'neutral' | 'success' | 'warning' | 'danger' | 'accent'", padrao: "'brand'", descricao: 'Cor do preenchimento.' },
+            { nome: 'tone', tipo: "'neutral' | 'brand' | 'espectro' | 'success' | 'warning' | 'danger'", padrao: "'neutral'", descricao: 'Cor do preenchimento. espectro é só para progresso de análise.' },
             { nome: 'label', tipo: 'ReactNode', descricao: 'Rótulo visível acima da barra.' },
-            { nome: 'showValue', tipo: 'boolean', padrao: 'false', descricao: 'Mostra a porcentagem, ou "2 de 5" nos passos.' },
+            { nome: 'showValue', tipo: 'boolean', padrao: 'false', descricao: 'Mostra em mono a porcentagem, ou "2 de 5" nos passos.' },
             { nome: 'aria-label', tipo: 'string', descricao: 'Nome acessível quando não há label.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes extras na raiz.' },
           ]}
@@ -911,7 +960,7 @@ import { Avatar } from '@/ds/components/Avatar'
         </Palco>
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="Sem foto, o avatar mostra as iniciais sobre um dos cinco pastéis. A cor sai do nome, então a mesma pessoa tem sempre a mesma cor.">
+      <Secao titulo="Variantes" descricao="Sem foto, o avatar mostra as iniciais sobre um de cinco tons neutros. O tom sai do nome, então a mesma pessoa tem sempre o mesmo. Um fio de borda separa o avatar do fundo.">
         <Variantes colunas={6}>
           {PESSOAS.map((pessoa) => (
             <Variante key={pessoa.nome} rotulo="imagem">
@@ -970,7 +1019,7 @@ import { Avatar } from '@/ds/components/Avatar'
       <Secao titulo="Props">
         <Props
           linhas={[
-            { nome: 'name', tipo: 'string', obrigatoria: true, descricao: 'Nome da pessoa: texto alternativo, iniciais e cor do fallback.' },
+            { nome: 'name', tipo: 'string', obrigatoria: true, descricao: 'Nome da pessoa: texto alternativo, iniciais e tom do fallback.' },
             { nome: 'src', tipo: 'string', descricao: 'Endereço da foto. Se falhar, entram as iniciais.' },
             { nome: 'size', tipo: "'sm' | 'md' | 'lg' | 'xl'", padrao: "'md'", descricao: 'Diâmetro de 32, 40, 48 ou 64px.' },
             { nome: 'status', tipo: "'online' | 'busy' | 'away' | 'offline'", descricao: 'Indicador no canto inferior direito.' },
@@ -1051,7 +1100,7 @@ import { Avatar, AvatarGroup } from '@/ds/components/Avatar'
         </Variantes>
       </Secao>
 
-      <Secao titulo="Estados" descricao="No hover os avatares se afastam de leve, com mola. Com movimento reduzido, ficam parados.">
+      <Secao titulo="Estados" descricao="No hover os avatares se afastam de leve, com mola suave. Com movimento reduzido, ficam parados.">
         <Variantes colunas={3}>
           <Variante rotulo="default">
             <AvatarGroup aria-label="Grupo em repouso">
@@ -1155,7 +1204,7 @@ import { Kbd } from '@/ds/components/Kbd'
         </Exemplo>
       </Secao>
 
-      <Secao titulo="Estados" descricao="A tecla é só leitura, sem hover nem foco. O que muda é o contexto em que aparece.">
+      <Secao titulo="Estados" descricao="A tecla é só leitura, em mono, sem hover nem foco. O que muda é o contexto em que aparece.">
         <Variantes colunas={3}>
           <Variante rotulo="no texto">
             <p className="text-ds-subheadline text-ds-fg-secondary">
@@ -1191,7 +1240,7 @@ import { Kbd } from '@/ds/components/Kbd'
 /* ---------------------------------------------------------------- Divider */
 
 function PaginaDivider() {
-  const [variante, setVariante] = useState<'linha' | 'costura'>('costura')
+  const [variante, setVariante] = useState<DividerVariant>('tracejado')
   const [rodada, setRodada] = useState(0)
 
   return (
@@ -1200,16 +1249,16 @@ function PaginaDivider() {
         codigo={`
 import { Divider } from '@/ds/components/Divider'
 
-<Divider variant="costura" animated />
-<Divider variant="costura">ou cole o texto da vaga</Divider>
+<Divider variant="tracejado" animated />
+<Divider variant="tracejado">ou cole o texto da vaga</Divider>
 `}
       >
         <Palco
           controles={
             <>
-              <Opcoes rotulo="Variante" opcoes={['linha', 'costura'] as const} valor={variante} aoMudar={setVariante} />
+              <Opcoes rotulo="Variante" opcoes={['liso', 'tracejado'] as const} valor={variante as 'liso' | 'tracejado'} aoMudar={setVariante} />
               <Button size="sm" variant="ghost" leftIcon={Refresh} onClick={() => setRodada(rodada + 1)}>
-                Costurar de novo
+                Desenhar de novo
               </Button>
             </>
           }
@@ -1225,37 +1274,37 @@ import { Divider } from '@/ds/components/Divider'
         </Palco>
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="A linha separa conteúdo comum. A costura é a assinatura do Fitcheck: use para ligar etapas e separar blocos da análise.">
+      <Secao titulo="Variantes" descricao="O liso separa conteúdo comum. O tracejado é o divisor técnico do Fitcheck: use para ligar etapas e separar blocos da análise. O rótulo sai em mono, caixa alta.">
         <Variantes colunas={2}>
-          <Variante rotulo="linha">
+          <Variante rotulo="liso">
             <Divider />
           </Variante>
-          <Variante rotulo="costura">
-            <Divider variant="costura" />
+          <Variante rotulo="tracejado">
+            <Divider variant="tracejado" />
           </Variante>
-          <Variante rotulo="linha com rótulo">
+          <Variante rotulo="liso com rótulo">
             <Divider>ou</Divider>
           </Variante>
-          <Variante rotulo="costura com rótulo">
-            <Divider variant="costura">ou</Divider>
+          <Variante rotulo="tracejado com rótulo">
+            <Divider variant="tracejado">Etapa 02</Divider>
           </Variante>
-          <Variante rotulo="linha vertical" className="h-48 gap-12 text-ds-footnote text-ds-fg-secondary">
+          <Variante rotulo="liso vertical" className="h-48 gap-12 text-ds-footnote text-ds-fg-secondary">
             Currículo <Divider orientation="vertical" /> Vaga
           </Variante>
-          <Variante rotulo="costura vertical" className="h-48 gap-12 text-ds-footnote text-ds-fg-secondary">
-            Currículo <Divider variant="costura" orientation="vertical" /> Vaga
+          <Variante rotulo="tracejado vertical" className="h-48 gap-12 text-ds-footnote text-ds-fg-secondary">
+            Currículo <Divider variant="tracejado" orientation="vertical" /> Vaga
           </Variante>
         </Variantes>
       </Secao>
 
-      <Secao titulo="Estados" descricao="Com animated, a costura aparece ponto a ponto na primeira vez que entra na tela. Com movimento reduzido ela já nasce pronta.">
+      <Secao titulo="Estados" descricao="Com animated, o traço se desenha na primeira vez que entra na tela. Com movimento reduzido ele já nasce pronto.">
         <Variantes colunas={2}>
-          <Variante rotulo="parada">
-            <Divider variant="costura" />
+          <Variante rotulo="parado">
+            <Divider variant="tracejado" />
           </Variante>
           <Variante rotulo="animated (a meio caminho)">
             <div className="w-full" style={{ clipPath: 'inset(0 45% 0 0)' }}>
-              <Divider variant="costura" />
+              <Divider variant="tracejado" />
             </div>
           </Variante>
         </Variantes>
@@ -1271,12 +1320,12 @@ import { Divider } from '@/ds/components/Divider'
       <Secao titulo="Props">
         <Props
           linhas={[
-            { nome: 'variant', tipo: "'linha' | 'costura'", padrao: "'linha'", descricao: 'Fio contínuo ou pesponto tracejado.' },
+            { nome: 'variant', tipo: "'liso' | 'tracejado'", padrao: "'liso'", descricao: 'Fio contínuo ou divisor tracejado.' },
             { nome: 'orientation', tipo: "'horizontal' | 'vertical'", padrao: "'horizontal'", descricao: 'Na vertical, ocupa a altura do contêiner flex.' },
-            { nome: 'animated', tipo: 'boolean', padrao: 'false', descricao: 'Só na costura: os pontos aparecem em sequência ao entrar na tela, uma vez.' },
+            { nome: 'animated', tipo: 'boolean', padrao: 'false', descricao: 'O traço se desenha ao entrar na tela, uma vez.' },
             { nome: 'decorative', tipo: 'boolean', padrao: 'false', descricao: 'Esconde o divisor dos leitores de tela.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes extras na raiz.' },
-            { nome: 'children', tipo: 'ReactNode', descricao: 'Rótulo no meio do divisor.' },
+            { nome: 'children', tipo: 'ReactNode', descricao: 'Rótulo em mono no meio do divisor.' },
           ]}
         />
       </Secao>
@@ -1314,7 +1363,7 @@ import { Skeleton } from '@/ds/components/Skeleton'
             </Button>
           }
         >
-          <section aria-busy={carregando} aria-label="Resumo da análise" className="flex w-full max-w-ds-prosa items-start gap-16 rounded-ds-lg border border-ds-border p-20">
+          <section aria-busy={carregando} aria-label="Resumo da análise" className="flex w-full max-w-ds-prosa items-start gap-16 rounded-ds-md border border-ds-border bg-ds-surface p-20">
             {carregando ? (
               <>
                 <Skeleton variant="circle" width={48} />
@@ -1356,7 +1405,7 @@ import { Skeleton } from '@/ds/components/Skeleton'
         </Variantes>
       </Secao>
 
-      <Secao titulo="Estados" descricao="O brilho passa em laço. Com movimento reduzido o esqueleto fica parado, só com o tom de fundo.">
+      <Secao titulo="Estados" descricao="O brilho passa em laço, em cinza. Com movimento reduzido o esqueleto fica parado, só com o tom de fundo.">
         <Variantes colunas={2}>
           <Variante rotulo="com brilho">
             <Skeleton lines={2} />
@@ -1405,6 +1454,10 @@ import { Tooltip } from '@/ds/components/Tooltip'
 <Tooltip content="Copiar o currículo ajustado" placement="top">
   <Button iconOnly={Copy} variant="tertiary" aria-label="Copiar" />
 </Tooltip>
+
+<Tooltip content="Enviar" shortcut={['⌘', '↵']}>
+  <Button rightIcon={Send2}>Enviar ajuste</Button>
+</Tooltip>
 `}
       >
         <Palco controles={<Opcoes rotulo="Posição" opcoes={LADOS} valor={lado} aoMudar={setLado} />}>
@@ -1414,14 +1467,7 @@ import { Tooltip } from '@/ds/components/Tooltip'
           <Tooltip content="Editar por chat" placement={lado}>
             <Button iconOnly={Edit2} variant="tertiary" aria-label="Editar" />
           </Tooltip>
-          <Tooltip
-            placement={lado}
-            content={
-              <span className="inline-flex items-center gap-8">
-                Enviar <Kbd size="sm" keys={['⌘', '↵']} />
-              </span>
-            }
-          >
+          <Tooltip placement={lado} content="Enviar" shortcut={['⌘', '↵']}>
             <Button rightIcon={Send2}>Enviar ajuste</Button>
           </Tooltip>
         </Palco>
@@ -1456,6 +1502,11 @@ import { Tooltip } from '@/ds/components/Tooltip'
               <Button size="sm" variant="tertiary" iconOnly={Verify} aria-label="Como medimos" />
             </Tooltip>
           </Variante>
+          <Variante rotulo="com atalho" className="min-h-104 items-end">
+            <Tooltip content="Abrir o chat de edição" shortcut={['⌘', 'K']} open>
+              <Button size="sm" variant="tertiary" iconOnly={Edit2} aria-label="Editar por chat" />
+            </Tooltip>
+          </Variante>
           <Variante rotulo="disabled">
             <Tooltip content="Não aparece" disabled>
               <Button size="sm" variant="tertiary" iconOnly={Add} aria-label="Adicionar" />
@@ -1476,6 +1527,7 @@ import { Tooltip } from '@/ds/components/Tooltip'
         <Props
           linhas={[
             { nome: 'content', tipo: 'ReactNode', obrigatoria: true, descricao: 'Texto da dica.' },
+            { nome: 'shortcut', tipo: 'string[]', descricao: 'Atalho de teclado em mono depois do texto, uma tecla por item.' },
             { nome: 'children', tipo: 'ReactElement', obrigatoria: true, descricao: 'O controle que recebe a dica.' },
             { nome: 'placement', tipo: "'top' | 'bottom' | 'left' | 'right'", padrao: "'top'", descricao: 'Lado preferido. Vira para o oposto se faltar espaço.' },
             { nome: 'delay', tipo: 'number', padrao: '400', descricao: 'Espera em ms antes de abrir no hover. No foco abre na hora.' },
@@ -1499,7 +1551,7 @@ export const paginas: PaginaDoc[] = [
     titulo: 'Tag-etiqueta',
     grupo: 'Componentes',
     secao: 'Exibição',
-    descricao: 'Etiqueta de roupa com ilhós para as palavras-chave da vaga. É a peça-assinatura do Fitcheck.',
+    descricao: 'Tag técnica de palavra-chave com ponto de status: tem, parcial, falta ou sugerida pelo Fitcheck.',
     Conteudo: PaginaTagEtiqueta,
   },
   {
@@ -1507,15 +1559,15 @@ export const paginas: PaginaDoc[] = [
     titulo: 'Medidor de aderência',
     grupo: 'Componentes',
     secao: 'Exibição',
-    descricao: 'Fita métrica de 0 a 100 que desliza sob um ponteiro fixo para mostrar a aderência do currículo à vaga.',
+    descricao: 'Régua técnica de 0 a 100 com ponteiro e faixa em espectro para mostrar a aderência do currículo à vaga.',
     Conteudo: PaginaMedidorFita,
   },
-  { slug: 'score-ring', titulo: 'Score ring', grupo: 'Componentes', secao: 'Exibição', descricao: 'Anel de nota de 0 a 100, com arco e número animados.', Conteudo: PaginaScoreRing },
-  { slug: 'progress', titulo: 'Progress', grupo: 'Componentes', secao: 'Exibição', descricao: 'Barra de progresso determinada, indeterminada ou em passos.', Conteudo: PaginaProgress },
+  { slug: 'score-ring', titulo: 'Score ring', grupo: 'Componentes', secao: 'Exibição', descricao: 'Anel de nota de 0 a 100, com arco em espectro e número em mono animados.', Conteudo: PaginaScoreRing },
+  { slug: 'progress', titulo: 'Progress', grupo: 'Componentes', secao: 'Exibição', descricao: 'Barra de progresso neutra, determinada, indeterminada ou em passos.', Conteudo: PaginaProgress },
   { slug: 'avatar', titulo: 'Avatar', grupo: 'Componentes', secao: 'Exibição', descricao: 'Foto de uma pessoa, com iniciais de reserva e status opcional.', Conteudo: PaginaAvatar },
   { slug: 'avatar-group', titulo: 'Avatar group', grupo: 'Componentes', secao: 'Exibição', descricao: 'Pilha de avatares sobrepostos, com contagem do que não coube.', Conteudo: PaginaAvatarGroup },
-  { slug: 'kbd', titulo: 'Kbd', grupo: 'Componentes', secao: 'Exibição', descricao: 'Tecla de atalho, sozinha ou em combinação.', Conteudo: PaginaKbd },
-  { slug: 'divider', titulo: 'Divider', grupo: 'Componentes', secao: 'Exibição', descricao: 'Divisor de conteúdo em fio contínuo ou em costura.', Conteudo: PaginaDivider },
+  { slug: 'kbd', titulo: 'Kbd', grupo: 'Componentes', secao: 'Exibição', descricao: 'Tecla de atalho em mono, sozinha ou em combinação.', Conteudo: PaginaKbd },
+  { slug: 'divider', titulo: 'Divider', grupo: 'Componentes', secao: 'Exibição', descricao: 'Divisor de conteúdo em fio contínuo ou tracejado, com rótulo em mono.', Conteudo: PaginaDivider },
   { slug: 'skeleton', titulo: 'Skeleton', grupo: 'Componentes', secao: 'Exibição', descricao: 'Marcador de conteúdo que ainda está carregando.', Conteudo: PaginaSkeleton },
-  { slug: 'tooltip', titulo: 'Tooltip', grupo: 'Componentes', secao: 'Exibição', descricao: 'Dica curta sobre um controle, no hover e no foco.', Conteudo: PaginaTooltip },
+  { slug: 'tooltip', titulo: 'Tooltip', grupo: 'Componentes', secao: 'Exibição', descricao: 'Dica curta sobre um controle, no hover e no foco, com atalho opcional.', Conteudo: PaginaTooltip },
 ]

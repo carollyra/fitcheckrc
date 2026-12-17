@@ -161,7 +161,7 @@ function Grupo({ grupo, recolhida, primeiro, mostrarDica, esconderDica }: GrupoP
             aria-expanded={aberto}
             aria-controls={id}
             onClick={() => setAberto((valor) => !valor)}
-            className="ds-foco flex h-28 w-full cursor-pointer items-center justify-between rounded-ds-xs px-10 text-ds-caption1 font-medium text-ds-fg-subtle transition-colors duration-200 ease-ds hover:text-ds-fg"
+            className="ds-foco ds-rotulo flex h-28 w-full cursor-pointer items-center justify-between rounded-ds-xs px-10 transition-colors duration-200 ease-ds hover:text-ds-fg"
           >
             <span className="truncate">{grupo.title}</span>
             <Icon
@@ -171,7 +171,7 @@ function Grupo({ grupo, recolhida, primeiro, mostrarDica, esconderDica }: GrupoP
             />
           </button>
         ) : (
-          <p className="flex h-28 items-center truncate px-10 text-ds-caption1 font-medium text-ds-fg-subtle">{grupo.title}</p>
+          <p className="ds-rotulo flex h-28 items-center truncate px-10">{grupo.title}</p>
         ))}
 
       {grupo.collapsible ? (
@@ -215,7 +215,7 @@ function Item({ item, recolhida, aoEntrar, aoSair }: ItemProps) {
       {item.badge !== undefined && (
         <span
           className={cn(
-            'shrink-0 rounded-ds-full text-ds-caption2 font-medium',
+            'shrink-0 rounded-ds-xs font-ds-mono text-ds-caption2 font-medium',
             recolhida && 'sr-only',
             numero ? 'min-w-20 bg-ds-border px-6 py-2 text-center text-ds-fg-secondary' : 'bg-ds-brand-subtle px-6 py-2 text-ds-brand-fg',
             item.disabled && 'bg-ds-bg-muted text-ds-fg-disabled',

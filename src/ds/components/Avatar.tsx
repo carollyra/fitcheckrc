@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { Children, createContext, useContext, useState, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
-import { molaBrincalhona } from '../tokens/motion'
+import { molaSuave } from '../tokens/motion'
 
 export type AvatarSize = 'sm' | 'md' | 'lg' | 'xl'
 export type AvatarStatus = 'online' | 'busy' | 'away' | 'offline'
@@ -20,13 +20,20 @@ const status: Record<AvatarStatus, { cor: string; nome: string }> = {
   offline: { cor: 'bg-ds-fg-subtle', nome: 'offline' },
 }
 
-const pasteis = ['bg-ds-lilas', 'bg-ds-ceu', 'bg-ds-menta', 'bg-ds-pessego', 'bg-ds-manteiga']
+// Só neutros: a cor fica para o que o produto faz, não para decorar pessoas.
+const neutros = [
+  'bg-ds-bg-muted text-ds-fg-secondary',
+  'bg-ds-border text-ds-fg',
+  'bg-ds-border-strong text-ds-fg',
+  'bg-ds-fg-muted text-ds-fg-inverse',
+  'bg-ds-surface-inverse text-ds-fg-inverse',
+]
 
-/** O mesmo nome cai sempre na mesma cor. */
+/** O mesmo nome cai sempre no mesmo tom. */
 function corDoNome(nome: string) {
   let soma = 0
   for (const letra of nome) soma = (soma * 31 + (letra.codePointAt(0) ?? 0)) % 9973
-  return pasteis[soma % pasteis.length]
+  return neutros[soma % neutros.length]
 }
 
 function iniciais(nome: string) {
@@ -48,7 +55,7 @@ export type AvatarProps = {
   className?: string
 }
 
-/** Foto de uma pessoa. Sem imagem (ou se ela falhar), mostra as iniciais sobre um pastel estável. */
+/** Foto de uma pessoa. Sem imagem (ou se ela falhar), mostra as iniciais sobre um tom neutro estável. */
 export function Avatar({ name, src, size, status: estado, className }: AvatarProps) {
   const doGrupo = useContext(TamanhoDoGrupo)
   const medida = tamanhos[size ?? doGrupo ?? 'md']
@@ -63,7 +70,8 @@ export function Avatar({ name, src, size, status: estado, className }: AvatarPro
     >
       <span
         className={cn(
-          'flex size-full items-center justify-center overflow-hidden rounded-ds-full font-semibold text-ds-fg',
+          // Fio de borda por cima da foto, para ela não se perder em fundos claros.
+          'flex size-full items-center justify-center overflow-hidden rounded-ds-full font-medium outline -outline-offset-1 outline-ds-fg/10',
           !comImagem && corDoNome(name),
         )}
       >
@@ -127,7 +135,7 @@ export function AvatarGroup({ max, size = 'md', className, children, ...resto }:
           <motion.span
             key={indice}
             variants={indice === 0 ? undefined : variantes}
-            transition={molaBrincalhona}
+            transition={molaSuave}
             className="inline-flex rounded-ds-full ring-2 ring-ds-bg"
           >
             {avatar}
@@ -136,11 +144,11 @@ export function AvatarGroup({ max, size = 'md', className, children, ...resto }:
         {sobra > 0 && (
           <motion.span
             variants={variantes}
-            transition={molaBrincalhona}
+            transition={molaSuave}
             aria-label={`mais ${sobra}`}
             role="img"
             className={cn(
-              'inline-flex shrink-0 items-center justify-center rounded-ds-full bg-ds-bg-muted font-semibold text-ds-fg-secondary ring-2 ring-ds-bg',
+              'inline-flex shrink-0 items-center justify-center rounded-ds-full bg-ds-bg-muted font-ds-mono font-medium text-ds-fg-secondary ring-2 ring-ds-bg',
               medida.caixa,
               medida.sobra,
             )}

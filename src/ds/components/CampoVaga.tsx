@@ -2,11 +2,10 @@ import { ClipboardText, CloseCircle, Link21, TextalignLeft } from 'iconsax-react
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useId, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react'
 import { cn } from '../../lib/cn'
-import { duracao, molaBrincalhona, transicao } from '../tokens/motion'
+import { curvaVaiEVolta, duracao, molaSuave, transicao } from '../tokens/motion'
 import { Button } from './Button'
 import { Field, caixaBase, caixaDesabilitada, caixaErro, caixaNormal } from './Field'
 import { Icon } from './Icon'
-import { Spinner } from './Spinner'
 
 export type VagaKind = 'link' | 'text'
 
@@ -26,10 +25,7 @@ function lerVaga(valor: string): { tipo: VagaKind | null; valido: boolean } {
   }
 }
 
-const selos: Record<VagaKind, { rotulo: string; classes: string }> = {
-  link: { rotulo: 'Link', classes: 'bg-ds-info-bg text-ds-info-fg' },
-  text: { rotulo: 'Texto', classes: 'bg-ds-brand-subtle text-ds-brand-fg' },
-}
+const selos: Record<VagaKind, string> = { link: 'Link', text: 'Texto' }
 
 const numero = new Intl.NumberFormat('pt-BR')
 
@@ -61,7 +57,7 @@ export type CampoVagaProps = {
 
 /**
  * Campo de colar a vaga. Aceita o link ou o texto do anúncio e descobre sozinho qual dos dois chegou,
- * trocando o selo no rodapé.
+ * trocando o selo no rodapé. Enquanto a vaga é lida, um feixe com o espectro varre o campo.
  */
 export function CampoVaga({
   value,
@@ -170,13 +166,28 @@ export function CampoVaga({
           )}
         />
 
-        {/* A costura que separa o rodapé anda enquanto a vaga é lida. */}
-        <motion.div
-          aria-hidden="true"
-          className="ds-costura mx-14"
-          animate={loading && !reduzir ? { backgroundPositionX: ['0px', '10px'] } : { backgroundPositionX: '0px' }}
-          transition={loading && !reduzir ? { duration: 0.5, ease: 'linear', repeat: Infinity } : { duration: 0 }}
-        />
+        {/* Feixe de leitura: vai e volta sobre o campo enquanto a vaga é lida. Sem movimento, o divisor acende no lugar. */}
+        {loading && !reduzir && (
+          <span aria-hidden="true" data-feixe="" className="pointer-events-none absolute inset-0 overflow-hidden" style={{ borderRadius: 'inherit' }}>
+            <motion.span
+              initial={{ left: '0%', opacity: 0 }}
+              animate={{ left: '100%', opacity: 1 }}
+              transition={{
+                left: { duration: 1.6, ease: curvaVaiEVolta, repeat: Infinity, repeatType: 'mirror' },
+                opacity: transicao(),
+              }}
+              className="absolute inset-y-0 flex w-48 -translate-x-1/2 justify-center"
+              style={{
+                backgroundImage:
+                  'linear-gradient(90deg, transparent, color-mix(in srgb, var(--ds-espectro-violeta) 14%, transparent), transparent)',
+              }}
+            >
+              <span className="h-full w-px" style={{ backgroundImage: 'linear-gradient(to bottom, var(--ds-espectro-pontos))' }} />
+            </motion.span>
+          </span>
+        )}
+
+        <div aria-hidden="true" className={cn('mx-14', loading && reduzir ? 'h-px bg-ds-espectro' : 'ds-costura')} />
 
         <div className="flex min-h-48 items-center justify-between gap-12 py-8 pr-8 pl-14">
           <div role="status" className="flex min-w-0 items-center">
@@ -190,26 +201,24 @@ export function CampoVaga({
                   transition={transicao()}
                   className="flex items-center gap-8 text-ds-footnote text-ds-fg-muted"
                 >
-                  <Spinner size={14} />
+                  <span className="size-6 rounded-ds-full bg-ds-espectro-diagonal motion-safe:animate-ds-pulso" />
                   Lendo a vaga…
                 </motion.span>
               ) : tipo ? (
                 <motion.span
                   key={tipo}
-                  initial={reduzir ? false : { opacity: 0, scale: 0.6, rotate: -10, y: 4 }}
-                  animate={{ opacity: 1, scale: 1, rotate: 0, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.8, transition: transicao(duracao.instante) }}
-                  transition={molaBrincalhona}
+                  initial={reduzir ? false : { opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, transition: transicao(duracao.instante) }}
+                  transition={molaSuave}
                   className={cn(
-                    'flex h-24 origin-left items-center gap-6 rounded-ds-xs pr-8 pl-6 text-ds-caption1 font-medium',
-                    disabled ? 'bg-ds-border text-ds-fg-disabled' : selos[tipo].classes,
+                    'ds-rotulo flex h-24 items-center gap-6 rounded-ds-xs border border-ds-border bg-ds-bg-subtle pr-8 pl-6',
+                    disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-secondary',
                   )}
                 >
-                  {/* Furinho da etiqueta. */}
-                  <span aria-hidden="true" className="size-4 rounded-ds-full bg-ds-surface" />
-                  <Icon icon={tipo === 'link' ? Link21 : TextalignLeft} size={14} />
+                  <Icon icon={tipo === 'link' ? Link21 : TextalignLeft} size={14} className={disabled ? undefined : 'text-ds-brand-fg'} />
                   <span className="sr-only">Detectado: </span>
-                  {selos[tipo].rotulo}
+                  {selos[tipo]}
                 </motion.span>
               ) : (
                 <motion.span
@@ -220,7 +229,7 @@ export function CampoVaga({
                   transition={transicao()}
                   className={cn('text-ds-footnote', disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-subtle')}
                 >
-                  Link ou texto, tanto faz
+                  Aceita link ou texto
                 </motion.span>
               )}
             </AnimatePresence>
@@ -228,7 +237,7 @@ export function CampoVaga({
 
           <div className="flex shrink-0 items-center gap-8">
             {tipo === 'text' && (
-              <span aria-hidden="true" className={cn('text-ds-footnote', disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-muted')}>
+              <span aria-hidden="true" className={cn('font-ds-mono text-ds-caption1', disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-muted')}>
                 {numero.format(texto.length)} / {numero.format(maxLength)}
               </span>
             )}

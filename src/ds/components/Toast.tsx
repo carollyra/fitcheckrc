@@ -3,7 +3,7 @@ import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion, use
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { cn } from '../../lib/cn'
-import { molaBrincalhona, molaSuave, transicao } from '../tokens/motion'
+import { molaSuave, transicao } from '../tokens/motion'
 import { Icon, type Glifo } from './Icon'
 import { CAMADA } from './sobreposicao'
 
@@ -178,7 +178,7 @@ function ItemDaPilha({ item, duracaoPadrao, pausado, emCima, aoFechar }: ItemPro
   const aoSoltar = (_: unknown, info: PanInfo) => {
     const passou = Math.abs(info.offset.x) > ARRASTE.distancia || Math.abs(info.velocity.x) > ARRASTE.velocidade
     if (!passou) {
-      animate(x, 0, reduzir ? { duration: 0 } : molaBrincalhona)
+      animate(x, 0, reduzir ? { duration: 0 } : molaSuave)
       return
     }
     const sentido = info.offset.x >= 0 ? 1 : -1

@@ -2,7 +2,7 @@ import { CloseCircle, Danger, DocumentText, DocumentUpload, Refresh2, TickCircle
 import { motion, useReducedMotion } from 'framer-motion'
 import { useId, useRef, useState, type ChangeEvent, type DragEvent, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
-import { molaBrincalhona, molaSuave } from '../tokens/motion'
+import { molaSuave } from '../tokens/motion'
 import { Button } from './Button'
 import { Icon } from './Icon'
 
@@ -100,7 +100,7 @@ export function Dropzone({
     if (!novo) return
     if (!tipoAceito(novo, accept)) {
       setEscolhido(null)
-      setFalha('Esse formato não entra no provador. Envie um arquivo ' + (accept ?? '').replaceAll(',', ', ') + '.')
+      setFalha('Formato não aceito. Envie um arquivo ' + (accept ?? '').replaceAll(',', ', ') + '.')
       return
     }
     if (maxSize !== undefined && novo.size > maxSize) {
@@ -189,25 +189,20 @@ export function Dropzone({
 
       {aberto && (
         <>
-          {/* Borda de pesponto: parada quando vazio, costurando em volta enquanto o arquivo está sobre a área. */}
+          {/* Borda tracejada fina; com o arquivo sobre a área, fecha em linha contínua. */}
           <svg aria-hidden="true" className="pointer-events-none absolute inset-0 size-full overflow-visible" fill="none">
             <rect
-              x="1"
-              y="1"
-              rx="19"
-              style={{ width: 'calc(100% - 2px)', height: 'calc(100% - 2px)' }}
-              strokeWidth={estado === 'dragging' ? 2 : 1.5}
-              strokeDasharray="8 6"
-              strokeLinecap="round"
+              x="0.5"
+              y="0.5"
+              rx="19.5"
+              style={{ width: 'calc(100% - 1px)', height: 'calc(100% - 1px)' }}
+              strokeWidth={estado === 'dragging' ? 1.5 : 1}
+              strokeDasharray={estado === 'dragging' ? undefined : '4 4'}
               className={cn(
                 'transition-colors duration-200 ease-ds',
                 disabled ? 'stroke-ds-border' : estado === 'dragging' ? 'stroke-ds-brand' : 'stroke-ds-border-strong group-hover/zona:stroke-ds-fg-subtle',
               )}
-            >
-              {estado === 'dragging' && !reduzir && (
-                <animate attributeName="stroke-dashoffset" from="0" to="-14" dur="0.5s" repeatCount="indefinite" />
-              )}
-            </rect>
+            />
           </svg>
 
           <label
@@ -218,19 +213,23 @@ export function Dropzone({
             )}
           >
             <motion.span
-              animate={estado === 'dragging' && !reduzir ? { y: -6, rotate: -8, scale: 1.12 } : { y: 0, rotate: 0, scale: 1 }}
-              transition={molaBrincalhona}
+              animate={{ y: estado === 'dragging' && !reduzir ? -4 : 0 }}
+              transition={molaSuave}
               className={cn(
-                'flex size-48 items-center justify-center rounded-ds-md border bg-ds-surface shadow-ds-1',
-                disabled ? 'border-ds-border text-ds-fg-disabled' : estado === 'dragging' ? 'border-ds-brand text-ds-brand-fg' : 'border-ds-border text-ds-fg-secondary',
+                'flex size-40 items-center justify-center rounded-ds-sm border bg-ds-surface transition-colors duration-200 ease-ds',
+                disabled
+                  ? 'border-ds-border text-ds-fg-disabled'
+                  : estado === 'dragging'
+                    ? 'border-ds-brand text-ds-brand-fg'
+                    : 'border-ds-border text-ds-fg-secondary group-hover/zona:border-ds-border-strong group-hover/zona:text-ds-fg',
               )}
             >
-              <Icon icon={DocumentUpload} size={24} />
+              <Icon icon={DocumentUpload} size={20} />
             </motion.span>
             <span className="flex flex-col gap-2">
               <span className={cn('text-ds-subheadline font-medium', disabled ? 'text-ds-fg-disabled' : 'text-ds-fg')}>
                 {estado === 'dragging'
-                  ? 'Pode soltar, a gente segura'
+                  ? 'Pode soltar'
                   : (title ?? (
                       <>
                         Arraste seu currículo ou <span className={disabled ? undefined : 'text-ds-brand-fg'}>escolha um arquivo</span>
@@ -238,7 +237,7 @@ export function Dropzone({
                     ))}
               </span>
               {dica && (
-                <span id={`${id}-dica`} className={cn('text-ds-footnote', disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-muted')}>
+                <span id={`${id}-dica`} className={cn('font-ds-mono text-ds-caption1', disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-muted')}>
                   {dica}
                 </span>
               )}
@@ -254,8 +253,8 @@ export function Dropzone({
           </span>
           <div className="flex min-w-0 flex-1 flex-col gap-6">
             <div className="flex items-baseline justify-between gap-12">
-              <span className="truncate text-ds-subheadline font-medium text-ds-fg">{arquivo?.name ?? 'Arquivo'}</span>
-              <span className="shrink-0 text-ds-footnote text-ds-fg-muted">{porcento}%</span>
+              <span className="truncate font-ds-mono text-ds-footnote font-medium text-ds-fg">{arquivo?.name ?? 'Arquivo'}</span>
+              <span className="shrink-0 font-ds-mono text-ds-caption1 text-ds-fg-muted">{porcento}%</span>
             </div>
             <div
               role="progressbar"
@@ -263,16 +262,18 @@ export function Dropzone({
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={porcento}
-              className="h-4 overflow-hidden rounded-ds-full bg-ds-border"
+              className="h-2 overflow-hidden rounded-ds-full bg-ds-border"
             >
               <motion.div
                 initial={false}
                 animate={{ width: `${porcento}%` }}
                 transition={reduzir ? { duration: 0 } : molaSuave}
-                className="h-full rounded-ds-full bg-ds-brand"
+                className="h-full rounded-ds-full bg-ds-espectro"
               />
             </div>
-            <span className="text-ds-footnote text-ds-fg-muted">Enviando…</span>
+            <span className="font-ds-mono text-ds-caption1 text-ds-fg-muted">
+              {arquivo ? `${tamanhoLegivel(arquivo.size)}, enviando…` : 'Enviando…'}
+            </span>
           </div>
           <Button variant="ghost" size="sm" iconOnly={CloseCircle} aria-label="Cancelar envio" onClick={remover} />
         </div>
@@ -283,17 +284,17 @@ export function Dropzone({
           <span className={cn(medalha, 'relative text-ds-fg-secondary')}>
             <Icon icon={DocumentText} size={20} />
             <motion.span
-              initial={reduzir ? false : { scale: 0, rotate: -30 }}
-              animate={{ scale: 1, rotate: 0 }}
-              transition={molaBrincalhona}
+              initial={reduzir ? false : { scale: 0.4, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={molaSuave}
               className="absolute -right-6 -bottom-6 flex rounded-ds-full bg-ds-surface text-ds-success-solid"
             >
               <Icon icon={TickCircle} size={16} variant="Bold" />
             </motion.span>
           </span>
           <div className="flex min-w-0 flex-1 flex-col gap-2">
-            <span className="truncate text-ds-subheadline font-medium text-ds-fg">{arquivo?.name ?? 'Arquivo'}</span>
-            <span role="status" className="text-ds-footnote text-ds-fg-muted">
+            <span className="truncate font-ds-mono text-ds-footnote font-medium text-ds-fg">{arquivo?.name ?? 'Arquivo'}</span>
+            <span role="status" className="font-ds-mono text-ds-caption1 text-ds-fg-muted">
               {arquivo ? `${tamanhoLegivel(arquivo.size)}, enviado` : 'Enviado'}
             </span>
           </div>
@@ -315,7 +316,7 @@ export function Dropzone({
           </span>
           <div role="alert" className="flex min-w-144 flex-1 flex-col gap-2">
             <span className="text-ds-subheadline font-medium text-ds-fg">Não deu para enviar</span>
-            <span className="text-ds-footnote text-ds-danger-fg">{falha ?? error ?? 'Algo saiu do lugar no caminho. Tente outra vez.'}</span>
+            <span className="text-ds-footnote text-ds-danger-fg">{falha ?? error ?? 'O envio falhou. Tente outra vez.'}</span>
           </div>
           <Button variant="tertiary" size="sm" leftIcon={Refresh2} disabled={disabled} onClick={tentarDeNovo}>
             Tentar de novo
