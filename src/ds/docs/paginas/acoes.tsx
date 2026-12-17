@@ -4,7 +4,7 @@ import { Button, type ButtonSize, type ButtonVariant } from '../../components/Bu
 import { Exemplo, Props, Secao, Variante, Variantes } from '../blocos'
 import type { PaginaDoc } from '../tipos'
 
-const VARIANTES: ButtonVariant[] = ['primary', 'secondary', 'tertiary', 'ghost', 'destructive', 'link', 'accent']
+const VARIANTES: ButtonVariant[] = ['primary', 'secondary', 'tertiary', 'ghost', 'destructive', 'link']
 const TAMANHOS: ButtonSize[] = ['sm', 'md', 'lg']
 
 function PaginaButton() {
@@ -30,7 +30,7 @@ import { Button } from '@/ds/components/Button'
         <Button variant="tertiary">Ver exemplo</Button>
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="Uma ação principal por tela. A variante accent usa o acento linha e fica reservada ao CTA mais importante da página.">
+      <Secao titulo="Variantes" descricao="Uma ação principal por tela.">
         <Variantes colunas={4}>
           {VARIANTES.map((variante) => (
             <Variante key={variante} rotulo={variante}>
@@ -110,7 +110,7 @@ import { Button } from '@/ds/components/Button'
       <Secao titulo="Props">
         <Props
           linhas={[
-            { nome: 'variant', tipo: "'primary' | 'secondary' | 'tertiary' | 'ghost' | 'destructive' | 'link' | 'accent'", padrao: "'primary'", descricao: 'Peso visual da ação.' },
+            { nome: 'variant', tipo: "'primary' | 'secondary' | 'tertiary' | 'ghost' | 'destructive' | 'link'", padrao: "'primary'", descricao: 'Peso visual da ação.' },
             { nome: 'size', tipo: "'sm' | 'md' | 'lg'", padrao: "'md'", descricao: 'Altura de 32, 40 ou 48px.' },
             { nome: 'leftIcon', tipo: 'Icon', descricao: 'Ícone iconsax antes do texto.' },
             { nome: 'rightIcon', tipo: 'Icon', descricao: 'Ícone iconsax depois do texto.' },

@@ -2,30 +2,33 @@
 
 export const neutros = [
   { nome: 'gray-0', valor: '#FFFFFF' },
-  { nome: 'gray-50', valor: '#FBFBFD' },
-  { nome: 'gray-100', valor: '#F5F5F7' },
-  { nome: 'gray-200', valor: '#E8E8ED' },
-  { nome: 'gray-300', valor: '#D2D2D7' },
-  { nome: 'gray-500', valor: '#86868B' },
-  { nome: 'gray-600', valor: '#6E6E73' },
-  { nome: 'gray-700', valor: '#424245' },
-  { nome: 'gray-900', valor: '#1D1D1F' },
+  { nome: 'gray-50', valor: '#FAFAFA' },
+  { nome: 'gray-100', valor: '#F4F4F5' },
+  { nome: 'gray-200', valor: '#E4E4E7' },
+  { nome: 'gray-300', valor: '#D4D4D8' },
+  { nome: 'gray-400', valor: '#A1A1AA' },
+  { nome: 'gray-500', valor: '#71717A' },
+  { nome: 'gray-600', valor: '#52525B' },
+  { nome: 'gray-800', valor: '#27272A' },
+  { nome: 'gray-900', valor: '#18181B' },
+  { nome: 'gray-950', valor: '#09090B' },
 ] as const
 
 export const indigo = [
-  { nome: 'indigo-50', valor: '#F1F1FD' },
-  { nome: 'indigo-100', valor: '#E3E3FA' },
-  { nome: 'indigo-200', valor: '#C8C8F5' },
-  { nome: 'indigo-300', valor: '#A6A6EE' },
-  { nome: 'indigo-400', valor: '#8080E3' },
-  { nome: 'indigo-500', valor: '#5B5BD6' },
-  { nome: 'indigo-600', valor: '#4747BD' },
-  { nome: 'indigo-700', valor: '#38389A' },
-  { nome: 'indigo-800', valor: '#2B2B76' },
-  { nome: 'indigo-900', valor: '#1F1F54' },
+  { nome: 'indigo-50', valor: '#EEF0FF' },
+  { nome: 'indigo-100', valor: '#E0E3FF' },
+  { nome: 'indigo-200', valor: '#C7CBFE' },
+  { nome: 'indigo-300', valor: '#A5A8FB' },
+  { nome: 'indigo-400', valor: '#7C78F3' },
+  { nome: 'indigo-500', valor: '#4F46E5' },
+  { nome: 'indigo-600', valor: '#4338CA' },
+  { nome: 'indigo-700', valor: '#372FA5' },
+  { nome: 'indigo-800', valor: '#2E2982' },
+  { nome: 'indigo-900', valor: '#1E1B4B' },
 ] as const
 
-export const pasteis = ['lilas', 'ceu', 'menta', 'pessego', 'manteiga'] as const
+/** Cores do espectro, na ordem do gradiente. Uso restrito: ver a página de cores. */
+export const espectro = ['ciano', 'azul', 'violeta', 'rosa', 'laranja'] as const
 export const semanticas = ['success', 'warning', 'danger', 'info'] as const
 
 export const papeis = [

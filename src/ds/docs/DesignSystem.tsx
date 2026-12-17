@@ -62,7 +62,7 @@ function Documentacao() {
         </button>
         <Link to={RAIZ} className="ds-foco flex items-baseline gap-8 rounded-ds-xs text-ds-headline text-ds-fg">
           Fitcheck
-          <span className="ds-destaque text-ds-fg-muted">sob medida</span>
+          <span className="font-ds-mono text-ds-caption1 text-ds-fg-subtle">sob medida</span>
         </Link>
         <div className="ml-auto flex items-center gap-8">
           <Busca valor={busca} aoMudar={setBusca} resultados={filtradas} className="hidden w-240 md:block" />

@@ -5,7 +5,7 @@ import { molaBrincalhona, pressionar } from '../tokens/motion'
 import { Icon, type Glifo } from './Icon'
 import { Spinner } from './Spinner'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'ghost' | 'destructive' | 'link' | 'accent'
+export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'ghost' | 'destructive' | 'link'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 const base =
@@ -25,8 +25,6 @@ const variantes: Record<ButtonVariant, string> = {
     'rounded-ds-full bg-ds-danger-solid text-ds-gray-0 hover:bg-ds-danger-solid-hover active:bg-ds-danger-solid-hover aria-disabled:bg-ds-bg-muted aria-disabled:text-ds-fg-disabled',
   link:
     'rounded-ds-xs text-ds-brand-fg underline-offset-4 hover:underline aria-disabled:text-ds-fg-disabled aria-disabled:no-underline',
-  accent:
-    'rounded-ds-full bg-ds-linha text-ds-on-linha hover:bg-ds-linha-hover active:bg-ds-linha-pressed aria-disabled:bg-ds-bg-muted aria-disabled:text-ds-fg-disabled',
 }
 
 const tamanhos: Record<ButtonSize, { caixa: string; quadrado: string; link: string; icone: 14 | 16 | 20 }> = {
