@@ -3,6 +3,9 @@ import { paginas as acoesExtras } from './paginas/acoes-extras'
 import { paginas as conteudo } from './paginas/conteudo'
 import { paginas as exibicao } from './paginas/exibicao'
 import { paginas as feedback } from './paginas/feedback'
+import { paginas as fundos } from './paginas/fundos'
+import { paginas as ilustracoes } from './paginas/ilustracoes'
+import { paginas as midia } from './paginas/midia'
 import { paginas as formularios } from './paginas/formularios'
 import { paginas as fundamentos } from './paginas/fundamentos'
 import { paginas as navegacao } from './paginas/navegacao'
@@ -20,9 +23,12 @@ export const paginas: PaginaDoc[] = [
   ...feedback,
   ...conteudo,
   ...patterns,
+  ...fundos,
+  ...ilustracoes,
+  ...midia,
 ]
 
-export const grupos: GrupoDoc[] = ['Fundamentos', 'Componentes', 'Patterns']
+export const grupos: GrupoDoc[] = ['Fundamentos', 'Componentes', 'Patterns', 'Ilustrações e mídia']
 
 export type SecaoMenu = { titulo?: string; paginas: PaginaDoc[] }
 
