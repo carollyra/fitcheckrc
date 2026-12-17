@@ -1,7 +1,7 @@
 import { motion, useMotionValue, useReducedMotion } from 'framer-motion'
 import type { KeyboardEvent, MouseEvent, PointerEvent, ReactNode } from 'react'
 import { cn } from '../../lib/cn'
-import { molaBrincalhona } from '../tokens/motion'
+import { molaSuave } from '../tokens/motion'
 
 export type CardVariant = 'simples' | 'interativo' | 'destaque'
 export type CardPadding = 'sm' | 'md' | 'lg'
@@ -17,14 +17,22 @@ const superficie = 'relative flex flex-col rounded-ds-lg bg-ds-surface text-left
 /** Lado do brilho que segue o mouse no cartão interativo, em px. */
 const BRILHO = 280
 
-const CORES_DESTAQUE =
-  'conic-gradient(var(--ds-indigo-500), var(--ds-ceu), var(--ds-menta), var(--ds-pessego), var(--ds-indigo-400), var(--ds-ceu), var(--ds-indigo-500))'
+/** Contorno tracejado no lugar da borda contínua. */
+const tracejado = 'border-dashed border-ds-border-strong'
+
+// O gradiente é escrito aqui, e não herdado, para o ângulo animado valer no próprio cartão.
+const BORDA_VIVA =
+  'linear-gradient(var(--ds-surface), var(--ds-surface)) padding-box, conic-gradient(from var(--ds-angulo), var(--ds-espectro-pontos), var(--ds-espectro-ciano)) border-box'
 
 export type CardProps = {
   variant?: CardVariant
   /** Preenchimento interno: 16, 24 ou 32px. */
   padding?: CardPadding
-  /** Pesponto tracejado por dentro da borda. */
+  /** Contorno tracejado no `simples` e no `interativo`, para o que ainda é rascunho ou opcional. */
+  dashed?: boolean
+  /** Só no `destaque`: a borda do espectro gira devagar. Use em um cartão por tela. */
+  animated?: boolean
+  /** @deprecated Use `dashed`. */
   costurado?: boolean
   /** Só no `interativo`: com `href` o cartão inteiro vira um link. */
   href?: string
@@ -48,6 +56,8 @@ export type CardProps = {
 export function Card({
   variant = 'simples',
   padding = 'md',
+  dashed = false,
+  animated = false,
   costurado = false,
   href,
   target,
@@ -62,7 +72,7 @@ export function Card({
     return (
       <CartaoInterativo
         padding={padding}
-        costurado={costurado}
+        dashed={dashed || costurado}
         href={href}
         target={target}
         rel={rel}
@@ -78,15 +88,25 @@ export function Card({
 
   if (variant === 'destaque') {
     return (
-      <CartaoDestaque padding={padding} costurado={costurado} className={className} {...resto}>
+      <div
+        className={cn(
+          superficie,
+          'shadow-ds-2',
+          animated ? 'animate-ds-espectro border border-transparent motion-reduce:animate-none' : 'ds-espectro-borda',
+          preenchimentos[padding],
+          className,
+        )}
+        style={animated ? { background: BORDA_VIVA } : undefined}
+        {...resto}
+      >
         {children}
-      </CartaoDestaque>
+      </div>
     )
   }
 
   return (
     <div
-      className={cn(superficie, 'border border-ds-border', preenchimentos[padding], costurado && 'ds-pesponto', className)}
+      className={cn(superficie, 'border border-ds-border', preenchimentos[padding], (dashed || costurado) && tracejado, className)}
       {...resto}
     >
       {children}
@@ -94,9 +114,9 @@ export function Card({
   )
 }
 
-type ParteProps = Omit<CardProps, 'variant'> & { padding: CardPadding; costurado: boolean }
+type ParteProps = Omit<CardProps, 'variant' | 'animated' | 'costurado'> & { padding: CardPadding; dashed: boolean }
 
-function CartaoInterativo({ padding, costurado, href, target, rel, onClick, disabled, className, children, ...resto }: ParteProps) {
+function CartaoInterativo({ padding, dashed, href, target, rel, onClick, disabled, className, children, ...resto }: ParteProps) {
   const reduzir = useReducedMotion()
   const brilhoX = useMotionValue(0)
   const brilhoY = useMotionValue(0)
@@ -113,7 +133,7 @@ function CartaoInterativo({ padding, costurado, href, target, rel, onClick, disa
     'ds-foco group/cartao isolate border border-ds-border transition-colors duration-200 ease-ds',
     parado ? 'cursor-not-allowed text-ds-fg-disabled' : 'cursor-pointer hover:border-ds-border-strong active:bg-ds-bg-subtle',
     preenchimentos[padding],
-    costurado && 'ds-pesponto',
+    dashed && tracejado,
     className,
   )
 
@@ -135,7 +155,8 @@ function CartaoInterativo({ padding, costurado, href, target, rel, onClick, disa
               y: brilhoY,
               width: BRILHO,
               height: BRILHO,
-              background: 'radial-gradient(circle, color-mix(in srgb, var(--ds-brand) 16%, transparent), transparent 68%)',
+              background:
+                'radial-gradient(circle, color-mix(in srgb, var(--ds-espectro-violeta) 14%, transparent), color-mix(in srgb, var(--ds-espectro-ciano) 6%, transparent) 36%, transparent 68%)',
             }}
           />
         </span>
@@ -145,9 +166,9 @@ function CartaoInterativo({ padding, costurado, href, target, rel, onClick, disa
   )
 
   const gestos = {
-    whileHover: parado || reduzir ? undefined : { y: -4 },
+    whileHover: parado || reduzir ? undefined : { y: -2 },
     whileTap: parado || reduzir ? undefined : { y: 0, scale: 0.98 },
-    transition: molaBrincalhona,
+    transition: molaSuave,
     onPointerMove: parado ? undefined : seguir,
   }
 
@@ -200,34 +221,6 @@ function CartaoInterativo({ padding, costurado, href, target, rel, onClick, disa
   )
 }
 
-function CartaoDestaque({ padding, costurado, className, children, ...resto }: ParteProps) {
-  const reduzir = useReducedMotion()
-
-  return (
-    <div className={cn('relative isolate rounded-ds-lg shadow-ds-2', className)} style={{ padding: 1.5 }} {...resto}>
-      {/* O disco é maior que a diagonal do cartão (150cqmax) e gira por trás; só a beirada de 1.5px aparece. */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-ds-lg"
-        style={{ containerType: 'size' }}
-      >
-        <motion.span
-          className="absolute top-1/2 left-1/2 block rounded-ds-full"
-          style={{ width: '150cqmax', height: '150cqmax', x: '-50%', y: '-50%', background: CORES_DESTAQUE }}
-          animate={reduzir ? undefined : { rotate: 360 }}
-          transition={{ duration: 12, ease: 'linear', repeat: Infinity }}
-        />
-      </span>
-      <div
-        className={cn(superficie, 'h-full', preenchimentos[padding], costurado && 'ds-pesponto')}
-        style={{ borderRadius: 'calc(var(--radius-ds-lg) - 1.5px)' }}
-      >
-        {children}
-      </div>
-    </div>
-  )
-}
-
 export type CardHeaderProps = {
   title: ReactNode
   description?: ReactNode
@@ -257,16 +250,18 @@ export function CardBody({ className, children }: { className?: string; children
 }
 
 export type CardFooterProps = {
-  /** Separa o rodapé do corpo com uma linha de costura. */
+  /** Separa o rodapé do corpo com um divisor tracejado. */
+  divider?: boolean
+  /** @deprecated Use `divider`. */
   costura?: boolean
   className?: string
   children: ReactNode
 }
 
-export function CardFooter({ costura = false, className, children }: CardFooterProps) {
+export function CardFooter({ divider = false, costura = false, className, children }: CardFooterProps) {
   return (
     <div className={cn('mt-auto flex flex-col gap-12', className)}>
-      {costura && <div aria-hidden="true" className="ds-costura" />}
+      {(divider || costura) && <div aria-hidden="true" className="ds-costura" />}
       <div className="flex flex-wrap items-center gap-8">{children}</div>
     </div>
   )

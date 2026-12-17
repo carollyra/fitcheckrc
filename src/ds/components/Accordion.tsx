@@ -7,13 +7,15 @@ import { Icon } from './Icon'
 
 export type AccordionVariant = 'linha' | 'card'
 export type AccordionSize = 'sm' | 'md' | 'lg'
+/** `costura` é o nome antigo de `tracejado` e continua aceito. */
+export type AccordionDivider = 'linha' | 'tracejado' | 'costura'
 
-type Medida = { gatilho: string; titulo: string; painel: string; icone: 14 | 16 | 20 }
+type Medida = { gatilho: string; titulo: string; painel: string; caixa: string; icone: 14 | 16 | 20 }
 
 const tamanhos: Record<AccordionSize, Medida> = {
-  sm: { gatilho: 'min-h-40 gap-12 py-10', titulo: 'text-ds-subheadline', painel: 'pb-12 text-ds-footnote', icone: 14 },
-  md: { gatilho: 'min-h-48 gap-16 py-12', titulo: 'text-ds-callout', painel: 'pb-16 text-ds-subheadline', icone: 16 },
-  lg: { gatilho: 'min-h-56 gap-16 py-16', titulo: 'text-ds-headline', painel: 'pb-20 text-ds-callout', icone: 20 },
+  sm: { gatilho: 'min-h-40 gap-12 py-10', titulo: 'text-ds-subheadline', painel: 'pb-12 text-ds-footnote', caixa: 'size-24', icone: 14 },
+  md: { gatilho: 'min-h-48 gap-16 py-12', titulo: 'text-ds-callout', painel: 'pb-16 text-ds-subheadline', caixa: 'size-28', icone: 16 },
+  lg: { gatilho: 'min-h-56 gap-16 py-16', titulo: 'text-ds-headline', painel: 'pb-20 text-ds-callout', caixa: 'size-32', icone: 20 },
 }
 
 const recuos: Record<AccordionSize, string> = { sm: 'px-12', md: 'px-16', lg: 'px-20' }
@@ -23,7 +25,7 @@ type Contexto = {
   alternar: (valor: string) => void
   variant: AccordionVariant
   size: AccordionSize
-  divider: 'linha' | 'costura'
+  divider: AccordionDivider
   headingLevel: 2 | 3 | 4 | 5 | 6
 }
 
@@ -32,8 +34,8 @@ const ContextoAccordion = createContext<Contexto | null>(null)
 type Comum = {
   variant?: AccordionVariant
   size?: AccordionSize
-  /** Só na variante `linha`: troca a linha contínua entre os itens por uma costura tracejada. */
-  divider?: 'linha' | 'costura'
+  /** Só na variante `linha`: troca a linha contínua entre os itens por um divisor tracejado. */
+  divider?: AccordionDivider
   /** Nível do título de cada item, de 2 a 6. */
   headingLevel?: 2 | 3 | 4 | 5 | 6
   className?: string
@@ -134,7 +136,7 @@ export function AccordionItem({ value, title, disabled = false, className, child
       className={cn(
         'group/item relative',
         emCartao
-          ? 'rounded-ds-md border border-ds-border bg-ds-surface transition-colors duration-200 ease-ds'
+          ? 'rounded-ds-md border border-ds-border bg-ds-surface transition-colors duration-200 ease-ds hover:border-ds-border-strong'
           : divider === 'linha' && 'border-b border-ds-border last:border-b-0',
         emCartao && aberto && 'border-ds-border-strong',
         className,
@@ -150,23 +152,32 @@ export function AccordionItem({ value, title, disabled = false, className, child
           aria-disabled={disabled || undefined}
           onClick={() => !disabled && alternar(value)}
           className={cn(
-            'ds-foco flex w-full items-center justify-between text-left font-medium transition-colors duration-200 ease-ds',
+            'ds-foco group/gatilho flex w-full items-center justify-between text-left font-medium transition-colors duration-200 ease-ds',
             medida.gatilho,
             medida.titulo,
             emCartao ? cn('rounded-ds-md', recuos[size]) : 'rounded-ds-xs',
-            disabled ? 'cursor-not-allowed text-ds-fg-disabled' : 'cursor-pointer text-ds-fg hover:text-ds-brand-fg active:text-ds-brand-fg',
+            disabled ? 'cursor-not-allowed text-ds-fg-disabled' : 'cursor-pointer text-ds-fg',
           )}
         >
           <span className="min-w-0">{title}</span>
-          <Icon
-            icon={ArrowDown2}
-            size={medida.icone}
+          {/* O hover acende só a caixa da seta: o título não muda de cor. */}
+          <span
+            data-accordion-seta
             className={cn(
-              'transition-transform duration-300 ease-ds motion-reduce:transition-none',
-              aberto && 'rotate-180',
-              disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-muted',
+              'flex shrink-0 items-center justify-center rounded-ds-xs transition-colors duration-200 ease-ds',
+              medida.caixa,
+              disabled
+                ? 'text-ds-fg-disabled'
+                : 'text-ds-fg-subtle group-hover/gatilho:bg-ds-hover group-hover/gatilho:text-ds-fg group-active/gatilho:bg-ds-pressed',
+              aberto && !disabled && 'text-ds-fg',
             )}
-          />
+          >
+            <Icon
+              icon={ArrowDown2}
+              size={medida.icone}
+              className={cn('transition-transform duration-300 ease-ds motion-reduce:transition-none', aberto && 'rotate-180')}
+            />
+          </span>
         </button>
       </Titulo>
       <motion.div
@@ -184,7 +195,7 @@ export function AccordionItem({ value, title, disabled = false, className, child
       >
         <div className={cn('text-ds-fg-secondary', medida.painel, emCartao && recuos[size])}>{children}</div>
       </motion.div>
-      {!emCartao && divider === 'costura' && <div aria-hidden="true" className="ds-costura group-last/item:hidden" />}
+      {!emCartao && divider !== 'linha' && <div aria-hidden="true" className="ds-costura group-last/item:hidden" />}
     </div>
   )
 }

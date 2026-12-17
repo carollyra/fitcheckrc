@@ -1,4 +1,4 @@
-import { ArrowRight, Briefcase, MagicStar, Refresh2, TickCircle } from 'iconsax-react'
+import { ArrowRight, Briefcase, Refresh2, TickCircle } from 'iconsax-react'
 import { useEffect, useRef, useState } from 'react'
 import { Accordion, AccordionItem, type AccordionSize } from '../../components/Accordion'
 import { Button } from '../../components/Button'
@@ -58,7 +58,7 @@ import { Card, CardBody, CardFooter, CardHeader } from '@/ds/components/Card'
         </div>
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="O destaque fica reservado a um cartão por tela, como o plano recomendado ou a melhor vaga.">
+      <Secao titulo="Variantes" descricao="O destaque leva a borda do espectro e fica reservado a um cartão por tela, como o plano recomendado ou a melhor vaga.">
         <Variantes colunas={3}>
           <Variante rotulo="simples">
             <Card className="w-full">
@@ -75,25 +75,25 @@ import { Card, CardBody, CardFooter, CardHeader } from '@/ds/components/Card'
           <Variante rotulo="destaque">
             <Card variant="destaque" className="w-full">
               <CardHeader title="Melhor vaga para você" description="Aderência de 92%" />
-              <CardBody>A borda em gradiente gira devagar, sem distrair.</CardBody>
+              <CardBody>Borda de 1px com o gradiente do espectro, parada.</CardBody>
             </Card>
           </Variante>
-          <Variante rotulo="simples + costurado">
-            <Card costurado className="w-full">
+          <Variante rotulo="destaque + animated">
+            <Card variant="destaque" animated className="w-full">
+              <CardHeader title="Análise em andamento" description="Lendo a vaga" />
+              <CardBody>A mesma borda, girando devagar enquanto o Fitcheck trabalha.</CardBody>
+            </Card>
+          </Variante>
+          <Variante rotulo="simples + dashed">
+            <Card dashed className="w-full">
               <CardHeader title="Palavras-chave" description="8 de 12 encontradas" />
-              <CardBody>O pesponto por dentro marca peças feitas sob medida.</CardBody>
+              <CardBody>O contorno tracejado marca o que ainda é rascunho ou opcional.</CardBody>
             </Card>
           </Variante>
-          <Variante rotulo="interativo + costurado">
-            <Card variant="interativo" costurado onClick={() => {}} className="w-full">
-              <CardHeader title="Formação" description="Tudo certo" />
-              <CardBody>Clicável por inteiro, com o mesmo pesponto.</CardBody>
-            </Card>
-          </Variante>
-          <Variante rotulo="destaque + costurado">
-            <Card variant="destaque" costurado className="w-full">
-              <CardHeader title="Plano sob medida" description="R$ 29 por mês" />
-              <CardBody>Análises ilimitadas e edição por chat.</CardBody>
+          <Variante rotulo="interativo + dashed">
+            <Card variant="interativo" dashed onClick={() => {}} className="w-full">
+              <CardHeader title="Adicionar formação" description="Seção vazia" />
+              <CardBody>Clicável por inteiro, com o mesmo contorno.</CardBody>
             </Card>
           </Variante>
         </Variantes>
@@ -112,7 +112,7 @@ import { Card, CardBody, CardFooter, CardHeader } from '@/ds/components/Card'
         </Variantes>
       </Secao>
 
-      <Secao titulo="Cabeçalho, corpo e rodapé" descricao="As três partes são opcionais. O rodapé pode ser separado por uma linha de costura.">
+      <Secao titulo="Cabeçalho, corpo e rodapé" descricao="As três partes são opcionais. O rodapé pode ser separado por um divisor tracejado.">
         <Exemplo
           codigo={`
 <Card variant="destaque" padding="lg">
@@ -120,7 +120,7 @@ import { Card, CardBody, CardFooter, CardHeader } from '@/ds/components/Card'
     <Icon icon={Briefcase} size={20} />
   </CardHeader>
   <CardBody>Seu currículo cobre 11 das 12 palavras-chave da vaga.</CardBody>
-  <CardFooter costura>
+  <CardFooter divider>
     <Button size="sm" rightIcon={ArrowRight}>Ver análise</Button>
     <Button size="sm" variant="ghost">Depois</Button>
   </CardFooter>
@@ -134,7 +134,7 @@ import { Card, CardBody, CardFooter, CardHeader } from '@/ds/components/Card'
               </span>
             </CardHeader>
             <CardBody>Seu currículo cobre 11 das 12 palavras-chave da vaga.</CardBody>
-            <CardFooter costura>
+            <CardFooter divider>
               <Button size="sm" rightIcon={ArrowRight}>
                 Ver análise
               </Button>
@@ -146,7 +146,7 @@ import { Card, CardBody, CardFooter, CardHeader } from '@/ds/components/Card'
         </Exemplo>
       </Secao>
 
-      <Secao titulo="Estados" descricao="Estados do cartão interativo. No hover ele sobe com mola, ao pressionar afunda um pouco.">
+      <Secao titulo="Estados" descricao="Estados do cartão interativo. No hover ele sobe 2px com mola suave, ao pressionar afunda um pouco.">
         <Variantes colunas={3}>
           <Variante rotulo="default">
             <Card variant="interativo" onClick={() => {}} className="w-full">
@@ -154,7 +154,7 @@ import { Card, CardBody, CardFooter, CardHeader } from '@/ds/components/Card'
             </Card>
           </Variante>
           <Variante rotulo="hover">
-            <Card variant="interativo" onClick={() => {}} className="w-full -translate-y-4 border-ds-border-strong shadow-ds-3">
+            <Card variant="interativo" onClick={() => {}} className="w-full -translate-y-2 border-ds-border-strong shadow-ds-3">
               <CardHeader title="Experiência" description="5 ajustes sugeridos" />
             </Card>
           </Variante>
@@ -187,9 +187,10 @@ import { Card, CardBody, CardFooter, CardHeader } from '@/ds/components/Card'
         <Props
           titulo="Card"
           linhas={[
-            { nome: 'variant', tipo: "'simples' | 'interativo' | 'destaque'", padrao: "'simples'", descricao: 'Superfície com borda, cartão clicável por inteiro ou borda em gradiente que gira.' },
+            { nome: 'variant', tipo: "'simples' | 'interativo' | 'destaque'", padrao: "'simples'", descricao: 'Superfície com borda hairline, cartão clicável por inteiro ou borda com o gradiente do espectro.' },
             { nome: 'padding', tipo: "'sm' | 'md' | 'lg'", padrao: "'md'", descricao: 'Preenchimento de 16, 24 ou 32px.' },
-            { nome: 'costurado', tipo: 'boolean', padrao: 'false', descricao: 'Pesponto tracejado por dentro da borda.' },
+            { nome: 'dashed', tipo: 'boolean', padrao: 'false', descricao: 'Só no simples e no interativo: contorno tracejado no lugar da borda contínua.' },
+            { nome: 'animated', tipo: 'boolean', padrao: 'false', descricao: 'Só no destaque: a borda do espectro gira devagar. Fica parada com movimento reduzido.' },
             { nome: 'href', tipo: 'string', descricao: 'Só no interativo: transforma o cartão em link.' },
             { nome: 'target', tipo: 'string', descricao: 'Só no interativo com href.' },
             { nome: 'rel', tipo: 'string', descricao: 'Só no interativo com href.' },
@@ -213,7 +214,7 @@ import { Card, CardBody, CardFooter, CardHeader } from '@/ds/components/Card'
           titulo="CardBody e CardFooter"
           linhas={[
             { nome: 'children', tipo: 'ReactNode', obrigatoria: true, descricao: 'Conteúdo da parte.' },
-            { nome: 'costura', tipo: 'boolean', padrao: 'false', descricao: 'Só no CardFooter: linha de costura acima do rodapé.' },
+            { nome: 'divider', tipo: 'boolean', padrao: 'false', descricao: 'Só no CardFooter: divisor tracejado acima do rodapé.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes extras.' },
           ]}
         />
@@ -286,8 +287,8 @@ const [aberto, setAberto] = useState<string | null>('aderencia')
           <Variante rotulo='variant="linha"' className="items-start">
             <Accordion defaultValue="aderencia">{itens.slice(0, 2)}</Accordion>
           </Variante>
-          <Variante rotulo='variant="linha" divider="costura"' className="items-start">
-            <Accordion divider="costura" defaultValue="aderencia">
+          <Variante rotulo='variant="linha" divider="tracejado"' className="items-start">
+            <Accordion divider="tracejado" defaultValue="aderencia">
               {itens.slice(0, 2)}
             </Accordion>
           </Variante>
@@ -316,7 +317,7 @@ const [aberto, setAberto] = useState<string | null>('aderencia')
         </Variantes>
       </Secao>
 
-      <Secao titulo="Estados">
+      <Secao titulo="Estados" descricao="O título não muda de cor: no hover só a caixa da seta acende.">
         <Variantes colunas={3}>
           <Variante rotulo="default (fechado)" className="items-start">
             <Accordion variant="card">
@@ -334,7 +335,14 @@ const [aberto, setAberto] = useState<string | null>('aderencia')
           </Variante>
           <Variante rotulo="hover" className="items-start">
             <Accordion variant="card">
-              <AccordionItem value="a" title="Resumo profissional" className="[&_button]:text-ds-brand-fg">
+              <AccordionItem value="a" title="Resumo profissional" className="border-ds-border-strong [&_[data-accordion-seta]]:bg-ds-hover [&_[data-accordion-seta]]:text-ds-fg">
+                Conteúdo
+              </AccordionItem>
+            </Accordion>
+          </Variante>
+          <Variante rotulo="pressed" className="items-start">
+            <Accordion variant="card">
+              <AccordionItem value="a" title="Resumo profissional" className="border-ds-border-strong [&_[data-accordion-seta]]:bg-ds-pressed [&_[data-accordion-seta]]:text-ds-fg">
                 Conteúdo
               </AccordionItem>
             </Accordion>
@@ -372,7 +380,7 @@ const [aberto, setAberto] = useState<string | null>('aderencia')
             { nome: 'defaultValue', tipo: 'string | null | string[]', descricao: 'Itens abertos ao montar, no modo não controlado.' },
             { nome: 'onValueChange', tipo: '(valor) => void', descricao: 'Recebe string ou null em single e string[] em multiple.' },
             { nome: 'variant', tipo: "'linha' | 'card'", padrao: "'linha'", descricao: 'Itens divididos por linha ou cada item em um cartão.' },
-            { nome: 'divider', tipo: "'linha' | 'costura'", padrao: "'linha'", descricao: 'Só na variante linha: divisor contínuo ou em costura tracejada.' },
+            { nome: 'divider', tipo: "'linha' | 'tracejado'", padrao: "'linha'", descricao: 'Só na variante linha: divisor contínuo ou tracejado.' },
             { nome: 'size', tipo: "'sm' | 'md' | 'lg'", padrao: "'md'", descricao: 'Altura mínima do título de 40, 48 ou 56px.' },
             { nome: 'headingLevel', tipo: '2 | 3 | 4 | 5 | 6', padrao: '3', descricao: 'Nível do heading de cada título.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes extras.' },
@@ -448,7 +456,7 @@ import { ChatBubble, ChatThread } from '@/ds/components/ChatBubble'
                 name="Assistente"
                 time="14:32"
                 actions={
-                  <Button size="sm" variant={etapa === 'aplicado' ? 'tertiary' : 'primary'} leftIcon={etapa === 'aplicado' ? TickCircle : MagicStar} disabled={etapa === 'aplicado'} onClick={() => setEtapa('aplicado')}>
+                  <Button size="sm" variant={etapa === 'aplicado' ? 'tertiary' : 'primary'} leftIcon={etapa === 'aplicado' ? TickCircle : undefined} disabled={etapa === 'aplicado'} onClick={() => setEtapa('aplicado')}>
                     {etapa === 'aplicado' ? 'Aplicado' : 'Aplicar'}
                   </Button>
                 }
@@ -471,7 +479,7 @@ import { ChatBubble, ChatThread } from '@/ds/components/ChatBubble'
         </div>
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="O balão do usuário usa a cor da marca e fica à direita. O do assistente é neutro e fica à esquerda.">
+      <Secao titulo="Variantes" descricao="O balão do usuário é sólido, na cor do texto, e fica à direita. O do assistente tem borda hairline e fica à esquerda. Sem foto, o assistente ganha a inicial com a borda do espectro.">
         <Variantes colunas={2}>
           <Variante rotulo='author="user"'>
             <ChatBubble author="user" animated={false}>
@@ -506,6 +514,14 @@ import { ChatBubble, ChatThread } from '@/ds/components/ChatBubble'
           <Variante rotulo="typing">
             <ChatBubble author="assistant" typing animated={false} />
           </Variante>
+          <Variante rotulo="typing com nome">
+            <ChatBubble author="assistant" name="Fitcheck" typing animated={false} />
+          </Variante>
+          <Variante rotulo="texto curto">
+            <ChatBubble author="user" animated={false}>
+              Pode aplicar.
+            </ChatBubble>
+          </Variante>
           <Variante rotulo="typing (user)">
             <ChatBubble author="user" typing animated={false} />
           </Variante>
@@ -520,7 +536,7 @@ import { ChatBubble, ChatThread } from '@/ds/components/ChatBubble'
               animated={false}
               actions={
                 <>
-                  <Button size="sm" leftIcon={MagicStar}>
+                  <Button size="sm">
                     Aplicar
                   </Button>
                   <Button size="sm" variant="ghost">
@@ -543,7 +559,7 @@ import { ChatBubble, ChatThread } from '@/ds/components/ChatBubble'
       <Secao titulo="Acessibilidade">
         <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-secondary">
           O ChatThread tem role="log" e aria-live educado: cada mensagem nova é lida sem interromper quem está digitando. Sem nome visível, o balão anuncia "Você" ou
-          "Assistente" antes do texto. O estado typing é lido como "está digitando" e os pontos ficam parados com movimento reduzido.
+          "Assistente" antes do texto. O estado typing é lido como "está digitando" e os pontos ficam parados com movimento reduzido. O balão ocupa no máximo 4/5 da largura da conversa.
         </p>
       </Secao>
 
@@ -552,7 +568,7 @@ import { ChatBubble, ChatThread } from '@/ds/components/ChatBubble'
           titulo="ChatBubble"
           linhas={[
             { nome: 'author', tipo: "'user' | 'assistant'", obrigatoria: true, descricao: 'Define o lado, a cor e a direção da entrada.' },
-            { nome: 'typing', tipo: 'boolean', padrao: 'false', descricao: 'Mostra três pontos em onda no lugar do texto.' },
+            { nome: 'typing', tipo: 'boolean', padrao: 'false', descricao: 'Mostra três pontos em onda no lugar do texto. No assistente, os pontos levam as cores do espectro.' },
             { nome: 'avatar', tipo: 'string', descricao: 'Endereço da foto. Sem foto e com name, mostra a inicial.' },
             { nome: 'name', tipo: 'string', descricao: 'Nome mostrado acima do balão.' },
             { nome: 'time', tipo: 'string', descricao: 'Hora já formatada, como "14:32".' },
@@ -626,18 +642,18 @@ import { DiffTexto } from '@/ds/components/DiffTexto'
         </div>
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="Lado a lado em telas largas, empilhado em colunas estreitas e inline dentro do próprio texto do currículo.">
+      <Secao titulo="Variantes" descricao="Lado a lado em telas largas, empilhado em colunas estreitas e inline dentro do próprio texto do currículo. O que entra leva o fundo do espectro, o mesmo dos trechos reescritos.">
         <Variantes colunas={3}>
           {MODOS.map((item) => (
             <Variante key={item} rotulo={`mode="${item}"`} className="items-start">
               <DiffTexto mode={item} before="Trabalhei com pesquisa de usuários." after="Conduzi 12 pesquisas com usuários." />
             </Variante>
           ))}
-          <Variante rotulo='tone="success"' className="items-start">
+          <Variante rotulo='tone="espectro"' className="items-start">
             <DiffTexto mode="inline" before="Bom conhecimento de Figma." after="Domínio avançado de Figma e design system." />
           </Variante>
-          <Variante rotulo='tone="brand"' className="items-start">
-            <DiffTexto mode="inline" tone="brand" before="Bom conhecimento de Figma." after="Domínio avançado de Figma e design system." />
+          <Variante rotulo='tone="success"' className="items-start">
+            <DiffTexto mode="inline" tone="success" before="Bom conhecimento de Figma." after="Domínio avançado de Figma e design system." />
           </Variante>
           <Variante rotulo="labels personalizados" className="items-start">
             <DiffTexto mode="empilhado" labels={{ before: 'Seu texto', after: 'Sugestão' }} before="Ajudei o time de vendas." after="Apoiei o time de vendas com 3 painéis." />
@@ -671,7 +687,7 @@ import { DiffTexto } from '@/ds/components/DiffTexto'
       <Secao titulo="Acessibilidade">
         <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-secondary">
           O que sai usa o elemento del e o que entra usa ins, cada trecho precedido de um texto só para leitores de tela ("Removido", "Adicionado"). A diferença nunca
-          depende só da cor: o que sai tem risco e o que entra tem fundo e peso maior. Com movimento reduzido, o resultado aparece pronto.
+          depende só da cor: o que sai tem risco e tom mais apagado, o que entra tem fundo e peso maior. Os contadores ao lado dos rótulos são decorativos. Com movimento reduzido, o resultado aparece pronto.
         </p>
       </Secao>
 
@@ -681,9 +697,9 @@ import { DiffTexto } from '@/ds/components/DiffTexto'
             { nome: 'before', tipo: 'string', obrigatoria: true, descricao: 'Linha original do currículo.' },
             { nome: 'after', tipo: 'string', obrigatoria: true, descricao: 'Linha sugerida.' },
             { nome: 'mode', tipo: "'lado-a-lado' | 'empilhado' | 'inline'", padrao: "'lado-a-lado'", descricao: 'Dois painéis em colunas, dois painéis em pilha ou um texto só.' },
-            { nome: 'tone', tipo: "'success' | 'brand'", padrao: "'success'", descricao: 'Cor das palavras adicionadas.' },
+            { nome: 'tone', tipo: "'espectro' | 'success'", padrao: "'espectro'", descricao: 'Realce das palavras novas: fundo do espectro ou verde.' },
             { nome: 'animated', tipo: 'boolean', padrao: 'false', descricao: 'Ao montar, o risco se desenha e as palavras novas entram em sequência.' },
-            { nome: 'labels', tipo: '{ before: string; after: string }', padrao: "{ before: 'Antes', after: 'Depois' }", descricao: 'Rótulos dos painéis.' },
+            { nome: 'labels', tipo: '{ before: string; after: string }', padrao: "{ before: 'Antes', after: 'Depois' }", descricao: 'Rótulos dos painéis, em mono e caixa alta, com o contador de palavras ao lado.' },
             { nome: 'onAccept', tipo: '() => void', descricao: 'Mostra o botão de aceitar no rodapé.' },
             { nome: 'onReject', tipo: '() => void', descricao: 'Mostra o botão de recusar no rodapé.' },
             { nome: 'acceptLabel', tipo: 'string', padrao: "'Aceitar'", descricao: 'Texto do botão de aceitar.' },
@@ -698,11 +714,22 @@ import { DiffTexto } from '@/ds/components/DiffTexto'
 
 /* -------------------------------------------------- Cartão-currículo 3D */
 
-const ACABAMENTOS: CartaoFinish[] = ['papel', 'linho', 'indigo', 'holografico', 'costurado']
+const ACABAMENTOS: CartaoFinish[] = ['claro', 'escuro', 'vidro', 'espectro', 'blueprint']
 const TAMANHOS_CARTAO: CartaoSize[] = ['sm', 'md', 'lg']
 
+/** O vidro só aparece com algo atrás: uma grade e dois pontos de cor desfocados. */
+function AtrasDoVidro() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute -inset-24">
+      <div className="ds-grade absolute inset-0 rounded-ds-lg" />
+      <div className="absolute top-1/5 left-0 size-144 rounded-ds-full bg-ds-espectro-ciano opacity-60 blur-ds-md" />
+      <div className="absolute right-0 bottom-1/5 size-128 rounded-ds-full bg-ds-espectro-rosa opacity-50 blur-ds-md" />
+    </div>
+  )
+}
+
 function PaginaCartao3D() {
-  const [acabamento, setAcabamento] = useState<CartaoFinish>('holografico')
+  const [acabamento, setAcabamento] = useState<CartaoFinish>('claro')
 
   return (
     <>
@@ -712,43 +739,70 @@ function PaginaCartao3D() {
 import { CartaoCurriculo3D } from '@/ds/components/CartaoCurriculo3D'
 
 <CartaoCurriculo3D
-  finish="holografico"
+  finish="claro"
   size="lg"
+  docId="CV-0427"
+  version="v3"
+  company="Nubank"
+  jobTitle="Product Designer"
   name="Júlia Andrade"
   role="Designer de produto sênior"
+  city="São Paulo, SP"
   score={92}
-  tags={['Figma', 'Pesquisa', 'Design system']}
+  items={[
+    { text: 'Liderei o redesign do onboarding e defini métricas de ativação para o time.', highlight: 'defini métricas de ativação' },
+    { text: 'Conduzi 12 pesquisas com usuários, com aumento de 18% na conversão.', highlight: 'aumento de 18% na conversão' },
+    { text: 'Criei o design system adotado por 4 squads de produto.', highlight: 'adotado por 4 squads' },
+  ]}
+  tags={[
+    'Figma',
+    'Pesquisa',
+    'Design system',
+    { label: 'Onboarding', status: 'parcial' },
+    { label: 'Métricas', status: 'adicionada' },
+    { label: 'Testes A/B', status: 'adicionada' },
+  ]}
+  chip="ajustando 'métricas'"
+  updatedAt="Atualizado há 2 min"
+  fileName="curriculo-nubank.pdf"
 />
 `}
       >
         <div className="flex w-full flex-col items-center gap-32 py-24">
-          <CartaoCurriculo3D finish={acabamento} size="lg" />
+          <div className="relative flex w-full justify-center" style={{ maxWidth: 360 }}>
+            {acabamento === 'vidro' && <AtrasDoVidro />}
+            <CartaoCurriculo3D finish={acabamento} size="lg" />
+          </div>
           <Seletor rotulo="Acabamento" opcoes={ACABAMENTOS} valor={acabamento} aoMudar={setAcabamento} />
           <p className="text-center text-ds-footnote text-ds-fg-muted">Passe o mouse sobre o cartão. No celular, role a página.</p>
         </div>
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="Cinco acabamentos. O material é o mesmo nos dois temas: papel continua papel no escuro.">
+      <Secao
+        titulo="Variantes"
+        descricao="Cinco acabamentos. O material é o mesmo nos dois temas: o claro continua claro no tema escuro. Só o vidro acompanha o fundo, porque deixa passar o que está atrás."
+      >
         <Variantes colunas={3}>
           {ACABAMENTOS.map((item) => (
             <Variante key={item} rotulo={`finish="${item}"`} className="py-20">
-              <CartaoCurriculo3D finish={item} size="sm" />
+              <div className="relative flex w-full justify-center" style={{ maxWidth: 200 }}>
+                {item === 'vidro' && <AtrasDoVidro />}
+                <CartaoCurriculo3D finish={item} size="sm" />
+              </div>
             </Variante>
           ))}
           <Variante rotulo="children" className="py-20">
-            <CartaoCurriculo3D finish="indigo" size="sm">
-              <div className="flex h-full flex-col justify-between p-24">
-                <span className="text-ds-caption2 tracking-rotulo uppercase opacity-70">Fitcheck</span>
-                <p className="text-ds-title1">
-                  Seu currículo, <span className="ds-destaque">sob medida</span>.
-                </p>
+            <CartaoCurriculo3D finish="escuro" size="sm">
+              <div className="flex h-full flex-col justify-between p-20">
+                <span className="font-ds-mono text-ds-caption2 uppercase opacity-70">Fitcheck · v3</span>
+                <p className="text-ds-title2">Seu currículo, na medida da vaga.</p>
               </div>
             </CartaoCurriculo3D>
           </Variante>
         </Variantes>
       </Secao>
 
-      <Secao titulo="Tamanhos" descricao="Larguras máximas de 200, 280 e 360px. O desenho escala inteiro e encolhe se faltar espaço.">
+      <Secao titulo="Tamanhos" descricao="Larguras máximas de 200, 280 e 360px. O desenho escala inteiro e encolhe se faltar espaço. No sm o documento é resumido: duas linhas de experiência, três tags e sem cidade.">
         <Exemplo
           fundo="suave"
           className="items-end gap-24 md:flex-nowrap"
@@ -759,60 +813,133 @@ import { CartaoCurriculo3D } from '@/ds/components/CartaoCurriculo3D'
 `}
         >
           {TAMANHOS_CARTAO.map((tamanho) => (
-            <CartaoCurriculo3D key={tamanho} size={tamanho} finish="linho" />
+            <CartaoCurriculo3D key={tamanho} size={tamanho} />
           ))}
         </Exemplo>
       </Secao>
 
-      <Secao titulo="Estados" descricao="A inclinação fixa (tilt) mostra aqui o que o mouse e a rolagem fazem ao vivo: a luz, a película e a sombra andam juntas.">
-        <Variantes colunas={4}>
+      <Secao
+        titulo="Tags"
+        descricao="Cada palavra da vaga mostra de onde veio: ponto verde para o que o currículo já tem, ponto âmbar para o que aparece só em parte e borda do espectro para o que o Fitcheck adicionou. Uma string simples vale como tem."
+      >
+        <Exemplo
+          fundo="suave"
+          codigo={`
+<CartaoCurriculo3D
+  score={74}
+  adjustments={1}
+  tags={[
+    'SQL',
+    { label: 'Python', status: 'tem' },
+    { label: 'Power BI', status: 'parcial' },
+    { label: 'Estatística', status: 'parcial' },
+    { label: 'dbt', status: 'adicionada' },
+  ]}
+  tagsTotal={8}
+/>
+`}
+        >
+          <CartaoCurriculo3D
+            docId="CV-0431"
+            version="v1"
+            company="iFood"
+            jobTitle="Analista de dados"
+            name="Rafael Lima"
+            role="Analista de dados pleno"
+            city="Belo Horizonte, MG"
+            score={74}
+            items={[
+              { text: 'Montei os painéis de vendas e modelei as tabelas em dbt para o time comercial.', highlight: 'modelei as tabelas em dbt' },
+              'Automatizei relatórios semanais com Python e SQL.',
+              'Apoiei o time de produto em testes de preço.',
+            ]}
+            tags={['SQL', { label: 'Python', status: 'tem' }, { label: 'Power BI', status: 'parcial' }, { label: 'Estatística', status: 'parcial' }, { label: 'dbt', status: 'adicionada' }]}
+            tagsTotal={8}
+            chip="ajustando 'dbt'"
+            updatedAt="Atualizado há 1 h"
+            fileName="curriculo-ifood.pdf"
+          />
+        </Exemplo>
+      </Secao>
+
+      <Secao
+        titulo="Estados"
+        descricao="As props tilt, hovered e scan fixam aqui o que o mouse e a rolagem fazem ao vivo: a inclinação com o brilho, o chip do hover e o feixe de leitura no meio da descida."
+      >
+        <Variantes colunas={3}>
           <Variante rotulo="repouso" className="py-20">
-            <CartaoCurriculo3D finish="indigo" size="sm" tilt={{ x: 0, y: 0 }} />
+            <CartaoCurriculo3D tilt={{ x: 0, y: 0 }} />
+          </Variante>
+          <Variante rotulo="hover (brilho e chip)" className="py-20">
+            <CartaoCurriculo3D tilt={{ x: 0.5, y: -0.4 }} hovered />
+          </Variante>
+          <Variante rotulo="feixe de leitura" className="py-20">
+            <CartaoCurriculo3D tilt={{ x: 0, y: 0 }} hovered scan={0.56} />
           </Variante>
           <Variante rotulo="mouse no canto superior esquerdo" className="py-20">
-            <CartaoCurriculo3D finish="indigo" size="sm" tilt={{ x: -0.9, y: -0.8 }} />
+            <CartaoCurriculo3D finish="escuro" tilt={{ x: -0.9, y: -0.8 }} hovered />
           </Variante>
           <Variante rotulo="mouse no canto inferior direito" className="py-20">
-            <CartaoCurriculo3D finish="indigo" size="sm" tilt={{ x: 0.9, y: 0.8 }} />
+            <CartaoCurriculo3D finish="escuro" tilt={{ x: 0.9, y: 0.8 }} hovered scan={0.8} />
           </Variante>
           <Variante rotulo="rolagem (toque)" className="py-20">
-            <CartaoCurriculo3D finish="indigo" size="sm" tilt={{ x: -0.2, y: 0.7 }} />
+            <CartaoCurriculo3D finish="espectro" tilt={{ x: -0.2, y: 0.7 }} />
           </Variante>
-          <Variante rotulo="holografico em repouso" className="py-20">
-            <CartaoCurriculo3D finish="holografico" size="sm" tilt={{ x: 0, y: 0 }} />
+          <Variante rotulo="movimento reduzido (parado, chip com fade)" className="py-20">
+            <CartaoCurriculo3D finish="blueprint" tilt={{ x: 0, y: 0 }} hovered />
           </Variante>
-          <Variante rotulo="holografico inclinado" className="py-20">
-            <CartaoCurriculo3D finish="holografico" size="sm" tilt={{ x: 0.8, y: -0.6 }} />
+          <Variante rotulo="sem chip" className="py-20">
+            <CartaoCurriculo3D finish="blueprint" tilt={{ x: 0, y: 0 }} chip={null} hovered />
           </Variante>
-          <Variante rotulo="holografico inclinado ao contrário" className="py-20">
-            <CartaoCurriculo3D finish="holografico" size="sm" tilt={{ x: -0.8, y: 0.6 }} />
-          </Variante>
-          <Variante rotulo="movimento reduzido (parado)" className="py-20">
-            <CartaoCurriculo3D finish="papel" size="sm" tilt={{ x: 0, y: 0 }} />
+          <Variante rotulo="sem trechos reescritos" className="py-20">
+            <CartaoCurriculo3D
+              tilt={{ x: 0, y: 0 }}
+              score={58}
+              items={['Responsável por projetos de design para o aplicativo da empresa.', 'Trabalhei com pesquisa de usuários.', 'Ajudei o time de vendas.']}
+              tags={['Figma', { label: 'Pesquisa', status: 'parcial' }]}
+              tagsTotal={6}
+              updatedAt="Enviado há 5 min"
+              fileName="curriculo.pdf"
+            />
           </Variante>
         </Variantes>
       </Secao>
 
       <Secao titulo="Comportamento">
         <ul role="list" className="flex max-w-ds-prosa list-disc flex-col gap-6 pl-20 text-ds-subheadline text-ds-fg-secondary">
-          <li>Com mouse, o cartão inclina até 16 graus na direção do cursor e volta ao repouso com mola quando o cursor sai.</li>
-          <li>Em telas de toque, sem hover, a inclinação vem da posição do cartão na janela enquanto a página rola.</li>
-          <li>Com movimento reduzido, o cartão fica parado, com a luz fixa e uma sombra leve.</li>
-          <li>Só transform e opacity são animados. O conteúdo é anunciado como uma imagem com nome, cargo e aderência.</li>
+          <li>Com mouse, o cartão inclina até 15 graus na direção do cursor e volta ao repouso com mola suave quando o cursor sai.</li>
+          <li>Um brilho radial acompanha o cursor por dentro da folha, e o chip aparece junto do primeiro trecho reescrito.</li>
+          <li>O feixe de leitura varre o documento de cima a baixo uma vez, quando o cartão entra na tela, e repete enquanto o mouse está em cima.</li>
+          <li>Em telas de toque, sem hover, a inclinação vem da posição do cartão na janela enquanto a página rola, e o chip fica visível.</li>
+          <li>Com movimento reduzido, não há inclinação nem feixe, a borda do acabamento espectro para de girar e o chip aparece só com fade.</li>
+          <li>Só transform e opacity são animados. O conteúdo é anunciado como uma imagem com nome, cargo, empresa e aderência.</li>
         </ul>
       </Secao>
 
       <Secao titulo="Props">
         <Props
           linhas={[
-            { nome: 'finish', tipo: "'papel' | 'linho' | 'indigo' | 'holografico' | 'costurado'", padrao: "'papel'", descricao: 'Acabamento do material.' },
-            { nome: 'size', tipo: "'sm' | 'md' | 'lg'", padrao: "'md'", descricao: 'Largura máxima de 200, 280 ou 360px, na proporção 5:7.' },
-            { nome: 'name', tipo: 'string', padrao: "'Júlia Andrade'", descricao: 'Nome no topo do mini currículo.' },
+            { nome: 'finish', tipo: "'claro' | 'escuro' | 'vidro' | 'espectro' | 'blueprint'", padrao: "'claro'", descricao: 'Acabamento: branco com borda hairline, preto, translúcido com desfoque, borda do espectro girando com halo, ou grade técnica.' },
+            { nome: 'size', tipo: "'sm' | 'md' | 'lg'", padrao: "'md'", descricao: 'Largura máxima de 200, 280 ou 360px, na proporção 5:7. O sm mostra o documento resumido.' },
+            { nome: 'docId', tipo: 'string', padrao: "'CV-0427'", descricao: 'Identificador do documento, no topo à esquerda.' },
+            { nome: 'version', tipo: 'string', padrao: "'v3'", descricao: 'Versão, ao lado do identificador.' },
+            { nome: 'company', tipo: 'string', padrao: "'Nubank'", descricao: 'Empresa da vaga, no topo à direita.' },
+            { nome: 'jobTitle', tipo: 'string', padrao: "'Product Designer'", descricao: 'Cargo da vaga, ao lado da empresa. Não aparece no sm.' },
+            { nome: 'name', tipo: 'string', padrao: "'Júlia Andrade'", descricao: 'Nome da pessoa.' },
             { nome: 'role', tipo: 'string', padrao: "'Designer de produto sênior'", descricao: 'Cargo abaixo do nome.' },
-            { nome: 'score', tipo: 'number', padrao: '92', descricao: 'Nota de aderência, de 0 a 100.' },
-            { nome: 'tags', tipo: 'string[]', padrao: "['Figma', 'Pesquisa', 'Design system']", descricao: 'Etiquetas de palavras-chave no rodapé.' },
+            { nome: 'city', tipo: 'string', padrao: "'São Paulo, SP'", descricao: 'Cidade abaixo do cargo. Não aparece no sm.' },
+            { nome: 'score', tipo: 'number', padrao: '92', descricao: 'Nota de aderência, de 0 a 100, no anel.' },
+            { nome: 'items', tipo: '(string | { text: string; highlight?: string })[]', descricao: 'Linhas de experiência, numeradas na ordem. highlight é o pedaço de text que foi reescrito.' },
+            { nome: 'adjustments', tipo: 'number', descricao: 'Número no contador de ajustes. Por padrão, conta as linhas com trecho reescrito.' },
+            { nome: 'tags', tipo: "(string | { label: string; status?: 'tem' | 'parcial' | 'adicionada' })[]", descricao: 'Palavras da vaga presentes no currículo. Uma string simples vale como tem.' },
+            { nome: 'tagsTotal', tipo: 'number', descricao: 'Total de palavras da vaga, para o contador. Por padrão, o número de tags.' },
+            { nome: 'chip', tipo: 'string | null', padrao: '"ajustando \'métricas\'"', descricao: 'Texto do chip do hover, junto do primeiro trecho reescrito. null esconde o chip.' },
+            { nome: 'updatedAt', tipo: 'string', padrao: "'Atualizado há 2 min'", descricao: 'Linha de status do rodapé, com o ponto verde.' },
+            { nome: 'fileName', tipo: 'string', padrao: "'curriculo-nubank.pdf'", descricao: 'Nome do arquivo, no rodapé à direita.' },
             { nome: 'tilt', tipo: '{ x: number; y: number }', descricao: 'Inclinação fixa, de -1 a 1 em cada eixo. Desliga o mouse e a rolagem.' },
-            { nome: 'children', tipo: 'ReactNode', descricao: 'Substitui o mini currículo. Fica numa camada à frente da folha, na medida base de 280 por 392px.' },
+            { nome: 'hovered', tipo: 'boolean', descricao: 'Força o estado de hover, com brilho e chip. Para documentação e capturas.' },
+            { nome: 'scan', tipo: 'number', descricao: 'Fixa o feixe de leitura numa altura, de 0 a 1. Para documentação e capturas.' },
+            { nome: 'children', tipo: 'ReactNode', descricao: 'Substitui o documento. Fica numa camada à frente da folha, na medida base de 320 por 448px (240 por 336px no sm).' },
             { nome: 'className', tipo: 'string', descricao: 'Classes extras no contêiner.' },
           ]}
         />
@@ -827,7 +954,7 @@ export const paginas: PaginaDoc[] = [
     titulo: 'Card',
     grupo: 'Componentes',
     secao: 'Conteúdo',
-    descricao: 'Superfície que agrupa um assunto, com versões clicável, em destaque e costurada.',
+    descricao: 'Superfície que agrupa um assunto, com versões clicável, em destaque e tracejada.',
     Conteudo: PaginaCard,
   },
   {
@@ -859,7 +986,7 @@ export const paginas: PaginaDoc[] = [
     titulo: 'Cartão-currículo 3D',
     grupo: 'Componentes',
     secao: 'Conteúdo',
-    descricao: 'Cartão com um mini currículo que inclina em perspectiva e reflete a luz conforme o ângulo.',
+    descricao: 'Currículo como documento técnico, que inclina em perspectiva e é varrido por um feixe de leitura.',
     Conteudo: PaginaCartao3D,
   },
 ]
