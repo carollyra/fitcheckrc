@@ -5,6 +5,7 @@ import { paginas as exibicao } from './paginas/exibicao'
 import { paginas as feedback } from './paginas/feedback'
 import { paginas as fundos } from './paginas/fundos'
 import { paginas as ilustracoes } from './paginas/ilustracoes'
+import { paginas as inverno } from './paginas/inverno'
 import { paginas as landingBase } from './paginas/landing-base'
 import { paginas as landingHero } from './paginas/landing-hero'
 import { paginas as landingDores } from './paginas/landing-dores'
@@ -30,6 +31,7 @@ export const paginas: PaginaDoc[] = [
   ...feedback,
   ...conteudo,
   ...patterns,
+  ...inverno,
   ...landingBase,
   ...landingHero,
   ...landingDores,
