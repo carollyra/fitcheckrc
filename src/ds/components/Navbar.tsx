@@ -48,7 +48,7 @@ function ancestralComRolagem(elemento: HTMLElement | null): HTMLElement | null {
 }
 
 const classeLink =
-  'ds-foco inline-flex items-center rounded-ds-full text-ds-subheadline transition-colors duration-200 ease-ds hover:bg-ds-hover hover:text-ds-fg active:bg-ds-pressed'
+  'ds-foco inline-flex items-center whitespace-nowrap rounded-ds-full text-ds-subheadline transition-colors duration-200 ease-ds hover:bg-ds-hover hover:text-ds-fg active:bg-ds-pressed'
 
 function ItemDeLink({ link, className, aoClicar }: { link: NavbarLink; className?: string; aoClicar?: () => void }) {
   const props = {
