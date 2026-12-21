@@ -750,6 +750,37 @@ import { CardPlano } from '@/ds/patterns/CardPlano'
         </Exemplo>
       </Secao>
 
+      <Secao
+        titulo="Linha de apoio e desconto"
+        descricao="Por padrão o card descreve a cobrança e calcula a economia do anual. Com note e savings o texto vem do produto, e yearlyBadge repete a vantagem ao lado do seletor."
+      >
+        <Exemplo
+          disposicao="livre"
+          fundo="suave"
+          codigo={`
+import { GradePlanos } from '@/ds/patterns/CardPlano'
+
+<GradePlanos
+  yearlyBadge="−20%"
+  plans={[
+    { id: 'gratis', name: 'Grátis', description: 'Seus currículos salvos, sempre à mão.', priceMonthly: 0, priceYearly: 0, note: 'Com a sua conta', ctaLabel: 'Criar conta', features: recursos, recommended: true },
+    { id: 'pro', name: 'Pro', description: 'Para quem está buscando vaga a sério.', priceMonthly: 24, priceYearly: 19, note: { mensal: 'Cancele quando quiser', anual: 'No plano anual' }, savings: '−20%', ctaLabel: 'Assinar o Pro', features: recursos },
+  ]}
+/>
+`}
+        >
+          <GradePlanos
+            defaultPeriod="anual"
+            yearlyBadge="−20%"
+            plans={[
+              { id: 'visitante', name: 'Visitante', description: 'Para testar agora, sem cadastro.', priceMonthly: 0, priceYearly: 0, note: 'Sem criar conta', ctaLabel: 'Começar agora', features: RECURSOS.slice(0, 2) },
+              { id: 'gratis', name: 'Grátis', description: 'Seus currículos salvos, sempre à mão.', priceMonthly: 0, priceYearly: 0, note: 'Com a sua conta', ctaLabel: 'Criar conta', features: RECURSOS.slice(0, 2), recommended: true },
+              { id: 'pro', name: 'Pro', description: 'Para quem está buscando vaga a sério.', priceMonthly: 24, priceYearly: 19, note: { mensal: 'Cancele quando quiser', anual: 'No plano anual' }, savings: '−20%', ctaLabel: 'Assinar o Pro', features: RECURSOS.slice(0, 3) },
+            ]}
+          />
+        </Exemplo>
+      </Secao>
+
       <Secao titulo="Composição">
         <Composicao
           pecas={[
@@ -771,6 +802,8 @@ import { CardPlano } from '@/ds/patterns/CardPlano'
             { nome: 'priceMonthly', tipo: 'number', obrigatoria: true, descricao: 'Preço por mês no pagamento mensal, em reais.' },
             { nome: 'priceYearly', tipo: 'number', obrigatoria: true, descricao: 'Preço por mês no pagamento anual, em reais.' },
             { nome: 'period', tipo: "'mensal' | 'anual'", padrao: "'mensal'", descricao: 'Qual preço mostrar.' },
+            { nome: 'note', tipo: "string | { mensal?: string; anual?: string }", padrao: 'descrição da cobrança', descricao: 'Linha de apoio sob o preço, igual nos dois períodos ou uma por período.' },
+            { nome: 'savings', tipo: 'string', padrao: 'calculada dos preços', descricao: 'Economia do anual, como "−20%". Aparece em verde ao lado da linha de apoio.' },
             { nome: 'features', tipo: '(string | { label: string; included?: boolean })[]', obrigatoria: true, descricao: 'Recursos. Com included false, o item aparece apagado.' },
             { nome: 'ctaLabel', tipo: 'string', obrigatoria: true, descricao: 'Texto do botão.' },
             { nome: 'onSelect', tipo: '() => void', descricao: 'Clique no botão.' },
@@ -790,6 +823,7 @@ import { CardPlano } from '@/ds/patterns/CardPlano'
             { nome: 'onPeriodChange', tipo: '(periodo: PeriodoPlano) => void', descricao: 'Chamado ao trocar o período.' },
             { nome: 'onSelect', tipo: '(id: string, periodo: PeriodoPlano) => void', descricao: 'Clique no CTA de um plano.' },
             { nome: 'currentPlan', tipo: 'string', descricao: 'Id do plano que a pessoa já tem.' },
+            { nome: 'yearlyBadge', tipo: 'string', descricao: 'Selo em mono ao lado do seletor com a vantagem do anual, como "−20%".' },
             { nome: 'className', tipo: 'string', descricao: 'Classes do contêiner.' },
           ]}
         />
@@ -874,7 +908,30 @@ import { FAQ } from '@/ds/patterns/FAQ'
         </div>
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="Lado a lado para páginas largas; empilhado para colunas de texto e telas pequenas. O modo lado a lado empilha sozinho abaixo de 760px.">
+      <Secao
+        titulo="Variantes"
+        descricao="Lado a lado para páginas largas; empilhado para colunas de texto e telas pequenas; colunas para dividir muitas perguntas em duas listas. Lado a lado e colunas viram uma coluna só abaixo de 760px."
+      >
+        <Exemplo
+          titulo="Colunas"
+          descricao="As duas colunas são um acordeão só: as setas passam de uma para a outra e, sem multiple, abrir uma pergunta fecha a anterior."
+          disposicao="livre"
+          codigo={`<FAQ layout="colunas" title="Perguntas frequentes" highlight="frequentes" items={perguntas} defaultOpen={null} />`}
+        >
+          <FAQ layout="colunas" items={[...PERGUNTAS, { question: 'Em quanto tempo fica pronto?', answer: 'A nota e a análise saem em cerca de 10 segundos. O ajuste por chat é feito na hora.' }]} defaultOpen={null} />
+        </Exemplo>
+        <Exemplo
+          titulo="Sem cabeçalho"
+          descricao="Quando a página já dá o título da seção (com o SecaoPagina, por exemplo), header false deixa só as perguntas. Ligue as duas partes com aria-labelledby."
+          disposicao="livre"
+          codigo={`
+<SecaoPagina id="perguntas" eyebrow="Perguntas" title="Perguntas frequentes">
+  <FAQ layout="colunas" header={false} aria-labelledby="perguntas-titulo" items={perguntas} defaultOpen={null} />
+</SecaoPagina>
+`}
+        >
+          <FAQ layout="colunas" header={false} aria-label="Perguntas sobre os planos" items={PERGUNTAS.slice(1)} defaultOpen={null} />
+        </Exemplo>
         <Exemplo
           titulo="Empilhado"
           disposicao="livre"
@@ -911,7 +968,9 @@ import { FAQ } from '@/ds/patterns/FAQ'
             { nome: 'highlight', tipo: 'string', padrao: "'frequentes'", descricao: 'Trecho do título que recebe o destaque. Precisa estar contido no título.' },
             { nome: 'description', tipo: 'ReactNode', descricao: 'Texto de apoio abaixo do título.' },
             { nome: 'contact', tipo: '{ title: string; description?: string; actionLabel: string; onAction?: () => void; people?: { name: string; src?: string }[] }', descricao: 'Chamada de contato. Sem ela, só as perguntas aparecem.' },
-            { nome: 'layout', tipo: "'lado' | 'empilhado'", padrao: "'lado'", descricao: 'Título ao lado das perguntas ou tudo em uma coluna.' },
+            { nome: 'layout', tipo: "'lado' | 'empilhado' | 'colunas'", padrao: "'lado'", descricao: 'Título ao lado das perguntas, tudo em uma coluna, ou título em cima e perguntas em duas colunas.' },
+            { nome: 'header', tipo: 'boolean', padrao: 'true', descricao: 'Com false, sai rótulo, título e descrição: a página dá o título.' },
+            { nome: 'aria-label / aria-labelledby', tipo: 'string', descricao: 'Nome da seção quando header é false.' },
             { nome: 'defaultOpen', tipo: 'number | null', padrao: '0', descricao: 'Posição da pergunta que começa aberta.' },
             { nome: 'multiple', tipo: 'boolean', padrao: 'false', descricao: 'Deixa abrir várias respostas ao mesmo tempo.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes do contêiner.' },

@@ -20,6 +20,10 @@ export type CardPlanoProps = {
   /** Preço por mês, em reais, no pagamento anual. */
   priceYearly: number
   period?: PeriodoPlano
+  /** Linha de apoio sob o preço. Sem ela, o card descreve a cobrança sozinho. Aceita um texto por período. */
+  note?: string | Partial<Record<PeriodoPlano, string>>
+  /** Economia do pagamento anual, como "−20%". Sem ela, é calculada dos dois preços. */
+  savings?: string
   features: RecursoPlano[]
   ctaLabel: string
   onSelect?: () => void
@@ -43,6 +47,8 @@ export function CardPlano({
   priceMonthly,
   priceYearly,
   period = 'mensal',
+  note,
+  savings,
   features,
   ctaLabel,
   onSelect,
@@ -58,11 +64,13 @@ export function CardPlano({
   const gratis = priceMonthly === 0
   const economia = priceMonthly > 0 ? Math.round((1 - priceYearly / priceMonthly) * 100) : 0
   const incluidos = features.filter((recurso) => typeof recurso === 'string' || recurso.included !== false).length
-  const apoio = gratis
+  const apoioPadrao = gratis
     ? 'Para sempre, sem cartão'
     : period === 'anual'
       ? `R$ ${reais(priceYearly * 12)} por ano`
       : 'Cobrado todo mês, cancele quando quiser'
+  const apoio = (typeof note === 'string' ? note : note?.[period]) ?? apoioPadrao
+  const desconto = savings ?? (economia > 0 ? `-${economia}%` : null)
 
   return (
     <div className={cn('@container h-full w-full', className)}>
@@ -101,7 +109,7 @@ export function CardPlano({
             </p>
             <p className="min-h-36 text-ds-footnote text-ds-fg-muted">
               {apoio}
-              {period === 'anual' && economia > 0 && <span className="font-ds-mono font-medium text-ds-success-fg"> · -{economia}%</span>}
+              {period === 'anual' && !gratis && desconto && <span className="font-ds-mono font-medium text-ds-success-fg"> · {desconto}</span>}
             </p>
           </div>
 
@@ -193,6 +201,8 @@ export type GradePlanosProps = {
   onSelect?: (id: string, periodo: PeriodoPlano) => void
   /** Id do plano que a pessoa já tem. */
   currentPlan?: string
+  /** Selo ao lado do seletor com a vantagem do pagamento anual, como "−20%". */
+  yearlyBadge?: string
   className?: string
 }
 
@@ -204,6 +214,7 @@ export function GradePlanos({
   onPeriodChange,
   onSelect,
   currentPlan,
+  yearlyBadge,
   className,
 }: GradePlanosProps) {
   const [interno, setInterno] = useState<PeriodoPlano>(defaultPeriod)
@@ -216,18 +227,31 @@ export function GradePlanos({
 
   return (
     <div className={cn('@container flex w-full flex-col items-center gap-32', className)}>
-      <SegmentedControl
-        aria-label="Período de cobrança"
-        value={atual}
-        onValueChange={trocar}
-        options={[
-          { value: 'mensal', label: 'Mensal' },
-          { value: 'anual', label: 'Anual' },
-        ]}
-      />
-      <ul role="list" className="grid w-full grid-cols-1 items-stretch gap-x-16 gap-y-24 @min-[520px]:grid-cols-2 @min-[760px]:grid-cols-3">
+      {/* O selo fica fora do fluxo para o seletor continuar no centro. */}
+      <div className="relative flex">
+        <SegmentedControl
+          aria-label="Período de cobrança"
+          value={atual}
+          onValueChange={trocar}
+          options={[
+            { value: 'mensal', label: 'Mensal' },
+            { value: 'anual', label: 'Anual' },
+          ]}
+        />
+        {yearlyBadge && (
+          <span className="absolute top-1/2 left-full ml-12 -translate-y-1/2 font-ds-mono text-ds-footnote font-medium whitespace-nowrap text-ds-success-fg">
+            <span className="sr-only">No anual: </span>
+            {yearlyBadge}
+          </span>
+        )}
+      </div>
+      {/* Em duas colunas a grade tem quatro trilhas: assim o plano que sobra sozinho na última linha fica no centro. */}
+      <ul role="list" className="grid w-full grid-cols-1 items-stretch gap-x-16 gap-y-24 @min-[520px]:grid-cols-4 @min-[760px]:grid-cols-3">
         {plans.map(({ id, ...plano }) => (
-          <li key={id} className="flex">
+          <li
+            key={id}
+            className="flex @min-[520px]:col-span-2 @min-[520px]:last:odd:col-start-2 @min-[760px]:col-span-1 @min-[760px]:last:odd:col-start-auto"
+          >
             <CardPlano {...plano} period={atual} current={currentPlan === id} onSelect={onSelect ? () => onSelect(id, atual) : undefined} />
           </li>
         ))}

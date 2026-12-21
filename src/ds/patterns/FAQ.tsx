@@ -27,8 +27,15 @@ export type FAQProps = {
   items: PerguntaFAQ[]
   /** Chamada de contato. Sem ela, só as perguntas aparecem. */
   contact?: ContatoFAQ
-  /** `lado`: título e contato à esquerda, perguntas à direita (empilha quando falta largura). `empilhado`: tudo em uma coluna. */
-  layout?: 'lado' | 'empilhado'
+  /**
+   * `lado`: título e contato à esquerda, perguntas à direita (empilha quando falta largura). `empilhado`: tudo em uma coluna.
+   * `colunas`: título em cima e as perguntas divididas em duas colunas (uma só quando falta largura).
+   */
+  layout?: 'lado' | 'empilhado' | 'colunas'
+  /** `false` tira rótulo, título e descrição, para quando a página já dá o título da seção. Aí passe `aria-label` ou `aria-labelledby`. */
+  header?: boolean
+  'aria-label'?: string
+  'aria-labelledby'?: string
   /** Pergunta que começa aberta, pela posição na lista. */
   defaultOpen?: number | null
   /** Deixa abrir várias respostas ao mesmo tempo. */
@@ -60,10 +67,14 @@ export function FAQ({
   layout = 'lado',
   defaultOpen = 0,
   multiple = false,
+  header = true,
+  'aria-label': rotulo,
+  'aria-labelledby': rotuladoPor,
   className,
 }: FAQProps) {
   const idTitulo = useId()
   const lado = layout === 'lado'
+  const colunas = layout === 'colunas'
   const aberta = defaultOpen === null ? null : `pergunta-${defaultOpen}`
 
   const perguntas = items.map((item, indice) => (
@@ -82,6 +93,19 @@ export function FAQ({
       {item.answer}
     </AccordionItem>
   ))
+
+  // Em colunas, a primeira metade fica à esquerda. As duas seguem no mesmo acordeão: as setas e a regra de abrir uma por vez valem para todas.
+  const metade = Math.ceil(perguntas.length / 2)
+  const lista = colunas ? (
+    <>
+      <div className="flex min-w-0 flex-1 flex-col border-y border-ds-border">{perguntas.slice(0, metade)}</div>
+      {/* Empilhada, a segunda coluna aproveita a linha de baixo da primeira. */}
+      <div className="flex min-w-0 flex-1 flex-col border-b border-ds-border @min-[760px]:border-t">{perguntas.slice(metade)}</div>
+    </>
+  ) : (
+    perguntas
+  )
+  const classeDaLista = colunas ? '@min-[760px]:flex-row @min-[760px]:items-start @min-[760px]:gap-x-56' : undefined
 
   const chamada = contact && (
     <Card padding="md">
@@ -107,28 +131,34 @@ export function FAQ({
   )
 
   return (
-    <section aria-labelledby={idTitulo} className={cn('@container w-full', className)}>
+    <section
+      aria-label={header ? undefined : rotulo}
+      aria-labelledby={header ? idTitulo : rotuladoPor}
+      className={cn('@container w-full', className)}
+    >
       <div className={cn('flex flex-col gap-32', lado && '@min-[760px]:flex-row @min-[760px]:gap-56')}>
-        <div className={cn('flex flex-col gap-24', lado ? '@min-[760px]:w-2/5 @min-[760px]:shrink-0' : 'items-start')}>
-          <div className="flex flex-col gap-12">
-            <p className="ds-rotulo">{eyebrow ?? `FAQ · ${items.length} ${items.length === 1 ? 'pergunta' : 'perguntas'}`}</p>
-            <h2 id={idTitulo} className="text-ds-h4 text-balance text-ds-fg @min-[760px]:text-ds-h3">
-              {comDestaque(title, highlight)}
-            </h2>
-            {description && <p className="max-w-ds-prosa text-ds-body text-ds-fg-muted">{description}</p>}
+        {header && (
+          <div className={cn('flex flex-col gap-24', lado ? '@min-[760px]:w-2/5 @min-[760px]:shrink-0' : 'items-start')}>
+            <div className="flex flex-col gap-12">
+              <p className="ds-rotulo">{eyebrow ?? `FAQ · ${items.length} ${items.length === 1 ? 'pergunta' : 'perguntas'}`}</p>
+              <h2 id={idTitulo} className="text-ds-h4 text-balance text-ds-fg @min-[760px]:text-ds-h3">
+                {comDestaque(title, highlight)}
+              </h2>
+              {description && <p className="max-w-ds-prosa text-ds-body text-ds-fg-muted">{description}</p>}
+            </div>
+            {/* No modo lado a lado o contato fica sob o título; em telas estreitas desce para depois das perguntas. */}
+            {lado && chamada && <div className="hidden @min-[760px]:block">{chamada}</div>}
           </div>
-          {/* No modo lado a lado o contato fica sob o título; em telas estreitas desce para depois das perguntas. */}
-          {lado && chamada && <div className="hidden @min-[760px]:block">{chamada}</div>}
-        </div>
+        )}
 
         <div className="flex min-w-0 flex-1 flex-col gap-32">
           {multiple ? (
-            <Accordion type="multiple" size="lg" defaultValue={aberta ? [aberta] : []}>
-              {perguntas}
+            <Accordion type="multiple" size="lg" defaultValue={aberta ? [aberta] : []} className={classeDaLista}>
+              {lista}
             </Accordion>
           ) : (
-            <Accordion size="lg" defaultValue={aberta}>
-              {perguntas}
+            <Accordion size="lg" defaultValue={aberta} className={classeDaLista}>
+              {lista}
             </Accordion>
           )}
           {chamada && <div className={cn(lado && '@min-[760px]:hidden')}>{chamada}</div>}
