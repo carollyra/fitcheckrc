@@ -17,7 +17,7 @@ import { Breadcrumbs, type BreadcrumbsSize } from '../../components/Breadcrumbs'
 import { Button } from '../../components/Button'
 import { Footer } from '../../components/Footer'
 import { Link, type LinkSize, type LinkVariant } from '../../components/Link'
-import { Navbar } from '../../components/Navbar'
+import { Navbar, NavbarAcao } from '../../components/Navbar'
 import { Pagination, type PaginationSize } from '../../components/Pagination'
 import { Sidebar, type SidebarGroup } from '../../components/Sidebar'
 import { Tabs, type TabsSize } from '../../components/Tabs'
@@ -44,14 +44,12 @@ const linksDaBarra = [
 
 const acoesDaBarra = (
   <>
-    <Button variant="ghost" size="sm">
-      Entrar
-    </Button>
+    <NavbarAcao>Entrar</NavbarAcao>
     <Button size="sm">Analisar currículo</Button>
   </>
 )
 
-/** Fundo com a grade técnica, para o vidro da barra ter o que desfocar. */
+/** Fundo com a grade fina, para a barra translúcida ter o que deixar passar. */
 function Palco({ className, children }: { className?: string; children: ReactNode }) {
   return <div className={`ds-grade relative isolate overflow-hidden bg-ds-bg ${className ?? ''}`}>{children}</div>
 }
@@ -62,9 +60,9 @@ function PaginaNavbar() {
       <Exemplo
         disposicao="livre"
         className="p-0!"
-        descricao="Role dentro da moldura: a barra começa transparente e, depois de 8px, vira uma pílula de vidro com borda fina."
+        descricao="Role dentro da moldura: a barra flutua sobre a página, em creme translúcido, com cantos de 16px e sombra leve."
         codigo={`
-import { Navbar } from '@/ds/components/Navbar'
+import { Navbar, NavbarAcao } from '@/ds/components/Navbar'
 import { Button } from '@/ds/components/Button'
 
 <Navbar
@@ -76,7 +74,7 @@ import { Button } from '@/ds/components/Button'
   ]}
   actions={
     <>
-      <Button variant="ghost" size="sm">Entrar</Button>
+      <NavbarAcao>Entrar</NavbarAcao>
       <Button size="sm">Analisar currículo</Button>
     </>
   }
@@ -84,13 +82,15 @@ import { Button } from '@/ds/components/Button'
 `}
       >
         <div tabIndex={0} role="group" aria-label="Página de exemplo com rolagem" style={{ height: 420 }} className="ds-foco relative isolate overflow-y-auto">
-          <Navbar brand={marca} links={linksDaBarra} actions={acoesDaBarra} />
-          <Palco className="-mt-64 px-24 pt-128 pb-48">
+          <div className="sticky top-16 z-(--ds-z-sticky) px-16">
+            <Navbar fixed={false} brand={marca} links={linksDaBarra} actions={acoesDaBarra} />
+          </div>
+          <Palco className="-mt-64 px-24 pt-144 pb-48">
             <div className="mx-auto flex max-w-ds-prosa flex-col items-center gap-12 text-center">
               <p className="text-ds-title1 text-ds-fg">
                 Seu currículo, <span className="ds-destaque">sob medida</span> para a vaga
               </p>
-              <p className="text-ds-subheadline text-ds-fg-muted">Role para ver a barra mudar de estado.</p>
+              <p className="text-ds-subheadline text-ds-fg-muted">Role para ver a barra flutuar sobre o conteúdo.</p>
             </div>
           </Palco>
           <div className="flex flex-col gap-16 p-24">
@@ -105,54 +105,37 @@ import { Button } from '@/ds/components/Button'
         </div>
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="A barra aceita só a marca, marca com links, ou o conjunto completo com ações.">
-        <Exemplo disposicao="livre" className="p-0!">
-          <Palco className="flex flex-col gap-8 py-16">
-            <Navbar sticky={false} brand={marca} links={linksDaBarra} actions={acoesDaBarra} />
-            <Navbar sticky={false} brand={marca} links={linksDaBarra} />
-            <Navbar sticky={false} brand={marca} actions={acoesDaBarra} />
-          </Palco>
-        </Exemplo>
-      </Secao>
-
-      <Secao titulo="Estados" descricao="No topo e depois de rolar, lado a lado. A prop scrolled força o estado, o que serve para documentação e testes.">
+      <Secao titulo="Variantes" descricao="A barra aceita só a marca, marca com links, ou o conjunto completo com ações. Com fixed desligado ela fica no fluxo, para uso dentro de um quadro.">
         <Exemplo
           disposicao="livre"
           className="p-0!"
           codigo={`
-<Navbar scrolled={false} brand={marca} links={links} actions={acoes} />
-<Navbar scrolled brand={marca} links={links} actions={acoes} />
+<Navbar fixed={false} brand={marca} links={links} actions={acoes} />
+<Navbar fixed={false} brand={marca} links={links} />
+<Navbar fixed={false} brand={marca} actions={acoes} />
 `}
         >
-          <div className="grid gap-px bg-ds-border md:grid-cols-2">
-            {[false, true].map((rolada) => (
-              <Palco key={String(rolada)} className="flex h-160 flex-col justify-between pb-12">
-                <Navbar sticky={false} scrolled={rolada} brand={marca} links={linksDaBarra} actions={acoesDaBarra} />
-                <span className="text-center font-ds-mono text-ds-caption1 text-ds-fg-subtle">{rolada ? 'scrolled' : 'scrolled={false}'}</span>
-              </Palco>
-            ))}
-          </div>
-          <div className="border-t border-ds-border">
-            {[false, true].map((rolada) => (
-              <Palco key={String(rolada)} className="flex h-112 flex-col justify-between border-b border-ds-border pb-12 last:border-b-0">
-                <Navbar sticky={false} scrolled={rolada} brand={marca} links={linksDaBarra} actions={acoesDaBarra} />
-                <span className="text-center font-ds-mono text-ds-caption1 text-ds-fg-subtle">{rolada ? 'scrolled, largura cheia' : 'scrolled={false}, largura cheia'}</span>
-              </Palco>
-            ))}
-          </div>
+          <Palco className="flex flex-col gap-12 p-16">
+            <Navbar fixed={false} brand={marca} links={linksDaBarra} actions={acoesDaBarra} />
+            <Navbar fixed={false} brand={marca} links={linksDaBarra} />
+            <Navbar fixed={false} brand={marca} actions={acoesDaBarra} />
+          </Palco>
         </Exemplo>
+      </Secao>
+
+      <Secao titulo="Estados" descricao="Os links são texto, sem fundo: escurecem no hover e o da página atual fica em peso médio. NavbarAcao segue o mesmo peso, para ações de texto como Entrar.">
         <Variantes colunas={4}>
           <Variante rotulo="link">
-            <span className="inline-flex h-36 items-center rounded-ds-full px-12 text-ds-subheadline text-ds-fg-muted">Preços</span>
+            <span className="inline-flex items-center text-ds-subheadline text-ds-fg-secondary">Preços</span>
           </Variante>
           <Variante rotulo="link hover">
-            <span className="inline-flex h-36 items-center rounded-ds-full bg-ds-hover px-12 text-ds-subheadline text-ds-fg">Preços</span>
+            <span className="inline-flex items-center text-ds-subheadline text-ds-fg">Preços</span>
           </Variante>
           <Variante rotulo="link focus-visible">
-            <span className="inline-flex h-36 items-center rounded-ds-full px-12 text-ds-subheadline text-ds-fg-muted outline-2 outline-offset-2 outline-ds-focus">Preços</span>
+            <span className="inline-flex items-center rounded-ds-xs text-ds-subheadline text-ds-fg-secondary outline-2 outline-offset-2 outline-ds-focus">Preços</span>
           </Variante>
           <Variante rotulo="link ativo">
-            <span className="inline-flex h-36 items-center rounded-ds-full px-12 text-ds-subheadline font-medium text-ds-fg">Análise</span>
+            <span className="inline-flex items-center text-ds-subheadline font-medium text-ds-fg">Análise</span>
           </Variante>
         </Variantes>
       </Secao>
@@ -163,7 +146,9 @@ import { Button } from '@/ds/components/Button'
       >
         <Exemplo fundo="suave">
           <div style={{ width: 360, height: 400 }} className="relative isolate max-w-full overflow-y-auto rounded-ds-lg border border-ds-border bg-ds-bg">
-            <Navbar brand={marca} links={linksDaBarra} actions={acoesDaBarra} />
+            <div className="sticky top-12 z-(--ds-z-sticky) px-12">
+              <Navbar fixed={false} brand={marca} links={linksDaBarra} actions={acoesDaBarra} />
+            </div>
             <div className="flex flex-col gap-12 p-20">
               {[1, 2, 3, 4, 5].map((linha) => (
                 <div key={linha} className="h-72 rounded-ds-md bg-ds-bg-muted" />
@@ -176,7 +161,7 @@ import { Button } from '@/ds/components/Button'
       <Secao titulo="Acessibilidade">
         <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-secondary">
           Os links ficam dentro de um nav com nome e o link da página atual leva aria-current="page". O botão do menu informa aria-expanded e
-          aria-controls. Com movimento reduzido, a troca de estado acontece sem transição.
+          aria-controls. Com movimento reduzido, o painel abre e fecha só com fade.
         </p>
       </Secao>
 
@@ -186,9 +171,7 @@ import { Button } from '@/ds/components/Button'
             { nome: 'brand', tipo: 'ReactNode', obrigatoria: true, descricao: 'Marca, à esquerda. Normalmente um link para a página inicial.' },
             { nome: 'links', tipo: '{ label: string; href?: string; to?: string; active?: boolean }[]', padrao: '[]', descricao: 'Links principais. Use to para rotas do app e href para o resto.' },
             { nome: 'actions', tipo: 'ReactNode', descricao: 'Ações à direita. No menu mobile vão para o fim do painel, em largura total, e fecham o menu ao serem acionadas.' },
-            { nome: 'scrolled', tipo: 'boolean', descricao: 'Força o estado. Sem a prop, a barra observa a rolagem sozinha.' },
-            { nome: 'scrollContainer', tipo: 'RefObject<HTMLElement | null>', descricao: 'Elemento que rola. Sem a prop, usa o ancestral com rolagem mais próximo ou a janela.' },
-            { nome: 'sticky', tipo: 'boolean', padrao: 'true', descricao: 'Gruda no topo do contêiner de rolagem.' },
+            { nome: 'fixed', tipo: 'boolean', padrao: 'true', descricao: 'Flutua presa no topo da janela. Desligue para usar a barra dentro de um quadro.' },
             { nome: 'label', tipo: 'string', padrao: "'Principal'", descricao: 'Nome da navegação para leitores de tela.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes extras no header.' },
           ]}
@@ -374,7 +357,7 @@ const [aba, setAba] = useState('aderencia')
 `}
       >
         <Tabs label="Resultado da análise" value={aba} onValueChange={setAba} items={abas} />
-        <p className="mt-16 font-ds-mono text-ds-caption1 text-ds-fg-subtle">value: {aba}</p>
+        <p className="mt-16 text-ds-caption1 text-ds-fg-subtle">value: {aba}</p>
       </Exemplo>
 
       <Secao titulo="Variantes" descricao="Underline separa seções de uma página. Pill funciona como um seletor compacto, para trocar a visão de um mesmo conteúdo.">
@@ -503,7 +486,7 @@ const [aba, setAba] = useState('aderencia')
             { nome: 'value', tipo: 'string', obrigatoria: true, descricao: 'Identificador da aba.' },
             { nome: 'label', tipo: 'string', obrigatoria: true, descricao: 'Texto da aba.' },
             { nome: 'icon', tipo: 'Icon', descricao: 'Ícone iconsax antes do texto.' },
-            { nome: 'count', tipo: 'number', descricao: 'Contador em mono ao lado do texto.' },
+            { nome: 'count', tipo: 'number', descricao: 'Contador ao lado do texto.' },
             { nome: 'disabled', tipo: 'boolean', padrao: 'false', descricao: 'Aba indisponível: não recebe clique e é pulada pelas setas.' },
             { nome: 'content', tipo: 'ReactNode', descricao: 'Conteúdo do painel. Sem ele, o painel fica por conta de quem usa.' },
           ]}
@@ -817,7 +800,7 @@ const [recolhida, setRecolhida] = useState(false)
             { nome: 'onClick', tipo: '() => void', descricao: 'Sem to nem href, o item é um botão.' },
             { nome: 'active', tipo: 'boolean', padrao: 'false', descricao: 'Página atual.' },
             { nome: 'disabled', tipo: 'boolean', padrao: 'false', descricao: 'Item indisponível.' },
-            { nome: 'badge', tipo: 'number | string', descricao: 'Contador (número) ou selo curto (texto), em mono.' },
+            { nome: 'badge', tipo: 'number | string', descricao: 'Contador (número) ou selo curto (texto).' },
           ]}
         />
       </Secao>
@@ -920,7 +903,7 @@ import { Footer } from '@/ds/components/Footer'
         </Exemplo>
       </Secao>
 
-      <Secao titulo="Metadados" descricao="Versão e estado do serviço ficam em mono na linha final. O ponto do estado segue o tom: success, warning ou danger.">
+      <Secao titulo="Metadados" descricao="Versão e estado do serviço ficam na linha final, em texto pequeno. O ponto do estado segue o tom: success, warning ou danger.">
         <Variantes colunas={3}>
           {(
             [
@@ -970,9 +953,9 @@ import { Footer } from '@/ds/components/Footer'
             { nome: 'tagline', tipo: 'ReactNode', descricao: 'Frase curta embaixo da marca. Só na variante completa.' },
             { nome: 'columns', tipo: '{ title: string; links: FooterLink[] }[]', padrao: '[]', descricao: 'Colunas de links. Só na variante completa.' },
             { nome: 'legal', tipo: 'FooterLink[]', padrao: '[]', descricao: 'Links legais da linha final. FooterLink é { label, href?, to?, external? }.' },
-            { nome: 'copyright', tipo: 'ReactNode', descricao: 'Texto de direitos, em mono.' },
-            { nome: 'version', tipo: 'string', descricao: 'Versão do produto, em mono na linha final.' },
-            { nome: 'status', tipo: "{ label: string; tone?: 'success' | 'warning' | 'danger' }", descricao: 'Estado do serviço, em mono com um ponto colorido. O tom padrão é success.' },
+            { nome: 'copyright', tipo: 'ReactNode', descricao: 'Texto de direitos, na linha final.' },
+            { nome: 'version', tipo: 'string', descricao: 'Versão do produto, na linha final.' },
+            { nome: 'status', tipo: "{ label: string; tone?: 'success' | 'warning' | 'danger' }", descricao: 'Estado do serviço, com um ponto colorido. O tom padrão é success.' },
             { nome: 'extra', tipo: 'ReactNode', descricao: 'Espaço livre na linha final: redes sociais, seletor de idioma.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes extras no footer.' },
           ]}
@@ -1016,7 +999,7 @@ import { Link } from '@/ds/components/Link'
           <Link variant="standalone" href="#analises" onClick={contar}>
             Ver todas as análises
           </Link>
-          <p className="font-ds-mono text-ds-caption1 text-ds-fg-subtle">cliques: {cliques}</p>
+          <p className="text-ds-caption1 text-ds-fg-subtle">cliques: {cliques}</p>
         </div>
       </Exemplo>
 
@@ -1138,11 +1121,11 @@ import { Link } from '@/ds/components/Link'
 }
 
 export const paginas: PaginaDoc[] = [
-  { slug: 'navbar', titulo: 'Navbar', grupo: 'Componentes', secao: 'Navegação', descricao: 'Barra superior que começa transparente e vira vidro ao rolar.', Conteudo: PaginaNavbar },
+  { slug: 'navbar', titulo: 'Navbar', grupo: 'Componentes', secao: 'Navegação', descricao: 'Barra superior flutuante, em creme translúcido, com menu mobile.', Conteudo: PaginaNavbar },
   { slug: 'breadcrumbs', titulo: 'Breadcrumbs', grupo: 'Componentes', secao: 'Navegação', descricao: 'Trilha que mostra onde a pessoa está e deixa voltar níveis.', Conteudo: PaginaBreadcrumbs },
   { slug: 'tabs', titulo: 'Tabs', grupo: 'Componentes', secao: 'Navegação', descricao: 'Abas que alternam painéis de um mesmo contexto, com indicador que desliza.', Conteudo: PaginaTabs },
   { slug: 'pagination', titulo: 'Pagination', grupo: 'Componentes', secao: 'Navegação', descricao: 'Navega entre páginas de uma lista longa.', Conteudo: PaginaPagination },
   { slug: 'sidebar', titulo: 'Sidebar', grupo: 'Componentes', secao: 'Navegação', descricao: 'Navegação lateral agrupada, com grupos que recolhem e modo só de ícones.', Conteudo: PaginaSidebar },
-  { slug: 'footer', titulo: 'Footer', grupo: 'Componentes', secao: 'Navegação', descricao: 'Rodapé da página, com divisor tracejado no topo e metadados em mono.', Conteudo: PaginaFooter },
+  { slug: 'footer', titulo: 'Footer', grupo: 'Componentes', secao: 'Navegação', descricao: 'Rodapé da página, com divisor tracejado no topo e metadados na linha final.', Conteudo: PaginaFooter },
   { slug: 'link', titulo: 'Link', grupo: 'Componentes', secao: 'Navegação', descricao: 'Link de texto para rotas do app e endereços externos.', Conteudo: PaginaLink },
 ]

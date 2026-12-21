@@ -5,7 +5,7 @@ import { molaBrincalhona, pressionar } from '../tokens/motion'
 import { Icon, type Glifo } from './Icon'
 import { Spinner } from './Spinner'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'ghost' | 'destructive' | 'link'
+export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'ghost' | 'destructive' | 'link' | 'light'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 const base =
@@ -14,23 +14,26 @@ const base =
 
 const variantes: Record<ButtonVariant, string> = {
   primary:
-    'rounded-ds-full bg-ds-brand text-ds-on-brand hover:bg-ds-brand-hover active:bg-ds-brand-pressed aria-disabled:bg-ds-bg-muted aria-disabled:text-ds-fg-disabled',
+    'rounded-ds-sm bg-ds-brand text-ds-on-brand hover:bg-ds-brand-hover active:bg-ds-brand-pressed aria-disabled:bg-ds-bg-muted aria-disabled:text-ds-fg-disabled',
   secondary:
-    'rounded-ds-full bg-ds-fg text-ds-fg-inverse hover:bg-ds-fg-secondary active:bg-ds-fg-muted aria-disabled:bg-ds-bg-muted aria-disabled:text-ds-fg-disabled',
+    'rounded-ds-sm bg-ds-fg text-ds-fg-inverse hover:bg-ds-fg-secondary active:bg-ds-fg-muted aria-disabled:bg-ds-bg-muted aria-disabled:text-ds-fg-disabled',
   tertiary:
-    'rounded-ds-full border border-ds-border-strong bg-ds-surface text-ds-fg hover:bg-ds-bg-muted active:bg-ds-border aria-disabled:border-ds-border aria-disabled:bg-ds-surface aria-disabled:text-ds-fg-disabled',
+    'rounded-ds-sm border border-ds-border-strong bg-ds-surface text-ds-fg hover:bg-ds-bg-muted active:bg-ds-border aria-disabled:border-ds-border aria-disabled:bg-ds-surface aria-disabled:text-ds-fg-disabled',
   ghost:
-    'rounded-ds-full text-ds-fg hover:bg-ds-hover active:bg-ds-pressed aria-disabled:bg-transparent aria-disabled:text-ds-fg-disabled',
+    'rounded-ds-sm text-ds-fg hover:bg-ds-hover active:bg-ds-pressed aria-disabled:bg-transparent aria-disabled:text-ds-fg-disabled',
   destructive:
-    'rounded-ds-full bg-ds-danger-solid text-ds-gray-0 hover:bg-ds-danger-solid-hover active:bg-ds-danger-solid-hover aria-disabled:bg-ds-bg-muted aria-disabled:text-ds-fg-disabled',
+    'rounded-ds-sm bg-ds-danger-solid text-ds-gray-0 hover:bg-ds-danger-solid-hover active:bg-ds-danger-solid-hover aria-disabled:bg-ds-bg-muted aria-disabled:text-ds-fg-disabled',
+  /* Para cima de foto, vídeo ou bloco de cor. */
+  light:
+    'rounded-ds-sm bg-ds-gray-0 text-ds-tinta hover:bg-ds-papel active:bg-ds-creme aria-disabled:bg-ds-gray-0/60 aria-disabled:text-ds-pedra',
   link:
     'rounded-ds-xs text-ds-brand-fg underline-offset-4 hover:underline aria-disabled:text-ds-fg-disabled aria-disabled:no-underline',
 }
 
 const tamanhos: Record<ButtonSize, { caixa: string; quadrado: string; link: string; icone: 14 | 16 | 20 }> = {
-  sm: { caixa: 'h-32 gap-6 px-12 text-ds-footnote', quadrado: 'size-32', link: 'gap-4 text-ds-footnote', icone: 14 },
-  md: { caixa: 'h-40 gap-8 px-16 text-ds-subheadline', quadrado: 'size-40', link: 'gap-6 text-ds-subheadline', icone: 16 },
-  lg: { caixa: 'h-48 gap-8 px-24 text-ds-callout', quadrado: 'size-48', link: 'gap-6 text-ds-callout', icone: 20 },
+  sm: { caixa: 'h-36 gap-6 px-14 text-ds-footnote', quadrado: 'size-36', link: 'gap-4 text-ds-footnote', icone: 14 },
+  md: { caixa: 'h-[43px] gap-8 px-[18px] text-ds-button', quadrado: 'size-[43px]', link: 'gap-6 text-ds-subheadline', icone: 16 },
+  lg: { caixa: 'h-52 gap-8 px-24 text-ds-callout', quadrado: 'size-52', link: 'gap-6 text-ds-callout', icone: 20 },
 }
 
 export type ButtonProps = Omit<HTMLMotionProps<'button'>, 'children' | 'ref'> & {

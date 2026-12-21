@@ -30,17 +30,23 @@ import { Button } from '@/ds/components/Button'
         <Button variant="tertiary">Ver exemplo</Button>
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="Uma ação principal por tela.">
+      <Secao titulo="Variantes" descricao="Uma ação principal por tela, em vinho. Todos têm cantos de 10px. O light é branco e fica reservado para cima de foto, vídeo ou bloco de cor.">
         <Variantes colunas={4}>
           {VARIANTES.map((variante) => (
             <Variante key={variante} rotulo={variante}>
               <Button variant={variante}>Ajustar</Button>
             </Variante>
           ))}
+          <Variante rotulo="light" className="rounded-ds-md bg-ds-marinho p-16">
+            <Button variant="light">Ajustar</Button>
+          </Variante>
+          <Variante rotulo="light sobre vinho" className="rounded-ds-md bg-ds-vinho p-16">
+            <Button variant="light">Ajustar</Button>
+          </Variante>
         </Variantes>
       </Secao>
 
-      <Secao titulo="Tamanhos">
+      <Secao titulo="Tamanhos" descricao="Alturas de 36, 43 e 52px. O md usa texto de 14px em peso 500.">
         <Exemplo
           codigo={`
 <Button size="sm">Pequeno</Button>
@@ -110,8 +116,8 @@ import { Button } from '@/ds/components/Button'
       <Secao titulo="Props">
         <Props
           linhas={[
-            { nome: 'variant', tipo: "'primary' | 'secondary' | 'tertiary' | 'ghost' | 'destructive' | 'link'", padrao: "'primary'", descricao: 'Peso visual da ação.' },
-            { nome: 'size', tipo: "'sm' | 'md' | 'lg'", padrao: "'md'", descricao: 'Altura de 32, 40 ou 48px.' },
+            { nome: 'variant', tipo: "'primary' | 'secondary' | 'tertiary' | 'ghost' | 'destructive' | 'link' | 'light'", padrao: "'primary'", descricao: 'Peso visual da ação. light é o botão branco para cima de foto, vídeo ou bloco de cor.' },
+            { nome: 'size', tipo: "'sm' | 'md' | 'lg'", padrao: "'md'", descricao: 'Altura de 36, 43 ou 52px.' },
             { nome: 'leftIcon', tipo: 'Icon', descricao: 'Ícone iconsax antes do texto.' },
             { nome: 'rightIcon', tipo: 'Icon', descricao: 'Ícone iconsax depois do texto.' },
             { nome: 'iconOnly', tipo: 'Icon', descricao: 'Botão quadrado só com o ícone. Exige aria-label.' },

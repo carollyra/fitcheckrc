@@ -24,12 +24,12 @@ export type MarcaProps = {
   className?: string
 }
 
-/** Símbolo: o visto de "serve na vaga" num bloco sólido, que inverte com o tema. */
+/** Símbolo: o visto de "serve na vaga" num bloco vinho. */
 function Simbolo({ lado }: { lado: number }) {
   return (
-    <svg aria-hidden="true" width={lado} height={lado} viewBox="0 0 24 24" fill="none" className="shrink-0">
-      <rect width="24" height="24" rx="7" fill="var(--ds-fg)" />
-      <path d="M7.25 12.25l3.25 3.25 6.25-7" stroke="var(--ds-bg)" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" />
+    <svg aria-hidden="true" width={lado} height={lado} viewBox="0 0 22 22" fill="none" className="shrink-0">
+      <rect width="22" height="22" rx="6" fill="var(--ds-vinho)" />
+      <path d="M5.31 10.32l5.48 5.48 6.9-6.89" stroke="#fff" strokeWidth="2.5" />
     </svg>
   )
 }
@@ -37,7 +37,7 @@ function Simbolo({ lado }: { lado: number }) {
 /** Marca do Fitcheck: símbolo e nome. Com `href` ou `to` vira link, com foco visível. */
 export function Marca({ size = 'md', symbolOnly = false, label = 'Fitcheck', href, to, onClick, className }: MarcaProps) {
   const medida = tamanhos[size]
-  const classes = cn('inline-flex shrink-0 items-center font-ds-sans font-semibold text-ds-fg', medida.vao, medida.texto, className)
+  const classes = cn('inline-flex shrink-0 items-center font-ds-sans font-semibold tracking-normal text-ds-fg', medida.vao, medida.texto, className)
   const conteudo = (
     <>
       <Simbolo lado={medida.simbolo} />

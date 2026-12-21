@@ -1,11 +1,10 @@
 import { useNavigate } from 'react-router'
 import { Button } from '../../ds/components/Button'
 import { Marca } from '../../ds/components/Marca'
-import { Navbar, type NavbarLink } from '../../ds/components/Navbar'
+import { Navbar, NavbarAcao, type NavbarLink } from '../../ds/components/Navbar'
 import { useAuth } from '../../state/useAuth'
-import { irParaCampoDaVaga } from '../foco'
+import { ROTA_ANALISE } from '../rotas'
 
-/* A rolagem suave até as âncoras vem do `scroll-behavior` da página, que já respeita menos movimento. */
 const links: NavbarLink[] = [
   { label: 'Como funciona', href: '#como-funciona' },
   { label: 'Recursos', href: '#recursos' },
@@ -23,12 +22,8 @@ export function Navegacao() {
       links={links}
       actions={
         <>
-          <Button variant="ghost" size="sm" onClick={() => navigate(usuario ? '/conta' : '/login')}>
-            {usuario ? 'Minha conta' : 'Entrar'}
-          </Button>
-          <Button size="sm" onClick={irParaCampoDaVaga}>
-            Analisar currículo
-          </Button>
+          <NavbarAcao onClick={() => navigate(usuario ? '/conta' : '/login')}>{usuario ? 'Minha conta' : 'Entrar'}</NavbarAcao>
+          <Button onClick={() => navigate(ROTA_ANALISE)}>Analisar currículo</Button>
         </>
       }
     />
