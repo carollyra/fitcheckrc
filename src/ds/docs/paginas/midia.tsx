@@ -23,7 +23,7 @@ const PROPS_DE_MIDIA: PropDoc[] = [
   { nome: 'src', tipo: 'string', descricao: 'Endereço da foto. Sem ele (ou se a imagem falhar), aparece o bloco neutro.' },
   { nome: 'alt', tipo: 'string', descricao: 'Texto alternativo da foto. No bloco neutro, vira o nome lido por leitores de tela.' },
   { nome: 'initials', tipo: 'string', descricao: 'Letras no centro do bloco neutro.' },
-  { nome: 'meta', tipo: 'string', descricao: 'Metadado em mono no rodapé do bloco, como "IMG-012 · 4:5".' },
+  { nome: 'meta', tipo: 'string', descricao: 'Metadado no rodapé do bloco, como "IMG-012 · 4:5".' },
   { nome: 'tone', tipo: "'claro' | 'medio' | 'escuro' | 'grafite'", padrao: "'medio'", descricao: 'Cinza do bloco neutro.' },
 ]
 
@@ -106,7 +106,7 @@ import { FotoFlutuante } from '@/ds/midia/FotoFlutuante'
             { nome: 'rotate', tipo: 'number', padrao: '-3', descricao: 'Giro do card, em graus.' },
             { nome: 'width', tipo: 'number', padrao: '240', descricao: 'Largura, em px. O card encolhe junto se o contêiner for menor.' },
             { nome: 'ratio', tipo: 'string', padrao: "'4 / 5'", descricao: 'Proporção da foto.' },
-            { nome: 'caption', tipo: 'ReactNode', descricao: 'Legenda em mono embaixo da foto.' },
+            { nome: 'caption', tipo: 'ReactNode', descricao: 'Legenda embaixo da foto.' },
             { nome: 'parallax', tipo: 'number', padrao: '10', descricao: 'Quanto a moldura anda com o mouse, em px. A foto anda o mesmo tanto a mais, por dentro.' },
             { nome: 'offset', tipo: '{ x: number; y: number }', descricao: 'Fixa o deslocamento, de -1 a 1 em cada eixo, e desliga o mouse.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes extras na área que escuta o mouse.' },
@@ -241,7 +241,7 @@ import { AvatarMoldura } from '@/ds/midia/AvatarMoldura'
         </div>
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="O anel em espectro é reservado para quando o Fitcheck está analisando o currículo daquela pessoa.">
+      <Secao titulo="Variantes" descricao="O arco vinho girando é reservado para quando o Fitcheck está analisando o currículo daquela pessoa.">
         <Variantes colunas={4}>
           <Variante rotulo="padrão">
             <AvatarMoldura name="Júlia Andrade" hideName />
@@ -296,10 +296,10 @@ import { AvatarMoldura } from '@/ds/midia/AvatarMoldura'
             { nome: 'src', tipo: 'string', descricao: 'Endereço da foto. Sem ele, aparece o bloco neutro com as iniciais.' },
             { nome: 'alt', tipo: 'string', descricao: 'Texto alternativo da foto. Por padrão, o nome.' },
             { nome: 'size', tipo: "'sm' | 'md' | 'lg'", padrao: "'md'", descricao: 'Lado de 40, 56 ou 88px.' },
-            { nome: 'analyzing', tipo: 'boolean', padrao: 'false', descricao: 'Troca o anel fino pelo anel do espectro, girando devagar. Parado com movimento reduzido.' },
+            { nome: 'analyzing', tipo: 'boolean', padrao: 'false', descricao: 'Troca o anel fino por um arco vinho, girando devagar. Parado com movimento reduzido.' },
             { nome: 'marks', tipo: 'boolean', padrao: 'false', descricao: 'Marcas de registro nos quatro cantos.' },
             { nome: 'status', tipo: "'online' | 'busy' | 'away' | 'offline'", descricao: 'Ponto de status no canto inferior direito.' },
-            { nome: 'meta', tipo: 'string', descricao: 'Metadado em mono embaixo do nome, como "CV-0427 · v3".' },
+            { nome: 'meta', tipo: 'string', descricao: 'Metadado embaixo do nome, como "CV-0427 · v3".' },
             { nome: 'hideName', tipo: 'boolean', padrao: 'false', descricao: 'Mostra só o avatar, sem o nome e o metadado ao lado.' },
             { nome: 'tone', tipo: "'claro' | 'medio' | 'escuro' | 'grafite'", padrao: "'medio'", descricao: 'Cinza do bloco neutro.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes extras.' },
@@ -419,7 +419,7 @@ export const paginas: PaginaDoc[] = [
     titulo: 'AvatarMoldura',
     grupo: 'Ilustrações e mídia',
     secao: 'Mídia',
-    descricao: 'Avatar com moldura técnica: anel fino ou em espectro, marcas de registro e ponto de status.',
+    descricao: 'Avatar com moldura: anel fino ou arco vinho, marcas de registro e ponto de status.',
     Conteudo: PaginaAvatarMoldura,
   },
   {
@@ -427,7 +427,7 @@ export const paginas: PaginaDoc[] = [
     titulo: 'Placeholder',
     grupo: 'Ilustrações e mídia',
     secao: 'Mídia',
-    descricao: 'Bloco neutro que guarda o lugar de uma foto, com iniciais e metadado em mono.',
+    descricao: 'Bloco neutro que guarda o lugar de uma foto, com iniciais e metadado.',
     Conteudo: PaginaPlaceholder,
   },
 ]

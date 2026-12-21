@@ -40,7 +40,7 @@ export function ComoFunciona() {
       }
       width="cheia"
     >
-      <PalcoRolagem steps={ETAPAS} renderCard={cenaDaEtapa} border="espectro" offsetTop={ALTURA_NAVEGACAO} label="Etapas de como funciona" />
+      <PalcoRolagem steps={ETAPAS} renderCard={cenaDaEtapa} border="destaque" offsetTop={ALTURA_NAVEGACAO} label="Etapas de como funciona" />
     </SecaoPagina>
   )
 }

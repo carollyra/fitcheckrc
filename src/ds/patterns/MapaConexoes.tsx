@@ -72,15 +72,17 @@ const PERIODO_TRACEJADO = TRACEJADO[0] + TRACEJADO[1]
 /** Tempo que os pontos levam para acender do item até o centro, e para apagar de volta. */
 const ACENDIMENTO = 0.8
 const APAGAMENTO = 0.4
-/** Faixa de brilho que corre pelos pontos acesos: cobre 2 pontos a cada 6 e avança um ciclo por vez. */
+/** Faixa que corre pelos pontos acesos e os engrossa: cobre 2 pontos a cada 6 e avança um ciclo por vez. */
 const CICLO_FLUXO = PERIODO_TRACEJADO * 6
 const FAIXA_FLUXO = `${PERIODO_TRACEJADO * 2} ${PERIODO_TRACEJADO * 4}`
 /** Distância entre a ponta da linha e a borda do item; cobre a flutuação e a ampliação do hover. */
 const FOLGA = 10
 /** Largura a partir da qual o mapa abre; abaixo dela os itens empilham. */
 const CONSULTA_MAPA = '(min-width: 1024px)'
-const ESPECTRO = ['ciano', 'azul', 'violeta', 'rosa', 'laranja'] as const
-const BRANCO_DA_MASCARA = '#fff'
+const BRANCO_DA_MASCARA = 'white'
+/** Espessura dos pontos: os de base, os acesos e os que a faixa de fluxo engrossa. */
+const TRACO = 1.5
+const TRACO_FLUXO = 2.5
 
 function assinarMapa(avisar: () => void) {
   const consulta = window.matchMedia(CONSULTA_MAPA)
@@ -298,14 +300,6 @@ export function MapaConexoes({
               transition={respondendo ? MOLA_CENTRO : MOLA_VOLTA}
             >
               <Flutuante flutuar={flutuar} ciclo={6} fase={0.3}>
-                {/* Brilho difuso do espectro: fica pronto atrás do nó e só troca de opacidade. */}
-                <motion.span
-                  aria-hidden="true"
-                  initial={false}
-                  animate={{ opacity: respondendo ? 0.45 : 0 }}
-                  transition={reduzir ? { duration: 0.2, ease } : respondendo ? MOLA_CENTRO : MOLA_VOLTA}
-                  className="pointer-events-none absolute -inset-4 rounded-ds-xl bg-ds-espectro-diagonal blur-ds-md"
-                />
                 <div className="relative">{typeof center === 'function' ? center({ active: respondendo }) : center}</div>
               </Flutuante>
             </motion.div>
@@ -373,24 +367,6 @@ function Linhas({
       fill="none"
       className="pointer-events-none absolute inset-0 size-full overflow-visible"
     >
-      <defs>
-        {/* Halos dos pontos acesos: o desfoque pega a cor do próprio ponto. */}
-        <filter id={`${id}-halo`} filterUnits="userSpaceOnUse" {...area}>
-          <feGaussianBlur stdDeviation="1.6" result="halo" />
-          <feMerge>
-            <feMergeNode in="halo" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-        <filter id={`${id}-fluxo`} filterUnits="userSpaceOnUse" {...area}>
-          <feGaussianBlur stdDeviation="2.4" result="halo" />
-          <feMerge>
-            <feMergeNode in="halo" />
-            <feMergeNode in="halo" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
       {geometria.linhas.map((linha, indice) => {
         if (!linha) return null
         const [x1, y1, x2, y2] = linha
@@ -416,12 +392,12 @@ function Linhas({
               x2={x2}
               y2={y2}
               mask={`url(#${id}-${indice})`}
-              strokeWidth="1.5"
+              strokeWidth={TRACO}
               strokeLinecap="round"
               strokeDasharray={TRACEJADO.join(' ')}
               className="stroke-ds-fg-subtle"
             />
-            <Conexao id={`${id}-${indice}`} idPai={id} linha={linha} area={area} acesa={ativo === indice} reduzir={reduzir} />
+            <Conexao id={`${id}-${indice}`} linha={linha} area={area} acesa={ativo === indice} reduzir={reduzir} />
           </g>
         )
       })}
@@ -430,21 +406,19 @@ function Linhas({
 }
 
 /**
- * Pontos acesos entre um item e o centro: uma cópia do tracejado, no mesmo lugar, com o espectro
- * ao longo da linha, revelada por uma máscara que avança do item para o centro. Enquanto fica
- * acesa, uma faixa de brilho corre pelos pontos, que não saem do lugar. Com movimento reduzido,
- * só aparece e some.
+ * Pontos acesos entre um item e o centro: uma cópia do tracejado, no mesmo lugar, em vinho,
+ * revelada por uma máscara que avança do item para o centro. Enquanto fica acesa, uma faixa
+ * corre pela linha engrossando os pontos por onde passa, que não saem do lugar. Com movimento
+ * reduzido, só aparece e some.
  */
 function Conexao({
   id,
-  idPai,
   linha,
   area,
   acesa,
   reduzir,
 }: {
   id: string
-  idPai: string
   linha: Linha
   area: { x: number; y: number; width: number; height: number }
   acesa: boolean
@@ -460,8 +434,8 @@ function Conexao({
     y1,
     x2,
     y2,
-    stroke: `url(#${id}-espectro)`,
-    strokeWidth: 1.5,
+    stroke: 'var(--ds-brand-fg)',
+    strokeWidth: TRACO,
     strokeLinecap: 'round' as const,
     strokeDasharray: TRACEJADO.join(' '),
   }
@@ -469,11 +443,6 @@ function Conexao({
 
   return (
     <>
-      <linearGradient id={`${id}-espectro`} gradientUnits="userSpaceOnUse" x1={x1} y1={y1} x2={x2} y2={y2}>
-        {ESPECTRO.map((cor, indice) => (
-          <stop key={cor} offset={indice / (ESPECTRO.length - 1)} stopColor={`var(--ds-espectro-${cor})`} />
-        ))}
-      </linearGradient>
       <mask id={`${id}-revelar`} {...mascara}>
         <motion.line
           {...reta}
@@ -497,7 +466,6 @@ function Conexao({
           />
         </mask>
       )}
-      {/* Os halos ficam fora das máscaras, para contornar só os pontos revelados sem ser recortados. */}
       <motion.g
         data-linha="acesa"
         data-acesa={acesa || undefined}
@@ -505,14 +473,10 @@ function Conexao({
         animate={{ opacity: reduzir && !acesa ? 0 : 1 }}
         transition={{ duration: 0.2, ease }}
       >
-        <g filter={`url(#${idPai}-halo)`}>
-          <line {...tracejado} mask={`url(#${id}-revelar)`} />
-        </g>
+        <line {...tracejado} mask={`url(#${id}-revelar)`} />
         {!reduzir && (
-          <g filter={`url(#${idPai}-fluxo)`}>
-            <g mask={`url(#${id}-revelar)`}>
-              <line {...tracejado} mask={`url(#${id}-fluxo)`} />
-            </g>
+          <g mask={`url(#${id}-revelar)`}>
+            <line {...tracejado} strokeWidth={TRACO_FLUXO} mask={`url(#${id}-fluxo)`} />
           </g>
         )}
       </motion.g>

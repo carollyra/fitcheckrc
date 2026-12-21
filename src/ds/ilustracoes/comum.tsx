@@ -45,8 +45,12 @@ export const tracoSutil = { ...traco, stroke: 'var(--ds-fg-subtle)' } as const
 export const tracoFraco = { ...traco, stroke: 'var(--ds-border-strong)' } as const
 export const tracejado = { ...tracoFraco, strokeDasharray: '3 3' } as const
 
-/** Texto das cenas: sempre mono e pequeno. */
-export const mono = { className: 'font-ds-mono', fontSize: 9, fontWeight: 500, fill: 'var(--ds-fg-subtle)' } as const
+/** Detalhe das cenas: vinho sólido, e mostarda para o que é marcado. */
+export const DESTAQUE = 'var(--ds-brand-fg)'
+export const MOSTARDA = 'var(--ds-mostarda)'
+
+/** Texto das cenas: sempre pequeno. */
+export const legenda = { fontSize: 9, fontWeight: 500, fill: 'var(--ds-fg-subtle)' } as const
 
 /** Volta ao repouso: curta, para não competir com a próxima rodada. */
 export const volta: Transition = { duration: 0.25, ease: curva }
@@ -152,23 +156,6 @@ export function Moldura({ size = 'md', title, animated = true, active = false, l
   )
 }
 
-type EspectroProps = { id: string; x1?: number; y1?: number; x2?: number; y2?: number }
-
-/** Gradiente do espectro em coordenadas do desenho, para valer também em linhas retas (que não têm caixa). */
-export function Espectro({ id, x1 = 20, y1 = 0, x2 = 220, y2 = 0 }: EspectroProps) {
-  return (
-    <defs>
-      <linearGradient id={id} gradientUnits="userSpaceOnUse" x1={x1} y1={y1} x2={x2} y2={y2}>
-        <stop offset="0" stopColor="var(--ds-espectro-ciano)" />
-        <stop offset="0.25" stopColor="var(--ds-espectro-azul)" />
-        <stop offset="0.5" stopColor="var(--ds-espectro-violeta)" />
-        <stop offset="0.75" stopColor="var(--ds-espectro-rosa)" />
-        <stop offset="1" stopColor="var(--ds-espectro-laranja)" />
-      </linearGradient>
-    </defs>
-  )
-}
-
 const DOBRA = 12
 const CANTO = 4
 
@@ -198,17 +185,11 @@ export function Folha({ x, y, w, h, tracejada = false, stroke = 'var(--ds-fg)', 
   )
 }
 
-type FeixeProps = { x1: number; x2: number; y: number; espectro: string }
+type FeixeProps = { x1: number; x2: number; y: number }
 
-/** Feixe de leitura: a linha em espectro e um halo largo e fraco por trás. */
-export function Feixe({ x1, x2, y, espectro }: FeixeProps) {
-  const linha = `M${x1} ${y}H${x2}`
-  return (
-    <>
-      <path d={linha} stroke={`url(#${espectro})`} strokeWidth="7" strokeLinecap="round" strokeOpacity="0.16" />
-      <path d={linha} stroke={`url(#${espectro})`} strokeWidth="1.5" strokeLinecap="round" />
-    </>
-  )
+/** Linha de leitura: um traço sólido na cor de destaque. */
+export function Feixe({ x1, x2, y }: FeixeProps) {
+  return <path d={`M${x1} ${y}H${x2}`} stroke={DESTAQUE} strokeWidth="1.5" strokeLinecap="round" />
 }
 
 /** Marcas de registro nos quatro cantos de uma área. */

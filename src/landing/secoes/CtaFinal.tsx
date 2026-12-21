@@ -8,14 +8,14 @@ export function CtaFinal() {
   return (
     <CtaGigante
       id="comecar"
+      tone="vinho"
       eyebrow="Comece agora"
       title="Na medida da vaga."
       highlight="da vaga."
       primaryLabel="Analisar currículo"
       onPrimaryClick={irParaCampoDaVaga}
       note={`${LIMITE_DIARIO} análises grátis por dia · Sem cadastro`}
-      media={<CartaoCurriculo3D finish="espectro" size="lg" />}
-      aura
+      media={<CartaoCurriculo3D finish="papel" size="lg" />}
     />
   )
 }

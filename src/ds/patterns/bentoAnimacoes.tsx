@@ -43,12 +43,12 @@ const ALTURAS = [0.34, 0.52, 0.44, 0.66, 0.58, 0.8, 0.7, 0.88]
 export type BarrasSubindoProps = {
   /** Quantidade de barras, de 3 a 9. */
   bars?: number
-  /** Nota mostrada em mono sobre a última barra. */
+  /** Nota mostrada sobre a última barra. */
   value?: number
   className?: string
 }
 
-/** Barras neutras que sobem em sequência; a última, em espectro, é a nota. No hover, ficam no topo. */
+/** Barras neutras que sobem em sequência; a última, em vinho, é a nota. No hover, ficam no topo. */
 export function BarrasSubindo({ bars = 7, value = 88, className }: BarrasSubindoProps) {
   const raiz = useRef<HTMLDivElement>(null)
   const { rodando, hover } = useCelula(raiz)
@@ -63,7 +63,7 @@ export function BarrasSubindo({ bars = 7, value = 88, className }: BarrasSubindo
   return (
     <div ref={raiz} aria-hidden="true" className={cn('flex h-full min-h-76 w-full flex-col gap-4', className)}>
       <motion.span
-        className="self-end font-ds-mono text-ds-caption1 font-medium text-ds-fg"
+        className="self-end text-ds-caption1 font-medium text-ds-fg"
         initial={false}
         animate={{ opacity: ciclo ? [0, 1, 1, 0] : 1 }}
         transition={ciclo ? { ...noCiclo, delay: (total - 1) * 0.09 } : { duration: 0.2 }}
@@ -77,7 +77,7 @@ export function BarrasSubindo({ bars = 7, value = 88, className }: BarrasSubindo
         {alturas.map((altura, indice) => (
           <motion.span
             key={indice}
-            className={cn('relative h-full flex-1 rounded-t-ds-xs', indice === total - 1 ? 'bg-ds-espectro-diagonal' : 'bg-ds-border-strong')}
+            className={cn('relative h-full flex-1 rounded-t-ds-xs', indice === total - 1 ? 'bg-ds-brand' : 'bg-ds-border-strong')}
             style={{ originY: 1 }}
             initial={false}
             animate={{ scaleY: ciclo ? [0.06, altura, altura, 0.06] : altura }}
@@ -89,7 +89,7 @@ export function BarrasSubindo({ bars = 7, value = 88, className }: BarrasSubindo
   )
 }
 
-export type TagEntrando = { label: string; /** Adicionada pelo Fitcheck: entra com o contorno em espectro. */ added?: boolean }
+export type TagEntrando = { label: string; /** Adicionada pelo Fitcheck: entra com o contorno vinho. */ added?: boolean }
 
 export type TagsEntrandoProps = {
   /** Palavras da vaga, na ordem em que entram. */
@@ -108,7 +108,7 @@ const TAGS: TagEntrando[] = [
   { label: 'Testes A/B', added: true },
 ]
 
-/** Tags entrando uma a uma, com o contador em mono acompanhando. No hover, todas ficam à mostra. */
+/** Tags entrando uma a uma, com o contador acompanhando. No hover, todas ficam à mostra. */
 export function TagsEntrando({ tags = TAGS, interval = 700, size = 'md', className }: TagsEntrandoProps) {
   const raiz = useRef<HTMLDivElement>(null)
   const { rodando, hover } = useCelula(raiz)
@@ -179,12 +179,12 @@ export type FeixeLendoProps = {
   className?: string
 }
 
-/** Feixe de leitura descendo pelas linhas de um documento; as reescritas ficam marcadas em espectro. No hover, a leitura fica completa. */
+/** Linha de leitura descendo pelas linhas de um documento; as reescritas ficam marcadas em mostarda. No hover, a leitura fica completa. */
 export function FeixeLendo({ lines = [0.92, 0.74, 0.86, 0.6, 0.8], rewritten = [1, 3], interval = 520, className }: FeixeLendoProps) {
   const raiz = useRef<HTMLDivElement>(null)
   const { rodando, hover } = useCelula(raiz)
   const ciclo = rodando && !hover
-  // Duas pausas no fim, com tudo lido, antes de o feixe voltar ao topo.
+  // Duas pausas no fim, com tudo lido, antes de a linha voltar ao topo.
   const passo = usePassos(lines.length + 3, interval, ciclo)
   const lidas = ciclo ? Math.min(passo, lines.length) : lines.length
 
@@ -195,7 +195,7 @@ export function FeixeLendo({ lines = [0.92, 0.74, 0.86, 0.6, 0.8], rewritten = [
         const reescrita = rewritten.includes(indice)
         return (
           <div key={indice} className="flex items-center gap-10">
-            <span className={cn('font-ds-mono text-ds-caption2 transition-colors duration-200 ease-ds', lida ? 'text-ds-fg-muted' : 'text-ds-fg-disabled')}>
+            <span className={cn('text-ds-caption2 transition-colors duration-200 ease-ds', lida ? 'text-ds-fg-muted' : 'text-ds-fg-disabled')}>
               {numero(indice + 1)}
             </span>
             <span className="relative h-8 flex-1">
@@ -209,7 +209,7 @@ export function FeixeLendo({ lines = [0.92, 0.74, 0.86, 0.6, 0.8], rewritten = [
               {reescrita && (
                 <span
                   className={cn(
-                    'absolute inset-y-0 left-0 rounded-ds-full bg-ds-espectro transition-opacity duration-300 ease-ds',
+                    'absolute inset-y-0 left-0 rounded-ds-full bg-ds-mostarda transition-opacity duration-300 ease-ds',
                     lida ? 'opacity-100' : 'opacity-0',
                   )}
                   style={{ width: `${largura * 100}%` }}
@@ -222,15 +222,13 @@ export function FeixeLendo({ lines = [0.92, 0.74, 0.86, 0.6, 0.8], rewritten = [
       <AnimatePresence>
         {ciclo && passo <= lines.length && (
           <motion.span
-            key="feixe"
-            className="pointer-events-none absolute -inset-x-4 h-px bg-ds-espectro"
+            key="leitura"
+            className="pointer-events-none absolute -inset-x-4 h-px bg-ds-mostarda"
             initial={{ top: '0%', opacity: 0 }}
             animate={{ top: `${(lidas / lines.length) * 100}%`, opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ top: { duration: interval / 1000, ease: 'linear' }, opacity: { duration: 0.2 } }}
-          >
-            <span className="absolute inset-x-0 -top-2 h-4 bg-ds-espectro opacity-60 blur-ds-sm" />
-          </motion.span>
+          />
         )}
       </AnimatePresence>
     </div>
@@ -253,7 +251,7 @@ const TROCAS: TrocaDeDiff[] = [
   { before: 'Fiz', after: 'Conduzi', rest: 'entrevistas com clientes' },
 ]
 
-/** Uma linha do currículo sendo reescrita: o trecho antigo é riscado e o novo entra marcado em espectro. No hover, a troca fica à mostra. */
+/** Uma linha do currículo sendo reescrita: o trecho antigo é riscado e o novo entra com marca-texto. No hover, a troca fica à mostra. */
 export function DiffReescrevendo({ swaps = TROCAS, interval = 1700, className }: DiffReescrevendoProps) {
   const raiz = useRef<HTMLParagraphElement>(null)
   const { rodando, hover } = useCelula(raiz)
@@ -287,7 +285,7 @@ export function DiffReescrevendo({ swaps = TROCAS, interval = 1700, className }:
           </span>{' '}
           {trocada && (
             <motion.span
-              className="ds-espectro-trecho inline-block px-4 font-medium text-ds-fg"
+              className="ds-marca-texto inline-block px-4 font-medium text-ds-fg"
               initial={rodando ? { opacity: 0, y: 6 } : false}
               animate={{ opacity: 1, y: 0 }}
               transition={molaSuave}

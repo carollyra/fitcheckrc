@@ -78,7 +78,7 @@ function Pedido() {
               setPedido(SUGESTOES.find((item) => item.value === valor)?.label ?? '')
             }}
           />
-          <p aria-live="polite" className="font-ds-mono text-ds-caption1 text-ds-fg-subtle">
+          <p aria-live="polite" className="text-ds-caption1 text-ds-fg-subtle">
             {enviado ? `Último pedido: ${enviado}` : 'Escreva um pedido ou escolha uma sugestão, e envie com Enter.'}
           </p>
         </div>
@@ -140,9 +140,9 @@ function Pedido() {
             { nome: 'label', tipo: 'string', padrao: "'Pedido de ajuste'", descricao: 'Nome do campo para leitores de tela.' },
             { nome: 'icon', tipo: 'Glifo', padrao: 'Magicpen', descricao: 'Ícone à esquerda do campo.' },
             { nome: 'shortcut', tipo: 'string[] | null', padrao: "['↵']", descricao: 'Teclas do atalho de envio, em Kbd. Some em telas estreitas. `null` esconde.' },
-            { nome: 'hint', tipo: 'ReactNode', descricao: 'Texto curto em mono no rodapé da barra: estado do pedido, contexto.' },
+            { nome: 'hint', tipo: 'ReactNode', descricao: 'Texto curto no rodapé da barra: estado do pedido, contexto.' },
             { nome: 'suggestions', tipo: 'SugestaoComando[]', descricao: 'Sugestões clicáveis sob a barra: `{ value, label, icon? }`.' },
-            { nome: 'activeSuggestion', tipo: 'string', descricao: 'Sugestão acesa com a borda do espectro, a que o Fitcheck está atendendo.' },
+            { nome: 'activeSuggestion', tipo: 'string', descricao: 'Sugestão acesa com a borda vinho, a que o Fitcheck está atendendo.' },
             { nome: 'onSuggestionSelect', tipo: '(value: string) => void', descricao: 'Chamado ao clicar numa sugestão.' },
             { nome: 'suggestionsLabel', tipo: 'string', padrao: "'Sugestões de ajuste'", descricao: 'Nome do grupo de sugestões para leitores de tela.' },
             { nome: 'readOnly', tipo: 'boolean', padrao: 'false', descricao: 'O texto não é editável. O envio continua valendo.' },
@@ -168,7 +168,7 @@ const MEDIDAS: Record<string, Medida> = {
     max: 100,
     format: (valor) => `${Math.round(valor)}/100`,
     barras: [
-      { label: 'Currículo Fitcheck', value: 86, tone: 'espectro' },
+      { label: 'Currículo Fitcheck', value: 86, tone: 'marca' },
       { label: 'Currículo genérico', value: 52, tone: 'neutro', illustrative: true },
     ],
   },
@@ -178,7 +178,7 @@ const MEDIDAS: Record<string, Medida> = {
     max: 6,
     format: (valor) => `${Math.round(valor)} de 6`,
     barras: [
-      { label: 'Currículo Fitcheck', value: 6, tone: 'espectro' },
+      { label: 'Currículo Fitcheck', value: 6, tone: 'marca' },
       { label: 'Currículo genérico', value: 2, tone: 'neutro' },
     ],
   },
@@ -200,7 +200,7 @@ import { BarrasComparacao } from '@/ds/components/BarrasComparacao'
   max={100}
   format={(valor) => \`\${Math.round(valor)}/100\`}
   items={[
-    { label: 'Currículo Fitcheck', value: 86, tone: 'espectro' },
+    { label: 'Currículo Fitcheck', value: 86, tone: 'marca' },
     { label: 'Currículo genérico', value: 52, tone: 'neutro', illustrative: true },
   ]}
   note="Exemplo ilustrativo · vaga de Product Designer Pleno"
@@ -224,10 +224,10 @@ import { BarrasComparacao } from '@/ds/components/BarrasComparacao'
         </div>
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="O tom diz de quem é a barra: `espectro` para o lado em que o Fitcheck age, `neutro` para a referência.">
+      <Secao titulo="Variantes" descricao="O tom diz de quem é a barra: `marca` para o lado em que o Fitcheck age, `neutro` para a referência.">
         <Variantes colunas={2}>
-          <Variante rotulo="tone: espectro">
-            <BarrasComparacao className="w-full" label="Aderência" max={100} items={[{ label: 'Currículo Fitcheck', value: 86, tone: 'espectro' }]} />
+          <Variante rotulo="tone: marca">
+            <BarrasComparacao className="w-full" label="Aderência" max={100} items={[{ label: 'Currículo Fitcheck', value: 86, tone: 'marca' }]} />
           </Variante>
           <Variante rotulo="tone: neutro">
             <BarrasComparacao className="w-full" label="Aderência" max={100} items={[{ label: 'Currículo genérico', value: 52, tone: 'neutro' }]} />
@@ -236,7 +236,7 @@ import { BarrasComparacao } from '@/ds/components/BarrasComparacao'
             <BarrasComparacao className="w-full" label="Aderência" max={100} items={[{ label: 'Currículo genérico', value: 52, illustrative: true }]} />
           </Variante>
           <Variante rotulo="note">
-            <BarrasComparacao className="w-full" label="Aderência" max={100} items={[{ label: 'Currículo Fitcheck', value: 86, tone: 'espectro' }]} note="Exemplo ilustrativo" />
+            <BarrasComparacao className="w-full" label="Aderência" max={100} items={[{ label: 'Currículo Fitcheck', value: 86, tone: 'marca' }]} note="Exemplo ilustrativo" />
           </Variante>
         </Variantes>
       </Secao>
@@ -255,13 +255,13 @@ import { BarrasComparacao } from '@/ds/components/BarrasComparacao'
       <Secao titulo="Estados" descricao="A barra nunca some: um valor muito pequeno perto do máximo ainda desenha um mínimo visível, e zero deixa só o trilho.">
         <Variantes colunas={3}>
           <Variante rotulo="cheia">
-            <BarrasComparacao className="w-full" size="md" label="Exemplo" max={100} items={[{ label: 'Valor', value: 100, tone: 'espectro' }]} />
+            <BarrasComparacao className="w-full" size="md" label="Exemplo" max={100} items={[{ label: 'Valor', value: 100, tone: 'marca' }]} />
           </Variante>
           <Variante rotulo="mínimo visível">
-            <BarrasComparacao className="w-full" size="md" label="Exemplo" max={2400} items={[{ label: 'Valor', value: 10, tone: 'espectro' }]} />
+            <BarrasComparacao className="w-full" size="md" label="Exemplo" max={2400} items={[{ label: 'Valor', value: 10, tone: 'marca' }]} />
           </Variante>
           <Variante rotulo="zero">
-            <BarrasComparacao className="w-full" size="md" label="Exemplo" max={100} items={[{ label: 'Valor', value: 0, tone: 'espectro' }]} />
+            <BarrasComparacao className="w-full" size="md" label="Exemplo" max={100} items={[{ label: 'Valor', value: 0, tone: 'marca' }]} />
           </Variante>
         </Variantes>
       </Secao>
@@ -269,7 +269,7 @@ import { BarrasComparacao } from '@/ds/components/BarrasComparacao'
       <Secao titulo="Movimento e acessibilidade">
         <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-secondary">
           As barras crescem quando entram na tela e, ao trocar os itens, vão do tamanho atual ao novo com a mola suave, enquanto os valores contam
-          em mono. Com movimento reduzido já aparecem no tamanho final, sem contagem. O conjunto é uma imagem (`role="img"`) com um texto que diz
+          com algarismos tabulares. Com movimento reduzido já aparecem no tamanho final, sem contagem. O conjunto é uma imagem (`role="img"`) com um texto que diz
           a medida e o valor de cada barra, incluindo a marca de exemplo. Valores ilustrativos pedem `illustrative` no item e uma `note` dizendo
           de onde vem o exemplo.
         </p>
@@ -282,7 +282,7 @@ import { BarrasComparacao } from '@/ds/components/BarrasComparacao'
             { nome: 'label', tipo: 'string', obrigatoria: true, descricao: 'O que as barras medem, para leitores de tela.' },
             { nome: 'max', tipo: 'number', padrao: 'maior valor', descricao: 'Valor que enche a barra inteira.' },
             { nome: 'format', tipo: '(value: number) => string', padrao: 'arredonda', descricao: 'Como o valor é escrito. Recebe também os valores intermediários da contagem.' },
-            { nome: 'note', tipo: 'ReactNode', descricao: 'Linha em mono sob as barras, para dizer de onde vêm os números.' },
+            { nome: 'note', tipo: 'ReactNode', descricao: 'Linha em rótulo sob as barras, para dizer de onde vêm os números.' },
             { nome: 'size', tipo: "'md' | 'lg'", padrao: "'lg'", descricao: 'Altura do trilho (8 ou 12px) e corpo do valor.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes do contêiner.' },
           ]}
@@ -292,7 +292,7 @@ import { BarrasComparacao } from '@/ds/components/BarrasComparacao'
           linhas={[
             { nome: 'label', tipo: 'string', obrigatoria: true, descricao: 'Nome da barra.' },
             { nome: 'value', tipo: 'number', obrigatoria: true, descricao: 'Valor final.' },
-            { nome: 'tone', tipo: "'espectro' | 'neutro'", padrao: "'neutro'", descricao: 'Gradiente do espectro para o Fitcheck, cinza para a referência.' },
+            { nome: 'tone', tipo: "'marca' | 'neutro'", padrao: "'neutro'", descricao: 'Vinho sólido para o Fitcheck, cinza para a referência.' },
             { nome: 'illustrative', tipo: 'boolean', padrao: 'false', descricao: 'Marca o valor como exemplo, no rótulo e no texto acessível.' },
           ]}
         />
@@ -394,20 +394,20 @@ import { DemoAjuste } from '@/ds/patterns/DemoAjuste'
       <Secao titulo="Estados" descricao="A demonstração passa sempre pelos mesmos passos.">
         <ul role="list" className="flex max-w-ds-prosa flex-col gap-8 text-ds-subheadline text-ds-fg-secondary">
           <li>
-            <span className="font-ds-mono text-ds-fg">espera</span>: barra vazia e currículo sem ajustes, até o pattern entrar na tela.
+            <span className="text-ds-fg">espera</span>: barra vazia e currículo sem ajustes, até o pattern entrar na tela.
           </li>
           <li>
-            <span className="font-ds-mono text-ds-fg">digitando</span>: o pedido é escrito letra a letra, com o cursor.
+            <span className="text-ds-fg">digitando</span>: o pedido é escrito letra a letra, com o cursor.
           </li>
           <li>
-            <span className="font-ds-mono text-ds-fg">enviando</span> e <span className="font-ds-mono text-ds-fg">lendo</span>: a sugestão acende com a borda do espectro e o feixe
+            <span className="text-ds-fg">enviando</span> e <span className="text-ds-fg">lendo</span>: a sugestão acende com a borda vinho e a linha de leitura
             desce pelo cartão.
           </li>
           <li>
-            <span className="font-ds-mono text-ds-fg">pronto</span>: trechos reescritos destacados, tags novas e a nota contando até o novo valor.
+            <span className="text-ds-fg">pronto</span>: trechos reescritos destacados, tags novas e a nota contando até o novo valor.
           </li>
           <li>
-            <span className="font-ds-mono text-ds-fg">pausado</span>: o botão Pausar congela o passo atual; Continuar retoma de onde parou.
+            <span className="text-ds-fg">pausado</span>: o botão Pausar congela o passo atual; Continuar retoma de onde parou.
           </li>
         </ul>
       </Secao>

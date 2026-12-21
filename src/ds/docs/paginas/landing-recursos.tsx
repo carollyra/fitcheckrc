@@ -9,11 +9,11 @@ import type { PaginaDoc } from '../tipos'
 type Versao = { empresa: string; cargo: string; nota: number; acabamento: CartaoFinish }
 
 const VERSOES: Versao[] = [
-  { empresa: 'Mercado Livre', cargo: 'Product designer', nota: 84, acabamento: 'vidro' },
-  { empresa: 'Nubank', cargo: 'Product Designer', nota: 86, acabamento: 'claro' },
-  { empresa: 'iFood', cargo: 'UX Designer', nota: 82, acabamento: 'espectro' },
-  { empresa: 'Itaú', cargo: 'Designer de Produto', nota: 88, acabamento: 'escuro' },
-  { empresa: 'Stone', cargo: 'UX designer pleno', nota: 93, acabamento: 'blueprint' },
+  { empresa: 'Mercado Livre', cargo: 'Product designer', nota: 84, acabamento: 'musgo' },
+  { empresa: 'Nubank', cargo: 'Product Designer', nota: 86, acabamento: 'papel' },
+  { empresa: 'iFood', cargo: 'UX Designer', nota: 82, acabamento: 'vinho' },
+  { empresa: 'Itaú', cargo: 'Designer de Produto', nota: 88, acabamento: 'marinho' },
+  { empresa: 'Stone', cargo: 'UX designer pleno', nota: 93, acabamento: 'mostarda' },
 ]
 
 const ETAPAS = ['Cole a vaga', 'Envie o currículo', 'Veja a nota', 'Ajuste pelo chat', 'Baixe a versão']
@@ -84,7 +84,7 @@ const [atual, setAtual] = useState(2)
             )}
           />
           <div className="flex flex-wrap items-center justify-center gap-8 px-24">
-            <p aria-live="polite" className="font-ds-mono text-ds-footnote text-ds-fg-muted">
+            <p aria-live="polite" className="text-ds-footnote text-ds-fg-muted">
               onIndexChange({atual})
             </p>
             <Button variant="tertiary" size="sm" onClick={() => setAtual(0)}>

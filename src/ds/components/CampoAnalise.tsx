@@ -53,7 +53,7 @@ export type CampoAnaliseProps = {
 
 /**
  * Campo de entrada da análise: uma caixa grande e arredondada com o texto da vaga, o anexo do
- * currículo e o botão de enviar do lado de dentro. O contorno acende em espectro com o foco.
+ * currículo e o botão de enviar do lado de dentro. O contorno fica vinho com o foco.
  */
 export function CampoAnalise({
   value,
@@ -146,11 +146,11 @@ export function CampoAnalise({
           disabled ? 'border-ds-border bg-ds-bg-subtle' : invalido ? 'border-ds-danger-solid' : 'border-ds-border-strong',
         )}
       >
-        {/* Contorno em espectro: aparece com o foco, para marcar onde a análise começa. */}
+        {/* Contorno vinho: aparece com o foco, para marcar onde a análise começa. */}
         {!invalido && !disabled && (
           <span
             aria-hidden="true"
-            className="ds-espectro-borda pointer-events-none absolute -inset-px rounded-[inherit] opacity-0 transition-opacity duration-300 ease-ds group-focus-within/campo:opacity-100 motion-reduce:transition-none"
+            className="pointer-events-none absolute -inset-px rounded-[inherit] border border-ds-brand opacity-0 transition-opacity duration-300 ease-ds group-focus-within/campo:opacity-100 motion-reduce:transition-none"
           />
         )}
 
@@ -201,7 +201,7 @@ export function CampoAnalise({
                   onClick={() => seletor.current?.click()}
                   className={cn('min-w-0 shrink', arquivo ? 'text-ds-fg' : 'text-ds-fg-muted')}
                 >
-                  <span className={cn('truncate', arquivo && 'max-w-160 font-ds-mono')}>{arquivo ? arquivo.name : attachLabel}</span>
+                  <span className={cn('truncate', arquivo && 'max-w-160')}>{arquivo ? arquivo.name : attachLabel}</span>
                 </Button>
                 {arquivo && (
                   <Button variant="ghost" size="sm" iconOnly={CloseCircle} aria-label="Remover currículo anexado" disabled={parado} onClick={() => trocarArquivo(null)} />

@@ -72,7 +72,7 @@ export function Pagination({
   const resumo = (
     <span aria-live="polite" className={cn('px-8 whitespace-nowrap text-ds-fg-secondary', medida.texto, disabled && 'text-ds-fg-disabled')}>
       <span className="sr-only">Página </span>
-      <span className="font-ds-mono font-medium text-ds-fg">{atual}</span> de <span className="font-ds-mono">{total}</span>
+      <span className="font-medium text-ds-fg">{atual}</span> de <span className="">{total}</span>
     </span>
   )
 
@@ -107,7 +107,7 @@ export function Pagination({
                     aria-disabled={disabled || undefined}
                     onClick={() => ir(item)}
                     className={cn(
-                      'ds-foco flex cursor-pointer items-center justify-center rounded-ds-full px-6 font-ds-mono font-medium transition-colors duration-200 ease-ds select-none',
+                      'ds-foco flex cursor-pointer items-center justify-center rounded-ds-full px-6 font-medium transition-colors duration-200 ease-ds select-none',
                       'aria-disabled:cursor-not-allowed',
                       medida.caixa,
                       medida.texto,

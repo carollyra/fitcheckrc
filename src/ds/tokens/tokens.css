@@ -1,111 +1,120 @@
 /*
- * Design system "Sob medida", direção Tech: fundamentos.
+ * Design system do Fitcheck, paleta Inverno: fundamentos.
  * As variáveis --ds-* guardam os valores (claro por padrão, escuro com data-ds-theme="dark" no <html>)
  * e o bloco @theme as expõe como utilitários do Tailwind com o prefixo ds (bg-ds-surface, text-ds-body…).
  */
-@import "@fontsource/geist-mono/400.css";
-@import "@fontsource/geist-mono/500.css";
-@import "@fontsource/geist-mono/600.css";
+@import "@fontsource/caveat/600.css";
 
 :root {
   color-scheme: light;
 
-  /* ---------- Neutros frios ---------- */
+  /* ---------- Paleta Inverno ---------- */
+  --ds-creme: #f3eee4;
+  --ds-papel: #fbf8f2;
+  --ds-linha: #e4ded3;
+  --ds-tinta: #161412;
+  --ds-pedra: #6e675e;
+  --ds-cinza-quente: #9a9286;
+  /* Tinta quente: bloco escuro de cards, marrom quase preto. */
+  --ds-tinta-quente: #2a2320;
+  --ds-papel-fundo: #f0eae0;
+
+  /* Blocos de cor sólidos: cards e grandes áreas de fundo. Nunca em gradiente. */
+  --ds-vinho: #5a1e2b;
+  --ds-marinho: #14213d;
+  --ds-musgo: #2f3b2a;
+  --ds-mostarda: #b8862b;
+  --ds-on-vinho: #f3eee4;
+  --ds-on-marinho: #f3eee4;
+  --ds-on-musgo: #f3eee4;
+  --ds-on-mostarda: #161412;
+
+  /* ---------- Neutros quentes ---------- */
   --ds-gray-0: #ffffff;
-  --ds-gray-50: #fafafa;
-  --ds-gray-100: #f4f4f5;
-  --ds-gray-200: #e4e4e7;
-  --ds-gray-300: #d4d4d8;
-  --ds-gray-400: #a1a1aa;
-  --ds-gray-500: #71717a;
-  --ds-gray-600: #52525b;
-  --ds-gray-800: #27272a;
-  --ds-gray-900: #18181b;
-  --ds-gray-950: #09090b;
+  --ds-gray-50: #fbf8f2;
+  --ds-gray-100: #f3eee4;
+  --ds-gray-200: #e4ded3;
+  --ds-gray-300: #d3cbbd;
+  --ds-gray-400: #9a9286;
+  --ds-gray-500: #6e675e;
+  --ds-gray-600: #4f4942;
+  --ds-gray-800: #2a2622;
+  --ds-gray-900: #1e1b18;
+  --ds-gray-950: #161412;
 
-  /* ---------- Marca: índigo elétrico ---------- */
-  --ds-indigo-50: #eef0ff;
-  --ds-indigo-100: #e0e3ff;
-  --ds-indigo-200: #c7cbfe;
-  --ds-indigo-300: #a5a8fb;
-  --ds-indigo-400: #7c78f3;
-  --ds-indigo-500: #4f46e5;
-  --ds-indigo-600: #4338ca;
-  --ds-indigo-700: #372fa5;
-  --ds-indigo-800: #2e2982;
-  --ds-indigo-900: #1e1b4b;
+  /* ---------- Marca: vinho ---------- */
+  --ds-vinho-50: #f6eaec;
+  --ds-vinho-100: #ebd3d8;
+  --ds-vinho-200: #d2a3ad;
+  --ds-vinho-300: #a86474;
+  --ds-vinho-400: #7e3545;
+  --ds-vinho-500: #5a1e2b;
+  --ds-vinho-600: #4c1924;
+  --ds-vinho-700: #3e141d;
+  --ds-vinho-800: #301017;
+  --ds-vinho-900: #220b10;
 
-  /* ---------- Espectro: só onde o produto age (análise, interação, dados) ---------- */
-  --ds-espectro-ciano: #22d3ee;
-  --ds-espectro-azul: #3b82f6;
-  --ds-espectro-violeta: #8b5cf6;
-  --ds-espectro-rosa: #ec4899;
-  --ds-espectro-laranja: #f97316;
-  --ds-espectro-pontos: var(--ds-espectro-ciano), var(--ds-espectro-azul), var(--ds-espectro-violeta), var(--ds-espectro-rosa), var(--ds-espectro-laranja);
-  --ds-espectro: linear-gradient(90deg, var(--ds-espectro-pontos));
-  --ds-espectro-diagonal: linear-gradient(135deg, var(--ds-espectro-pontos));
-  --ds-espectro-conico: conic-gradient(from var(--ds-angulo, 0deg), var(--ds-espectro-pontos), var(--ds-espectro-ciano));
-  /* Versão escurecida do espectro, para texto sobre fundo claro. */
-  --ds-espectro-texto: linear-gradient(90deg, #0891b2, #2563eb, #7c3aed, #db2777, #ea580c);
-  --ds-espectro-suave: 0.1;
+  /* Marca-texto: destaque de trecho reescrito. */
+  --ds-marca-texto: rgb(184 134 43 / 0.35);
 
   /* ---------- Papéis ---------- */
-  --ds-bg: #fafafa;
-  --ds-bg-subtle: #f4f4f5;
-  --ds-bg-muted: #ececee;
-  --ds-surface: #ffffff;
-  --ds-surface-raised: #ffffff;
-  --ds-surface-inverse: #09090b;
-  --ds-border: #e4e4e7;
-  --ds-border-strong: #d4d4d8;
-  --ds-fg: #09090b;
-  --ds-fg-secondary: #27272a;
-  --ds-fg-muted: #52525b;
-  --ds-fg-subtle: #71717a;
-  --ds-fg-disabled: #a1a1aa;
-  --ds-fg-inverse: #ffffff;
-  --ds-brand: #4f46e5;
-  --ds-brand-hover: #4338ca;
-  --ds-brand-pressed: #372fa5;
-  --ds-brand-subtle: #eef0ff;
-  --ds-brand-subtle-hover: #e0e3ff;
-  --ds-brand-fg: #4338ca;
+  --ds-bg: #f3eee4;
+  --ds-bg-subtle: #eee8dc;
+  --ds-bg-muted: #ece5d8;
+  --ds-surface: #fbf8f2;
+  --ds-surface-raised: #fbf8f2;
+  --ds-surface-inverse: #161412;
+  --ds-border: #e4ded3;
+  --ds-border-strong: #d3cbbd;
+  --ds-fg: #161412;
+  --ds-fg-secondary: #333333;
+  --ds-fg-muted: #6e675e;
+  --ds-fg-subtle: #6e675e;
+  --ds-fg-quiet: #9a9286;
+  --ds-fg-disabled: #b3ab9e;
+  --ds-fg-inverse: #f3eee4;
+  --ds-brand: #5a1e2b;
+  --ds-brand-hover: #4c1924;
+  --ds-brand-pressed: #3e141d;
+  --ds-brand-subtle: #f0e2e1;
+  --ds-brand-subtle-hover: #ebd3d8;
+  --ds-brand-fg: #5a1e2b;
   --ds-on-brand: #ffffff;
-  --ds-focus: #4f46e5;
-  --ds-overlay: rgb(9 9 11 / 0.4);
-  --ds-glass: rgb(255 255 255 / 0.72);
-  --ds-glass-border: rgb(228 228 231 / 0.8);
-  --ds-hover: rgb(9 9 11 / 0.04);
-  --ds-pressed: rgb(9 9 11 / 0.08);
-  --ds-costura: #d4d4d8;
-  --ds-grade: #e4e4e7;
+  --ds-focus: #5a1e2b;
+  --ds-overlay: rgb(22 20 18 / 0.45);
+  --ds-glass: rgb(250 247 241 / 0.92);
+  --ds-glass-border: rgb(228 222 211 / 0.6);
+  --ds-hover: rgb(22 20 18 / 0.05);
+  --ds-pressed: rgb(22 20 18 / 0.09);
+  --ds-costura: #d3cbbd;
+  --ds-grade: #e4ded3;
 
   /* ---------- Semânticas ---------- */
-  --ds-success-bg: #ecfdf3;
-  --ds-success-fg: #15803d;
-  --ds-success-border: #bbf7d0;
-  --ds-success-solid: #22c55e;
-  --ds-on-success: #052e16;
-  --ds-warning-bg: #fffbeb;
-  --ds-warning-fg: #b45309;
-  --ds-warning-border: #fde68a;
-  --ds-warning-solid: #f59e0b;
-  --ds-on-warning: #2b1700;
-  --ds-danger-bg: #fef2f2;
-  --ds-danger-fg: #b91c1c;
-  --ds-danger-border: #fecaca;
-  --ds-danger-solid: #dc2626;
-  --ds-danger-solid-hover: #b91c1c;
-  --ds-info-bg: #eff6ff;
-  --ds-info-fg: #1d4ed8;
-  --ds-info-border: #bfdbfe;
-  --ds-info-solid: #2563eb;
+  --ds-success-bg: #e3e8da;
+  --ds-success-fg: #2f3b2a;
+  --ds-success-border: #c9d2bb;
+  --ds-success-solid: #4c6b3c;
+  --ds-on-success: #ffffff;
+  --ds-warning-bg: #f4e8cc;
+  --ds-warning-fg: #7a5613;
+  --ds-warning-border: #e3cd95;
+  --ds-warning-solid: #b8862b;
+  --ds-on-warning: #161412;
+  --ds-danger-bg: #f6e3df;
+  --ds-danger-fg: #9b2c1f;
+  --ds-danger-border: #e8bdb4;
+  --ds-danger-solid: #b3372a;
+  --ds-danger-solid-hover: #9b2c1f;
+  --ds-info-bg: #e1e6f0;
+  --ds-info-fg: #14213d;
+  --ds-info-border: #bfc8db;
+  --ds-info-solid: #2c477f;
 
   /* ---------- Sombras ---------- */
-  --ds-shadow-1: 0 1px 2px rgb(9 9 11 / 0.05);
-  --ds-shadow-2: 0 1px 2px rgb(9 9 11 / 0.04), 0 4px 12px rgb(9 9 11 / 0.05);
-  --ds-shadow-3: 0 2px 4px rgb(9 9 11 / 0.04), 0 12px 32px rgb(9 9 11 / 0.08);
-  --ds-shadow-4: 0 4px 8px rgb(9 9 11 / 0.05), 0 24px 64px rgb(9 9 11 / 0.14);
+  --ds-shadow-1: 0 1px 2px rgb(40 25 15 / 0.06);
+  --ds-shadow-2: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 30px rgb(0 0 0 / 0.06);
+  --ds-shadow-3: 0 1px 2px rgb(40 25 15 / 0.06), 0 12px 32px rgb(40 25 15 / 0.08);
+  --ds-shadow-4: 0 4px 8px rgb(40 25 15 / 0.06), 0 24px 60px rgb(40 25 15 / 0.16);
 
   /* ---------- Camadas ---------- */
   --ds-z-base: 0;
@@ -131,73 +140,61 @@
 [data-ds-theme="dark"] {
   color-scheme: dark;
 
-  /* No escuro o espectro fica mais luminoso. */
-  --ds-espectro-ciano: #67e8f9;
-  --ds-espectro-azul: #60a5fa;
-  --ds-espectro-violeta: #a78bfa;
-  --ds-espectro-rosa: #f472b6;
-  --ds-espectro-laranja: #fb923c;
-  --ds-espectro-texto: linear-gradient(90deg, var(--ds-espectro-pontos));
-  --ds-espectro-suave: 0.16;
+  --ds-marca-texto: rgb(184 134 43 / 0.4);
 
-  --ds-bg: #09090b;
-  --ds-bg-subtle: #111113;
-  --ds-bg-muted: #1f1f23;
-  --ds-surface: #18181b;
-  --ds-surface-raised: #27272a;
-  --ds-surface-inverse: #fafafa;
-  --ds-border: #27272a;
-  --ds-border-strong: #3f3f46;
-  --ds-fg: #fafafa;
-  --ds-fg-secondary: #d4d4d8;
-  --ds-fg-muted: #a1a1aa;
-  --ds-fg-subtle: #8b8b94;
-  --ds-fg-disabled: #52525b;
-  --ds-fg-inverse: #09090b;
-  --ds-brand: #5b54ea;
-  --ds-brand-hover: #6e68f0;
-  --ds-brand-pressed: #7c78f3;
-  --ds-brand-subtle: #1b1a3d;
-  --ds-brand-subtle-hover: #252352;
-  --ds-brand-fg: #a5a8fb;
+  --ds-bg: #161412;
+  --ds-bg-subtle: #1c1917;
+  --ds-bg-muted: #262220;
+  --ds-surface: #1e1b18;
+  --ds-surface-raised: #2a2622;
+  --ds-surface-inverse: #f3eee4;
+  --ds-border: #2f2a26;
+  --ds-border-strong: #443e38;
+  --ds-fg: #f3eee4;
+  --ds-fg-secondary: #d9d2c5;
+  --ds-fg-muted: #a8a094;
+  --ds-fg-subtle: #9a9286;
+  --ds-fg-quiet: #7d766b;
+  --ds-fg-disabled: #5c554d;
+  --ds-fg-inverse: #161412;
+  --ds-brand: #7a2a3b;
+  --ds-brand-hover: #8c3347;
+  --ds-brand-pressed: #9c3d52;
+  --ds-brand-subtle: #2a1319;
+  --ds-brand-subtle-hover: #381a22;
+  --ds-brand-fg: #dba0ac;
   --ds-on-brand: #ffffff;
-  --ds-focus: #7c78f3;
+  --ds-focus: #c97b8b;
   --ds-overlay: rgb(0 0 0 / 0.64);
-  --ds-glass: rgb(24 24 27 / 0.72);
+  --ds-glass: rgb(30 27 24 / 0.86);
   --ds-glass-border: rgb(255 255 255 / 0.08);
   --ds-hover: rgb(255 255 255 / 0.06);
   --ds-pressed: rgb(255 255 255 / 0.1);
-  --ds-costura: #3f3f46;
-  --ds-grade: #1f1f23;
+  --ds-costura: #443e38;
+  --ds-grade: #262220;
 
-  --ds-success-bg: #0c2416;
-  --ds-success-fg: #4ade80;
-  --ds-success-border: #14532d;
-  --ds-success-solid: #22c55e;
-  --ds-warning-bg: #2a1c05;
-  --ds-warning-fg: #fbbf24;
-  --ds-warning-border: #593c0a;
-  --ds-warning-solid: #f59e0b;
-  --ds-danger-bg: #2c1113;
-  --ds-danger-fg: #f87171;
-  --ds-danger-border: #5c1d1f;
-  --ds-danger-solid: #dc2626;
-  --ds-danger-solid-hover: #ef4444;
-  --ds-info-bg: #0d1c36;
-  --ds-info-fg: #60a5fa;
-  --ds-info-border: #1e3a6e;
-  --ds-info-solid: #2563eb;
+  --ds-success-bg: #1d2619;
+  --ds-success-fg: #a9c399;
+  --ds-success-border: #2f3b2a;
+  --ds-success-solid: #4c6b3c;
+  --ds-warning-bg: #2a2010;
+  --ds-warning-fg: #dcae55;
+  --ds-warning-border: #4d3a14;
+  --ds-warning-solid: #b8862b;
+  --ds-danger-bg: #2c1512;
+  --ds-danger-fg: #e58d80;
+  --ds-danger-border: #55231c;
+  --ds-danger-solid: #b3372a;
+  --ds-danger-solid-hover: #c84a3c;
+  --ds-info-bg: #131b2e;
+  --ds-info-fg: #9db2dc;
+  --ds-info-border: #22335a;
+  --ds-info-solid: #2c477f;
 
   --ds-shadow-1: 0 1px 2px rgb(0 0 0 / 0.5);
   --ds-shadow-2: 0 2px 4px rgb(0 0 0 / 0.4), 0 6px 16px rgb(0 0 0 / 0.4);
   --ds-shadow-3: 0 4px 8px rgb(0 0 0 / 0.4), 0 16px 40px rgb(0 0 0 / 0.5);
   --ds-shadow-4: 0 8px 16px rgb(0 0 0 / 0.5), 0 32px 80px rgb(0 0 0 / 0.6);
-}
-
-@property --ds-angulo {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
 }
 
 @theme inline {
@@ -213,21 +210,33 @@
   --color-ds-gray-800: var(--ds-gray-800);
   --color-ds-gray-900: var(--ds-gray-900);
   --color-ds-gray-950: var(--ds-gray-950);
-  --color-ds-indigo-50: var(--ds-indigo-50);
-  --color-ds-indigo-100: var(--ds-indigo-100);
-  --color-ds-indigo-200: var(--ds-indigo-200);
-  --color-ds-indigo-300: var(--ds-indigo-300);
-  --color-ds-indigo-400: var(--ds-indigo-400);
-  --color-ds-indigo-500: var(--ds-indigo-500);
-  --color-ds-indigo-600: var(--ds-indigo-600);
-  --color-ds-indigo-700: var(--ds-indigo-700);
-  --color-ds-indigo-800: var(--ds-indigo-800);
-  --color-ds-indigo-900: var(--ds-indigo-900);
-  --color-ds-espectro-ciano: var(--ds-espectro-ciano);
-  --color-ds-espectro-azul: var(--ds-espectro-azul);
-  --color-ds-espectro-violeta: var(--ds-espectro-violeta);
-  --color-ds-espectro-rosa: var(--ds-espectro-rosa);
-  --color-ds-espectro-laranja: var(--ds-espectro-laranja);
+  --color-ds-vinho-50: var(--ds-vinho-50);
+  --color-ds-vinho-100: var(--ds-vinho-100);
+  --color-ds-vinho-200: var(--ds-vinho-200);
+  --color-ds-vinho-300: var(--ds-vinho-300);
+  --color-ds-vinho-400: var(--ds-vinho-400);
+  --color-ds-vinho-500: var(--ds-vinho-500);
+  --color-ds-vinho-600: var(--ds-vinho-600);
+  --color-ds-vinho-700: var(--ds-vinho-700);
+  --color-ds-vinho-800: var(--ds-vinho-800);
+  --color-ds-vinho-900: var(--ds-vinho-900);
+  --color-ds-creme: var(--ds-creme);
+  --color-ds-papel: var(--ds-papel);
+  --color-ds-linha: var(--ds-linha);
+  --color-ds-tinta: var(--ds-tinta);
+  --color-ds-pedra: var(--ds-pedra);
+  --color-ds-cinza-quente: var(--ds-cinza-quente);
+  --color-ds-tinta-quente: var(--ds-tinta-quente);
+  --color-ds-papel-fundo: var(--ds-papel-fundo);
+  --color-ds-vinho: var(--ds-vinho);
+  --color-ds-marinho: var(--ds-marinho);
+  --color-ds-musgo: var(--ds-musgo);
+  --color-ds-mostarda: var(--ds-mostarda);
+  --color-ds-on-vinho: var(--ds-on-vinho);
+  --color-ds-on-marinho: var(--ds-on-marinho);
+  --color-ds-on-musgo: var(--ds-on-musgo);
+  --color-ds-on-mostarda: var(--ds-on-mostarda);
+  --color-ds-marca-texto: var(--ds-marca-texto);
   --color-ds-bg: var(--ds-bg);
   --color-ds-bg-subtle: var(--ds-bg-subtle);
   --color-ds-bg-muted: var(--ds-bg-muted);
@@ -240,6 +249,7 @@
   --color-ds-fg-secondary: var(--ds-fg-secondary);
   --color-ds-fg-muted: var(--ds-fg-muted);
   --color-ds-fg-subtle: var(--ds-fg-subtle);
+  --color-ds-fg-quiet: var(--ds-fg-quiet);
   --color-ds-fg-disabled: var(--ds-fg-disabled);
   --color-ds-fg-inverse: var(--ds-fg-inverse);
   --color-ds-brand: var(--ds-brand);
@@ -277,11 +287,6 @@
   --color-ds-info-border: var(--ds-info-border);
   --color-ds-info-solid: var(--ds-info-solid);
 
-  /* Espectro como imagem de fundo: bg-ds-espectro, bg-ds-espectro-diagonal, bg-ds-espectro-conico */
-  --background-image-ds-espectro: var(--ds-espectro);
-  --background-image-ds-espectro-diagonal: var(--ds-espectro-diagonal);
-  --background-image-ds-espectro-conico: var(--ds-espectro-conico);
-
   /* Sombras */
   --shadow-ds-1: var(--ds-shadow-1);
   --shadow-ds-2: var(--ds-shadow-2);
@@ -299,40 +304,41 @@
 @theme {
   /* Tipos */
   --font-ds-sans: "Inter Variable", "Inter", -apple-system, "SF Pro Text", system-ui, sans-serif;
-  --font-ds-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  /* Só para anotações à mão sobre imagem ou documento. */
+  --font-ds-manuscrita: "Caveat", "Bradley Hand", cursive;
 
   /* Marketing */
   --text-ds-display-xl: clamp(64px, 12vw, 160px);
   --text-ds-display-xl--line-height: 0.92;
-  --text-ds-display-xl--letter-spacing: -0.045em;
+  --text-ds-display-xl--letter-spacing: -0.035em;
   --text-ds-display-xl--font-weight: 600;
   --text-ds-display-lg: clamp(52px, 9vw, 112px);
   --text-ds-display-lg--line-height: 0.92;
-  --text-ds-display-lg--letter-spacing: -0.045em;
+  --text-ds-display-lg--letter-spacing: -0.035em;
   --text-ds-display-lg--font-weight: 600;
-  --text-ds-display: 80px;
-  --text-ds-display--line-height: 84px;
-  --text-ds-display--letter-spacing: -0.03em;
+  --text-ds-display: 86px;
+  --text-ds-display--line-height: 1;
+  --text-ds-display--letter-spacing: -0.035em;
   --text-ds-display--font-weight: 600;
-  --text-ds-h1: 64px;
-  --text-ds-h1--line-height: 68px;
-  --text-ds-h1--letter-spacing: -0.028em;
+  --text-ds-h1: 56px;
+  --text-ds-h1--line-height: 1.05;
+  --text-ds-h1--letter-spacing: -0.035em;
   --text-ds-h1--font-weight: 600;
-  --text-ds-h2: 48px;
-  --text-ds-h2--line-height: 52px;
-  --text-ds-h2--letter-spacing: -0.025em;
+  --text-ds-h2: 46px;
+  --text-ds-h2--line-height: 1.05;
+  --text-ds-h2--letter-spacing: -0.035em;
   --text-ds-h2--font-weight: 600;
   --text-ds-h3: 40px;
   --text-ds-h3--line-height: 44px;
-  --text-ds-h3--letter-spacing: -0.022em;
+  --text-ds-h3--letter-spacing: -0.035em;
   --text-ds-h3--font-weight: 600;
   --text-ds-h4: 32px;
   --text-ds-h4--line-height: 36px;
-  --text-ds-h4--letter-spacing: -0.02em;
+  --text-ds-h4--letter-spacing: -0.035em;
   --text-ds-h4--font-weight: 600;
   --text-ds-h5: 24px;
   --text-ds-h5--line-height: 28px;
-  --text-ds-h5--letter-spacing: -0.015em;
+  --text-ds-h5--letter-spacing: -0.035em;
   --text-ds-h5--font-weight: 600;
   --text-ds-eyebrow: 21px;
   --text-ds-eyebrow--line-height: 25px;
@@ -342,33 +348,36 @@
   /* Interface */
   --text-ds-large-title: 34px;
   --text-ds-large-title--line-height: 41px;
-  --text-ds-large-title--letter-spacing: -0.02em;
+  --text-ds-large-title--letter-spacing: -0.035em;
   --text-ds-large-title--font-weight: 600;
   --text-ds-title1: 28px;
   --text-ds-title1--line-height: 34px;
-  --text-ds-title1--letter-spacing: -0.018em;
+  --text-ds-title1--letter-spacing: -0.035em;
   --text-ds-title1--font-weight: 600;
   --text-ds-title2: 22px;
   --text-ds-title2--line-height: 28px;
-  --text-ds-title2--letter-spacing: -0.015em;
+  --text-ds-title2--letter-spacing: -0.035em;
   --text-ds-title2--font-weight: 600;
   --text-ds-title3: 20px;
   --text-ds-title3--line-height: 25px;
-  --text-ds-title3--letter-spacing: -0.012em;
+  --text-ds-title3--letter-spacing: -0.035em;
   --text-ds-title3--font-weight: 600;
   --text-ds-headline: 17px;
   --text-ds-headline--line-height: 22px;
   --text-ds-headline--letter-spacing: -0.01em;
   --text-ds-headline--font-weight: 600;
+  --text-ds-lead: 19px;
+  --text-ds-lead--line-height: 1.5;
   --text-ds-body: 17px;
-  --text-ds-body--line-height: 25px;
-  --text-ds-body--letter-spacing: -0.01em;
+  --text-ds-body--line-height: 1.5;
   --text-ds-callout: 16px;
   --text-ds-callout--line-height: 21px;
   --text-ds-callout--letter-spacing: -0.008em;
   --text-ds-subheadline: 15px;
   --text-ds-subheadline--line-height: 20px;
   --text-ds-subheadline--letter-spacing: -0.006em;
+  --text-ds-button: 14px;
+  --text-ds-button--line-height: 21px;
   --text-ds-footnote: 13px;
   --text-ds-footnote--line-height: 18px;
   --text-ds-caption1: 12px;
@@ -410,17 +419,10 @@
   --animate-ds-giro: ds-giro 1s linear infinite;
   --animate-ds-pulso: ds-pulso 1.6s var(--ds-ease-in-out) infinite;
   --animate-ds-brilho: ds-brilho 1.8s linear infinite;
-  --animate-ds-espectro: ds-espectro-giro 4s linear infinite;
 
   @keyframes ds-giro {
     to {
       rotate: 360deg;
-    }
-  }
-
-  @keyframes ds-espectro-giro {
-    to {
-      --ds-angulo: 360deg;
     }
   }
 
@@ -446,7 +448,6 @@
     background-color: var(--ds-bg);
     color: var(--ds-fg);
     font-family: var(--font-ds-sans);
-    font-feature-settings: "cv11", "ss01";
     font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
   }
@@ -465,74 +466,34 @@
     text-wrap: balance;
   }
 
-  /* Palavra de destaque em títulos: texto com o gradiente do espectro. */
-  .ds-destaque,
-  .ds-espectro-texto {
-    background-image: var(--ds-espectro-texto);
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    /* Evita cortar descendentes e itálicos no recorte do fundo. */
-    padding-bottom: 0.08em;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
+  /* Segunda linha de um título, em cinza quente. */
+  .ds-destaque {
+    color: var(--ds-fg-quiet);
   }
 
-  /* Rótulo técnico: mono, caixa alta, espaçado. Para rótulos de seção, IDs e metadados. */
+  /* Rótulo pequeno: caixa alta, espaçado. */
   .ds-rotulo {
-    font-family: var(--font-ds-mono);
-    font-size: 11px;
+    font-size: 10.5px;
     line-height: 16px;
     font-weight: 500;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ds-fg-subtle);
   }
 
-  /* Borda de 1px com o gradiente do espectro, sobre a cor de fundo do próprio elemento (--ds-espectro-base). */
-  .ds-espectro-borda {
-    border: 1px solid transparent;
-    background:
-      linear-gradient(var(--ds-espectro-base, var(--ds-surface)), var(--ds-espectro-base, var(--ds-surface))) padding-box,
-      var(--ds-espectro-diagonal) border-box;
-  }
-
-  /* A mesma borda, girando. Para um único elemento em destaque por tela. */
-  .ds-espectro-borda-viva {
-    border: 1px solid transparent;
-    background:
-      linear-gradient(var(--ds-espectro-base, var(--ds-surface)), var(--ds-espectro-base, var(--ds-surface))) padding-box,
-      /* O cônico é escrito aqui, e não pela variável, para ler o --ds-angulo deste elemento enquanto ele gira. */
-      conic-gradient(from var(--ds-angulo), var(--ds-espectro-pontos), var(--ds-espectro-ciano)) border-box;
-    animation: var(--animate-ds-espectro);
-  }
-
-  /* Trecho reescrito: fundo com o espectro bem suave. */
-  .ds-espectro-trecho {
-    background-image: linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--ds-espectro-ciano) calc(var(--ds-espectro-suave) * 100%), transparent),
-      color-mix(in srgb, var(--ds-espectro-violeta) calc(var(--ds-espectro-suave) * 100%), transparent),
-      color-mix(in srgb, var(--ds-espectro-rosa) calc(var(--ds-espectro-suave) * 100%), transparent)
-    );
-    border-radius: 4px;
+  /* Trecho reescrito: marca-texto mostarda na metade de baixo da linha. */
+  .ds-marca-texto {
+    background-image: linear-gradient(transparent 55%, var(--ds-marca-texto) 55%);
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
 
-  /* Fundo técnico: grade fina de 32px. */
+  /* Grade fina de 32px. */
   .ds-grade {
     background-image:
       linear-gradient(to right, var(--ds-grade) 1px, transparent 1px),
       linear-gradient(to bottom, var(--ds-grade) 1px, transparent 1px);
     background-size: 32px 32px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .ds-espectro-borda-viva {
-      animation: none;
-    }
   }
 
   /* Anel de foco padrão. */
@@ -566,7 +527,7 @@
   .ds-vidro {
     border: 1px solid var(--ds-glass-border);
     background-color: var(--ds-glass);
-    backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: blur(16px);
   }
 
   /* Esqueleto com brilho passando. */

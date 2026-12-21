@@ -26,9 +26,9 @@ export type FooterProps = {
   legal?: FooterLink[]
   /** Texto de direitos, por exemplo "© 2026 Fitcheck". */
   copyright?: ReactNode
-  /** Versão do produto, em mono na linha final. Por exemplo "v2.4.0". */
+  /** Versão do produto, na linha final. Por exemplo "v2.4.0". */
   version?: string
-  /** Estado do serviço, em mono com um ponto colorido. Por exemplo "Operacional". */
+  /** Estado do serviço, com um ponto colorido. Por exemplo "Operacional". */
   status?: FooterStatus
   /** Espaço livre na linha final, à direita: redes sociais, seletor de idioma. */
   extra?: ReactNode
@@ -49,7 +49,7 @@ function ListaLegal({ links }: { links: FooterLink[] }) {
   )
 }
 
-/** Metadados técnicos da linha final: versão e estado do serviço. */
+/** Metadados da linha final: versão e estado do serviço. */
 function Metadados({ version, status }: Pick<FooterProps, 'version' | 'status'>) {
   if (!version && !status) return null
   return (
@@ -66,9 +66,9 @@ function Metadados({ version, status }: Pick<FooterProps, 'version' | 'status'>)
   )
 }
 
-/** Rodapé da página, separado do conteúdo por um divisor tracejado, com os metadados em mono. */
+/** Rodapé da página, separado do conteúdo por um divisor tracejado, com os metadados na linha final. */
 export function Footer({ variant = 'completo', brand, tagline, columns = [], legal = [], copyright, version, status, extra, className }: FooterProps) {
-  const direitos = copyright && <p className="font-ds-mono text-ds-caption1 text-ds-fg-subtle">{copyright}</p>
+  const direitos = copyright && <p className="text-ds-caption1 text-ds-fg-subtle">{copyright}</p>
   const metadados = <Metadados version={version} status={status} />
 
   if (variant === 'simples') {

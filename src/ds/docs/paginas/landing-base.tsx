@@ -3,7 +3,7 @@ import { Button } from '../../components/Button'
 import { CartaoCurriculo3D } from '../../components/CartaoCurriculo3D'
 import { Marca, type MarcaSize } from '../../components/Marca'
 import { SegmentedControl } from '../../components/SegmentedControl'
-import { CtaGigante, type CtaGiganteTitleSize } from '../../patterns/CtaGigante'
+import { CtaGigante, type CtaGiganteTitleSize, type CtaGiganteTone } from '../../patterns/CtaGigante'
 import { SecaoPagina, type SecaoPaginaProps } from '../../patterns/SecaoPagina'
 import { Exemplo, Props, Regras, Secao, Variante, Variantes } from '../blocos'
 import type { PaginaDoc } from '../tipos'
@@ -159,7 +159,7 @@ import { SecaoPagina } from '@/ds/patterns/SecaoPagina'
           </Exemplo>
           <Exemplo titulo="cheia" disposicao="livre" className="p-0!" codigo={`<SecaoPagina width="cheia" title="Como funciona">{palco}</SecaoPagina>`}>
             <SecaoPagina width="cheia" spacing="compacto" headingLevel={3} title="Como funciona">
-              <div className="ds-grade flex h-128 items-center justify-center border-y border-ds-border bg-ds-surface">
+              <div className="flex h-128 items-center justify-center border-y border-ds-border bg-ds-surface">
                 <span className="ds-rotulo">Palco de borda a borda</span>
               </div>
             </SecaoPagina>
@@ -193,9 +193,9 @@ import { SecaoPagina } from '@/ds/patterns/SecaoPagina'
 
       <Secao titulo="Acessibilidade">
         <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-muted">
-          A seção é um <code className="font-ds-mono text-ds-fg">section</code>. Com <code className="font-ds-mono text-ds-fg">id</code> e{' '}
-          <code className="font-ds-mono text-ds-fg">title</code>, o título recebe o id <code className="font-ds-mono text-ds-fg">{'{id}-titulo'}</code> e
-          nomeia a seção por <code className="font-ds-mono text-ds-fg">aria-labelledby</code>. O título é um h2 por padrão; use headingLevel para manter a
+          A seção é um <code className="text-ds-fg">section</code>. Com <code className="text-ds-fg">id</code> e{' '}
+          <code className="text-ds-fg">title</code>, o título recebe o id <code className="text-ds-fg">{'{id}-titulo'}</code> e
+          nomeia a seção por <code className="text-ds-fg">aria-labelledby</code>. O título é um h2 por padrão; use headingLevel para manter a
           hierarquia. A margem de rolagem de 80px impede que a barra fixa cubra o título quando um link leva à âncora.
         </p>
       </Secao>
@@ -219,7 +219,7 @@ import { SecaoPagina } from '@/ds/patterns/SecaoPagina'
         <Props
           linhas={[
             { nome: 'id', tipo: 'string', descricao: 'Âncora da seção, usada pelos links da navegação. Também gera o id do título.' },
-            { nome: 'eyebrow', tipo: 'ReactNode', descricao: 'Rótulo técnico em mono, acima do título.' },
+            { nome: 'eyebrow', tipo: 'ReactNode', descricao: 'Rótulo pequeno acima do título.' },
             { nome: 'title', tipo: 'ReactNode', descricao: 'Título da seção. Use .ds-destaque na palavra que carrega a ideia.' },
             { nome: 'description', tipo: 'ReactNode', descricao: 'Texto de apoio, abaixo do título.' },
             { nome: 'align', tipo: "'center' | 'left'", padrao: "'center'", descricao: 'Alinhamento do cabeçalho.' },
@@ -240,6 +240,7 @@ import { SecaoPagina } from '@/ds/patterns/SecaoPagina'
 
 function PaginaCtaGigante() {
   const [escala, setEscala] = useState<CtaGiganteTitleSize>('lg')
+  const [tom, setTom] = useState<CtaGiganteTone>('vinho')
   const [cliques, setCliques] = useState(0)
   const nota = cliques > 0 ? `Clique registrado ${cliques} ${cliques === 1 ? 'vez' : 'vezes'}` : '3 análises grátis por dia · Sem cadastro'
 
@@ -255,17 +256,29 @@ import { CtaGigante } from '@/ds/patterns/CtaGigante'
 
 <CtaGigante
   id="comecar"
+  tone="${tom}"
   eyebrow="Comece agora"
   title="Na medida da vaga."
   highlight="da vaga."
   titleSize="${escala}"
   primaryLabel="Analisar currículo"
   onPrimaryClick={analisar}
-  note="3 análises grátis por dia · Sem cadastro"${escala === 'lg' ? `\n  media={<CartaoCurriculo3D finish="espectro" size="lg" />}\n  aura` : ''}
+  note="3 análises grátis por dia · Sem cadastro"${escala === 'lg' ? `\n  media={<CartaoCurriculo3D finish="papel" size="lg" />}` : ''}
 />
 `}
       >
-        <div className="border-b border-ds-border p-16">
+        <div className="flex flex-wrap gap-12 border-b border-ds-border p-16">
+          <SegmentedControl
+            aria-label="Fundo"
+            size="sm"
+            value={tom}
+            onValueChange={(valor) => setTom(valor as CtaGiganteTone)}
+            options={[
+              { value: 'vinho', label: 'Vinho' },
+              { value: 'marinho', label: 'Marinho' },
+              { value: 'creme', label: 'Creme' },
+            ]}
+          />
           <SegmentedControl
             aria-label="Escala do título"
             size="sm"
@@ -278,6 +291,7 @@ import { CtaGigante } from '@/ds/patterns/CtaGigante'
           />
         </div>
         <CtaGigante
+          tone={tom}
           eyebrow="Comece agora"
           title="Na medida da vaga."
           highlight="da vaga."
@@ -286,12 +300,11 @@ import { CtaGigante } from '@/ds/patterns/CtaGigante'
           primaryLabel="Analisar currículo"
           onPrimaryClick={() => setCliques((atual) => atual + 1)}
           note={nota}
-          media={escala === 'lg' ? <CartaoCurriculo3D finish="espectro" size="lg" /> : undefined}
-          aura={escala === 'lg'}
+          media={escala === 'lg' ? <CartaoCurriculo3D finish="papel" size="lg" /> : undefined}
         />
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="O fundo é sempre a grade técnica dissolvida nas bordas. A aura do espectro é opcional e fica atrás do objeto; descrição e botão secundário entram quando a frase sozinha não basta.">
+      <Secao titulo="Variantes" descricao="O fundo é creme ou um bloco de cor sólido, vinho ou marinho. Nos blocos, o botão principal é o claro. Descrição e botão secundário entram quando a frase sozinha não basta.">
         <div className="flex flex-col gap-16">
           <Exemplo
             titulo="Com descrição e ação secundária, sem mídia"
@@ -299,6 +312,7 @@ import { CtaGigante } from '@/ds/patterns/CtaGigante'
             className="p-0!"
             codigo={`
 <CtaGigante
+  tone="marinho"
   title="Uma versão por vaga."
   highlight="por vaga."
   description="Guarde um currículo para cada candidatura e volte a ele quando o recrutador ligar."
@@ -308,6 +322,7 @@ import { CtaGigante } from '@/ds/patterns/CtaGigante'
 `}
           >
             <CtaGigante
+              tone="marinho"
               title="Uma versão por vaga."
               highlight="por vaga."
               headingLevel={3}
@@ -317,7 +332,7 @@ import { CtaGigante } from '@/ds/patterns/CtaGigante'
             />
           </Exemplo>
           <Exemplo
-            titulo="Com mídia parada e sem aura"
+            titulo="Em creme, com mídia parada"
             disposicao="livre"
             className="p-0!"
             codigo={`
@@ -325,7 +340,7 @@ import { CtaGigante } from '@/ds/patterns/CtaGigante'
   title="Na medida da vaga."
   highlight="da vaga."
   primaryLabel="Analisar currículo"
-  media={<CartaoCurriculo3D finish="blueprint" size="lg" />}
+  media={<CartaoCurriculo3D finish="vinho" size="lg" />}
   floating={false}
 />
 `}
@@ -335,7 +350,7 @@ import { CtaGigante } from '@/ds/patterns/CtaGigante'
               highlight="da vaga."
               headingLevel={3}
               primaryLabel="Analisar currículo"
-              media={<CartaoCurriculo3D finish="blueprint" size="lg" />}
+              media={<CartaoCurriculo3D finish="vinho" size="lg" />}
               floating={false}
             />
           </Exemplo>
@@ -359,7 +374,7 @@ import { CtaGigante } from '@/ds/patterns/CtaGigante'
           ]}
           naoPode={[
             'Colocar mais de uma ação principal.',
-            'Usar o espectro em outra coisa além do destaque, da mídia e da aura.',
+            'Misturar dois blocos de cor na mesma seção, ou usar gradiente no fundo ou no título.',
             'Passar como mídia algo mais largo que 360px.',
           ]}
         />
@@ -371,18 +386,18 @@ import { CtaGigante } from '@/ds/patterns/CtaGigante'
             { nome: 'title', tipo: 'string', obrigatoria: true, descricao: 'A frase, em escala de cartaz.' },
             { nome: 'primaryLabel', tipo: 'string', obrigatoria: true, descricao: 'Texto do botão principal.' },
             { nome: 'id', tipo: 'string', descricao: 'Âncora da seção.' },
-            { nome: 'eyebrow', tipo: 'ReactNode', descricao: 'Rótulo técnico em mono, acima do título.' },
-            { nome: 'highlight', tipo: 'string', descricao: 'Trecho do título que recebe o destaque em espectro. Precisa estar contido no título.' },
+            { nome: 'tone', tipo: "'creme' | 'vinho' | 'marinho'", padrao: "'creme'", descricao: 'Fundo da seção: creme ou um bloco de cor sólido.' },
+            { nome: 'eyebrow', tipo: 'ReactNode', descricao: 'Rótulo pequeno acima do título.' },
+            { nome: 'highlight', tipo: 'string', descricao: 'Trecho do título em cinza quente, em geral a segunda linha. Precisa estar contido no título.' },
             { nome: 'titleSize', tipo: "'lg' | 'xl'", padrao: "'lg'", descricao: 'Escala do título: lg vai até 112px e convive com a mídia; xl vai até 160px.' },
             { nome: 'description', tipo: 'ReactNode', descricao: 'Texto de apoio.' },
             { nome: 'primaryIcon', tipo: 'Glifo', padrao: 'ArrowRight', descricao: 'Ícone à direita do botão principal.' },
             { nome: 'onPrimaryClick', tipo: '() => void', descricao: 'Clique no botão principal.' },
             { nome: 'secondaryLabel', tipo: 'string', descricao: 'Texto do botão secundário. Sem ele, o botão não aparece.' },
             { nome: 'onSecondaryClick', tipo: '() => void', descricao: 'Clique no botão secundário.' },
-            { nome: 'note', tipo: 'ReactNode', descricao: 'Linha em mono abaixo dos botões.' },
+            { nome: 'note', tipo: 'ReactNode', descricao: 'Linha pequena abaixo dos botões.' },
             { nome: 'media', tipo: 'ReactNode', descricao: 'Objeto ao lado do título. Em telas estreitas vai para baixo, menor.' },
             { nome: 'floating', tipo: 'boolean', padrao: 'true', descricao: 'A mídia flutua devagar enquanto está na tela.' },
-            { nome: 'aura', tipo: 'boolean', padrao: 'false', descricao: 'Acende a aura do espectro, bem sutil, no fundo.' },
             { nome: 'headingLevel', tipo: '2 | 3', padrao: '2', descricao: 'Nível do título.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes extras no section.' },
           ]}

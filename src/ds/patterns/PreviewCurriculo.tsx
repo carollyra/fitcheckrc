@@ -25,7 +25,7 @@ export type DadosCurriculo = {
 export type PreviewCurriculoProps = {
   data: DadosCurriculo
   fileName?: string
-  /** Identificador e versão do documento, em mono: "CV-0427 · v3". */
+  /** Identificador e versão do documento: "CV-0427 · v3". */
   docId?: string
   /** Quando foi a última alteração, já formatado: "Atualizado há 2 min". */
   updatedAt?: string
@@ -54,8 +54,8 @@ const normalizar = (trecho: TrechoCurriculo) => (typeof trecho === 'string' ? { 
 const numero = (posicao: number) => String(posicao).padStart(2, '0')
 
 /**
- * Folha do currículo em miniatura fiel, como documento técnico: metadados em mono, trechos reescritos
- * marcados com o espectro e a origem de cada mudança anotada na margem.
+ * Folha do currículo em miniatura fiel: trechos reescritos com marca-texto mostarda
+ * e a origem de cada mudança anotada na margem.
  * A folha tem medida fixa e é escalada por inteiro, então o que se vê é o que sai no PDF.
  */
 export function PreviewCurriculo({
@@ -125,7 +125,7 @@ export function PreviewCurriculo({
             <Icon icon={DocumentText} size={16} />
           </span>
           <span className="flex min-w-0 flex-col">
-            <span className="truncate font-ds-mono text-ds-caption1 font-medium text-ds-fg">{fileName}</span>
+            <span className="truncate text-ds-caption1 font-medium text-ds-fg">{fileName}</span>
             {metadados && <span className="ds-rotulo truncate">{metadados}</span>}
           </span>
         </span>
@@ -141,7 +141,7 @@ export function PreviewCurriculo({
         )}
       </div>
 
-      <div className="ds-grade p-16 md:p-24">
+      <div className="bg-ds-bg-subtle p-16 md:p-24">
         {/* Mede-se a largura livre aqui fora: a caixa de dentro já depende da escala. */}
         {/* O palco é absoluto para a largura fixa da folha não empurrar o contêiner. */}
         <div ref={moldura} className="relative w-full" style={{ height: altura * escala || undefined }}>
@@ -167,7 +167,7 @@ export function PreviewCurriculo({
                 </p>
                 <h3 className="text-ds-title1 text-ds-fg">{data.name}</h3>
                 <p className="text-ds-subheadline font-medium text-ds-fg-secondary">{data.headline}</p>
-                <p className="flex flex-wrap gap-x-10 font-ds-mono text-ds-caption2 text-ds-fg-muted">
+                <p className="flex flex-wrap gap-x-10 text-ds-caption2 text-ds-fg-muted">
                   {data.contact.map((item, indice) => (
                     <span key={item} className="flex gap-10">
                       {indice > 0 && <span aria-hidden="true">·</span>}
@@ -189,7 +189,7 @@ export function PreviewCurriculo({
                         <p className="text-ds-footnote font-semibold text-ds-fg">
                           {item.role} <span className="font-normal text-ds-fg-muted">· {item.company}</span>
                         </p>
-                        <p className="shrink-0 font-ds-mono text-ds-caption2 text-ds-fg-subtle">{item.period}</p>
+                        <p className="shrink-0 text-ds-caption2 text-ds-fg-subtle">{item.period}</p>
                       </div>
                       <ul role="list" className="flex flex-col gap-4 text-ds-caption1 text-ds-fg-secondary">
                         {item.bullets.map((linha, indice) => (
@@ -214,7 +214,7 @@ export function PreviewCurriculo({
                       <p className="text-ds-caption1 text-ds-fg">
                         <span className="font-semibold">{item.course}</span> <span className="text-ds-fg-muted">· {item.school}</span>
                       </p>
-                      <p className="shrink-0 font-ds-mono text-ds-caption2 text-ds-fg-subtle">{item.period}</p>
+                      <p className="shrink-0 text-ds-caption2 text-ds-fg-subtle">{item.period}</p>
                     </div>
                   ))}
                 </div>
@@ -229,8 +229,8 @@ export function PreviewCurriculo({
                       <li
                         key={text}
                         className={cn(
-                          'flex h-20 items-center gap-4 rounded-ds-xs px-6 font-ds-mono text-ds-caption2 font-medium',
-                          destacar ? 'ds-espectro-borda text-ds-fg' : 'border border-ds-border text-ds-fg-secondary',
+                          'flex h-20 items-center gap-4 rounded-ds-xs px-6 text-ds-caption2 font-medium',
+                          destacar ? 'border border-ds-brand bg-ds-brand-subtle text-ds-brand-fg' : 'border border-ds-border text-ds-fg-secondary',
                         )}
                       >
                         {destacar && <Mais />}
@@ -248,7 +248,7 @@ export function PreviewCurriculo({
 
       {mudancas > 0 && mostrar && (
         <p className="flex items-center gap-8 border-t border-ds-border bg-ds-surface px-16 py-10 text-ds-caption1 text-ds-fg-muted">
-          <span className="ds-espectro-trecho shrink-0 px-6 py-2 font-ds-mono text-ds-caption2 font-medium text-ds-fg">Trecho reescrito</span>
+          <span className="ds-marca-texto shrink-0 px-4 text-ds-caption2 font-medium text-ds-fg">Trecho reescrito</span>
           Só o que está marcado mudou. O resto é o seu texto original.
         </p>
       )}
@@ -288,21 +288,21 @@ function Mais() {
 
 type AlteradoProps = { destacar: boolean; posicao: number; origem?: string; /** Distância do número até o trecho, em px. */ recuo: number; children: ReactNode }
 
-/** Trecho reescrito: fundo em espectro suave, número na margem esquerda e, se houver, a nota de origem na margem direita. */
+/** Trecho reescrito: marca-texto mostarda, número na margem esquerda e, se houver, a nota de origem na margem direita. */
 function Alterado({ destacar, posicao, origem, recuo, children }: AlteradoProps) {
   if (!destacar) return <span>{children}</span>
 
   return (
-    <span className="ds-espectro-trecho relative block px-6 py-2 text-ds-fg">
-      <span aria-hidden="true" className="absolute top-2 font-ds-mono text-ds-caption2 text-ds-fg-subtle" style={{ left: -recuo }}>
+    <span className="relative block text-ds-fg">
+      <span aria-hidden="true" className="absolute top-2 text-ds-caption2 text-ds-fg-subtle" style={{ left: -recuo }}>
         {numero(posicao)}
       </span>
       <span className="sr-only">Trecho reescrito: </span>
-      {children}
+      <span className="ds-marca-texto">{children}</span>
       {origem && (
         <span className="absolute top-0 left-full flex items-start" style={{ width: RECUO + MARGEM }}>
           <span aria-hidden="true" className="ds-costura mt-10 shrink-0" style={{ width: RECUO + 12 }} />
-          <span className="ml-6 flex gap-6 rounded-ds-xs border border-ds-border bg-ds-surface px-8 py-4 font-ds-mono text-ds-caption2 text-ds-fg-secondary">
+          <span className="ml-6 flex gap-6 rounded-ds-xs border border-ds-border bg-ds-surface px-8 py-4 text-ds-caption2 text-ds-fg-secondary">
             <span aria-hidden="true" className="text-ds-fg-subtle">
               {numero(posicao)}
             </span>

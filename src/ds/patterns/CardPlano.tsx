@@ -27,7 +27,7 @@ export type CardPlanoProps = {
   features: RecursoPlano[]
   ctaLabel: string
   onSelect?: () => void
-  /** Plano em destaque: borda em espectro, selo em mono e CTA principal. */
+  /** Plano em destaque: borda sólida vinho, selo vinho e CTA principal. */
   recommended?: boolean
   /** Texto do selo do plano recomendado. */
   badge?: string
@@ -75,9 +75,9 @@ export function CardPlano({
   return (
     <div className={cn('@container h-full w-full', className)}>
       <Card variant={recommended ? 'destaque' : 'simples'} padding="md" className="h-full w-full">
-        {/* O selo fica sobre a borda de cima e repete o espectro dela. */}
+        {/* O selo fica sobre a borda de cima, na mesma cor dela. */}
         {recommended && (
-          <span className="ds-espectro-borda ds-rotulo absolute -top-12 right-24 flex h-24 items-center rounded-ds-xs px-8 text-ds-fg">{badge}</span>
+          <span className="ds-rotulo absolute -top-12 right-24 flex h-24 items-center rounded-ds-full bg-ds-brand px-10 text-ds-on-brand">{badge}</span>
         )}
         {/* Com espaço, o respiro interno sobe de 24 para 32px. */}
         <article aria-labelledby={idNome} className="flex h-full flex-col gap-24 @min-[300px]:p-8">
@@ -90,8 +90,8 @@ export function CardPlano({
 
           <div className="flex flex-col gap-6">
             <p className="flex items-baseline gap-6 text-ds-fg">
-              <span className="font-ds-mono text-ds-subheadline text-ds-fg-muted">R$</span>
-              <span className="relative inline-flex shrink-0 overflow-hidden font-ds-mono text-ds-h2 font-medium tabular-nums">
+              <span className="text-ds-subheadline text-ds-fg-muted">R$</span>
+              <span className="relative inline-flex shrink-0 overflow-hidden text-ds-h2 font-medium tabular-nums">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span
                     key={preco}
@@ -105,11 +105,11 @@ export function CardPlano({
                   </motion.span>
                 </AnimatePresence>
               </span>
-              <span className="font-ds-mono text-ds-footnote text-ds-fg-muted">/mês</span>
+              <span className="text-ds-footnote text-ds-fg-muted">/mês</span>
             </p>
             <p className="min-h-36 text-ds-footnote text-ds-fg-muted">
               {apoio}
-              {period === 'anual' && !gratis && desconto && <span className="font-ds-mono font-medium text-ds-success-fg"> · {desconto}</span>}
+              {period === 'anual' && !gratis && desconto && <span className="font-medium text-ds-success-fg"> · {desconto}</span>}
             </p>
           </div>
 
@@ -239,7 +239,7 @@ export function GradePlanos({
           ]}
         />
         {yearlyBadge && (
-          <span className="absolute top-1/2 left-full ml-12 -translate-y-1/2 font-ds-mono text-ds-footnote font-medium whitespace-nowrap text-ds-success-fg">
+          <span className="absolute top-1/2 left-full ml-12 -translate-y-1/2 text-ds-footnote font-medium whitespace-nowrap text-ds-success-fg">
             <span className="sr-only">No anual: </span>
             {yearlyBadge}
           </span>

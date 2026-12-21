@@ -51,7 +51,7 @@ export function Dores() {
         itemMaxWidth={296}
         centerMaxWidth={248}
         center={
-          <BolhaFala name={dores.resposta.quem} variant="inversa" mark={<Brilho size={20} variant="espectro" />}>
+          <BolhaFala name={dores.resposta.quem} variant="inversa" mark={<Brilho size={20} variant="mostarda" />}>
             {dores.resposta.fala}
           </BolhaFala>
         }

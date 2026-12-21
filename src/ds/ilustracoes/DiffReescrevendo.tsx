@@ -1,7 +1,6 @@
 import { motion, type Variants } from 'framer-motion'
-import { useId } from 'react'
 import { curva, molaSuave } from '../tokens/motion'
-import { Espectro, janela, Moldura, mono, tracejado, traco, tracoFraco, volta, type IlustracaoProps } from './comum'
+import { DESTAQUE, janela, MOSTARDA, Moldura, legenda, tracejado, traco, tracoFraco, volta, type IlustracaoProps } from './comum'
 
 export type DiffReescrevendoProps = IlustracaoProps & {
   /** Identificação da linha, no canto do cartão. */
@@ -56,27 +55,24 @@ const resto: Variants = { repouso: { x: 0, transition: volta }, vivo: { x: FIM_N
 
 /** Uma linha do currículo sendo reescrita: o trecho antigo é riscado e sai, o novo entra no lugar. */
 export function DiffReescrevendo({ label = 'exp_02 · L12', ...moldura }: DiffReescrevendoProps) {
-  const espectro = `${useId()}-diff`
   const fimDaCena = PRIMEIRA + RITMO * (NOVAS.length - 1)
 
   return (
     <Moldura duracao={TOTAL} {...moldura}>
       {({ v }) => (
         <>
-          <Espectro id={espectro} x1={INICIO - 4} x2={FIM_NOVO + 6} />
-
           <rect {...traco} x={20} y={30} width={200} height={120} rx={8} fill="var(--ds-surface)" />
-          <text {...mono} x={32} y={51}>
+          <text {...legenda} x={32} y={51}>
             {label}
           </text>
-          <g {...mono} textAnchor="end">
+          <g {...legenda} textAnchor="end">
             <text x={193} y={51}>
               −{ANTIGAS.length} /
             </text>
             <motion.text x={208} y={51} variants={v({ repouso: { opacity: 1, transition: volta }, vivo: janela(TOTAL, 0, fimDaCena) })}>
               +{NOVAS.length}
             </motion.text>
-            <motion.text x={208} y={51} fill={`url(#${espectro})`} variants={v({ repouso: { opacity: 0, transition: volta }, vivo: janela(TOTAL, fimDaCena) })}>
+            <motion.text x={208} y={51} fill={DESTAQUE} variants={v({ repouso: { opacity: 0, transition: volta }, vivo: janela(TOTAL, fimDaCena) })}>
               +{NOVAS.length}
             </motion.text>
           </g>
@@ -94,8 +90,8 @@ export function DiffReescrevendo({ label = 'exp_02 · L12', ...moldura }: DiffRe
             width={FIM_NOVO - INICIO + 8}
             height={16}
             rx={4}
-            fill={`url(#${espectro})`}
-            fillOpacity={0.18}
+            fill={MOSTARDA}
+            fillOpacity={0.4}
           />
 
           <motion.g variants={v(antigo)}>
@@ -118,7 +114,7 @@ export function DiffReescrevendo({ label = 'exp_02 · L12', ...moldura }: DiffRe
             />
           ))}
 
-          <motion.path variants={v(cursor)} d={`M${CURSOR} ${Y - 7}v14`} stroke={`url(#${espectro})`} strokeWidth={1.5} strokeLinecap="round" />
+          <motion.path variants={v(cursor)} d={`M${CURSOR} ${Y - 7}v14`} stroke={DESTAQUE} strokeWidth={1.5} strokeLinecap="round" />
         </>
       )}
     </Moldura>

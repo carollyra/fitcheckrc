@@ -17,7 +17,8 @@ type PropsCena = { t: MotionValue<number> }
 
 /** Moldura comum das cenas: o card do palco é um contêiner, então o respiro cresce com ele. */
 const cena = 'flex h-full flex-col justify-center gap-12 p-16 @min-[520px]:gap-20 @min-[520px]:p-28'
-const painel = 'rounded-ds-md border border-ds-border bg-ds-bg-subtle p-12 @min-[520px]:p-16'
+const moldura = 'rounded-ds-md border p-12 @min-[520px]:p-16'
+const painel = `${moldura} border-ds-border bg-ds-bg-subtle`
 
 /** Item que surge com a rolagem: aparece e sobe alguns pixels entre `de` e `ate`. */
 function Surge({
@@ -67,13 +68,13 @@ function PainelTriagem({
     !lida(ordem) ? 'apagada' : encontradas.includes(palavra) ? 'acesa' : 'faltando'
   const achadas = TRIAGEM.palavras.filter((palavra, ordem) => lida(ordem) && encontradas.includes(palavra)).length
   const veredito = (tamanho: 'sm' | 'md') => (
-    <Badge variant={aprovado ? 'success' : 'danger'} size={tamanho} dot className="font-ds-mono">
+    <Badge variant={aprovado ? 'success' : 'danger'} size={tamanho} dot className="">
       {semSimbolo(selo)}
     </Badge>
   )
 
   return (
-    <div className={cn(painel, 'flex min-w-0 flex-1 flex-col gap-10 @min-[520px]:gap-14', aprovado && 'ds-espectro-borda bg-ds-surface')}>
+    <div className={cn(aprovado ? `${moldura} border-ds-brand bg-ds-surface` : painel, 'flex min-w-0 flex-1 flex-col gap-10 @min-[520px]:gap-14')}>
       <div className="flex min-h-24 items-center justify-between gap-8">
         <p className="ds-rotulo whitespace-nowrap">{titulo}</p>
         {/* Com os painéis empilhados, o selo fica ao lado do título; lado a lado, vai para o pé. */}
@@ -146,8 +147,8 @@ export function CenaTriagem({ t }: PropsCena) {
           <p className="ds-rotulo">{TRIAGEM.rotulo}</p>
           <p className="truncate text-ds-footnote font-medium text-ds-fg @min-[520px]:text-ds-subheadline">{TRIAGEM.vaga}</p>
         </div>
-        <Pill size="sm" className="font-ds-mono">
-          <span aria-hidden="true" className="relative size-6 rounded-ds-full bg-ds-espectro-diagonal">
+        <Pill size="sm" className="">
+          <span aria-hidden="true" className="relative size-6 rounded-ds-full bg-ds-warning-solid">
             <motion.span style={{ opacity: concluida }} className="absolute inset-0 rounded-ds-full bg-ds-success-solid" />
           </span>
           <span className="grid">
@@ -164,11 +165,9 @@ export function CenaTriagem({ t }: PropsCena) {
       <div ref={paineis} className="relative flex flex-col gap-10 @min-[520px]:flex-row @min-[520px]:gap-12">
         <PainelTriagem t={t} indice={0} lidas={lidas} />
         <PainelTriagem t={t} indice={1} lidas={lidas} />
-        {/* Feixe de leitura: um fio em espectro que desce pelos dois painéis conforme a rolagem. */}
+        {/* Feixe de leitura: um fio mostarda que desce pelos dois painéis conforme a rolagem. */}
         <motion.div aria-hidden="true" style={{ y: feixeY, opacity: feixeOpacidade }} className="pointer-events-none absolute inset-0">
-          <span className="absolute -inset-x-8 top-0 h-px bg-ds-espectro">
-            <span className="absolute inset-x-0 -top-2 h-4 bg-ds-espectro opacity-60 blur-ds-sm" />
-          </span>
+          <span className="absolute -inset-x-8 top-0 h-px bg-ds-mostarda" />
         </motion.div>
       </div>
     </div>
@@ -198,7 +197,7 @@ export function CenaValoriza({ t }: PropsCena) {
     <div className={cena}>
       <div className="flex flex-wrap items-center justify-between gap-8">
         <p className="ds-rotulo">{VALORIZA.vaga}</p>
-        <Pill size="sm" variant="muted" className="font-ds-mono">
+        <Pill size="sm" variant="muted" className="">
           {VALORIZA.origem}
         </Pill>
       </div>
@@ -222,13 +221,13 @@ export function CenaValoriza({ t }: PropsCena) {
           <motion.div style={{ y: ligacao }} className="ds-costura-vertical h-full" />
         </div>
 
-        <Surge t={t} de={0.26} ate={0.36} className="ds-espectro-borda flex flex-col gap-8 rounded-ds-md p-12 shadow-ds-1 @min-[520px]:p-16">
+        <Surge t={t} de={0.26} ate={0.36} className="flex flex-col gap-8 rounded-ds-md border border-ds-brand bg-ds-surface p-12 shadow-ds-1 @min-[520px]:p-16">
           <p className="ds-rotulo flex items-center gap-6">
-            <span aria-hidden="true" className="size-6 shrink-0 rounded-ds-full bg-ds-espectro-diagonal" />
+            <span aria-hidden="true" className="size-6 shrink-0 rounded-ds-full bg-ds-brand" />
             {VALORIZA.depois.rotulo}
           </p>
           <p className="text-ds-subheadline font-medium text-ds-fg @min-[520px]:text-ds-callout">
-            <span className="ds-espectro-trecho box-decoration-clone px-4 py-2">
+            <span className="ds-marca-texto px-2">
               {PALAVRAS.map((palavra, ordem) => (
                 <Palavra key={ordem} t={t} texto={palavra} ordem={ordem} />
               ))}
@@ -309,7 +308,7 @@ export function CenaVersoes({ t, estatico, irPara }: PropsCena & { estatico: boo
         />
         <p className="flex items-baseline gap-8">
           <span className="ds-rotulo">{VERSOES_DADOS.rotuloNota}</span>
-          <motion.span className="font-ds-mono text-ds-title2 text-ds-fg tabular-nums">{nota}</motion.span>
+          <motion.span className="text-ds-title2 text-ds-fg tabular-nums">{nota}</motion.span>
         </p>
       </div>
 
@@ -318,7 +317,7 @@ export function CenaVersoes({ t, estatico, irPara }: PropsCena & { estatico: boo
           <Avatar name={VERSOES_DADOS.pessoa.nome} size="sm" />
           <div className="min-w-0 flex-1">
             <p className="text-ds-subheadline font-semibold text-ds-fg">{VERSOES_DADOS.pessoa.nome}</p>
-            <Troca posicao={posicao} className="font-ds-mono text-ds-caption1 text-ds-fg-subtle">
+            <Troca posicao={posicao} className="text-ds-caption1 text-ds-fg-subtle">
               {(versao) => versao.cargo}
             </Troca>
           </div>
@@ -329,7 +328,7 @@ export function CenaVersoes({ t, estatico, irPara }: PropsCena & { estatico: boo
             {(versao) =>
               versao.resumo.map((parte, i) =>
                 parte.destaque ? (
-                  <span key={i} className="ds-espectro-trecho box-decoration-clone px-2 py-px font-medium text-ds-fg">
+                  <span key={i} className="ds-marca-texto px-2 font-medium text-ds-fg">
                     {parte.texto}
                   </span>
                 ) : (
@@ -384,7 +383,7 @@ export function CenaEntrevista({ t }: PropsCena) {
           <Icon icon={TickCircle} size={20} />
         </span>
         <span className="flex min-w-0 flex-col">
-          <span className="truncate font-ds-mono text-ds-footnote font-medium text-ds-fg">{ENTREVISTA.arquivo}</span>
+          <span className="truncate text-ds-footnote font-medium text-ds-fg">{ENTREVISTA.arquivo}</span>
           <span className="truncate text-ds-caption1 text-ds-fg-muted tabular-nums">{ENTREVISTA.situacao}</span>
         </span>
       </Surge>

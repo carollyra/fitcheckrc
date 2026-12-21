@@ -1,21 +1,22 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { Refresh } from 'iconsax-react'
-import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { cn } from '../../../lib/cn'
 import { Button } from '../../components/Button'
 import { useTema } from '../../tema'
 import { curva, curvaVaiEVolta, duracao, molaBrincalhona, molaSuave } from '../../tokens/motion'
 import {
+  blocos,
   camadas,
   espacos,
-  espectro,
-  indigo,
+  inverno,
   neutros,
   papeis,
   raios,
   semanticas,
   tiposInterface,
   tiposMarketing,
+  vinho,
   type EstiloTexto,
 } from '../../tokens/valores'
 import { Codigo, Exemplo, Regras, Secao } from '../blocos'
@@ -23,109 +24,50 @@ import type { PaginaDoc } from '../tipos'
 
 /* ---------- Visão geral ---------- */
 
-const MONO_SVG: CSSProperties = { fontFamily: 'var(--font-ds-mono)', fontSize: 8, letterSpacing: '0.04em' }
-
 /** Dissolve um fundo (a grade, por exemplo) a partir de um canto, para ele não disputar com o conteúdo. */
 function mascara(origem: string): CSSProperties {
   const imagem = `radial-gradient(ellipse at ${origem}, black 20%, transparent 80%)`
   return { maskImage: imagem, WebkitMaskImage: imagem }
 }
 
-/** Régua de 0 a 100 com marcações em mono e a leitura da nota no espectro. */
-function ReguaNota({ nota }: { nota: number }) {
-  const marcas = Array.from({ length: 51 }, (_, i) => i * 2)
-  return (
-    <div role="img" aria-label={`Régua de aderência marcando ${nota} de 100`} className="flex flex-col gap-6">
-      <div className="relative h-2 rounded-ds-full bg-ds-bg-muted">
-        <span style={{ width: `${nota}%` }} className="absolute inset-y-0 left-0 rounded-ds-full bg-ds-espectro" />
-      </div>
-      <div className="flex h-12 items-start justify-between">
-        {marcas.map((marca) => (
-          <span key={marca} className={cn('w-px', marca % 10 === 0 ? 'h-12 bg-ds-fg-subtle' : 'h-6 bg-ds-border-strong')} />
-        ))}
-      </div>
-      <div className="relative h-16 font-ds-mono text-ds-caption2 text-ds-fg-subtle">
-        {[0, 20, 40, 60, 80, 100].map((numero) => (
-          <span
-            key={numero}
-            style={numero === 100 ? { right: 0 } : { left: `${numero}%` }}
-            className={cn('absolute top-0', numero > 0 && numero < 100 && '-translate-x-1/2')}
-          >
-            {numero}
-          </span>
-        ))}
-      </div>
-    </div>
-  )
-}
-
 function PaginaVisaoGeral() {
-  const idFeixe = useId()
   const pecas: Array<{ titulo: string; texto: string; desenho: ReactNode }> = [
     {
-      titulo: 'Régua',
-      texto: 'A aderência é uma medida. A régua vai de 0 a 100, com marcações em mono e um cursor no valor lido.',
+      titulo: 'Creme e papel',
+      texto: 'A página é creme e as superfícies são papel, um tom acima. A borda é uma linha de 1px, sem sombra pesada.',
       desenho: (
-        <svg viewBox="0 0 120 56" className="h-56 text-ds-fg-subtle" fill="none" aria-hidden="true">
-          {Array.from({ length: 23 }, (_, i) => (
-            <path key={i} d={`M${5 + i * 5} 20v${i % 5 === 0 ? 12 : 6}`} stroke="currentColor" strokeWidth="1" />
-          ))}
-          <text x="5" y="46" fill="currentColor" style={MONO_SVG}>0</text>
-          <text x="52" y="46" fill="currentColor" style={MONO_SVG}>50</text>
-          <text x="101" y="46" fill="currentColor" style={MONO_SVG}>100</text>
-          <path d="M95 10v26" stroke="var(--ds-fg)" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="M92 8h6l-3 4-3-4Z" fill="var(--ds-fg)" />
-        </svg>
+        <div aria-hidden="true" className="flex h-56 items-center rounded-ds-sm border border-ds-linha bg-ds-creme p-8">
+          <div className="h-full w-2/3 rounded-ds-xs border border-ds-linha bg-ds-papel" />
+        </div>
       ),
     },
     {
-      titulo: 'Grade',
-      texto: 'Uma grade fina de 32px organiza fundos e alinhamentos. Aparece dissolvida, nunca como cenário.',
+      titulo: 'Tinta quente',
+      texto: 'O texto é tinta, um preto puxado para o marrom. Pedra no texto secundário e cinza quente na segunda linha dos títulos.',
       desenho: (
-        <svg viewBox="0 0 120 56" className="h-56 text-ds-border-strong" fill="none" aria-hidden="true">
-          {Array.from({ length: 9 }, (_, i) => (
-            <path key={`v${i}`} d={`M${4 + i * 14} 0v56`} stroke="currentColor" strokeWidth="1" />
-          ))}
-          {Array.from({ length: 4 }, (_, i) => (
-            <path key={`h${i}`} d={`M0 ${7 + i * 14}h120`} stroke="currentColor" strokeWidth="1" />
-          ))}
-          <rect x="32" y="7" width="42" height="28" rx="3" fill="var(--ds-surface)" stroke="var(--ds-fg)" strokeWidth="1.5" />
-        </svg>
+        <div aria-hidden="true" className="flex h-56 flex-col justify-center gap-8">
+          <span className="h-8 w-5/6 rounded-ds-full bg-ds-fg" />
+          <span className="h-8 w-2/3 rounded-ds-full bg-ds-fg-muted" />
+          <span className="h-8 w-1/2 rounded-ds-full bg-ds-fg-quiet" />
+        </div>
       ),
     },
     {
-      titulo: 'Feixe de leitura',
-      texto: 'Enquanto a análise roda, um feixe percorre o currículo. É um dos poucos lugares onde o espectro aparece.',
+      titulo: 'Blocos de cor',
+      texto: 'Vinho, marinho, musgo e mostarda entram em áreas inteiras: um card, uma seção. Sempre sólidos, nunca em gradiente.',
       desenho: (
-        <svg viewBox="0 0 120 56" className="h-56 text-ds-border-strong" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id={idFeixe} gradientUnits="userSpaceOnUse" x1="2" y1="0" x2="118" y2="0">
-              <stop offset="0" stopColor="var(--ds-espectro-ciano)" />
-              <stop offset="0.25" stopColor="var(--ds-espectro-azul)" />
-              <stop offset="0.5" stopColor="var(--ds-espectro-violeta)" />
-              <stop offset="0.75" stopColor="var(--ds-espectro-rosa)" />
-              <stop offset="1" stopColor="var(--ds-espectro-laranja)" />
-            </linearGradient>
-          </defs>
-          {[
-            [8, 84],
-            [18, 104],
-            [38, 96],
-            [48, 60],
-          ].map(([y, largura]) => (
-            <path key={y} d={`M8 ${y}h${largura}`} stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-          ))}
-          <path d="M2 28h116" stroke={`url(#${idFeixe})`} strokeWidth="2" strokeLinecap="round" />
-        </svg>
+        <div aria-hidden="true" className="flex h-56 items-end rounded-ds-sm bg-ds-vinho p-10 text-ds-caption1 font-medium text-ds-on-vinho">
+          Vinho
+        </div>
       ),
     },
     {
-      titulo: 'Mono para dados',
-      texto: 'Números, IDs, contadores e rótulos de seção usam Geist Mono. O que é dado se distingue do que é texto.',
+      titulo: 'Só Inter',
+      texto: 'Uma família para tudo. Títulos em peso 600 e bem fechados, rótulos pequenos em caixa alta, números tabulares.',
       desenho: (
         <div aria-hidden="true" className="flex h-56 flex-col justify-center gap-4">
-          <span className="font-ds-mono text-ds-title2 text-ds-fg">92/100</span>
-          <span className="ds-rotulo">CV-0427 · v3</span>
+          <span className="text-ds-title2 text-ds-fg">Aa 92/100</span>
+          <span className="ds-rotulo">Aderência</span>
         </div>
       ),
     },
@@ -133,23 +75,39 @@ function PaginaVisaoGeral() {
 
   return (
     <>
-      <div className="relative isolate overflow-hidden rounded-ds-xl border border-ds-border bg-ds-surface px-24 py-48 md:px-56 md:py-72">
-        <div aria-hidden="true" style={mascara('top right')} className="ds-grade pointer-events-none absolute inset-0 -z-10" />
-        <p className="ds-rotulo">Design system Fitcheck · direção Tech</p>
+      <div className="rounded-ds-xl border border-ds-border bg-ds-surface px-24 py-48 md:px-56 md:py-72">
+        <p className="ds-rotulo">Design system Fitcheck · direção Inverno</p>
         <h2 className="mt-12 text-ds-h4 text-ds-fg md:text-ds-h1">
-          O currículo, <span className="ds-destaque">sob medida</span> para a vaga.
+          O currículo, <span className="ds-destaque block">sob medida para a vaga.</span>
         </h2>
         <p className="mt-16 max-w-ds-prosa text-ds-body text-ds-fg-muted">
-          O Fitcheck mede o quanto um currículo atende a uma vaga e ajusta o que falta. A base é neutra e precisa: cinzas frios, bordas finas e
-          muito respiro. A cor só aparece onde o Fitcheck age, e medida e ajuste são ditos com linguagem técnica: régua, grade, feixe de
-          leitura e mono para dados.
+          O Fitcheck mede o quanto um currículo atende a uma vaga e ajusta o que falta. A direção Inverno é quente e editorial: base creme e
+          papel, tinta quente no texto, quatro blocos de cor sólidos e uma única família tipográfica, a Inter.
         </p>
-        <div className="mt-40 max-w-ds-prosa">
-          <ReguaNota nota={92} />
+        <div className="mt-40 grid grid-cols-2 gap-12 md:grid-cols-5">
+          <div className="col-span-2 flex min-h-200 flex-col justify-between gap-24 rounded-ds-lg bg-ds-vinho p-24 text-ds-on-vinho">
+            <p className="ds-rotulo text-current opacity-70">Aderência</p>
+            <div className="flex flex-col gap-4">
+              <p className="text-ds-h2">92/100</p>
+              <p className="text-ds-subheadline opacity-80">Product Designer Pleno · Nubank</p>
+            </div>
+          </div>
+          <div className="flex min-h-200 flex-col justify-between gap-24 rounded-ds-lg bg-ds-marinho p-24 text-ds-on-marinho">
+            <p className="ds-rotulo text-current opacity-70">Versões</p>
+            <p className="text-ds-title3">Uma versão para cada vaga</p>
+          </div>
+          <div className="flex min-h-200 flex-col justify-between gap-24 rounded-ds-lg bg-ds-musgo p-24 text-ds-on-musgo">
+            <p className="ds-rotulo text-current opacity-70">Fidelidade</p>
+            <p className="text-ds-title3">Nada é inventado sobre você</p>
+          </div>
+          <div className="col-span-2 flex min-h-200 flex-col justify-between gap-24 rounded-ds-lg bg-ds-mostarda p-24 text-ds-on-mostarda md:col-span-1">
+            <p className="ds-rotulo text-current opacity-70">Ajustes</p>
+            <p className="text-ds-title3">3 trechos reescritos</p>
+          </div>
         </div>
       </div>
 
-      <Secao titulo="Quatro recursos" descricao="É com eles que a interface fala de medida e de ajuste. São detalhes de precisão, nunca decoração.">
+      <Secao titulo="Quatro decisões" descricao="É o que dá cara à direção Inverno. Cada uma tem a sua página nos fundamentos.">
         <div className="grid gap-16 sm:grid-cols-2 xl:grid-cols-4">
           {pecas.map((peca) => (
             <div key={peca.titulo} className="flex flex-col gap-12 rounded-ds-lg border border-ds-border bg-ds-surface p-24">
@@ -164,10 +122,12 @@ function PaginaVisaoGeral() {
       <Secao titulo="Princípios">
         <ul role="list" className="grid gap-16 md:grid-cols-2">
           {[
-            ['Base neutra', 'Cinzas frios, superfícies brancas e bordas de 1px. O índigo fica para ações e foco.'],
-            ['Cor só onde o Fitcheck age', 'O espectro marca análise, interação e dados. Fora desses momentos, a tela é neutra.'],
-            ['Dado é dado', 'Número, ID e metadado em mono, com algarismos tabulares. Texto corrido em Inter.'],
-            ['Movimento com motivo', 'Mola e precisão para responder a um gesto. Nada se mexe sem explicar algo, e tudo para com movimento reduzido.'],
+            ['Base quente', 'Creme no fundo, papel nas superfícies e linha de 1px nas bordas. Muito respiro, pouca sombra.'],
+            ['Vinho é a marca', 'Botões primários, logo e links. É a única cor que aparece em controles.'],
+            ['Cor em bloco', 'Vinho, marinho, musgo e mostarda preenchem cards e grandes áreas, sólidos. Sem gradiente e sem brilho colorido.'],
+            ['Uma família', 'Inter em tudo. A hierarquia vem de tamanho, peso e da segunda linha do título em cinza quente.'],
+            ['Marca-texto só no que mudou', 'O traço mostarda marca o trecho que o Fitcheck reescreveu. Não é enfeite nem ênfase.'],
+            ['Movimento com motivo', 'Mola para responder a um gesto. Nada se mexe sem explicar algo, e tudo para com movimento reduzido.'],
           ].map(([titulo, texto]) => (
             <li key={titulo} className="flex flex-col gap-4 border-t border-ds-border pt-16">
               <p className="text-ds-headline text-ds-fg">{titulo}</p>
@@ -186,11 +146,13 @@ import { Button } from '@/ds/components/Button'
 
 <TemaProvider>
   <main className="ds bg-ds-bg text-ds-fg">
-    <p className="ds-rotulo">CV-0427 · v3</p>
+    <p className="ds-rotulo">Análise do currículo</p>
     <h1 className="text-ds-h1">
-      Seu currículo, <span className="ds-destaque">sob medida</span>
+      Seu currículo,
+      <span className="ds-destaque block">sob medida para a vaga.</span>
     </h1>
     <Button variant="primary">Analisar grátis</Button>
+    <section className="rounded-ds-lg bg-ds-marinho p-24 text-ds-on-marinho">…</section>
   </main>
 </TemaProvider>
 `}
@@ -229,7 +191,7 @@ function useCopiar() {
 }
 
 /** Amostra clicável: copia o nome da variável. */
-function Amostra({ token, rotulo }: { token: string; rotulo?: string }) {
+function Amostra({ token, rotulo, uso }: { token: string; rotulo?: string; uso?: string }) {
   const variavel = `--ds-${token}`
   const valor = useValorToken(variavel)
   const { copiado, copiar } = useCopiar()
@@ -248,7 +210,8 @@ function Amostra({ token, rotulo }: { token: string; rotulo?: string }) {
       />
       <span className="flex min-w-0 flex-col">
         <span className="truncate text-ds-footnote font-medium text-ds-fg">{foi ? 'Copiado' : (rotulo ?? token)}</span>
-        <span className="truncate font-ds-mono text-ds-caption2 text-ds-fg-subtle">{valor.startsWith('#') ? valor : variavel}</span>
+        <span className="truncate text-ds-caption2 text-ds-fg-subtle">{valor.startsWith('#') ? valor : variavel}</span>
+        {uso && <span className="mt-4 text-ds-caption1 text-ds-fg-muted">{uso}</span>}
       </span>
     </button>
   )
@@ -258,50 +221,56 @@ function Paleta({ children, colunas = 'grid-cols-3 sm:grid-cols-5 lg:grid-cols-9
   return <div className={cn('grid gap-12', colunas)}>{children}</div>
 }
 
-/** Anel de nota: o traço da medida usa o gradiente do espectro. */
-function AnelNota({ nota }: { nota: number }) {
-  const id = useId()
-  const raio = 34
-  const volta = 2 * Math.PI * raio
-  return (
-    <div role="img" aria-label={`Nota ${nota} de 100`} className="relative size-88">
-      <svg viewBox="0 0 80 80" className="size-full -rotate-90" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="var(--ds-espectro-ciano)" />
-            <stop offset="0.25" stopColor="var(--ds-espectro-azul)" />
-            <stop offset="0.5" stopColor="var(--ds-espectro-violeta)" />
-            <stop offset="0.75" stopColor="var(--ds-espectro-rosa)" />
-            <stop offset="1" stopColor="var(--ds-espectro-laranja)" />
-          </linearGradient>
-        </defs>
-        <circle cx="40" cy="40" r={raio} stroke="var(--ds-bg-muted)" strokeWidth="6" />
-        <circle
-          cx="40"
-          cy="40"
-          r={raio}
-          stroke={`url(#${id})`}
-          strokeWidth="6"
-          strokeLinecap="round"
-          strokeDasharray={`${(volta * nota) / 100} ${volta}`}
-        />
-      </svg>
-      <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center font-ds-mono text-ds-title2 text-ds-fg">
-        {nota}
-      </span>
-    </div>
-  )
+const NOME_COR: Record<string, string> = {
+  creme: 'Creme',
+  papel: 'Papel',
+  linha: 'Linha',
+  tinta: 'Tinta',
+  pedra: 'Pedra',
+  'cinza-quente': 'Cinza quente',
+  vinho: 'Vinho',
+  marinho: 'Marinho',
+  musgo: 'Musgo',
+  mostarda: 'Mostarda',
 }
 
-function UsoEspectro({ classe, legenda, children }: { classe: string; legenda: string; children: ReactNode }) {
+/* As classes ficam escritas por extenso para o Tailwind encontrá-las. */
+const CLASSE_BLOCO: Record<(typeof blocos)[number]['nome'], { fundo: string; texto: string }> = {
+  vinho: { fundo: 'bg-ds-vinho', texto: 'text-ds-on-vinho' },
+  marinho: { fundo: 'bg-ds-marinho', texto: 'text-ds-on-marinho' },
+  musgo: { fundo: 'bg-ds-musgo', texto: 'text-ds-on-musgo' },
+  mostarda: { fundo: 'bg-ds-mostarda', texto: 'text-ds-on-mostarda' },
+}
+
+/** Bloco de cor em tamanho de uso, com o texto que vai por cima. Clicar copia a variável. */
+function BlocoCor({ bloco }: { bloco: (typeof blocos)[number] }) {
+  const variavel = `--ds-${bloco.nome}`
+  const classes = CLASSE_BLOCO[bloco.nome]
+  const { copiado, copiar } = useCopiar()
+
   return (
-    <div className="flex flex-col rounded-ds-lg border border-ds-border bg-ds-surface">
-      <div className="flex min-h-144 flex-1 items-center justify-center p-20">{children}</div>
-      <div className="flex flex-col gap-2 border-t border-ds-border px-16 py-12">
-        <span className="font-ds-mono text-ds-footnote text-ds-fg">{classe}</span>
-        <span className="text-ds-caption1 text-ds-fg-muted">{legenda}</span>
-      </div>
-    </div>
+    <button
+      type="button"
+      onClick={() => copiar(`var(${variavel})`)}
+      aria-label={`Copiar a variável ${variavel}`}
+      className={cn(
+        'ds-foco flex min-h-240 cursor-pointer flex-col justify-between gap-32 rounded-ds-lg p-24 text-left transition-transform duration-200 ease-ds hover:-translate-y-2 active:translate-y-0 motion-reduce:transform-none',
+        classes.fundo,
+        classes.texto,
+      )}
+    >
+      <span className="flex w-full items-baseline justify-between gap-12">
+        <span className="ds-rotulo text-current opacity-70">{bloco.nome === 'vinho' ? 'Marca e bloco' : 'Bloco'}</span>
+        <span className="text-ds-caption1 opacity-70">{copiado ? 'Copiado' : bloco.valor}</span>
+      </span>
+      <span className="flex flex-col gap-8">
+        <span className="text-ds-h5">{NOME_COR[bloco.nome]}</span>
+        <span className="text-ds-subheadline opacity-80">{bloco.uso}</span>
+        <span className="text-ds-caption1 opacity-70">
+          {classes.fundo} · {classes.texto}
+        </span>
+      </span>
+    </button>
   )
 }
 
@@ -316,9 +285,87 @@ function PaginaCores() {
   return (
     <>
       <Secao
-        titulo="Neutros"
-        descricao="Onze cinzas frios, de 0 a 950. São a base de quase toda a interface. Clique em qualquer amostra para copiar a variável."
+        titulo="Base"
+        descricao="Seis cores quentes sustentam quase toda a interface. Os valores são fixos; nos componentes, use os papéis mais abaixo, que trocam no tema escuro. Clique em qualquer amostra para copiar a variável."
       >
+        <Paleta colunas="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
+          {inverno.map((cor) => (
+            <Amostra key={cor.nome} token={cor.nome} rotulo={NOME_COR[cor.nome]} uso={cor.uso} />
+          ))}
+        </Paleta>
+      </Secao>
+
+      <Secao
+        titulo="Blocos de cor"
+        descricao="Vinho, Marinho, Musgo e Mostarda entram como áreas sólidas: um card inteiro, uma seção, um grande fundo. Cada bloco tem a sua cor de texto: creme sobre os três escuros, tinta sobre a mostarda. Os blocos são os mesmos nos dois temas."
+      >
+        <div className="grid gap-12 sm:grid-cols-2 xl:grid-cols-4">
+          {blocos.map((bloco) => (
+            <BlocoCor key={bloco.nome} bloco={bloco} />
+          ))}
+        </div>
+        <Codigo
+          className="overflow-hidden rounded-ds-md border border-ds-border"
+          codigo={`
+<section className="rounded-ds-lg bg-ds-marinho p-24 text-ds-on-marinho">
+  <p className="ds-rotulo text-current opacity-70">Versões</p>
+  <h3 className="text-ds-title3">Uma versão para cada vaga</h3>
+</section>
+`}
+        />
+      </Secao>
+
+      <Secao titulo="Regras de uso" descricao="A paleta funciona porque cada cor tem um lugar. Vinho é a marca; as quatro cores preenchem áreas; o texto fica nos tons de tinta.">
+        <Regras
+          pode={[
+            'Vinho como cor de marca: botões primários, logo e links.',
+            'Vinho, Marinho, Musgo e Mostarda como blocos de cor sólidos: cards e grandes áreas de fundo.',
+            'Sobre um bloco, a cor de texto do par: on-vinho, on-marinho, on-musgo ou on-mostarda.',
+            'Cinza quente na segunda linha de um título (.ds-destaque).',
+            'Marca-texto mostarda (.ds-marca-texto) no trecho que foi reescrito.',
+          ]}
+          naoPode={[
+            'Gradiente arco-íris.',
+            'Gradiente entre as cores da paleta.',
+            'Texto em gradiente.',
+            'As quatro cores juntas num mesmo componente pequeno.',
+            'Cinza quente em texto pequeno. Ele só vale na segunda linha de títulos.',
+            'Cor de bloco em texto corrido.',
+            'Marca-texto fora de trecho reescrito, como ênfase ou enfeite.',
+          ]}
+        />
+      </Secao>
+
+      <Secao
+        titulo="Marca-texto"
+        descricao="Um traço mostarda na metade de baixo da linha, com a classe ds-marca-texto. Tem um uso só: mostrar o trecho que o Fitcheck reescreveu no currículo."
+      >
+        <Exemplo
+          codigo={`
+<p>
+  Liderei o redesenho do onboarding,{' '}
+  <span className="ds-marca-texto">reduzindo o abandono em 18% em três meses</span>.
+</p>
+`}
+        >
+          <p className="max-w-ds-prosa text-ds-body text-ds-fg">
+            Liderei o redesenho do onboarding, <span className="ds-marca-texto">reduzindo o abandono em 18% em três meses</span>.
+          </p>
+        </Exemplo>
+      </Secao>
+
+      <Secao
+        titulo="Marca: vinho"
+        descricao="Escala de 50 a 900 a partir do vinho 500. Serve a botões, links, controles marcados, o anel de foco e os fundos suaves da marca."
+      >
+        <Paleta colunas="grid-cols-3 sm:grid-cols-5 lg:grid-cols-10">
+          {vinho.map((cor) => (
+            <Amostra key={cor.nome} token={cor.nome} />
+          ))}
+        </Paleta>
+      </Secao>
+
+      <Secao titulo="Neutros quentes" descricao="Onze tons, de 0 a 950, todos puxados para o creme. Creme, papel, linha, pedra, cinza quente e tinta saem desta escala.">
         <Paleta colunas="grid-cols-3 sm:grid-cols-6 lg:grid-cols-11">
           {neutros.map((cor) => (
             <Amostra key={cor.nome} token={cor.nome} />
@@ -326,124 +373,10 @@ function PaginaCores() {
         </Paleta>
       </Secao>
 
-      <Secao titulo="Marca: índigo" descricao="Escala de 50 a 900 a partir do índigo 500. Só em ações e foco: botões, links, controles marcados e o anel de foco.">
-        <Paleta colunas="grid-cols-3 sm:grid-cols-5 lg:grid-cols-10">
-          {indigo.map((cor) => (
-            <Amostra key={cor.nome} token={cor.nome} />
-          ))}
-        </Paleta>
-      </Secao>
-
       <Secao
-        titulo="Espectro"
-        descricao="Cinco cores em gradiente, do ciano ao laranja. É a assinatura dos momentos em que o Fitcheck age: análise, interação e dados. Funciona porque é raro. No tema escuro, as cinco ficam mais luminosas."
+        titulo="Papéis"
+        descricao="Nos componentes, use os papéis e não as escalas: são eles que trocam de valor no tema escuro. O papel fg-quiet é o cinza quente da segunda linha dos títulos."
       >
-        <div className="flex flex-col gap-12">
-          <div className="h-56 rounded-ds-md bg-ds-espectro" />
-          <Paleta colunas="grid-cols-5">
-            {espectro.map((cor) => (
-              <Amostra key={cor} token={`espectro-${cor}`} rotulo={cor} />
-            ))}
-          </Paleta>
-        </div>
-
-        <div className="grid gap-16 sm:grid-cols-2 xl:grid-cols-4">
-          <UsoEspectro classe="Anel de nota" legenda="O traço da medida. Gradiente em SVG com as cinco variáveis.">
-            <AnelNota nota={92} />
-          </UsoEspectro>
-          <UsoEspectro classe=".ds-espectro-borda" legenda="Borda de 1px para o que o Fitcheck sugeriu ou adicionou.">
-            <div className="flex flex-col items-center gap-12">
-              <span className="ds-espectro-borda rounded-ds-full px-12 py-4 text-ds-footnote font-medium text-ds-fg">Figma</span>
-              <div className="ds-espectro-borda rounded-ds-md px-16 py-10">
-                <p className="ds-rotulo">Sugestão do Fitcheck</p>
-                <p className="text-ds-footnote text-ds-fg">Citar o resultado do projeto</p>
-              </div>
-            </div>
-          </UsoEspectro>
-          <UsoEspectro classe=".ds-espectro-trecho" legenda="Fundo bem suave para marcar o trecho reescrito.">
-            <p className="text-ds-subheadline text-ds-fg-secondary">
-              Liderei o redesenho do onboarding, <span className="ds-espectro-trecho px-2">reduzindo o abandono em 18% em três meses</span>.
-            </p>
-          </UsoEspectro>
-          <UsoEspectro classe=".ds-espectro-texto" legenda="Um dado curto em destaque ou uma palavra de título.">
-            <div className="flex flex-col items-center gap-4">
-              <span className="ds-espectro-texto font-ds-mono text-ds-large-title font-semibold">+12 pts</span>
-              <span className="ds-rotulo">Depois do ajuste</span>
-            </div>
-          </UsoEspectro>
-        </div>
-
-        <Regras
-          pode={[
-            'Anel de nota.',
-            'Bordas animadas, em um elemento de destaque.',
-            'Trechos reescritos.',
-            'Tags adicionadas pelo Fitcheck.',
-            'Feixe de leitura durante a análise.',
-            'Brilho que segue o cursor.',
-            'Foco de destaque.',
-          ]}
-          naoPode={[
-            'Fundos grandes: seções, cards inteiros, cabeçalhos.',
-            'Texto corrido. O gradiente só vale para um dado ou uma palavra.',
-            'Botões comuns. Ação é índigo.',
-            'Ícones de navegação.',
-            'Mais de um elemento girando por tela.',
-          ]}
-        />
-
-        <Codigo
-          className="overflow-hidden rounded-ds-md border border-ds-border"
-          codigo={`
-<div className="h-2 rounded-ds-full bg-ds-espectro" />
-<div className="ds-espectro-borda rounded-ds-md">Sugestão do Fitcheck</div>
-<div className="ds-espectro-borda-viva rounded-ds-md">Analisando…</div>
-<span className="ds-espectro-trecho">reduzindo o abandono em 18%</span>
-<span className="ds-espectro-texto font-ds-mono">+12 pts</span>
-
-<linearGradient id="nota">
-  <stop offset="0" stopColor="var(--ds-espectro-ciano)" />
-  <stop offset="1" stopColor="var(--ds-espectro-laranja)" />
-</linearGradient>
-`}
-        />
-      </Secao>
-
-      <Secao
-        titulo="Semânticas"
-        descricao="Na análise, a cor diz o estado de cada requisito: tem é verde, parcial é âmbar, erro é vermelho. Azul fica para informação neutra. Cada uma tem fundo, texto, borda e uma versão sólida, e o texto sobre o fundo passa em AA nos dois temas."
-      >
-        <div className="flex flex-wrap gap-8">
-          <span className="rounded-ds-full bg-ds-success-solid px-12 py-4 text-ds-footnote font-medium text-ds-on-success">Tem</span>
-          <span className="rounded-ds-full bg-ds-warning-solid px-12 py-4 text-ds-footnote font-medium text-ds-on-warning">Parcial</span>
-          <span className="rounded-ds-full bg-ds-danger-solid px-12 py-4 text-ds-footnote font-medium text-ds-on-brand">Erro</span>
-          <span className="rounded-ds-full bg-ds-info-solid px-12 py-4 text-ds-footnote font-medium text-ds-on-brand">Informação</span>
-        </div>
-        <p className="max-w-ds-prosa text-ds-footnote text-ds-fg-muted">
-          Sobre o sólido verde e o âmbar o texto é escuro (<code className="font-ds-mono">text-ds-on-success</code>,{' '}
-          <code className="font-ds-mono">text-ds-on-warning</code>). Sobre o vermelho e o azul, branco.
-        </p>
-        <div className="grid gap-16 sm:grid-cols-2">
-          {semanticas.map((nome) => (
-            <div key={nome} className="flex flex-col gap-12">
-              <div
-                style={{ backgroundColor: `var(--ds-${nome}-bg)`, color: `var(--ds-${nome}-fg)`, borderColor: `var(--ds-${nome}-border)` }}
-                className="flex items-baseline justify-between gap-12 rounded-ds-md border px-16 py-12 text-ds-subheadline font-medium"
-              >
-                <span>{EXEMPLO_SEMANTICA[nome].texto}</span>
-                <span className="shrink-0 font-ds-mono text-ds-caption2 uppercase">{EXEMPLO_SEMANTICA[nome].papel}</span>
-              </div>
-              <Paleta colunas="grid-cols-4">
-                {['bg', 'fg', 'border', 'solid'].map((parte) => (
-                  <Amostra key={parte} token={`${nome}-${parte}`} rotulo={parte} />
-                ))}
-              </Paleta>
-            </div>
-          ))}
-        </div>
-      </Secao>
-
-      <Secao titulo="Papéis" descricao="Nos componentes, use os papéis e não as escalas: são eles que trocam de valor no tema escuro.">
         <Paleta colunas="grid-cols-2 sm:grid-cols-4 lg:grid-cols-6">
           {papeis.map((papel) => (
             <Amostra key={papel} token={papel} />
@@ -453,11 +386,48 @@ function PaginaCores() {
           className="overflow-hidden rounded-ds-md border border-ds-border"
           codigo={`
 <div className="border border-ds-border bg-ds-surface text-ds-fg">
-  <p className="text-ds-fg-muted">Aderência</p>
+  <h3 className="text-ds-title2">
+    Aderência <span className="text-ds-fg-quiet">nesta vaga</span>
+  </h3>
+  <p className="text-ds-fg-muted">Product Designer Pleno</p>
   <a className="text-ds-brand-fg">Ver detalhes</a>
 </div>
 `}
         />
+      </Secao>
+
+      <Secao
+        titulo="Semânticas"
+        descricao="Na análise, a cor diz o estado de cada requisito: tem é musgo, parcial é mostarda, erro é vermelho. Marinho fica para informação neutra. Cada uma tem fundo, texto, borda e uma versão sólida."
+      >
+        <div className="flex flex-wrap gap-8">
+          <span className="rounded-ds-full bg-ds-success-solid px-12 py-4 text-ds-footnote font-medium text-ds-on-success">Tem</span>
+          <span className="rounded-ds-full bg-ds-warning-solid px-12 py-4 text-ds-footnote font-medium text-ds-on-warning">Parcial</span>
+          <span className="rounded-ds-full bg-ds-danger-solid px-12 py-4 text-ds-footnote font-medium text-ds-on-brand">Erro</span>
+          <span className="rounded-ds-full bg-ds-info-solid px-12 py-4 text-ds-footnote font-medium text-ds-on-brand">Informação</span>
+        </div>
+        <p className="max-w-ds-prosa text-ds-footnote text-ds-fg-muted">
+          Sobre o sólido mostarda o texto é tinta (<code>text-ds-on-warning</code>). Sobre o musgo (<code>text-ds-on-success</code>), o vermelho e
+          o marinho, branco.
+        </p>
+        <div className="grid gap-16 sm:grid-cols-2">
+          {semanticas.map((nome) => (
+            <div key={nome} className="flex flex-col gap-12">
+              <div
+                style={{ backgroundColor: `var(--ds-${nome}-bg)`, color: `var(--ds-${nome}-fg)`, borderColor: `var(--ds-${nome}-border)` }}
+                className="flex items-baseline justify-between gap-12 rounded-ds-md border px-16 py-12 text-ds-subheadline font-medium"
+              >
+                <span>{EXEMPLO_SEMANTICA[nome].texto}</span>
+                <span className="shrink-0 text-ds-caption2 uppercase">{EXEMPLO_SEMANTICA[nome].papel}</span>
+              </div>
+              <Paleta colunas="grid-cols-4">
+                {['bg', 'fg', 'border', 'solid'].map((parte) => (
+                  <Amostra key={parte} token={`${nome}-${parte}`} rotulo={parte} />
+                ))}
+              </Paleta>
+            </div>
+          ))}
+        </div>
       </Secao>
     </>
   )
@@ -469,8 +439,8 @@ function LinhaTipo({ estilo, amostra, empilhada = false }: { estilo: EstiloTexto
   return (
     <div className={cn('grid gap-8 border-t border-ds-border py-20', empilhada ? 'gap-16' : 'md:grid-cols-[200px_1fr] md:gap-24')}>
       <div className="flex flex-col gap-2">
-        <span className="font-ds-mono text-ds-footnote text-ds-fg">text-ds-{estilo.nome}</span>
-        <span className="font-ds-mono text-ds-caption2 text-ds-fg-subtle">
+        <span className="text-ds-footnote text-ds-fg">text-ds-{estilo.nome}</span>
+        <span className="text-ds-caption2 text-ds-fg-subtle">
           {estilo.tamanho} / {estilo.entrelinha} · {estilo.espacamento} · {estilo.peso}
         </span>
       </div>
@@ -495,6 +465,7 @@ const CLASSE_TIPO: Record<string, string> = {
   title2: 'text-ds-title2',
   title3: 'text-ds-title3',
   headline: 'text-ds-headline',
+  lead: 'text-ds-lead',
   body: 'text-ds-body',
   callout: 'text-ds-callout',
   subheadline: 'text-ds-subheadline',
@@ -529,6 +500,7 @@ const FRASE_INTERFACE: Record<string, string> = {
   title2: 'Pontos a melhorar',
   title3: 'Palavras-chave da vaga',
   headline: 'Product Designer Pleno · Nubank',
+  lead: 'Cole a vaga, anexe o currículo e veja em 10 segundos o que falta para ele ser lido até o fim.',
   body: 'O Fitcheck compara seu currículo com a vaga e mostra exatamente o que ajustar, sem inventar nada sobre você.',
   callout: 'Cole a vaga, anexe seu currículo e receba a análise em 10 segundos.',
   subheadline: 'Dados pessoais removidos antes do envio.',
@@ -541,80 +513,63 @@ function PaginaTipografia() {
   const impacto = tiposMarketing.slice(0, 2)
   const marketing = tiposMarketing.slice(2)
 
-  const mono: Array<{ uso: string; classe: string; amostra: ReactNode }> = [
-    { uso: 'Números', classe: 'font-ds-mono text-ds-title1', amostra: <span className="font-ds-mono text-ds-title1 text-ds-fg">92/100</span> },
-    { uso: 'IDs', classe: 'font-ds-mono text-ds-footnote', amostra: <span className="font-ds-mono text-ds-footnote text-ds-fg">CV-0427 · v3</span> },
-    { uso: 'Rótulos de seção', classe: 'ds-rotulo', amostra: <span className="ds-rotulo">Experiência · 3 ajustes</span> },
-    {
-      uso: 'Metadados',
-      classe: 'font-ds-mono text-ds-caption1',
-      amostra: <span className="font-ds-mono text-ds-caption1 text-ds-fg-muted">Atualizado há 2 min</span>,
-    },
-  ]
-
   return (
     <>
       <Secao
-        titulo="Famílias"
-        descricao="Duas famílias, cada uma com um papel. Inter para texto e interface. Geist Mono para tudo que é dado: números, IDs, metadados, rótulos de seção em caixa alta, contadores e código."
+        titulo="Família"
+        descricao="Uma família só: Inter, em títulos, texto, rótulos e números. A hierarquia vem de tamanho, peso e cor, nunca de uma segunda fonte."
       >
-        <div className="grid gap-16 md:grid-cols-2">
-          <div className="flex flex-col gap-12 rounded-ds-lg border border-ds-border bg-ds-surface p-24">
-            <p className="text-ds-h2 text-ds-fg">Aa</p>
+        <div className="flex flex-col gap-12 rounded-ds-lg border border-ds-border bg-ds-surface p-24 md:flex-row md:items-end md:justify-between md:p-32">
+          <div className="flex flex-col gap-12">
+            <p className="text-ds-h1 text-ds-fg">Aa</p>
             <p className="text-ds-headline text-ds-fg">Inter</p>
-            <p className="text-ds-subheadline text-ds-fg-muted">Títulos, corpo e interface. Pesos 400, 500 e 600.</p>
-            <code className="font-ds-mono text-ds-caption1 text-ds-fg-subtle">font-ds-sans</code>
+            <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-muted">
+              Pesos 400 no texto, 500 em rótulos e controles, 600 em títulos. Algarismos tabulares em toda a interface.
+            </p>
           </div>
-          <div className="flex flex-col gap-12 rounded-ds-lg border border-ds-border bg-ds-surface p-24">
-            <p className="font-ds-mono text-ds-h2 font-medium text-ds-fg">Aa 01</p>
-            <p className="text-ds-headline text-ds-fg">Geist Mono</p>
-            <p className="text-ds-subheadline text-ds-fg-muted">Dados e código. Pesos 400, 500 e 600. Largura fixa: os valores não pulam quando mudam.</p>
-            <code className="font-ds-mono text-ds-caption1 text-ds-fg-subtle">font-ds-mono</code>
-          </div>
+          <code className="text-ds-caption1 text-ds-fg-subtle">font-ds-sans</code>
         </div>
-      </Secao>
-
-      <Secao titulo="Mono em uso" descricao="Se é medido, contado ou identificado, é mono. A classe ds-rotulo já traz tamanho, caixa alta e espaçamento.">
-        <div className="rounded-ds-lg border border-ds-border bg-ds-surface px-24">
-          {mono.map((linha) => (
-            <div key={linha.uso} className="grid items-center gap-4 border-t border-ds-border py-16 first:border-t-0 md:grid-cols-[200px_1fr_auto] md:gap-24">
-              <span className="text-ds-subheadline text-ds-fg-muted">{linha.uso}</span>
-              <span className="min-w-0">{linha.amostra}</span>
-              <code className="font-ds-mono text-ds-caption2 text-ds-fg-subtle">{linha.classe}</code>
-            </div>
-          ))}
-        </div>
-        <Codigo
-          className="overflow-hidden rounded-ds-md border border-ds-border"
-          codigo={`
-<span className="font-ds-mono text-ds-title1">92/100</span>
-<span className="font-ds-mono text-ds-footnote">CV-0427 · v3</span>
-<p className="ds-rotulo">Experiência · 3 ajustes</p>
-<span className="font-ds-mono text-ds-caption1 text-ds-fg-muted">Atualizado há 2 min</span>
-`}
-        />
       </Secao>
 
       <Secao
-        titulo="Destaque em título"
-        descricao="A palavra que carrega a ideia do título recebe o gradiente do espectro com a classe ds-destaque. Uma ou duas palavras, um título por tela, nunca em texto corrido."
+        titulo="Títulos"
+        descricao="Peso 600 e espaçamento entre letras de -0.035em, do display ao title3. Quando o título tem duas linhas, a segunda vai em Cinza quente com a classe ds-destaque. O destaque é sempre esse cinza, nunca outra cor."
       >
         <Exemplo
           codigo={`
 <h1 className="text-ds-h1">
-  Do genérico ao <span className="ds-destaque">feito para a vaga</span>
+  Do currículo genérico
+  <span className="ds-destaque block">ao feito para a vaga.</span>
 </h1>
 `}
         >
           <p className="text-center text-ds-h4 text-ds-fg md:text-ds-h1">
-            Do genérico ao <span className="ds-destaque">feito para a vaga</span>
+            Do currículo genérico
+            <span className="ds-destaque block">ao feito para a vaga.</span>
           </p>
         </Exemplo>
       </Secao>
 
       <Secao
+        titulo="Rótulos"
+        descricao="Rótulos pequenos vão em caixa alta, com espaçamento de 0.08em. A classe ds-rotulo já traz tamanho, peso, caixa e cor. Use acima de títulos, em cabeçalhos de grupo e em legendas de dado."
+      >
+        <Exemplo
+          codigo={`
+<p className="ds-rotulo">Experiência · 3 ajustes</p>
+<h3 className="text-ds-title2">Pontos a melhorar</h3>
+`}
+        >
+          <div className="flex flex-col gap-6">
+            <p className="ds-rotulo">Experiência · 3 ajustes</p>
+            <p className="text-ds-title2 text-ds-fg">Pontos a melhorar</p>
+          </div>
+        </Exemplo>
+      </Secao>
+
+      <Secao
         titulo="Display de impacto"
-        descricao="Dois estilos para títulos que ocupam a tela: crescem com a largura da janela até 160px e 112px, com entrelinha de 0.92 e espaçamento de -0.045em. Um por página, com poucas palavras."
+        descricao="Dois estilos para títulos que ocupam a tela: crescem com a largura da janela até 160px e 112px, com entrelinha de 0.92 e espaçamento de -0.035em. Um por página, com poucas palavras."
       >
         <div>
           {impacto.map((estilo) => (
@@ -630,7 +585,7 @@ function PaginaTipografia() {
         />
       </Secao>
 
-      <Secao titulo="Marketing" descricao="Escala das páginas de apresentação. Quanto maior o texto, mais apertado o espaçamento entre letras.">
+      <Secao titulo="Marketing" descricao="Escala das páginas de apresentação. Todos os títulos em peso 600 e -0.035em; só o eyebrow é mais aberto.">
         <div>
           {marketing.map((estilo) => (
             <LinhaTipo key={estilo.nome} estilo={estilo} amostra={<p className={CLASSE_TIPO[estilo.nome]}>{FRASE_MARKETING[estilo.nome]}</p>} />
@@ -638,7 +593,10 @@ function PaginaTipografia() {
         </div>
       </Secao>
 
-      <Secao titulo="Interface" descricao="Escala do produto, a mesma lógica dos estilos de texto da Apple. O corpo é 17/25.">
+      <Secao
+        titulo="Interface"
+        descricao="Escala do produto. O corpo é 17px com entrelinha de 1.5. O lead, de 19px, é o parágrafo de abertura: vem logo depois de um título, uma vez por seção."
+      >
         <div>
           {tiposInterface.map((estilo) => (
             <LinhaTipo key={estilo.nome} estilo={estilo} amostra={<p className={cn(CLASSE_TIPO[estilo.nome], 'max-w-ds-prosa')}>{FRASE_INTERFACE[estilo.nome]}</p>} />
@@ -646,22 +604,52 @@ function PaginaTipografia() {
         </div>
       </Secao>
 
-      <Secao titulo="Números" descricao="Número de destaque é mono: algarismos de largura fixa, que não pulam quando o valor muda. Dentro de uma frase em Inter, os algarismos já são tabulares.">
+      <Secao
+        titulo="Números"
+        descricao="Números usam a própria Inter com tabular-nums: os algarismos têm a mesma largura e não pulam quando o valor muda. Já é o padrão dentro da raiz .ds, não precisa de classe."
+      >
         <Exemplo
           codigo={`
-<span className="font-ds-mono text-ds-h2">92</span>
-<span className="font-ds-mono text-ds-h2 text-ds-fg-subtle">/100</span>
+<span className="text-ds-h2">92</span>
+<span className="text-ds-h2 text-ds-fg-quiet">/100</span>
 `}
         >
-          <div className="flex flex-wrap items-baseline justify-center gap-x-32 gap-y-12 font-ds-mono text-ds-h4 text-ds-fg md:text-ds-h2">
+          <div className="flex flex-wrap items-baseline justify-center gap-x-32 gap-y-12 text-ds-h4 text-ds-fg md:text-ds-h2">
             <span>
-              92<span className="text-ds-fg-subtle">/100</span>
+              92<span className="text-ds-fg-quiet">/100</span>
             </span>
             <span>+12</span>
             <span>3/8</span>
-            <span className="text-ds-fg-subtle">00:10</span>
+            <span>00:10</span>
           </div>
         </Exemplo>
+      </Secao>
+
+      <Secao
+        titulo="Exceção: manuscrita"
+        descricao="A única fonte além da Inter é a manuscrita (Caveat 600, classe font-ds-manuscrita). Ela existe para um caso: anotações à mão sobre uma imagem ou um documento, como um comentário rabiscado ao lado do currículo."
+      >
+        <Exemplo
+          codigo={`
+<div className="relative">
+  <Documento />
+  <span className="absolute -right-8 -bottom-12 -rotate-6 font-ds-manuscrita text-ds-title1 text-ds-brand-fg">
+    agora sim!
+  </span>
+</div>
+`}
+        >
+          <div className="relative mb-16 w-full max-w-[320px] rounded-ds-md border border-ds-border bg-ds-surface p-20 shadow-ds-2">
+            <p className="ds-rotulo">Experiência</p>
+            <p className="mt-6 text-ds-headline text-ds-fg">Product Designer · Loft</p>
+            <p className="mt-4 text-ds-footnote text-ds-fg-muted">Liderei o redesenho do onboarding, reduzindo o abandono em 18% em três meses.</p>
+            <span className="absolute -right-8 -bottom-12 -rotate-6 font-ds-manuscrita text-ds-title1 tracking-[0] text-ds-brand-fg">agora sim!</span>
+          </div>
+        </Exemplo>
+        <Regras
+          pode={['Anotação curta sobre uma imagem ou um documento.', 'Poucas palavras, levemente inclinadas, como escritas à mão.']}
+          naoPode={['Títulos, botões, rótulos ou qualquer texto de interface.', 'Texto corrido ou informação que precisa ser lida para usar a tela.']}
+        />
       </Secao>
     </>
   )
@@ -676,7 +664,7 @@ function PaginaEspacamento() {
         <div className="flex flex-col gap-10">
           {espacos.map((valor) => (
             <div key={valor} className="grid grid-cols-[72px_1fr] items-center gap-16">
-              <span className="font-ds-mono text-ds-footnote text-ds-fg">{valor}</span>
+              <span className="text-ds-footnote text-ds-fg">{valor}</span>
               <span style={{ width: valor }} className="block h-16 rounded-ds-xs bg-ds-brand" />
             </div>
           ))}
@@ -693,7 +681,7 @@ function PaginaEspacamento() {
             ['96 a 160', 'Entre seções de uma página de marketing.'],
           ].map(([faixa, uso]) => (
             <li key={faixa} className="flex gap-16 rounded-ds-md border border-ds-border p-16">
-              <span className="w-72 shrink-0 font-ds-mono text-ds-footnote text-ds-brand-fg">{faixa}</span>
+              <span className="w-72 shrink-0 text-ds-footnote text-ds-brand-fg">{faixa}</span>
               <span className="text-ds-subheadline text-ds-fg-secondary">{uso}</span>
             </li>
           ))}
@@ -735,7 +723,7 @@ function PaginaRaios() {
               <span style={{ borderTopLeftRadius: Math.min(raio.valor, 56) }} className="block size-56 border-t-2 border-l-2 border-ds-brand" />
             </div>
             <div className="flex flex-col">
-              <span className="font-ds-mono text-ds-footnote text-ds-fg">
+              <span className="text-ds-footnote text-ds-fg">
                 rounded-ds-{raio.nome} · {raio.valor === 999 ? '999' : raio.valor}px
               </span>
               <span className="text-ds-caption1 text-ds-fg-muted">{uso[raio.nome]}</span>
@@ -764,7 +752,7 @@ function PaginaElevacao() {
         <div className="grid grid-cols-2 gap-24 rounded-ds-lg bg-ds-bg-muted p-32 md:grid-cols-4">
           {niveis.map(([classe, uso], i) => (
             <div key={classe} className={cn('flex h-128 flex-col justify-end gap-2 rounded-ds-lg bg-ds-surface-raised p-16', sombras[i])}>
-              <span className="font-ds-mono text-ds-footnote text-ds-fg">{classe}</span>
+              <span className="text-ds-footnote text-ds-fg">{classe}</span>
               <span className="text-ds-caption1 text-ds-fg-muted">{uso}</span>
             </div>
           ))}
@@ -780,18 +768,18 @@ function PaginaElevacao() {
           </div>
           <div className="ds-vidro flex flex-col gap-4 rounded-ds-lg px-24 py-16 shadow-ds-2">
             <span className="text-ds-headline text-ds-fg">curriculo-nubank.pdf</span>
-            <span className="font-ds-mono text-ds-caption1 text-ds-fg-muted">CV-0427 · v3 · 92/100</span>
+            <span className="text-ds-caption1 text-ds-fg-muted">Versão 3 · 92/100</span>
           </div>
         </div>
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            ['blur-ds-sm', '8px', 'Brilhos pequenos'],
+            ['blur-ds-sm', '8px', 'Desfoque leve em detalhes'],
             ['blur-ds-md', '20px', 'Vidro (backdrop)'],
-            ['blur-ds-lg', '40px', 'Brilho que segue o cursor'],
-            ['blur-ds-aura', '80px', 'Halo amplo atrás de um destaque'],
+            ['blur-ds-lg', '40px', 'Fundo desfocado atrás de uma folha'],
+            ['blur-ds-aura', '80px', 'Mancha neutra bem sutil, em creme ou linha'],
           ].map(([classe, valor, uso]) => (
             <div key={classe} className="flex flex-col rounded-ds-md border border-ds-border p-16">
-              <span className="font-ds-mono text-ds-footnote text-ds-fg">{classe}</span>
+              <span className="text-ds-footnote text-ds-fg">{classe}</span>
               <span className="text-ds-caption1 text-ds-fg-muted">
                 {valor} · {uso}
               </span>
@@ -808,8 +796,8 @@ function PaginaElevacao() {
       </Secao>
 
       <Secao
-        titulo="Grade técnica"
-        descricao="Fundo opcional: uma grade fina de 32px, na cor do token grade. Use em áreas de apresentação e estados vazios, de preferência dissolvida com uma máscara para não disputar com o conteúdo."
+        titulo="Grade fina"
+        descricao="Fundo opcional: uma grade de 32px em traço fino, na cor da linha (token grade). Use em áreas de apresentação e estados vazios, de preferência dissolvida com uma máscara para não disputar com o conteúdo."
       >
         <div className="grid gap-16 md:grid-cols-2">
           {[
@@ -821,10 +809,10 @@ function PaginaElevacao() {
                 <div aria-hidden="true" style={item.estilo} className="ds-grade absolute inset-0 -z-10" />
                 <div className="flex flex-col gap-2 rounded-ds-md border border-ds-border bg-ds-surface px-16 py-12 shadow-ds-2">
                   <span className="ds-rotulo">Aderência</span>
-                  <span className="font-ds-mono text-ds-title2 text-ds-fg">92/100</span>
+                  <span className="text-ds-title2 text-ds-fg">92/100</span>
                 </div>
               </div>
-              <span className="font-ds-mono text-ds-footnote text-ds-fg-muted">{item.nome}</span>
+              <span className="text-ds-footnote text-ds-fg-muted">{item.nome}</span>
             </div>
           ))}
         </div>
@@ -851,8 +839,8 @@ function PaginaElevacao() {
               style={{ marginLeft: i * 12 }}
               className="-mt-px flex items-center justify-between gap-16 rounded-ds-sm border border-ds-border bg-ds-surface px-16 py-10 shadow-ds-1"
             >
-              <span className="font-ds-mono text-ds-footnote text-ds-fg">z-(--ds-z-{camada.nome})</span>
-              <span className="font-ds-mono text-ds-footnote text-ds-fg-subtle">{camada.valor}</span>
+              <span className="text-ds-footnote text-ds-fg">z-(--ds-z-{camada.nome})</span>
+              <span className="text-ds-footnote text-ds-fg-subtle">{camada.valor}</span>
             </div>
           ))}
         </div>
@@ -925,7 +913,7 @@ function PaginaMovimento() {
           {duracoes.map(([nome, segundos, uso]) => (
             <div key={nome} className="grid items-center gap-8 md:grid-cols-[200px_1fr] md:gap-24">
               <div className="flex flex-col">
-                <span className="font-ds-mono text-ds-footnote text-ds-fg">
+                <span className="text-ds-footnote text-ds-fg">
                   {nome} · {segundos * 1000}ms
                 </span>
                 <span className="text-ds-caption1 text-ds-fg-muted">{uso}</span>
@@ -951,8 +939,8 @@ function PaginaMovimento() {
               <div className="flex items-start gap-20">
                 <GraficoCurva pontos={item.valor} />
                 <div className="flex min-w-0 flex-col gap-4">
-                  <span className="font-ds-mono text-ds-footnote text-ds-fg">{item.nome}</span>
-                  <span className="font-ds-mono text-ds-caption2 text-ds-fg-subtle">cubic-bezier({item.valor.join(', ')})</span>
+                  <span className="text-ds-footnote text-ds-fg">{item.nome}</span>
+                  <span className="text-ds-caption2 text-ds-fg-subtle">cubic-bezier({item.valor.join(', ')})</span>
                   <span className="text-ds-subheadline text-ds-fg-muted">{item.uso}</span>
                 </div>
               </div>
@@ -975,7 +963,7 @@ function PaginaMovimento() {
           {molas.map((item) => (
             <div key={item.nome} className="flex flex-col gap-16 rounded-ds-lg border border-ds-border p-24">
               <div className="flex flex-col gap-4">
-                <span className="font-ds-mono text-ds-footnote text-ds-fg">{item.nome}</span>
+                <span className="text-ds-footnote text-ds-fg">{item.nome}</span>
                 <span className="text-ds-subheadline text-ds-fg-muted">{item.uso}</span>
               </div>
               <div className="flex h-104 items-center justify-center rounded-ds-md bg-ds-bg-muted">
@@ -1014,7 +1002,7 @@ import { molaBrincalhona, molaSuave, transicao } from '@/ds/tokens'
             'Manter mudanças de cor e de opacidade.',
           ]}
           naoPode={[
-            'Loops contínuos: a borda viva do espectro, o feixe de leitura, o que flutua ou gira.',
+            'Loops contínuos: o brilho do esqueleto, o que flutua ou gira.',
             'Paralaxe, inclinação 3D e efeitos presos à rolagem.',
             'Esconder informação que só aparecia durante a animação.',
           ]}
@@ -1038,21 +1026,21 @@ export const paginas: PaginaDoc[] = [
     slug: 'visao-geral',
     titulo: 'Visão geral',
     grupo: 'Fundamentos',
-    descricao: 'A direção Tech: base neutra, cor só onde o Fitcheck age, e como ligar o design system numa tela.',
+    descricao: 'A direção Inverno: base creme e papel, tinta quente, quatro blocos de cor sólidos e tipografia só em Inter.',
     Conteudo: PaginaVisaoGeral,
   },
   {
     slug: 'cores',
     titulo: 'Cores',
     grupo: 'Fundamentos',
-    descricao: 'Neutros frios, índigo da marca, o espectro e suas regras, semânticas e papéis, em claro e escuro.',
+    descricao: 'A paleta Inverno: seis cores de base, quatro blocos sólidos e suas regras, a escala vinho, papéis e semânticas, em claro e escuro.',
     Conteudo: PaginaCores,
   },
   {
     slug: 'tipografia',
     titulo: 'Tipografia',
     grupo: 'Fundamentos',
-    descricao: 'Inter para texto, Geist Mono para dados e duas escalas: marketing e interface.',
+    descricao: 'Só Inter, em duas escalas: marketing e interface. E a única exceção, a manuscrita para anotações.',
     Conteudo: PaginaTipografia,
   },
   {
@@ -1073,7 +1061,7 @@ export const paginas: PaginaDoc[] = [
     slug: 'elevacao',
     titulo: 'Sombras, vidro e camadas',
     grupo: 'Fundamentos',
-    descricao: 'Quatro níveis de sombra, o material de vidro, a grade técnica e a ordem das camadas.',
+    descricao: 'Quatro níveis de sombra, o material de vidro, a grade fina e a ordem das camadas.',
     Conteudo: PaginaElevacao,
   },
   {

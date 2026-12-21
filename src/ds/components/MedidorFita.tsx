@@ -42,7 +42,7 @@ export type MedidorFitaProps = {
   /** Aderência de 0 a 100. */
   value: number
   size?: MedidorFitaSize
-  /** Rótulo em mono acima do número. Também nomeia o medidor para leitores de tela. */
+  /** Rótulo acima do número. Também nomeia o medidor para leitores de tela. */
   label?: ReactNode
   /** Limites entre aderência baixa, média e alta. */
   thresholds?: [number, number]
@@ -59,7 +59,7 @@ export type MedidorFitaProps = {
 }
 
 /**
- * Medidor de aderência em régua técnica: escala fixa de 0 a 100, faixa preenchida com o espectro
+ * Medidor de aderência em régua: escala fixa de 0 a 100, faixa preenchida em vinho sólido
  * até o valor e um ponteiro que anda junto com a contagem.
  */
 export function MedidorFita({
@@ -91,7 +91,6 @@ export function MedidorFita({
   const limitado = useTransform(mola, (atual) => Math.min(100, Math.max(0, atual)))
   const contagem = useTransform(limitado, (atual) => Math.round(atual))
   const posicao = useMotionTemplate`${limitado}%`
-  // O espectro cobre a escala inteira e é só revelado até o valor: cada cor fica presa a um ponto da régua.
   const recorte = useTransform(limitado, (atual) => `inset(0 ${100 - atual}% 0 0)`)
 
   const escala = useMemo(() => {
@@ -135,7 +134,7 @@ export function MedidorFita({
     >
       {label && <span className="ds-rotulo mb-4">{label}</span>}
       <div className="flex flex-wrap items-baseline justify-between gap-x-12 gap-y-2">
-        <span aria-hidden="true" className="inline-flex items-baseline gap-4 font-ds-mono">
+        <span aria-hidden="true" className="inline-flex items-baseline gap-4">
           <motion.span className={cn('font-medium text-ds-fg tabular-nums', medida.numero)}>{contagem}</motion.span>
           <span className={cn('text-ds-fg-subtle', medida.apoio)}>/100</span>
         </span>
@@ -150,7 +149,7 @@ export function MedidorFita({
       <div aria-hidden="true" className="mt-8 w-full" style={{ paddingInline: RECUO }}>
         <div className="relative w-full" style={{ paddingTop: SETA }}>
           <div className="relative w-full overflow-hidden rounded-ds-full bg-ds-bg-muted" style={{ height: faixa }}>
-            <motion.div className="absolute inset-0 bg-ds-espectro" style={{ clipPath: recorte }} />
+            <motion.div className="absolute inset-0 bg-ds-brand" style={{ clipPath: recorte }} />
           </div>
           <svg
             width="100%"
@@ -163,7 +162,7 @@ export function MedidorFita({
           >
             {escala.marcas}
           </svg>
-          <div className={cn('relative mt-4 h-14 font-ds-mono text-ds-fg-subtle', medida.escala)}>{escala.numeros}</div>
+          <div className={cn('relative mt-4 h-14 text-ds-fg-subtle', medida.escala)}>{escala.numeros}</div>
 
           {/* Ponteiro: a seta pousa na faixa e o fio desce até o fim das marcações. */}
           <motion.div className="absolute top-0 -ml-px w-2" style={{ left: posicao, height: SETA + faixa + 4 + marca }}>

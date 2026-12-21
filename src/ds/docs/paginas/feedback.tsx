@@ -91,7 +91,7 @@ const { toast } = useToast()
         <Button variant="tertiary" onClick={() => dismiss()}>
           Fechar todos
         </Button>
-        <p className="w-full text-center font-ds-mono text-ds-caption1 text-ds-fg-subtle">desfeitos: {desfeitos}</p>
+        <p className="w-full text-center text-ds-caption1 text-ds-fg-subtle">desfeitos: {desfeitos}</p>
       </Exemplo>
 
       <Secao titulo="Variantes" descricao="O tom muda o ícone. Danger interrompe o leitor de tela, os outros esperam a vez.">
@@ -388,7 +388,7 @@ const [aberto, setAberto] = useState(false)
         <Button variant="destructive" onClick={() => setAberto('excluir')}>
           Excluir análise
         </Button>
-        <p className="w-full text-center font-ds-mono text-ds-caption1 text-ds-fg-subtle">última resposta: {resposta}</p>
+        <p className="w-full text-center text-ds-caption1 text-ds-fg-subtle">última resposta: {resposta}</p>
         <Modal
           open={aberto === 'excluir'}
           onOpenChange={fechar}
@@ -820,7 +820,7 @@ const [aberto, setAberto] = useState(false)
             Tom: {tom}
           </Button>
         </Popover>
-        <p className="w-full text-center font-ds-mono text-ds-caption1 text-ds-fg-subtle">open: {String(aberto)}</p>
+        <p className="w-full text-center text-ds-caption1 text-ds-fg-subtle">open: {String(aberto)}</p>
       </Exemplo>
 
       <Secao titulo="Variantes" descricao="Lado e alinhamento em relação ao gatilho. Se faltar espaço, o popover vira para o lado oposto e desliza para não sair da tela.">
@@ -941,7 +941,7 @@ function PaginaEmptyState() {
   return (
     <>
       <Exemplo
-        descricao="Passe o mouse sobre o bloco: o detalhe no espectro reage. O botão principal troca a variante."
+        descricao="Passe o mouse sobre o bloco: o detalhe em vinho reage. O botão principal troca a variante."
         codigo={`
 import { EmptyState } from '@/ds/components/EmptyState'
 
@@ -970,7 +970,7 @@ import { EmptyState } from '@/ds/components/EmptyState'
         />
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="Cada situação tem um desenho em traço fino: documento vazio em moldura tracejada, lupa sobre linhas sem correspondência, conexão interrompida. Só um detalhe usa o espectro, e é ele que reage.">
+      <Secao titulo="Variantes" descricao="Cada situação tem um desenho em traço fino: documento vazio em moldura tracejada, lupa sobre linhas sem correspondência, conexão interrompida. Só um detalhe é vinho, e é ele que reage.">
         <Variantes colunas={3}>
           {ordem.map((item) => (
             <Variante key={item} rotulo={item}>

@@ -1,10 +1,9 @@
 import { motion, type Variants } from 'framer-motion'
-import { useId } from 'react'
 import { molaBrincalhona } from '../tokens/motion'
-import { Espectro, Feixe, Folha, janela, Moldura, mono, tracejado, traco, tracoFraco, volta, type IlustracaoProps } from './comum'
+import { DESTAQUE, Feixe, MOSTARDA, Folha, janela, Moldura, legenda, tracejado, traco, tracoFraco, volta, type IlustracaoProps } from './comum'
 
 export type FeixeLendoVagaProps = IlustracaoProps & {
-  /** Até quatro palavras-chave, na ordem em que o feixe as encontra. */
+  /** Até quatro palavras-chave, na ordem em que a linha de leitura as encontra. */
   keywords?: string[]
   /** Total de palavras-chave da vaga, no contador. */
   total?: number
@@ -29,9 +28,8 @@ const LINHAS: Array<{ y: number; riscos: Array<[number, number]>; bloco?: [numbe
 ]
 
 const MARCADAS = LINHAS.filter((linha) => linha.bloco)
-const CORES = ['var(--ds-espectro-ciano)', 'var(--ds-espectro-violeta)', 'var(--ds-espectro-rosa)', 'var(--ds-espectro-laranja)']
 
-/** Momento em que o feixe cruza a altura `y`. */
+/** Momento em que a linha cruza a altura `y`. */
 const passagem = (y: number) => SAIDA + ((y - TOPO) / CURSO) * DESCIDA
 
 const feixe: Variants = {
@@ -39,9 +37,8 @@ const feixe: Variants = {
   vivo: { y: [0, CURSO], transition: { duration: DESCIDA, delay: SAIDA, ease: 'linear' } },
 }
 
-/** O feixe de leitura desce pela vaga; cada palavra-chave acende e vira uma tag ao lado. */
+/** A linha de leitura desce pela vaga; cada palavra-chave é marcada em mostarda e vira uma tag ao lado. */
 export function FeixeLendoVaga({ keywords = ['React', 'SQL', 'Scrum', 'inglês'], total = 6, ...moldura }: FeixeLendoVagaProps) {
-  const espectro = `${useId()}-feixe`
   const palavras = keywords.slice(0, MARCADAS.length)
   const momentos = palavras.map((_, i) => passagem(MARCADAS[i].y))
 
@@ -49,10 +46,8 @@ export function FeixeLendoVaga({ keywords = ['React', 'SQL', 'Scrum', 'inglês']
     <Moldura duracao={TOTAL} {...moldura}>
       {({ v }) => (
         <>
-          <Espectro id={espectro} x1={20} x2={140} />
-
           <Folha x={28} y={22} w={104} h={136} />
-          <text {...mono} fontSize={8} x={40} y={41}>
+          <text {...legenda} fontSize={8} x={40} y={41}>
             vaga_0412
           </text>
           {LINHAS.map((linha) => (
@@ -67,7 +62,7 @@ export function FeixeLendoVaga({ keywords = ['React', 'SQL', 'Scrum', 'inglês']
                 <rect x={x} y={linha.y - 4} width={w} height={8} rx={2.5} fill="var(--ds-bg-subtle)" stroke="var(--ds-border-strong)" strokeWidth={1.25} />
                 {achada && (
                   <motion.g variants={v({ repouso: { opacity: 0, transition: volta }, vivo: janela(TOTAL, momentos[i]) })}>
-                    <rect x={x} y={linha.y - 4} width={w} height={8} rx={2.5} fill={`url(#${espectro})`} fillOpacity={0.22} stroke={`url(#${espectro})`} strokeWidth={1.25} />
+                    <rect x={x} y={linha.y - 4} width={w} height={8} rx={2.5} fill={MOSTARDA} fillOpacity={0.4} stroke={MOSTARDA} strokeWidth={1.25} />
                   </motion.g>
                 )}
               </g>
@@ -88,8 +83,8 @@ export function FeixeLendoVaga({ keywords = ['React', 'SQL', 'Scrum', 'inglês']
                   })}
                 >
                   <rect {...traco} x={156} y={y - 9} width={largura} height={18} rx={5} fill="var(--ds-surface)" />
-                  <circle cx={166} cy={y} r={2.5} fill={CORES[i]} />
-                  <text {...mono} fill="var(--ds-fg)" x={174} y={y + 3.2}>
+                  <circle cx={166} cy={y} r={2.5} fill={DESTAQUE} />
+                  <text {...legenda} fill="var(--ds-fg)" x={174} y={y + 3.2}>
                     {palavra}
                   </text>
                 </motion.g>
@@ -97,8 +92,8 @@ export function FeixeLendoVaga({ keywords = ['React', 'SQL', 'Scrum', 'inglês']
             )
           })}
 
-          {/* Contador: um algarismo por palavra encontrada, trocando quando o feixe passa. */}
-          <g {...mono} fontSize={11}>
+          {/* Contador: um algarismo por palavra encontrada, trocando quando a linha passa. */}
+          <g {...legenda} fontSize={11}>
             {[0, ...momentos].map((momento, i) => (
               <motion.text
                 key={i}
@@ -116,7 +111,7 @@ export function FeixeLendoVaga({ keywords = ['React', 'SQL', 'Scrum', 'inglês']
           </g>
 
           <motion.g variants={v(feixe)}>
-            <Feixe x1={20} x2={140} y={TOPO} espectro={espectro} />
+            <Feixe x1={20} x2={140} y={TOPO} />
           </motion.g>
         </>
       )}

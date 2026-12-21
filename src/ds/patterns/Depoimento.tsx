@@ -13,7 +13,7 @@ export type DepoimentoProps = {
   /** Cargo, e empresa se fizer sentido. */
   role: string
   avatar?: string
-  /** Resultado medido, mostrado como metadado em mono: "Aderência 54 → 88". */
+  /** Resultado medido, mostrado como metadado: "Aderência 54 → 88". */
   result?: string
   className?: string
 }

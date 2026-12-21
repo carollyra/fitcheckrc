@@ -2,15 +2,16 @@ import { ArrowRight } from 'iconsax-react'
 import { useId, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 import { Button } from '../components/Button'
+import { papeisDoBloco } from './blocoCor'
 
-export type FaixaCTAVariant = 'clara' | 'escura' | 'grade'
+export type FaixaCTAVariant = 'clara' | 'creme' | 'vinho' | 'marinho'
 
 export type FaixaCTAProps = {
   variant?: FaixaCTAVariant
-  /** Rótulo técnico acima do título, em mono. */
+  /** Rótulo pequeno acima do título. */
   eyebrow?: string
   title: string
-  /** Trecho do título que recebe o destaque. Precisa estar contido em `title`. */
+  /** Trecho do título em cinza quente, em geral a segunda linha. Precisa estar contido em `title`. */
   highlight?: string
   description?: ReactNode
   primaryLabel: string
@@ -26,10 +27,10 @@ export type FaixaCTAProps = {
 }
 
 const fundos: Record<FaixaCTAVariant, string> = {
-  clara: 'border-ds-border bg-ds-surface',
-  // Preto fixo: a faixa escura é a mesma nos dois temas.
-  escura: 'border-ds-border bg-ds-gray-950',
-  grade: 'border-ds-border bg-ds-bg-subtle',
+  clara: 'border border-ds-border bg-ds-surface',
+  creme: 'border border-ds-border bg-ds-bg-subtle',
+  vinho: 'bg-ds-vinho',
+  marinho: 'bg-ds-marinho',
 }
 
 /** Separa o título em volta da palavra de destaque. */
@@ -45,18 +46,9 @@ function comDestaque(titulo: string, destaque?: string): ReactNode {
   )
 }
 
-/** Marca de registro nos cantos da faixa com grade. */
-function Mira({ className }: { className: string }) {
-  return (
-    <svg aria-hidden="true" width="13" height="13" viewBox="0 0 13 13" fill="none" className={cn('absolute stroke-ds-fg-subtle', className)}>
-      <path d="M6.5 0v13M0 6.5h13" strokeWidth="1" />
-    </svg>
-  )
-}
-
 /**
  * Faixa de fechamento de página: uma frase, um botão principal e, se preciso, um secundário.
- * O fundo é sempre neutro; a faixa escura leva um único fio em espectro na borda de cima.
+ * O fundo é papel, creme ou um bloco de cor sólido (vinho ou marinho); nos blocos, o botão principal é o claro.
  */
 export function FaixaCTA({
   variant = 'clara',
@@ -76,34 +68,14 @@ export function FaixaCTA({
   const idTitulo = useId()
   const Titulo = `h${headingLevel}` as const
   const centro = align === 'centro'
+  const bloco = variant === 'vinho' || variant === 'marinho' ? variant : null
 
   return (
     <section
       aria-labelledby={idTitulo}
-      // O que vai dentro da faixa escura usa sempre os papéis do tema escuro.
-      data-ds-theme={variant === 'escura' ? 'dark' : undefined}
-      className={cn('@container relative isolate w-full overflow-hidden rounded-ds-lg border', fundos[variant], className)}
+      style={bloco ? papeisDoBloco(bloco) : undefined}
+      className={cn('@container relative isolate w-full overflow-hidden rounded-ds-lg', fundos[variant], className)}
     >
-      {variant === 'grade' && (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          {/* A grade some em direção ao centro, para não disputar com o texto. */}
-          <span
-            className="ds-grade absolute inset-0"
-            style={{ maskImage: 'radial-gradient(ellipse at center, transparent 20%, #000 90%)', backgroundPosition: 'center' }}
-          />
-          <Mira className="top-12 left-12" />
-          <Mira className="top-12 right-12" />
-          <Mira className="bottom-12 left-12" />
-          <Mira className="right-12 bottom-12" />
-        </div>
-      )}
-      {variant === 'escura' && (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-ds-espectro"
-          style={{ maskImage: 'linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent)' }}
-        />
-      )}
 
       <div
         className={cn(
@@ -121,16 +93,16 @@ export function FaixaCTA({
 
         <div className={cn('flex flex-col gap-14', centro && 'items-center')}>
           <div className={cn('flex flex-wrap items-center gap-12', centro && 'justify-center')}>
-            <Button variant="primary" size="lg" rightIcon={ArrowRight} onClick={onPrimaryClick}>
+            <Button variant={bloco ? 'secondary' : 'primary'} size="lg" rightIcon={ArrowRight} onClick={onPrimaryClick}>
               {primaryLabel}
             </Button>
             {secondaryLabel && (
-              <Button variant="tertiary" size="lg" onClick={onSecondaryClick}>
+              <Button variant={bloco ? 'ghost' : 'tertiary'} size="lg" onClick={onSecondaryClick}>
                 {secondaryLabel}
               </Button>
             )}
           </div>
-          {note && <p className="font-ds-mono text-ds-caption1 text-ds-fg-subtle">{note}</p>}
+          {note && <p className="text-ds-caption1 text-ds-fg-subtle">{note}</p>}
         </div>
       </div>
     </section>

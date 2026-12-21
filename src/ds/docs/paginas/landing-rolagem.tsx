@@ -43,9 +43,9 @@ function CenaNota({ t }: { t: MotionValue<number> }) {
   return (
     <div className="flex h-full flex-col justify-center gap-12 p-20">
       <p className="ds-rotulo">Aderência</p>
-      <motion.p className="font-ds-mono text-ds-h3 text-ds-fg tabular-nums">{nota}</motion.p>
+      <motion.p className="text-ds-h3 text-ds-fg tabular-nums">{nota}</motion.p>
       <div className="h-4 overflow-hidden rounded-ds-full bg-ds-bg-muted">
-        <motion.div style={{ scaleX: cheio }} className="h-full origin-left bg-ds-espectro" />
+        <motion.div style={{ scaleX: cheio }} className="h-full origin-left bg-ds-brand" />
       </div>
     </div>
   )
@@ -69,12 +69,12 @@ const etapas: EtapaPalco[] = [
 function CenaNota({ t }: { t: MotionValue<number> }) {
   const cheio = useTrecho(t, 0.1, 0.8)
   const nota = useTransform(cheio, (v) => Math.round(v * 86))
-  return <motion.p className="font-ds-mono text-ds-h3 tabular-nums">{nota}</motion.p>
+  return <motion.p className="text-ds-h3 tabular-nums">{nota}</motion.p>
 }
 
 <PalcoRolagem
   steps={etapas}
-  border="espectro"
+  border="destaque"
   renderCard={(etapa, indice, { progress }) => <CenaNota t={progress} />}
 />`
 
@@ -96,7 +96,7 @@ const opacity = useTrecho(t, 0.2, 0.5)
 // 1 em cima do índice, caindo até 0 conforme a posição se afasta.
 const presenca = usePresenca(posicao, 2)`
 
-function Demonstracao({ border }: { border: 'hairline' | 'espectro' }) {
+function Demonstracao({ border }: { border: 'hairline' | 'destaque' }) {
   const rolavel = useRef<HTMLDivElement>(null)
   return (
     <div
@@ -113,7 +113,7 @@ function Demonstracao({ border }: { border: 'hairline' | 'espectro' }) {
       </div>
       <PalcoRolagem steps={ETAPAS} renderCard={cenaDoExemplo} scrollContainer={rolavel} cardHeight={220} stepLength={90} border={border} label="Etapas do exemplo" />
       <div className="flex h-200 items-center justify-center">
-        <Badge variant="neutral" appearance="outline" className="font-ds-mono">
+        <Badge variant="neutral" appearance="outline" className="">
           Fim do trilho
         </Badge>
       </div>
@@ -130,10 +130,10 @@ function PaginaPalcoRolagem() {
         descricao="O exemplo roda num quadro com rolagem própria. Role para baixo e para cima: o card avança e volta pelo mesmo caminho, e para quando você para. Em telas largas os títulos ficam à esquerda e são clicáveis."
         codigo={CODIGO_BASE}
       >
-        <Demonstracao border="espectro" />
+        <Demonstracao border="destaque" />
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="O contorno do card pode ser hairline ou em espectro. Use o espectro quando o card mostra o Fitcheck agindo.">
+      <Secao titulo="Variantes" descricao="O contorno do card pode ser hairline ou destaque, com a borda sólida vinho. Use o destaque quando o card mostra o Fitcheck agindo.">
         <Exemplo disposicao="livre" className="p-0 md:p-0" titulo="border hairline">
           <Demonstracao border="hairline" />
         </Exemplo>
@@ -192,8 +192,7 @@ function PaginaPalcoRolagem() {
             },
             { nome: 'stepLength', tipo: 'number', padrao: '125', descricao: 'Quanto de rolagem cada etapa ocupa, em % da altura da janela.' },
             { nome: 'cardHeight', tipo: 'number | string', padrao: 'clamp(380px, 100svh - 300px, 440px)', descricao: 'Altura do card, igual em todas as etapas.' },
-            { nome: 'border', tipo: "'hairline' | 'espectro'", padrao: "'hairline'", descricao: 'Contorno do card.' },
-            { nome: 'backdrop', tipo: "'grade' | 'nenhum'", padrao: "'grade'", descricao: 'Grade técnica esmaecida atrás do palco.' },
+            { nome: 'border', tipo: "'hairline' | 'destaque'", padrao: "'hairline'", descricao: 'Contorno do card.' },
             { nome: 'scrollContainer', tipo: 'RefObject<HTMLElement>', descricao: 'Contêiner com rolagem própria. Sem ele, vale a rolagem da janela.' },
             { nome: 'offsetTop', tipo: 'number', padrao: '0', descricao: 'Espaço reservado no topo do palco preso, em px, para uma navegação fixa.' },
             { nome: 'label', tipo: 'string', padrao: "'Etapas'", descricao: 'Nome da lista de etapas para leitores de tela.' },

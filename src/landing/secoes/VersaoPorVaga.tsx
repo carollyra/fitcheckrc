@@ -39,13 +39,13 @@ function linhasDoResumo(resumo: VersaoCurriculo['resumo']): CartaoItem[] {
   })
 }
 
-const ACABAMENTOS: Record<string, CartaoFinish> = { Nubank: 'claro', iFood: 'espectro', Itaú: 'escuro' }
+const ACABAMENTOS: Record<string, CartaoFinish> = { Nubank: 'papel', iFood: 'vinho', Itaú: 'marinho' }
 
 const reais: Versao[] = lista.map((versao, indice) => ({
   empresa: versao.empresa,
   cargo: versao.cargo.split(' · ')[0],
   nota: versao.nota,
-  acabamento: ACABAMENTOS[versao.empresa] ?? 'claro',
+  acabamento: ACABAMENTOS[versao.empresa] ?? 'papel',
   documento: `CV-042${7 + indice}`,
   linhas: linhasDoResumo(versao.resumo),
   palavras: versao.destaques,
@@ -57,7 +57,7 @@ const exemplos: Versao[] = [
     empresa: 'Mercado Livre',
     cargo: 'Product designer',
     nota: 84,
-    acabamento: 'vidro',
+    acabamento: 'musgo',
     documento: 'CV-0426',
     linhas: [
       { text: 'Designer de produto com foco em fluxos de compra', highlight: 'fluxos de compra' },
@@ -69,7 +69,7 @@ const exemplos: Versao[] = [
     empresa: 'Stone',
     cargo: 'UX designer pleno',
     nota: 93,
-    acabamento: 'blueprint',
+    acabamento: 'mostarda',
     documento: 'CV-0425',
     linhas: [
       { text: 'Designer com experiência em design system', highlight: 'design system' },
@@ -141,12 +141,12 @@ export function VersaoPorVaga() {
               <ScoreRing value={versao.nota} size="sm" aria-label={`${rotuloNota}: ${versao.nota} de 100`} />
               <div className="flex min-w-0 flex-col gap-2">
                 <p className="ds-rotulo text-ds-fg">{versao.empresa}</p>
-                <p className="font-ds-mono text-ds-caption1 text-ds-fg-muted">{versao.cargo}</p>
+                <p className="text-ds-caption1 text-ds-fg-muted">{versao.cargo}</p>
               </div>
             </div>
           )}
         />
-        <p className="px-20 text-center font-ds-mono text-ds-caption1 text-ds-fg-subtle">Currículos de exemplo, com notas ilustrativas.</p>
+        <p className="px-20 text-center text-ds-caption1 text-ds-fg-subtle">Currículos de exemplo, com notas ilustrativas.</p>
       </motion.div>
     </SecaoPagina>
   )

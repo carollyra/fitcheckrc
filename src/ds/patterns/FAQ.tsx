@@ -19,7 +19,7 @@ export type ContatoFAQ = {
 
 export type FAQProps = {
   title?: string
-  /** Rótulo técnico acima do título, em mono. Por padrão, a contagem de perguntas. */
+  /** Rótulo pequeno acima do título. Por padrão, a contagem de perguntas. */
   eyebrow?: string
   /** Trecho do título que recebe o destaque. Precisa estar contido em `title`. */
   highlight?: string
@@ -83,7 +83,7 @@ export function FAQ({
       value={`pergunta-${indice}`}
       title={
         <span className="flex items-baseline gap-12">
-          <span aria-hidden="true" className="font-ds-mono text-ds-footnote font-normal text-ds-fg-subtle">
+          <span aria-hidden="true" className="text-ds-footnote font-normal text-ds-fg-subtle">
             {String(indice + 1).padStart(2, '0')}
           </span>
           <span>{item.question}</span>

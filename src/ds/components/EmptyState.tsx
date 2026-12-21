@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, type Variants } from 'framer-motion'
-import { useId, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 import { curvaVaiEVolta, molaSuave } from '../tokens/motion'
 
@@ -31,48 +31,33 @@ const traco = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.25, strokeL
 const tracejado = { ...traco, strokeDasharray: '3 3' } as const
 const fraco = { ...traco, strokeOpacity: 0.45 } as const
 
-/* Cada desenho tem um único detalhe no espectro, que reage ao hover do bloco inteiro: o pai troca de "parado" para "vivo". */
+/* Cada desenho tem um único detalhe em vinho, que reage ao hover do bloco inteiro: o pai troca de "parado" para "vivo". */
 const varredura: Variants = { parado: { y: 0 }, vivo: { y: [0, 40, 0], transition: { duration: 1.6, ease: curvaVaiEVolta } } }
 const procura: Variants = { parado: { x: 0, y: 0 }, vivo: { x: -18, y: -10, transition: molaSuave } }
 const pulso: Variants = { parado: { x: 0, opacity: 1 }, vivo: { x: [0, 10, 10, 0], opacity: [1, 1, 0, 1], transition: { duration: 1.2, ease: curvaVaiEVolta } } }
 
-type DesenhoProps = { espectro: string }
-
-/** Gradiente do espectro em coordenadas do desenho, para valer também em linhas retas (que não têm caixa). */
-function Espectro({ id }: { id: string }) {
-  return (
-    <defs>
-      <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="100" y2="0">
-        <stop offset="0" stopColor="var(--ds-espectro-ciano)" />
-        <stop offset="0.25" stopColor="var(--ds-espectro-azul)" />
-        <stop offset="0.5" stopColor="var(--ds-espectro-violeta)" />
-        <stop offset="0.75" stopColor="var(--ds-espectro-rosa)" />
-        <stop offset="1" stopColor="var(--ds-espectro-laranja)" />
-      </linearGradient>
-    </defs>
-  )
-}
+const DETALHE = 'var(--ds-brand-fg)'
 
 /** Documento vazio em moldura tracejada, com marcas de registro e o feixe de leitura parado na primeira linha. */
-function DocumentoVazio({ espectro }: DesenhoProps) {
+function DocumentoVazio() {
   return (
     <>
       <path {...fraco} d="M26 14v-6M20 20h6M94 14v-6M100 20h-6M26 86v6M20 80h6M94 86v6M100 80h-6" />
       <path {...tracejado} d="M40 16h28l12 12v56H40Z" />
       <path {...traco} d="M68 16v12h12" />
-      <motion.path variants={varredura} fill="none" stroke={`url(#${espectro})`} strokeWidth="2" strokeLinecap="round" d="M32 38h56" />
+      <motion.path variants={varredura} fill="none" stroke={DETALHE} strokeWidth="2" strokeLinecap="round" d="M32 38h56" />
     </>
   )
 }
 
 /** Linhas de uma lista sem nenhuma correspondência, com a lupa passando por cima. */
-function BuscaSemMatch({ espectro }: DesenhoProps) {
+function BuscaSemMatch() {
   return (
     <>
       <path {...fraco} d="M16 20h6M16 40h6M16 60h6M16 80h6" />
       <path {...tracejado} d="M30 20h62M30 40h40M30 60h52M30 80h32" />
       <motion.g variants={procura}>
-        <circle cx="76" cy="52" r="17" fill="var(--ds-bg-subtle)" fillOpacity="0.7" stroke={`url(#${espectro})`} strokeWidth="2" />
+        <circle cx="76" cy="52" r="17" fill="var(--ds-bg-subtle)" fillOpacity="0.7" stroke={DETALHE} strokeWidth="2" />
         <path {...traco} strokeWidth="2" d="m88.5 64.5 11 11" />
       </motion.g>
     </>
@@ -80,7 +65,7 @@ function BuscaSemMatch({ espectro }: DesenhoProps) {
 }
 
 /** Dois pontos de uma conexão interrompida: o sinal sai de um lado e não chega ao outro. */
-function ConexaoInterrompida({ espectro }: DesenhoProps) {
+function ConexaoInterrompida() {
   return (
     <>
       <rect {...traco} x="6" y="34" width="32" height="32" rx="8" />
@@ -90,12 +75,12 @@ function ConexaoInterrompida({ espectro }: DesenhoProps) {
       <path {...tracejado} d="M68 50h14" />
       <path {...traco} d="m55 38 5 24M60 38l5 24" />
       <path {...fraco} d="M50 22h20M50 78h20" />
-      <motion.path variants={pulso} fill="none" stroke={`url(#${espectro})`} strokeWidth="2.5" strokeLinecap="round" d="M38 50h8" />
+      <motion.path variants={pulso} fill="none" stroke={DETALHE} strokeWidth="2.5" strokeLinecap="round" d="M38 50h8" />
     </>
   )
 }
 
-const desenhos: Record<EmptyStateVariant, (props: DesenhoProps) => ReactNode> = {
+const desenhos: Record<EmptyStateVariant, () => ReactNode> = {
   'no-data': DocumentoVazio,
   'no-results': BuscaSemMatch,
   error: ConexaoInterrompida,
@@ -106,7 +91,6 @@ export function EmptyState({ variant = 'no-data', size = 'md', title, descriptio
   const reduzir = useReducedMotion()
   const medida = tamanhos[size]
   const Desenho = desenhos[variant]
-  const espectro = `${useId()}-espectro`
 
   return (
     <motion.div
@@ -116,8 +100,7 @@ export function EmptyState({ variant = 'no-data', size = 'md', title, descriptio
     >
       {illustration ?? (
         <svg aria-hidden="true" viewBox="0 0 120 100" width={medida.desenho} height={(medida.desenho * 100) / 120} className="shrink-0 overflow-visible text-ds-fg-subtle">
-          <Espectro id={espectro} />
-          <Desenho espectro={espectro} />
+          <Desenho />
         </svg>
       )}
       <div style={{ maxWidth: 440 }} className="flex flex-col items-center gap-6">

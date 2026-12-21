@@ -67,7 +67,7 @@ function Cota({ label, orientation, className }: { label: ReactNode; orientation
       <Seta giro={deitada ? 0 : 90} />
       {linha}
       {label != null && (
-        <span className={cn('shrink-0 font-ds-mono text-ds-caption2 whitespace-nowrap', deitada ? 'px-8' : 'py-6')}>{label}</span>
+        <span className={cn('shrink-0 text-ds-caption2 whitespace-nowrap', deitada ? 'px-8' : 'py-6')}>{label}</span>
       )}
       {linha}
       <Seta giro={deitada ? 180 : 270} />

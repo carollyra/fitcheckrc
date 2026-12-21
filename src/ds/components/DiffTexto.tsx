@@ -6,13 +6,13 @@ import { curva, duracao, molaSuave } from '../tokens/motion'
 import { Button } from './Button'
 
 export type DiffMode = 'lado-a-lado' | 'empilhado' | 'inline'
-export type DiffTone = 'espectro' | 'success'
+export type DiffTone = 'destaque' | 'success'
 
 type Tipo = 'igual' | 'removido' | 'adicionado'
 type Trecho = { tipo: Tipo; palavras: string[]; /** Posição da primeira palavra entre as do mesmo tipo, para a sequência da animação. */ ordem: number }
 
 const tons: Record<DiffTone, string> = {
-  espectro: 'ds-espectro-trecho text-ds-fg',
+  destaque: 'ds-marca-texto text-ds-fg',
   success: 'rounded-ds-xs bg-ds-success-bg text-ds-success-fg',
 }
 
@@ -59,7 +59,7 @@ export type DiffTextoProps = {
   /** Linha sugerida. */
   after: string
   mode?: DiffMode
-  /** Realce das palavras novas: o espectro, de trecho reescrito, ou verde. */
+  /** Realce das palavras novas: o marca-texto mostarda, de trecho reescrito, ou verde. */
   tone?: DiffTone
   /** O risco se desenha sobre o que sai e as palavras novas entram em sequência. */
   animated?: boolean
@@ -78,7 +78,7 @@ export function DiffTexto({
   before,
   after,
   mode = 'lado-a-lado',
-  tone = 'espectro',
+  tone = 'destaque',
   animated = false,
   labels = { before: 'Antes', after: 'Depois' },
   onAccept,
@@ -163,7 +163,7 @@ export function DiffTexto({
       <p className="ds-rotulo flex items-center gap-6">
         <span
           aria-hidden="true"
-          className={cn('size-6 shrink-0 rounded-ds-full', depois ? (tone === 'espectro' ? 'bg-ds-espectro-diagonal' : 'bg-ds-success-solid') : 'border border-ds-fg-subtle')}
+          className={cn('size-6 shrink-0 rounded-ds-full', depois ? (tone === 'destaque' ? 'bg-ds-mostarda' : 'bg-ds-success-solid') : 'border border-ds-fg-subtle')}
         />
         <span className="min-w-0 truncate">{rotulo}</span>
         {/* Contador de palavras que saem ou entram. */}

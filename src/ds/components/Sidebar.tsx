@@ -215,7 +215,7 @@ function Item({ item, recolhida, aoEntrar, aoSair }: ItemProps) {
       {item.badge !== undefined && (
         <span
           className={cn(
-            'shrink-0 rounded-ds-xs font-ds-mono text-ds-caption2 font-medium',
+            'shrink-0 rounded-ds-xs text-ds-caption2 font-medium',
             recolhida && 'sr-only',
             numero ? 'min-w-20 bg-ds-border px-6 py-2 text-center text-ds-fg-secondary' : 'bg-ds-brand-subtle px-6 py-2 text-ds-brand-fg',
             item.disabled && 'bg-ds-bg-muted text-ds-fg-disabled',

@@ -1,10 +1,9 @@
 import { motion, type Variants } from 'framer-motion'
-import { useId } from 'react'
 import { molaBrincalhona, molaSuave } from '../tokens/motion'
-import { Espectro, Folha, MarcasRegistro, Moldura, mono, traco, tracoFraco, volta, type IlustracaoProps } from './comum'
+import { DESTAQUE, Folha, MarcasRegistro, Moldura, legenda, traco, tracoFraco, volta, type IlustracaoProps } from './comum'
 
 export type VazioSemCurriculoProps = IlustracaoProps & {
-  /** Formatos aceitos, em mono embaixo da moldura. Passe `null` para esconder. */
+  /** Formatos aceitos, embaixo da moldura. Passe `null` para esconder. */
   caption?: string | null
 }
 
@@ -22,14 +21,11 @@ const SETA = 'M120 104V82M112 90l8 -8 8 8'
 
 /** Estado vazio de currículo: a moldura tracejada de um documento que ainda não chegou. */
 export function VazioSemCurriculo({ caption = 'pdf · docx', ...moldura }: VazioSemCurriculoProps) {
-  const espectro = `${useId()}-curriculo`
 
   return (
     <Moldura duracao={TOTAL} {...moldura}>
       {({ v }) => (
         <>
-          <Espectro id={espectro} x1={104} y1={110} x2={136} y2={74} />
-
           <motion.g variants={v(marcas)}>
             <MarcasRegistro x={68} y={22} w={104} h={124} />
           </motion.g>
@@ -42,12 +38,12 @@ export function VazioSemCurriculo({ caption = 'pdf · docx', ...moldura }: Vazio
 
           <motion.g variants={v(seta)}>
             <path {...traco} strokeWidth={1.5} stroke="var(--ds-fg-subtle)" d={SETA} />
-            <motion.path variants={v(setaViva)} {...traco} strokeWidth={1.5} stroke={`url(#${espectro})`} d={SETA} />
+            <motion.path variants={v(setaViva)} {...traco} strokeWidth={1.5} stroke={DESTAQUE} d={SETA} />
           </motion.g>
-          <path d="M110 112H130" stroke={`url(#${espectro})`} strokeWidth={1.5} strokeLinecap="round" />
+          <path d="M110 112H130" stroke={DESTAQUE} strokeWidth={1.5} strokeLinecap="round" />
 
           {caption && (
-            <text {...mono} fontSize={8.5} textAnchor="middle" x={120} y={168}>
+            <text {...legenda} fontSize={8.5} textAnchor="middle" x={120} y={168}>
               {caption}
             </text>
           )}

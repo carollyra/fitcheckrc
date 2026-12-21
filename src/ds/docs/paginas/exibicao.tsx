@@ -426,7 +426,7 @@ import { TagEtiqueta } from '@/ds/components/TagEtiqueta'
             <>
               <Opcoes rotulo="Estado da tag grande" opcoes={ESTADOS_TAG} valor={estado} aoMudar={setEstado} />
               <p className="text-center text-ds-footnote text-ds-fg-muted">
-                Clique nas sugeridas para aceitar: a borda em espectro some e o ponto vira verde.
+                Clique nas sugeridas para aceitar: a borda vinho some e o ponto vira verde.
               </p>
             </>
           }
@@ -540,7 +540,7 @@ import { TagEtiqueta } from '@/ds/components/TagEtiqueta'
       <Secao titulo="Acessibilidade">
         <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-secondary">
           O estado nunca depende só da cor: cada tag leva um texto para leitores de tela ("encontrada", "encontrada em parte", "falta no currículo",
-          "sugerida pelo Fitcheck", "não avaliada"), a faltando tem contorno tracejado e a sugerida, borda em espectro. Com onClick a tag é um button
+          "sugerida pelo Fitcheck", "não avaliada"), a faltando tem contorno tracejado e a sugerida, borda vinho sólida sobre fundo vinho claro. Com onClick a tag é um button
           nativo, com foco visível e alvo de toque de 32px mesmo no tamanho sm. As animações somem com prefers-reduced-motion.
         </p>
       </Secao>
@@ -550,7 +550,7 @@ import { TagEtiqueta } from '@/ds/components/TagEtiqueta'
           linhas={[
             { nome: 'state', tipo: "'apagada' | 'acesa' | 'parcial' | 'faltando' | 'sugerida'", padrao: "'apagada'", descricao: 'Situação da palavra-chave. A troca entre estados é animada.' },
             { nome: 'size', tipo: "'sm' | 'md' | 'lg'", padrao: "'md'", descricao: 'Altura de 24, 28 ou 32px.' },
-            { nome: 'count', tipo: 'ReactNode', descricao: 'Contador ou atalho em mono depois da palavra, como "3x".' },
+            { nome: 'count', tipo: 'ReactNode', descricao: 'Contador ou atalho depois da palavra, como "3x".' },
             { nome: 'onClick', tipo: '(evento) => void', descricao: 'Torna a tag um botão. Na sugerida, mostra o "+" de aceitar.' },
             { nome: 'disabled', tipo: 'boolean', padrao: 'false', descricao: 'Bloqueia o clique e desliga o movimento.' },
             { nome: 'cord', tipo: 'boolean', descricao: 'Obsoleta e sem efeito. Continua aceita só para não quebrar usos antigos.' },
@@ -593,7 +593,7 @@ const [aderencia, setAderencia] = useState(72)
         </Palco>
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="A faixa é preenchida com o espectro até o valor, e o rótulo ao lado do número diz em que faixa ele caiu, com cor semântica. Os limites padrão são 50 e 75 e podem ser trocados com thresholds.">
+      <Secao titulo="Variantes" descricao="A faixa é preenchida em vinho sólido até o valor, e o rótulo ao lado do número diz em que faixa ele caiu, com cor semântica. Os limites padrão são 50 e 75 e podem ser trocados com thresholds.">
         <Variantes colunas={3}>
           <Variante rotulo="baixa (menor que 50)">
             <MedidorFita value={32} size="sm" />
@@ -657,7 +657,7 @@ const [aderencia, setAderencia] = useState(72)
           linhas={[
             { nome: 'value', tipo: 'number', obrigatoria: true, descricao: 'Aderência de 0 a 100.' },
             { nome: 'size', tipo: "'sm' | 'md' | 'lg'", padrao: "'md'", descricao: 'Largura padrão de 200, 280 ou 360px.' },
-            { nome: 'label', tipo: 'ReactNode', descricao: 'Rótulo em mono acima do número. Também nomeia o medidor.' },
+            { nome: 'label', tipo: 'ReactNode', descricao: 'Rótulo em caixa alta acima do número. Também nomeia o medidor.' },
             { nome: 'thresholds', tipo: '[number, number]', padrao: '[50, 75]', descricao: 'Limites entre aderência baixa, média e alta.' },
             { nome: 'levelLabels', tipo: '[string, string, string]', padrao: "['Aderência baixa', …]", descricao: 'Nome de cada faixa, ao lado do número e em aria-valuetext.' },
             { nome: 'hideLevel', tipo: 'boolean', padrao: 'false', descricao: 'Esconde o nome da faixa.' },
@@ -674,7 +674,7 @@ const [aderencia, setAderencia] = useState(72)
 
 /* -------------------------------------------------------------- ScoreRing */
 
-const TONS_ANEL: ScoreRingTone[] = ['espectro', 'auto', 'neutral', 'brand', 'success', 'warning', 'danger']
+const TONS_ANEL: ScoreRingTone[] = ['brand', 'auto', 'neutral', 'success', 'warning', 'danger']
 
 function PaginaScoreRing() {
   const [nota, setNota] = useState(82)
@@ -700,7 +700,7 @@ import { ScoreRing } from '@/ds/components/ScoreRing'
         </Palco>
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="O padrão é o espectro, reservado à nota que o Fitcheck calcula. O tom auto escolhe a cor semântica pelo nível, e os tons fixos servem para anéis que não julgam.">
+      <Secao titulo="Variantes" descricao="O padrão é o brand, traço vinho sólido, para a nota que o Fitcheck calcula. O tom auto escolhe a cor semântica pelo nível, e os tons fixos servem para anéis que não julgam.">
         <Variantes colunas={4}>
           {TONS_ANEL.map((tom) => (
             <Variante key={tom} rotulo={tom}>
@@ -760,7 +760,7 @@ import { ScoreRing } from '@/ds/components/ScoreRing'
           linhas={[
             { nome: 'value', tipo: 'number', obrigatoria: true, descricao: 'Nota de 0 a 100.' },
             { nome: 'size', tipo: "'sm' | 'md' | 'lg'", padrao: "'md'", descricao: 'Diâmetro de 48, 80 ou 120px.' },
-            { nome: 'tone', tipo: "'espectro' | 'auto' | 'neutral' | 'brand' | 'success' | 'warning' | 'danger'", padrao: "'espectro'", descricao: 'Traço do arco. espectro usa o gradiente; auto escolhe a cor semântica pelo nível.' },
+            { nome: 'tone', tipo: "'brand' | 'auto' | 'neutral' | 'success' | 'warning' | 'danger'", padrao: "'brand'", descricao: 'Traço do arco, sempre sólido. brand é o vinho da marca; auto escolhe a cor semântica pelo nível.' },
             { nome: 'thresholds', tipo: '[number, number]', padrao: '[50, 75]', descricao: 'Limites entre nível baixo, médio e alto no tom auto.' },
             { nome: 'showMax', tipo: 'boolean', padrao: 'false', descricao: 'Mostra "/100" abaixo do número, nos tamanhos md e lg.' },
             { nome: 'label', tipo: 'ReactNode', descricao: 'Texto abaixo do anel. Também nomeia o medidor.' },
@@ -776,7 +776,7 @@ import { ScoreRing } from '@/ds/components/ScoreRing'
 
 /* --------------------------------------------------------------- Progress */
 
-const TONS_BARRA: ProgressTone[] = ['neutral', 'brand', 'espectro', 'success', 'warning', 'danger']
+const TONS_BARRA: ProgressTone[] = ['neutral', 'brand', 'success', 'warning', 'danger']
 const ETAPAS = ['Lendo o currículo', 'Lendo a vaga', 'Comparando palavras-chave', 'Medindo a aderência', 'Análise pronta']
 
 function PaginaProgress() {
@@ -791,7 +791,7 @@ import { Progress } from '@/ds/components/Progress'
 
 <Progress value={valor} label="Enviando o currículo" showValue />
 
-<Progress tone="espectro" steps={5} value={passo} label="Lendo a vaga" showValue />
+<Progress tone="brand" steps={5} value={passo} label="Lendo a vaga" showValue />
 `}
       >
         <div className="flex w-full max-w-ds-prosa flex-col gap-28">
@@ -807,7 +807,7 @@ import { Progress } from '@/ds/components/Progress'
             </div>
           </div>
           <div className="flex flex-col gap-12">
-            <Progress tone="espectro" steps={5} value={passo} label={ETAPAS[Math.max(0, passo - 1)]} showValue />
+            <Progress tone="brand" steps={5} value={passo} label={ETAPAS[Math.max(0, passo - 1)]} showValue />
             <div className="flex flex-wrap gap-8">
               <Button size="sm" variant="tertiary" onClick={() => setPasso(Math.max(0, passo - 1))}>
                 Passo anterior
@@ -822,7 +822,7 @@ import { Progress } from '@/ds/components/Progress'
 
       <Secao
         titulo="Variantes"
-        descricao="A barra é neutra por padrão. O tom espectro fica só para o progresso de uma análise do Fitcheck, e os semânticos para resultado: concluído, atenção, erro."
+        descricao="A barra é neutra por padrão. O tom brand, vinho sólido, fica só para o progresso de uma análise do Fitcheck, e os semânticos para resultado: concluído, atenção, erro."
       >
         <Variantes colunas={3}>
           <Variante rotulo="determinada">
@@ -876,13 +876,13 @@ import { Progress } from '@/ds/components/Progress'
             <Progress value={45} tone="danger" label="Envio interrompido" showValue />
           </Variante>
           <Variante rotulo="análise em andamento">
-            <Progress tone="espectro" label="Comparando palavras-chave" />
+            <Progress tone="brand" label="Comparando palavras-chave" />
           </Variante>
           <Variante rotulo="análise determinada">
-            <Progress tone="espectro" value={64} label="Medindo a aderência" showValue />
+            <Progress tone="brand" value={64} label="Medindo a aderência" showValue />
           </Variante>
           <Variante rotulo="steps em andamento">
-            <Progress tone="espectro" steps={5} value={3} label="Comparando palavras-chave" showValue />
+            <Progress tone="brand" steps={5} value={3} label="Comparando palavras-chave" showValue />
           </Variante>
           <Variante rotulo="steps completo">
             <Progress steps={5} value={5} tone="success" label="Análise pronta" showValue />
@@ -904,9 +904,9 @@ import { Progress } from '@/ds/components/Progress'
             { nome: 'max', tipo: 'number', padrao: '100', descricao: 'Valor máximo.' },
             { nome: 'steps', tipo: 'number', descricao: 'Divide a barra em segmentos. value passa a contar passos concluídos.' },
             { nome: 'size', tipo: "'sm' | 'md' | 'lg'", padrao: "'md'", descricao: 'Espessura de 4, 8 ou 12px.' },
-            { nome: 'tone', tipo: "'neutral' | 'brand' | 'espectro' | 'success' | 'warning' | 'danger'", padrao: "'neutral'", descricao: 'Cor do preenchimento. espectro é só para progresso de análise.' },
+            { nome: 'tone', tipo: "'neutral' | 'brand' | 'success' | 'warning' | 'danger'", padrao: "'neutral'", descricao: 'Cor do preenchimento, sempre sólida. brand é só para progresso de análise.' },
             { nome: 'label', tipo: 'ReactNode', descricao: 'Rótulo visível acima da barra.' },
-            { nome: 'showValue', tipo: 'boolean', padrao: 'false', descricao: 'Mostra em mono a porcentagem, ou "2 de 5" nos passos.' },
+            { nome: 'showValue', tipo: 'boolean', padrao: 'false', descricao: 'Mostra a porcentagem, ou "2 de 5" nos passos.' },
             { nome: 'aria-label', tipo: 'string', descricao: 'Nome acessível quando não há label.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes extras na raiz.' },
           ]}
@@ -1204,7 +1204,7 @@ import { Kbd } from '@/ds/components/Kbd'
         </Exemplo>
       </Secao>
 
-      <Secao titulo="Estados" descricao="A tecla é só leitura, em mono, sem hover nem foco. O que muda é o contexto em que aparece.">
+      <Secao titulo="Estados" descricao="A tecla é só leitura, sem hover nem foco. O que muda é o contexto em que aparece.">
         <Variantes colunas={3}>
           <Variante rotulo="no texto">
             <p className="text-ds-subheadline text-ds-fg-secondary">
@@ -1274,7 +1274,7 @@ import { Divider } from '@/ds/components/Divider'
         </Palco>
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="O liso separa conteúdo comum. O tracejado é o divisor técnico do Fitcheck: use para ligar etapas e separar blocos da análise. O rótulo sai em mono, caixa alta.">
+      <Secao titulo="Variantes" descricao="O liso separa conteúdo comum. O tracejado é o divisor de costura do Fitcheck: use para ligar etapas e separar blocos da análise. O rótulo sai em caixa alta, espaçado.">
         <Variantes colunas={2}>
           <Variante rotulo="liso">
             <Divider />
@@ -1325,7 +1325,7 @@ import { Divider } from '@/ds/components/Divider'
             { nome: 'animated', tipo: 'boolean', padrao: 'false', descricao: 'O traço se desenha ao entrar na tela, uma vez.' },
             { nome: 'decorative', tipo: 'boolean', padrao: 'false', descricao: 'Esconde o divisor dos leitores de tela.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes extras na raiz.' },
-            { nome: 'children', tipo: 'ReactNode', descricao: 'Rótulo em mono no meio do divisor.' },
+            { nome: 'children', tipo: 'ReactNode', descricao: 'Rótulo em caixa alta no meio do divisor.' },
           ]}
         />
       </Secao>
@@ -1527,7 +1527,7 @@ import { Tooltip } from '@/ds/components/Tooltip'
         <Props
           linhas={[
             { nome: 'content', tipo: 'ReactNode', obrigatoria: true, descricao: 'Texto da dica.' },
-            { nome: 'shortcut', tipo: 'string[]', descricao: 'Atalho de teclado em mono depois do texto, uma tecla por item.' },
+            { nome: 'shortcut', tipo: 'string[]', descricao: 'Atalho de teclado depois do texto, uma tecla por item.' },
             { nome: 'children', tipo: 'ReactElement', obrigatoria: true, descricao: 'O controle que recebe a dica.' },
             { nome: 'placement', tipo: "'top' | 'bottom' | 'left' | 'right'", padrao: "'top'", descricao: 'Lado preferido. Vira para o oposto se faltar espaço.' },
             { nome: 'delay', tipo: 'number', padrao: '400', descricao: 'Espera em ms antes de abrir no hover. No foco abre na hora.' },
@@ -1551,7 +1551,7 @@ export const paginas: PaginaDoc[] = [
     titulo: 'Tag-etiqueta',
     grupo: 'Componentes',
     secao: 'Exibição',
-    descricao: 'Tag técnica de palavra-chave com ponto de status: tem, parcial, falta ou sugerida pelo Fitcheck.',
+    descricao: 'Tag de palavra-chave com ponto de status: tem, parcial, falta ou sugerida pelo Fitcheck.',
     Conteudo: PaginaTagEtiqueta,
   },
   {
@@ -1559,15 +1559,15 @@ export const paginas: PaginaDoc[] = [
     titulo: 'Medidor de aderência',
     grupo: 'Componentes',
     secao: 'Exibição',
-    descricao: 'Régua técnica de 0 a 100 com ponteiro e faixa em espectro para mostrar a aderência do currículo à vaga.',
+    descricao: 'Régua de 0 a 100 com ponteiro e faixa em vinho sólido para mostrar a aderência do currículo à vaga.',
     Conteudo: PaginaMedidorFita,
   },
-  { slug: 'score-ring', titulo: 'Score ring', grupo: 'Componentes', secao: 'Exibição', descricao: 'Anel de nota de 0 a 100, com arco em espectro e número em mono animados.', Conteudo: PaginaScoreRing },
+  { slug: 'score-ring', titulo: 'Score ring', grupo: 'Componentes', secao: 'Exibição', descricao: 'Anel de nota de 0 a 100, com arco em traço sólido e número animados.', Conteudo: PaginaScoreRing },
   { slug: 'progress', titulo: 'Progress', grupo: 'Componentes', secao: 'Exibição', descricao: 'Barra de progresso neutra, determinada, indeterminada ou em passos.', Conteudo: PaginaProgress },
   { slug: 'avatar', titulo: 'Avatar', grupo: 'Componentes', secao: 'Exibição', descricao: 'Foto de uma pessoa, com iniciais de reserva e status opcional.', Conteudo: PaginaAvatar },
   { slug: 'avatar-group', titulo: 'Avatar group', grupo: 'Componentes', secao: 'Exibição', descricao: 'Pilha de avatares sobrepostos, com contagem do que não coube.', Conteudo: PaginaAvatarGroup },
-  { slug: 'kbd', titulo: 'Kbd', grupo: 'Componentes', secao: 'Exibição', descricao: 'Tecla de atalho em mono, sozinha ou em combinação.', Conteudo: PaginaKbd },
-  { slug: 'divider', titulo: 'Divider', grupo: 'Componentes', secao: 'Exibição', descricao: 'Divisor de conteúdo em fio contínuo ou tracejado, com rótulo em mono.', Conteudo: PaginaDivider },
+  { slug: 'kbd', titulo: 'Kbd', grupo: 'Componentes', secao: 'Exibição', descricao: 'Tecla de atalho, sozinha ou em combinação.', Conteudo: PaginaKbd },
+  { slug: 'divider', titulo: 'Divider', grupo: 'Componentes', secao: 'Exibição', descricao: 'Divisor de conteúdo em fio contínuo ou tracejado, com rótulo em caixa alta.', Conteudo: PaginaDivider },
   { slug: 'skeleton', titulo: 'Skeleton', grupo: 'Componentes', secao: 'Exibição', descricao: 'Marcador de conteúdo que ainda está carregando.', Conteudo: PaginaSkeleton },
   { slug: 'tooltip', titulo: 'Tooltip', grupo: 'Componentes', secao: 'Exibição', descricao: 'Dica curta sobre um controle, no hover e no foco, com atalho opcional.', Conteudo: PaginaTooltip },
 ]

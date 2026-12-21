@@ -21,7 +21,7 @@ export type FundoGradeProps = FundoComumProps & {
   majorEvery?: number
 }
 
-/** Grade técnica fina para ficar atrás do conteúdo. O contêiner precisa de `relative`. */
+/** Grade fina para ficar atrás do conteúdo. O contêiner precisa de `relative`. */
 export function FundoGrade({ size = 32, marks = 'none', majorEvery, intensity = 'sutil', fade = 'none', className }: FundoGradeProps) {
   const id = useId()
   const tinta = tintas[intensity]

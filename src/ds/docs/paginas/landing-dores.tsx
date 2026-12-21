@@ -42,7 +42,7 @@ import { BolhaFala } from '@/ds/components/BolhaFala'
 
       <Secao
         titulo="Variantes"
-        descricao="Neutra para pessoas. A inversa é só do Fitcheck: superfície escura com fio de espectro, porque ali é o produto que fala."
+        descricao="Neutra para pessoas. A inversa é só do Fitcheck: superfície escura, porque ali é o produto que fala."
       >
         <Variantes colunas={2}>
           <Variante rotulo="neutra">
@@ -51,7 +51,7 @@ import { BolhaFala } from '@/ds/components/BolhaFala'
             </BolhaFala>
           </Variante>
           <Variante rotulo="inversa">
-            <BolhaFala name="Fitcheck" variant="inversa" mark={<Brilho size={20} variant="espectro" />}>
+            <BolhaFala name="Fitcheck" variant="inversa" mark={<Brilho size={20} variant="mostarda" />}>
               Ajustei seu currículo para essa vaga.
             </BolhaFala>
           </Variante>
@@ -90,7 +90,7 @@ import { BolhaFala } from '@/ds/components/BolhaFala'
           linhas={[
             { nome: 'name', tipo: 'string', obrigatoria: true, descricao: 'Quem fala. Vira também o texto alternativo e as iniciais do avatar.' },
             { nome: 'children', tipo: 'ReactNode', obrigatoria: true, descricao: 'A fala.' },
-            { nome: 'detail', tipo: 'ReactNode', descricao: 'Complemento em mono depois do nome: área, cargo, horário.' },
+            { nome: 'detail', tipo: 'ReactNode', descricao: 'Complemento depois do nome: área, cargo, horário.' },
             { nome: 'avatarSrc', tipo: 'string', descricao: 'Foto de quem fala, carregada só quando a bolha chega perto da tela.' },
             { nome: 'mark', tipo: 'ReactNode', descricao: 'Marca no lugar do avatar, para quando quem fala é o produto.' },
             { nome: 'variant', tipo: "'neutra' | 'inversa'", padrao: "'neutra'", descricao: 'A inversa é reservada à fala do Fitcheck.' },
@@ -161,7 +161,7 @@ const itens: MapaConexoesItem[] = [
   itemMaxWidth={264}
   centerMaxWidth={248}
   center={
-    <BolhaFala name="Fitcheck" variant="inversa" mark={<Brilho size={20} variant="espectro" />}>
+    <BolhaFala name="Fitcheck" variant="inversa" mark={<Brilho size={20} variant="mostarda" />}>
       Ajustei seu currículo para essa vaga.
     </BolhaFala>
   }
@@ -188,7 +188,7 @@ const itens: MapaConexoesItem[] = [
             itemMaxWidth={264}
             centerMaxWidth={248}
             center={
-              <BolhaFala name="Fitcheck" variant="inversa" mark={<Brilho size={20} variant="espectro" />}>
+              <BolhaFala name="Fitcheck" variant="inversa" mark={<Brilho size={20} variant="mostarda" />}>
                 Ajustei seu currículo para essa vaga.
               </BolhaFala>
             }
@@ -214,7 +214,7 @@ const itens: MapaConexoesItem[] = [
     content: <TagEtiqueta>{palavra.rotulo}</TagEtiqueta>,
   }))}
   center={
-    <BolhaFala name="Fitcheck" variant="inversa" mark={<Brilho size={20} variant="espectro" />}>
+    <BolhaFala name="Fitcheck" variant="inversa" mark={<Brilho size={20} variant="mostarda" />}>
       Li a vaga inteira.
     </BolhaFala>
   }
@@ -226,7 +226,7 @@ const itens: MapaConexoesItem[] = [
             height={280}
             items={PALAVRAS}
             center={
-              <BolhaFala name="Fitcheck" variant="inversa" mark={<Brilho size={20} variant="espectro" />}>
+              <BolhaFala name="Fitcheck" variant="inversa" mark={<Brilho size={20} variant="mostarda" />}>
                 Li a vaga inteira.
               </BolhaFala>
             }
@@ -238,14 +238,14 @@ const itens: MapaConexoesItem[] = [
         <Regras
           pode={[
             'Repouso: linhas pontilhadas neutras, itens flutuando de leve, cada um no seu ritmo.',
-            'Hover em um item: ele amplia um pouco, os outros vão a 70% de opacidade e os pontos da linha dele acendem em espectro, do item até o centro.',
-            'Pontos no centro: o nó central amplia (1.04) com brilho difuso em espectro e segura até o cursor sair. Ao sair, item e centro voltam juntos.',
+            'Hover em um item: ele amplia um pouco, os outros vão a 70% de opacidade e os pontos da linha dele acendem em vinho, do item até o centro.',
+            'Pontos no centro: o nó central amplia (1.04) e segura até o cursor sair. Ao sair, item e centro voltam juntos.',
             'Movimento reduzido: sem flutuação, sem ampliação e sem pontos correndo; só a troca de opacidade.',
           ]}
           naoPode={[
             'Usar o mapa para navegação ou ação: os itens não são clicáveis.',
             'Passar de 6 ou 7 itens, ou colocar um item na mesma faixa do centro sem espaço para a linha.',
-            'Pintar os itens com o espectro: ele fica nos pontos acesos e no nó central, que é onde o Fitcheck age.',
+            'Pintar os itens de vinho: a cor fica nos pontos acesos, que levam ao nó central, onde o Fitcheck age.',
           ]}
         />
       </Secao>
@@ -314,7 +314,7 @@ export const paginas: PaginaDoc[] = [
     titulo: 'Bolha de fala',
     grupo: 'Componentes',
     secao: 'Exibição',
-    descricao: 'Fala curta de uma pessoa, com avatar, nome e área em mono.',
+    descricao: 'Fala curta de uma pessoa, com avatar, nome e área.',
     Conteudo: PaginaBolhaFala,
   },
 ]

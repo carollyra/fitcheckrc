@@ -76,7 +76,7 @@ import { ${nome} } from '@/ds/ilustracoes/${nome}'
         </Exemplo>
       </Secao>
 
-      <Secao titulo="Variantes" descricao={`Em repouso o desenho é neutro, com um único detalhe em espectro. No hover, ${cena}`}>
+      <Secao titulo="Variantes" descricao={`Em repouso o desenho é neutro, em traço fino de tinta, com um único detalhe em vinho. No hover, ${cena}`}>
         <Variantes colunas={3}>
           <Variante rotulo="repouso">
             <Desenho animated={false} />
@@ -117,14 +117,14 @@ import { ${nome} } from '@/ds/ilustracoes/${nome}'
 const FEIXE: Ficha = {
   nome: 'FeixeLendoVaga',
   Desenho: FeixeLendoVaga,
-  cena: 'o feixe desce pela vaga, cada palavra-chave acende quando ele passa e vira uma tag ao lado, e o contador sobe.',
+  cena: 'a linha de leitura desce pela vaga, cada palavra-chave é marcada em mostarda quando ela passa e vira uma tag ao lado, e o contador sobe.',
   titulo: 'O Fitcheck lendo a vaga e separando as palavras-chave',
   extras: [
     { rotulo: 'keywords, total', desenho: <FeixeLendoVaga keywords={['Figma', 'UX', 'testes']} total={8} active /> },
   ],
-  reduzido: 'a ilustração mostra o feixe no fim da folha, as quatro tags e o contador em 4/6.',
+  reduzido: 'a ilustração mostra a linha de leitura no fim da folha, as quatro tags e o contador em 4/6.',
   props: [
-    { nome: 'keywords', tipo: 'string[]', padrao: "['React', 'SQL', 'Scrum', 'inglês']", descricao: 'Até quatro palavras-chave, na ordem em que o feixe as encontra. Palavras curtas, de até 9 letras.' },
+    { nome: 'keywords', tipo: 'string[]', padrao: "['React', 'SQL', 'Scrum', 'inglês']", descricao: 'Até quatro palavras-chave, na ordem em que a linha de leitura as encontra. Palavras curtas, de até 9 letras.' },
     { nome: 'total', tipo: 'number', padrao: '6', descricao: 'Total de palavras-chave da vaga, mostrado no contador.' },
   ],
 }
@@ -132,17 +132,17 @@ const FEIXE: Ficha = {
 const ANEL: Ficha = {
   nome: 'AnelEnchendo',
   Desenho: AnelEnchendo,
-  cena: 'o arco enche em espectro a partir do zero e o número conta junto até a nota.',
+  cena: 'o arco enche em vinho sólido a partir do zero e o número conta junto até a nota.',
   titulo: 'Nota de aderência: 92 de 100',
   extras: [{ rotulo: 'value={64}', desenho: <AnelEnchendo value={64} active /> }],
-  reduzido: 'o anel já aparece cheio em espectro, com a nota final.',
+  reduzido: 'o anel já aparece cheio em vinho, com a nota final.',
   props: [{ nome: 'value', tipo: 'number', padrao: '92', descricao: 'Nota de 0 a 100 em que o anel para.' }],
 }
 
 const TAG: Ficha = {
   nome: 'TagAdicionada',
   Desenho: TagAdicionada,
-  cena: 'a tag que faltava entra com mola, com a borda em espectro, o contador passa de 5/6 para 6/6 e a régua fecha.',
+  cena: 'a tag que faltava entra com mola, com a borda vinho sólida, o contador passa de 5/6 para 6/6 e a régua fecha.',
   titulo: 'Uma palavra-chave adicionada ao currículo pelo Fitcheck',
   extras: [{ rotulo: 'label="Docker"', desenho: <TagAdicionada label="Docker" active /> }],
   reduzido: 'a tag nova já está na fileira, com o contador em 6/6.',
@@ -152,23 +152,23 @@ const TAG: Ficha = {
 const DIFF: Ficha = {
   nome: 'DiffReescrevendo',
   Desenho: DiffReescrevendo,
-  cena: 'as três palavras antigas são riscadas e saem, as cinco novas entram uma a uma sobre o fundo em espectro, com o cursor acompanhando.',
+  cena: 'as três palavras antigas são riscadas e saem, as cinco novas entram uma a uma sobre o marca-texto mostarda, com o cursor acompanhando.',
   titulo: 'Uma linha do currículo sendo reescrita',
   extras: [{ rotulo: 'label="resumo · L3"', desenho: <DiffReescrevendo label="resumo · L3" active /> }],
-  reduzido: 'a linha já aparece reescrita, com o trecho novo marcado e o +5 em espectro.',
-  props: [{ nome: 'label', tipo: 'string', padrao: "'exp_02 · L12'", descricao: 'Identificação da linha, em mono no canto do cartão.' }],
+  reduzido: 'a linha já aparece reescrita, com o trecho novo marcado em mostarda e o +5 em vinho.',
+  props: [{ nome: 'label', tipo: 'string', padrao: "'exp_02 · L12'", descricao: 'Identificação da linha, no canto do cartão.' }],
 }
 
 const VERSOES: Ficha = {
   nome: 'VersoesEmpilhando',
   Desenho: VersoesEmpilhando,
-  cena: 'as folhas caem uma a uma sobre a primeira e a de cima recebe a borda em espectro.',
+  cena: 'as folhas caem uma a uma sobre a primeira e a de cima recebe a borda vinho.',
   titulo: 'Três versões do currículo, uma para cada vaga',
   extras: [
     { rotulo: 'labels (2)', desenho: <VersoesEmpilhando labels={['v1 · Stone', 'v2 · Natura']} active /> },
     { rotulo: 'labels (3)', desenho: <VersoesEmpilhando labels={['v4 · Globo', 'v5 · Vivo', 'v6 · Embraer']} active /> },
   ],
-  reduzido: 'o leque aparece completo, com a borda em espectro na versão mais recente.',
+  reduzido: 'o leque aparece completo, com a borda vinho na versão mais recente.',
   props: [
     { nome: 'labels', tipo: 'string[]', padrao: "['v1 · Nubank', 'v2 · iFood', 'v3 · Itaú']", descricao: 'Uma etiqueta por folha, da de baixo para a de cima. Até três folhas e cerca de 12 caracteres por etiqueta.' },
   ],
@@ -242,7 +242,7 @@ function SemCurriculo() {
         </div>
       </Exemplo>
 
-      <Secao titulo="Sem currículo" descricao="Moldura tracejada de um documento que ainda não chegou, com marcas de registro. No hover a seta sobe em espectro e as primeiras linhas se desenham.">
+      <Secao titulo="Sem currículo" descricao="Moldura tracejada de um documento que ainda não chegou, com marcas de registro. No hover a seta sobe em vinho e as primeiras linhas se desenham.">
         <Variantes colunas={3}>
           <Variante rotulo="repouso">
             <VazioSemCurriculo animated={false} />
@@ -265,7 +265,7 @@ function SemCurriculo() {
         </Variantes>
       </Secao>
 
-      <Secao titulo="Sem vaga" descricao="O campo do link vazio, com o cursor em espectro, e as tags que ainda não existem. No hover o cursor digita e um brilho percorre as tags fantasma.">
+      <Secao titulo="Sem vaga" descricao="O campo do link vazio, com o cursor em vinho, e as tags que ainda não existem. No hover o cursor digita e um contorno vinho percorre as tags fantasma.">
         <Variantes colunas={3}>
           <Variante rotulo="repouso">
             <VazioSemVaga animated={false} />
@@ -339,7 +339,7 @@ import { Carregando } from '@/ds/ilustracoes/Carregando'
 
       <Secao
         titulo="Movimento reduzido"
-        descricao="Com prefers-reduced-motion nada se move: o documento aparece com a seta em espectro e as linhas desenhadas, o campo com o texto digitado, e o Carregando com o feixe parado no meio da folha. O texto acessível continua sendo anunciado."
+        descricao="Com prefers-reduced-motion nada se move: o documento aparece com a seta em vinho e as linhas desenhadas, o campo com o texto digitado, e o Carregando com a linha de leitura parada no meio da folha. O texto acessível continua sendo anunciado."
       >
         <Exemplo
           codigo={`
@@ -357,7 +357,7 @@ import { Carregando } from '@/ds/ilustracoes/Carregando'
       <Secao titulo="Props">
         <Props
           titulo="VazioSemCurriculo"
-          linhas={[{ nome: 'caption', tipo: 'string | null', padrao: "'pdf · docx'", descricao: 'Formatos aceitos, em mono embaixo da moldura. Com null, some.' }, ...PROPS_COMUNS]}
+          linhas={[{ nome: 'caption', tipo: 'string | null', padrao: "'pdf · docx'", descricao: 'Formatos aceitos, embaixo da moldura. Com null, some.' }, ...PROPS_COMUNS]}
         />
         <Props
           titulo="VazioSemVaga"
@@ -367,7 +367,7 @@ import { Carregando } from '@/ds/ilustracoes/Carregando'
           titulo="Carregando"
           linhas={[
             { nome: 'label', tipo: 'string', padrao: "'Carregando'", descricao: 'Texto anunciado por leitores de tela.' },
-            { nome: 'showLabel', tipo: 'boolean', padrao: 'false', descricao: 'Mostra o texto em mono embaixo do desenho.' },
+            { nome: 'showLabel', tipo: 'boolean', padrao: 'false', descricao: 'Mostra o texto embaixo do desenho.' },
             { nome: 'loop', tipo: 'boolean', padrao: 'true', descricao: 'Varre sem parar enquanto visível. Com false, varre uma vez ao entrar na tela e a cada hover.' },
             ...PROPS_COMUNS.filter((prop) => prop.nome !== 'title' && prop.nome !== 'loop'),
           ]}
@@ -387,8 +387,8 @@ const pagina = (slug: string, titulo: string, descricao: string, ficha: Ficha): 
 })
 
 export const paginas: PaginaDoc[] = [
-  pagina('ilustracao-feixe', 'FeixeLendoVaga', 'O feixe de leitura desce pela vaga e separa as palavras-chave em tags.', FEIXE),
-  pagina('ilustracao-anel', 'AnelEnchendo', 'O anel de nota enche em espectro enquanto o número conta até a aderência.', ANEL),
+  pagina('ilustracao-feixe', 'FeixeLendoVaga', 'A linha de leitura desce pela vaga e separa as palavras-chave em tags.', FEIXE),
+  pagina('ilustracao-anel', 'AnelEnchendo', 'O anel de nota enche em vinho sólido enquanto o número conta até a aderência.', ANEL),
   pagina('ilustracao-tag', 'TagAdicionada', 'Uma palavra-chave que faltava entra na fileira e fecha o contador.', TAG),
   pagina('ilustracao-diff', 'DiffReescrevendo', 'Uma linha do currículo é reescrita: sai o trecho antigo, entra o novo.', DIFF),
   pagina('ilustracao-versoes', 'VersoesEmpilhando', 'Versões do currículo se empilham em leque, uma para cada vaga.', VERSOES),

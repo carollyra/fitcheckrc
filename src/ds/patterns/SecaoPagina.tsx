@@ -4,7 +4,7 @@ import { cn } from '../../lib/cn'
 export type SecaoPaginaProps = {
   /** Âncora da seção, usada pelos links da navegação. */
   id?: string
-  /** Rótulo técnico em mono, acima do título. */
+  /** Rótulo pequeno acima do título. */
   eyebrow?: ReactNode
   /** Título da seção. Use `.ds-destaque` na palavra que carrega a ideia. */
   title?: ReactNode

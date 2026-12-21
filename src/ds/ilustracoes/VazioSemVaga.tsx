@@ -1,6 +1,5 @@
 import { motion, type Variants } from 'framer-motion'
-import { useId } from 'react'
-import { Espectro, janela, Moldura, mono, tracejado, traco, tracoSutil, volta, type IlustracaoProps } from './comum'
+import { DESTAQUE, janela, Moldura, legenda, tracejado, traco, tracoSutil, volta, type IlustracaoProps } from './comum'
 
 export type VazioSemVagaProps = IlustracaoProps & {
   /** O que o cursor digita no campo durante a cena. Até 20 caracteres. */
@@ -24,7 +23,6 @@ const FANTASMAS = [
 
 /** Estado vazio de vaga: o campo do link esperando, com o cursor piscando, e as tags que ainda não existem. */
 export function VazioSemVaga({ placeholder = 'https://', ...moldura }: VazioSemVagaProps) {
-  const espectro = `${useId()}-vaga`
   const letras = [...placeholder.slice(0, 20)]
   const fimDaDigitacao = PRIMEIRA + letras.length * RITMO
 
@@ -47,8 +45,6 @@ export function VazioSemVaga({ placeholder = 'https://', ...moldura }: VazioSemV
     <Moldura duracao={TOTAL} {...moldura}>
       {({ v }) => (
         <>
-          <Espectro id={espectro} x1={28} x2={212} />
-
           <rect {...traco} x={28} y={40} width={184} height={36} rx={8} fill="var(--ds-surface)" />
           {/* Elo de link, à esquerda do campo. */}
           <path {...tracoSutil} d="M44.5 60.5l-1.6 1.6a3.2 3.2 0 0 1 -4.5 -4.5l3.2 -3.2a3.2 3.2 0 0 1 4.5 0M43.5 55.5l1.6 -1.6a3.2 3.2 0 0 1 4.5 4.5l-3.2 3.2a3.2 3.2 0 0 1 -4.5 0" />
@@ -56,7 +52,7 @@ export function VazioSemVaga({ placeholder = 'https://', ...moldura }: VazioSemV
           {letras.map((letra, i) => (
             <motion.text
               key={i}
-              {...mono}
+              {...legenda}
               fontSize={10}
               fill="var(--ds-fg)"
               x={X_TEXTO + i * LETRA}
@@ -66,21 +62,21 @@ export function VazioSemVaga({ placeholder = 'https://', ...moldura }: VazioSemV
               {letra}
             </motion.text>
           ))}
-          <motion.path variants={v(cursor)} d={`M${X_TEXTO} 51v14`} stroke={`url(#${espectro})`} strokeWidth={1.5} strokeLinecap="round" />
+          <motion.path variants={v(cursor)} d={`M${X_TEXTO} 51v14`} stroke={DESTAQUE} strokeWidth={1.5} strokeLinecap="round" />
 
           {FANTASMAS.map((tag, i) => (
             <g key={i}>
               <rect {...tracejado} x={tag.x} y={tag.y} width={tag.w} height={20} rx={5} />
               <circle cx={tag.x + 10} cy={tag.y + 10} r={2} fill="var(--ds-border-strong)" />
               <path {...tracejado} strokeDasharray={undefined} strokeWidth={1.5} d={`M${tag.x + 17} ${tag.y + 10}H${tag.x + tag.w - 9}`} />
-              {/* Depois da digitação, um brilho em espectro percorre as tags, uma por vez. */}
+              {/* Depois da digitação, um contorno vinho percorre as tags, uma por vez. */}
               <motion.rect
                 x={tag.x}
                 y={tag.y}
                 width={tag.w}
                 height={20}
                 rx={5}
-                stroke={`url(#${espectro})`}
+                stroke={DESTAQUE}
                 strokeWidth={1.25}
                 strokeDasharray="3 3"
                 variants={v({

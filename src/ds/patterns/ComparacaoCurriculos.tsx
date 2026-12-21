@@ -15,7 +15,7 @@ export type ComparacaoCurriculosProps = {
   fitcheckTitle?: string
   genericDescription?: string
   fitcheckDescription?: string
-  /** Metadado em mono acima de cada título, como o ID e a versão do arquivo. */
+  /** Metadado acima de cada título, como o ID e a versão do arquivo. */
   genericMeta?: string
   fitcheckMeta?: string
   /** O feixe de leitura varre um painel e depois o outro quando a comparação entra na tela, uma única vez. */
@@ -170,7 +170,7 @@ function Lado({ meta, titulo, descricao, palavras, estado, encontradas, leitura,
           aria-label={`Palavras-chave encontradas em ${titulo}`}
         />
         <div className="flex" aria-live="polite">
-          <Badge variant={!pronta ? 'neutral' : aprovado ? 'success' : 'danger'} size="lg" dot className="font-ds-mono">
+          <Badge variant={!pronta ? 'neutral' : aprovado ? 'success' : 'danger'} size="lg" dot className="">
             {veredito} · {encontradas} de {total}
           </Badge>
         </div>
@@ -179,18 +179,16 @@ function Lado({ meta, titulo, descricao, palavras, estado, encontradas, leitura,
   )
 }
 
-/** Feixe de leitura: um fio em espectro que desce pelas palavras enquanto elas são lidas. */
+/** Feixe de leitura: um fio mostarda que desce pelas palavras enquanto elas são lidas. */
 function Feixe({ duracao }: { duracao: number }) {
   return (
     <motion.span
       aria-hidden="true"
-      className="pointer-events-none absolute -inset-x-8 h-px bg-ds-espectro"
+      className="pointer-events-none absolute -inset-x-8 h-px bg-ds-mostarda"
       initial={{ top: '0%', opacity: 0 }}
       animate={{ top: '100%', opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ top: { duration: duracao, ease: 'linear' }, opacity: { duration: 0.2 } }}
-    >
-      <span className="absolute inset-x-0 -top-2 h-4 bg-ds-espectro opacity-60 blur-ds-sm" />
-    </motion.span>
+    />
   )
 }

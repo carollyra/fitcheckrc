@@ -4,19 +4,21 @@ import { useId, useRef, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 import { Button } from '../components/Button'
 import type { Glifo } from '../components/Icon'
-import { FundoAura } from '../fundos/FundoAura'
-import { FundoGrade } from '../fundos/FundoGrade'
 import { molaSuave } from '../tokens/motion'
+import { papeisDoBloco } from './blocoCor'
 
 export type CtaGiganteTitleSize = 'lg' | 'xl'
+export type CtaGiganteTone = 'creme' | 'vinho' | 'marinho'
 
 export type CtaGiganteProps = {
   /** Âncora da seção. */
   id?: string
-  /** Rótulo técnico em mono, acima do título. */
+  /** Fundo da seção: creme ou um bloco de cor sólido. */
+  tone?: CtaGiganteTone
+  /** Rótulo pequeno acima do título. */
   eyebrow?: ReactNode
   title: string
-  /** Trecho do título que recebe o destaque em espectro. Precisa estar contido em `title`. */
+  /** Trecho do título em cinza quente, em geral a segunda linha. Precisa estar contido em `title`. */
   highlight?: string
   /** Escala do título: `lg` (até 112px) convive com a mídia ao lado; `xl` (até 160px) pede a largura toda. */
   titleSize?: CtaGiganteTitleSize
@@ -26,14 +28,12 @@ export type CtaGiganteProps = {
   onPrimaryClick?: () => void
   secondaryLabel?: string
   onSecondaryClick?: () => void
-  /** Linha em mono abaixo dos botões, como o limite do plano grátis. */
+  /** Linha pequena abaixo dos botões, como o limite do plano grátis. */
   note?: ReactNode
   /** Objeto ao lado do título (abaixo dele em telas estreitas, e menor). */
   media?: ReactNode
   /** A mídia flutua devagar enquanto está na tela. Desligado com menos movimento. */
   floating?: boolean
-  /** Acende a aura do espectro, bem sutil, atrás da mídia. */
-  aura?: boolean
   /** Nível do título, para encaixar na hierarquia da página. */
   headingLevel?: 2 | 3
   className?: string
@@ -57,21 +57,19 @@ function comDestaque(titulo: string, destaque?: string): ReactNode {
   )
 }
 
-/** Marca de registro nos cantos da área de conteúdo. */
-function Mira({ className }: { className: string }) {
-  return (
-    <svg aria-hidden="true" width="13" height="13" viewBox="0 0 13 13" fill="none" className={cn('pointer-events-none absolute stroke-ds-fg-subtle', className)}>
-      <path d="M6.5 0v13M0 6.5h13" strokeWidth="1" />
-    </svg>
-  )
+const fundos: Record<CtaGiganteTone, string> = {
+  creme: 'bg-ds-bg',
+  vinho: 'bg-ds-vinho',
+  marinho: 'bg-ds-marinho',
 }
 
 /**
  * Fechamento de página em escala de cartaz: título gigante, uma ação e um objeto ao lado.
- * O fundo é a grade técnica dissolvida nas bordas; o espectro fica no destaque do título e, se pedido, numa aura discreta.
+ * O fundo é creme ou um bloco de cor sólido; o destaque do título vai em cinza quente e, nos blocos, o botão principal é o claro.
  */
 export function CtaGigante({
   id,
+  tone = 'creme',
   eyebrow,
   title,
   highlight,
@@ -85,7 +83,6 @@ export function CtaGigante({
   note,
   media,
   floating = true,
-  aura = false,
   headingLevel = 2,
   className,
 }: CtaGiganteProps) {
@@ -94,6 +91,7 @@ export function CtaGigante({
   const palco = useRef<HTMLDivElement>(null)
   const naTela = useInView(palco, { amount: 0.2 })
   const Titulo = `h${headingLevel}` as const
+  const bloco = tone === 'creme' ? null : tone
 
   const entrada = (atraso: number) =>
     reduzir
@@ -109,17 +107,10 @@ export function CtaGigante({
     <section
       id={id}
       aria-labelledby={idTitulo}
-      className={cn('@container relative isolate w-full scroll-mt-80 overflow-hidden bg-ds-bg font-ds-sans text-ds-fg', className)}
+      style={bloco ? papeisDoBloco(bloco) : undefined}
+      className={cn('@container relative isolate w-full scroll-mt-80 overflow-hidden font-ds-sans text-ds-fg', fundos[tone], className)}
     >
-      <FundoGrade fade="radial" majorEvery={4} className="-z-10" />
-      {aura && <FundoAura count={2} intensity="sutil" fade="radial" className="-z-10" />}
-
       <div className="relative mx-auto flex w-full max-w-ds-conteudo flex-col gap-56 px-20 py-80 @tela-md:flex-row @tela-md:items-center @tela-md:justify-between @tela-md:gap-48 @tela-md:px-32 @tela-md:py-120">
-        <Mira className="top-32 left-20 @tela-md:top-48 @tela-md:left-32" />
-        <Mira className="top-32 right-20 @tela-md:top-48 @tela-md:right-32" />
-        <Mira className="bottom-32 left-20 @tela-md:bottom-48 @tela-md:left-32" />
-        <Mira className="right-20 bottom-32 @tela-md:right-32 @tela-md:bottom-48" />
-
         <div className="flex min-w-0 flex-col items-start gap-32 @tela-md:gap-40">
           <motion.div {...entrada(0)} className="flex flex-col gap-20">
             {eyebrow && <p className="ds-rotulo">{eyebrow}</p>}
@@ -131,11 +122,11 @@ export function CtaGigante({
 
           <motion.div {...entrada(0.08)} className="flex flex-col items-start gap-16">
             <div className="flex flex-wrap items-center gap-12">
-              <Button variant="primary" size="lg" rightIcon={primaryIcon} onClick={onPrimaryClick}>
+              <Button variant={bloco ? 'secondary' : 'primary'} size="lg" rightIcon={primaryIcon} onClick={onPrimaryClick}>
                 {primaryLabel}
               </Button>
               {secondaryLabel && (
-                <Button variant="tertiary" size="lg" onClick={onSecondaryClick}>
+                <Button variant={bloco ? 'ghost' : 'tertiary'} size="lg" onClick={onSecondaryClick}>
                   {secondaryLabel}
                 </Button>
               )}

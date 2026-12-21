@@ -21,7 +21,7 @@ export type FundoPontosProps = FundoComumProps & {
   size?: number
   /** Raio de cada ponto, em px. */
   dot?: number
-  /** Acende, com o espectro, os pontos perto do cursor. Desligado no toque e com movimento reduzido. */
+  /** Acende, em vinho, os pontos perto do cursor. Desligado no toque e com movimento reduzido. */
   spotlight?: boolean
   /** Raio do foco, em px. */
   spotlightRadius?: number
@@ -124,7 +124,7 @@ export function FundoPontos({
           style={{ width: diametro, height: diametro, x: janelaX, y: janelaY, opacity: presenca, maskImage: recorte, WebkitMaskImage: recorte }}
         >
           <motion.div
-            className="absolute top-0 left-0 bg-ds-espectro-diagonal"
+            className="absolute top-0 left-0 bg-ds-brand-fg"
             style={{
               width: '100cqw',
               height: '100cqh',

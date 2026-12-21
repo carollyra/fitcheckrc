@@ -44,7 +44,7 @@ function Cena({ children }: { children: ReactNode }) {
         </div>
         <div className="flex w-full shrink-0 flex-col gap-12 rounded-ds-md border border-ds-border bg-ds-surface p-16 shadow-ds-2 md:w-240">
           <span className="ds-rotulo">Aderência</span>
-          <span className="flex items-baseline gap-4 font-ds-mono">
+          <span className="flex items-baseline gap-4">
             <span className="text-ds-h4 font-medium text-ds-fg">92</span>
             <span className="text-ds-footnote text-ds-fg-subtle">/100</span>
           </span>
@@ -269,7 +269,7 @@ import { FundoRegua } from '@/ds/fundos/FundoRegua'
           linhas={[
             { nome: 'side', tipo: "'top' | 'bottom' | 'left' | 'right'", padrao: "'top'", descricao: 'Borda do contêiner em que a régua encosta.' },
             { nome: 'step', tipo: 'number', padrao: '8', descricao: 'Distância entre dois traços, em px. A cada 10 traços sai um longo.' },
-            { nome: 'numbers', tipo: 'boolean', padrao: 'false', descricao: 'Escreve a medida em px, em mono, ao lado de cada traço longo.' },
+            { nome: 'numbers', tipo: 'boolean', padrao: 'false', descricao: 'Escreve a medida em px ao lado de cada traço longo.' },
             ...PROPS_COMUNS,
           ]}
         />
@@ -286,7 +286,7 @@ function PaginaFundoPontos() {
     <>
       <Exemplo
         disposicao="livre"
-        descricao="Passe o mouse sobre a área: os pontos perto do cursor acendem com o espectro."
+        descricao="Passe o mouse sobre a área: os pontos perto do cursor acendem em vinho."
         codigo={`
 import { FundoPontos } from '@/ds/fundos/FundoPontos'
 
@@ -368,7 +368,7 @@ import { FundoPontos } from '@/ds/fundos/FundoPontos'
           linhas={[
             { nome: 'size', tipo: 'number', padrao: '20', descricao: 'Distância entre os pontos, em px.' },
             { nome: 'dot', tipo: 'number', padrao: '1', descricao: 'Raio de cada ponto, em px.' },
-            { nome: 'spotlight', tipo: 'boolean', padrao: 'false', descricao: 'Acende com o espectro os pontos perto do cursor. Quem escuta o cursor é o contêiner.' },
+            { nome: 'spotlight', tipo: 'boolean', padrao: 'false', descricao: 'Acende em vinho os pontos perto do cursor. Quem escuta o cursor é o contêiner.' },
             { nome: 'spotlightRadius', tipo: 'number', padrao: '120', descricao: 'Raio do foco, em px.' },
             { nome: 'spotlightAt', tipo: '{ x: number; y: number }', descricao: 'Fixa o foco num ponto da área, de 0 a 1 em cada eixo.' },
             ...PROPS_COMUNS,
@@ -389,7 +389,7 @@ function PaginaFundoAura() {
     <>
       <Exemplo
         disposicao="livre"
-        descricao="A aura é pequena e quase transparente de propósito. Se ela parecer um fundo colorido, está forte demais."
+        descricao="A aura é neutra, em tons quentes de linha, pequena e discreta de propósito. Se ela parecer uma mancha de cor, está forte demais."
         codigo={`
 import { FundoAura } from '@/ds/fundos/FundoAura'
 
@@ -453,7 +453,7 @@ import { FundoAura } from '@/ds/fundos/FundoAura'
       <Secao titulo="Props">
         <Props
           linhas={[
-            { nome: 'count', tipo: '2 | 3', padrao: '3', descricao: 'Quantas manchas: ciano e violeta, ou as duas e mais a rosa.' },
+            { nome: 'count', tipo: '2 | 3', padrao: '3', descricao: 'Quantas manchas: duas ou três.' },
             { nome: 'position', tipo: "'top' | 'center' | 'bottom'", padrao: "'center'", descricao: 'Altura em que a aura fica no contêiner.' },
             ...PROPS_COMUNS,
           ]}
@@ -463,7 +463,7 @@ import { FundoAura } from '@/ds/fundos/FundoAura'
   )
 }
 
-const BRILHOS: BrilhoVariant[] = ['neutro', 'espectro']
+const BRILHOS: BrilhoVariant[] = ['neutro', 'vinho', 'mostarda']
 
 function PaginaBrilho() {
   const [pisca, setPisca] = useState('sim')
@@ -474,7 +474,7 @@ function PaginaBrilho() {
         codigo={`
 import { Brilho } from '@/ds/formas/Brilho'
 
-<Brilho size={24} variant="espectro" twinkle />
+<Brilho size={24} variant="vinho" twinkle />
 <Brilho size={12} twinkle delay={0.8} />
 `}
       >
@@ -491,13 +491,13 @@ import { Brilho } from '@/ds/formas/Brilho'
           />
           <div className="relative flex items-center gap-12">
             <span className="text-ds-title2 text-ds-fg">3 trechos reescritos</span>
-            <Brilho size={24} variant="espectro" twinkle={pisca === 'sim'} />
+            <Brilho size={24} variant="vinho" twinkle={pisca === 'sim'} />
             <Brilho size={12} twinkle={pisca === 'sim'} delay={0.8} className="-ml-6 self-start" />
           </div>
         </div>
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="Neutro para pontuar uma composição. Espectro só ao lado de algo que o Fitcheck fez.">
+      <Secao titulo="Variantes" descricao="Neutro para pontuar uma composição. Vinho ou mostarda só ao lado de algo que o Fitcheck fez; sobre um bloco escuro, prefira mostarda.">
         <Variantes colunas={4}>
           {BRILHOS.map((variante) => (
             <Variante key={variante} rotulo={variante}>
@@ -508,7 +508,7 @@ import { Brilho } from '@/ds/formas/Brilho'
             <Brilho size={32} className="text-ds-fg" />
           </Variante>
           <Variante rotulo="twinkle">
-            <Brilho size={32} variant="espectro" twinkle />
+            <Brilho size={32} variant="mostarda" twinkle />
           </Variante>
         </Variantes>
       </Secao>
@@ -533,7 +533,7 @@ import { Brilho } from '@/ds/formas/Brilho'
         <Props
           linhas={[
             { nome: 'size', tipo: 'number', padrao: '16', descricao: 'Lado, em px.' },
-            { nome: 'variant', tipo: "'neutro' | 'espectro'", padrao: "'neutro'", descricao: 'No neutro a cor vem de currentColor (text-ds-fg-subtle por padrão).' },
+            { nome: 'variant', tipo: "'neutro' | 'vinho' | 'mostarda'", padrao: "'neutro'", descricao: 'No neutro a cor vem de currentColor (text-ds-fg-subtle por padrão). Vinho e mostarda são sólidos.' },
             { nome: 'twinkle', tipo: 'boolean', padrao: 'false', descricao: 'Pisca devagar, encolhendo e voltando. Parado com movimento reduzido.' },
             { nome: 'delay', tipo: 'number', padrao: '0', descricao: 'Atraso do piscar, em segundos, para vários brilhos não piscarem juntos.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes extras, como a cor do neutro.' },
@@ -544,7 +544,7 @@ import { Brilho } from '@/ds/formas/Brilho'
   )
 }
 
-const PILULAS: FormaPilulaVariant[] = ['linha', 'tracejada', 'espectro']
+const PILULAS: FormaPilulaVariant[] = ['linha', 'tracejada', 'vinho']
 
 function PaginaFormaPilula() {
   const [variante, setVariante] = useState<FormaPilulaVariant>('tracejada')
@@ -564,12 +564,12 @@ import { FormaPilula } from '@/ds/formas/FormaPilula'
           <div className="relative flex h-144 w-full items-center justify-center" style={{ maxWidth: 320 }}>
             <FormaPilula width={220} height={64} variant={variante} rotate={-8} className="absolute" />
             <FormaPilula width={160} height={48} filled rotate={4} className="absolute" />
-            <span className="relative font-ds-mono text-ds-footnote text-ds-fg-muted">design system</span>
+            <span className="relative text-ds-footnote text-ds-fg-muted">design system</span>
           </div>
         </div>
       </Exemplo>
 
-      <Secao titulo="Variantes" descricao="O contorno em espectro marca algo adicionado pelo Fitcheck. Para decorar, fique nos neutros.">
+      <Secao titulo="Variantes" descricao="O contorno vinho marca algo adicionado pelo Fitcheck. Para decorar, fique nos neutros.">
         <Variantes colunas={4}>
           {PILULAS.map((valor) => (
             <Variante key={valor} rotulo={valor}>
@@ -599,7 +599,7 @@ import { FormaPilula } from '@/ds/formas/FormaPilula'
           linhas={[
             { nome: 'width', tipo: 'number', padrao: '120', descricao: 'Largura, em px.' },
             { nome: 'height', tipo: 'number', padrao: '40', descricao: 'Altura, em px. A menor medida define o raio.' },
-            { nome: 'variant', tipo: "'linha' | 'tracejada' | 'espectro'", padrao: "'linha'", descricao: 'Contorno contínuo, tracejado ou com o espectro.' },
+            { nome: 'variant', tipo: "'linha' | 'tracejada' | 'vinho'", padrao: "'linha'", descricao: 'Contorno contínuo, tracejado ou em vinho sólido.' },
             { nome: 'filled', tipo: 'boolean', padrao: 'false', descricao: 'Preenche com a cor de superfície, para cobrir o que está atrás.' },
             { nome: 'rotate', tipo: 'number', padrao: '0', descricao: 'Giro, em graus.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes extras, como a cor do contorno neutro.' },
@@ -689,7 +689,7 @@ import { Marcador } from '@/ds/formas/Marcador'
             { nome: 'shape', tipo: "'cantos' | 'mira' | 'cota'", padrao: "'cantos'", descricao: 'Marcas nos quatro cantos do contêiner (que precisa de relative), cruz de registro ou linha de medida com setas.' },
             { nome: 'size', tipo: 'number', padrao: '8 (cantos), 24 (mira)', descricao: 'Braço dos cantos ou lado da mira, em px.' },
             { nome: 'offset', tipo: 'number', padrao: '6', descricao: 'Nos cantos: distância para fora do contêiner. Negativo traz as marcas para dentro.' },
-            { nome: 'label', tipo: 'ReactNode', descricao: 'Na cota: valor em mono no meio da linha, como "320 px".' },
+            { nome: 'label', tipo: 'ReactNode', descricao: 'Na cota: valor no meio da linha, como "320 px".' },
             { nome: 'orientation', tipo: "'horizontal' | 'vertical'", padrao: "'horizontal'", descricao: 'Na cota: direção da linha, que ocupa a largura ou a altura do contêiner.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes extras. A cor vem de currentColor.' },
           ]}
@@ -705,7 +705,7 @@ export const paginas: PaginaDoc[] = [
     titulo: 'FundoGrade',
     grupo: 'Ilustrações e mídia',
     secao: 'Fundos',
-    descricao: 'Grade técnica fina para ficar atrás do conteúdo, com marcas nos cruzamentos e linhas mestras opcionais.',
+    descricao: 'Grade fina para ficar atrás do conteúdo, com marcas nos cruzamentos e linhas mestras opcionais.',
     Conteudo: PaginaFundoGrade,
   },
   {
@@ -713,7 +713,7 @@ export const paginas: PaginaDoc[] = [
     titulo: 'FundoRegua',
     grupo: 'Ilustrações e mídia',
     secao: 'Fundos',
-    descricao: 'Marcações de régua em uma borda do contêiner, com traço longo a cada dez e medidas em mono.',
+    descricao: 'Marcações de régua em uma borda do contêiner, com traço longo a cada dez e medidas em px.',
     Conteudo: PaginaFundoRegua,
   },
   {
@@ -721,7 +721,7 @@ export const paginas: PaginaDoc[] = [
     titulo: 'FundoPontos',
     grupo: 'Ilustrações e mídia',
     secao: 'Fundos',
-    descricao: 'Malha de pontos que pode acender, com o espectro, em volta do cursor.',
+    descricao: 'Malha de pontos que pode acender, em vinho, em volta do cursor.',
     Conteudo: PaginaFundoPontos,
   },
   {
@@ -729,7 +729,7 @@ export const paginas: PaginaDoc[] = [
     titulo: 'FundoAura',
     grupo: 'Ilustrações e mídia',
     secao: 'Fundos',
-    descricao: 'Aura do espectro bem sutil: poucas manchas desfocadas que se movem devagar atrás de um ponto da tela.',
+    descricao: 'Aura neutra bem sutil: poucas manchas desfocadas, em tons quentes de linha, que se movem devagar atrás de um ponto da tela.',
     Conteudo: PaginaFundoAura,
   },
   {
@@ -737,7 +737,7 @@ export const paginas: PaginaDoc[] = [
     titulo: 'Brilho',
     grupo: 'Ilustrações e mídia',
     secao: 'Formas',
-    descricao: 'Estrela fina de quatro pontas, neutra ou em espectro, que pode piscar devagar.',
+    descricao: 'Estrela fina de quatro pontas, neutra, vinho ou mostarda, que pode piscar devagar.',
     Conteudo: PaginaBrilho,
   },
   {
@@ -745,7 +745,7 @@ export const paginas: PaginaDoc[] = [
     titulo: 'FormaPilula',
     grupo: 'Ilustrações e mídia',
     secao: 'Formas',
-    descricao: 'Cápsula decorativa de contorno fino, contínuo, tracejado ou em espectro.',
+    descricao: 'Cápsula decorativa de contorno fino, contínuo, tracejado ou vinho.',
     Conteudo: PaginaFormaPilula,
   },
   {

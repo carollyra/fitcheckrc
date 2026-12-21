@@ -10,12 +10,12 @@ export type MidiaItem = {
   alt?: string
   /** Letras no centro do bloco neutro. */
   initials?: string
-  /** Metadado em mono no rodapé do bloco, como "IMG-012 · 4:5". */
+  /** Metadado no rodapé do bloco, como "IMG-012 · 4:5". */
   meta?: string
   tone?: PlaceholderTone
 }
 
-// Só neutros do tema: o bloco guarda o lugar da foto sem competir com ela nem com o espectro.
+// Só neutros do tema: o bloco guarda o lugar da foto sem competir com ela nem com os blocos de cor.
 const tons: Record<PlaceholderTone, string> = {
   claro: 'bg-ds-bg-subtle text-ds-fg-muted',
   medio: 'bg-ds-bg-muted text-ds-fg-secondary',
@@ -76,7 +76,7 @@ export function Placeholder({ src, alt, initials, meta, tone = 'medio', pattern 
       )}
       {meta && (
         <span
-          className="absolute inset-x-0 bottom-0 truncate font-ds-mono uppercase"
+          className="absolute inset-x-0 bottom-0 truncate uppercase"
           style={{ padding: 'clamp(4px, 5cqw, 10px)', margin: bleed, fontSize: 'clamp(8px, 5.5cqw, 10px)', lineHeight: 1.3, letterSpacing: '0.05em', opacity: 0.75 }}
         >
           {meta}

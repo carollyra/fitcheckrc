@@ -26,7 +26,7 @@ export type BarraComandoProps = {
   /** Texto curto no rodapé da barra, à esquerda: estado do pedido, contexto, dica. */
   hint?: ReactNode
   suggestions?: SugestaoComando[]
-  /** Sugestão acesa com a borda do espectro: é a que o Fitcheck está atendendo. */
+  /** Sugestão acesa com a borda vinho: é a que o Fitcheck está atendendo. */
   activeSuggestion?: string
   onSuggestionSelect?: (value: string) => void
   /** Nome do grupo de sugestões para leitores de tela. */
@@ -163,7 +163,7 @@ export function BarraComando({
                   'ds-foco inline-flex h-32 cursor-pointer items-center gap-6 rounded-ds-full px-12 text-ds-footnote font-medium transition-colors duration-200 ease-ds select-none',
                   'disabled:cursor-not-allowed disabled:text-ds-fg-disabled',
                   acesa
-                    ? 'ds-espectro-borda text-ds-fg shadow-ds-1'
+                    ? 'border border-ds-brand bg-ds-brand-subtle text-ds-brand-fg'
                     : 'border border-ds-border bg-ds-surface text-ds-fg-muted hover:border-ds-border-strong hover:text-ds-fg active:bg-ds-bg-muted',
                 )}
               >

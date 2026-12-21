@@ -14,9 +14,6 @@ const baloes: Record<ChatAuthor, string> = {
   assistant: 'rounded-bl-ds-xs border border-ds-border bg-ds-surface-raised text-ds-fg',
 }
 
-/** Enquanto o assistente escreve, os pontos levam as cores do espectro. */
-const pontos = ['bg-ds-espectro-ciano', 'bg-ds-espectro-violeta', 'bg-ds-espectro-rosa']
-
 export type ChatBubbleProps = {
   author: ChatAuthor
   /** Troca o texto por três pontos em onda, enquanto a resposta não chega. */
@@ -66,7 +63,7 @@ export function ChatBubble({
       {(name || time) && (
         <p className={cn('flex items-baseline gap-6 text-ds-caption1 text-ds-fg-muted', recuo)}>
           {name && <span className="font-medium text-ds-fg-secondary">{name}</span>}
-          {time && <time className="font-ds-mono text-ds-caption2 text-ds-fg-subtle">{time}</time>}
+          {time && <time className="text-ds-caption2 text-ds-fg-subtle">{time}</time>}
         </p>
       )}
 
@@ -80,8 +77,8 @@ export function ChatBubble({
             <span
               aria-hidden="true"
               className={cn(
-                'flex size-32 shrink-0 items-center justify-center rounded-ds-full font-ds-mono text-ds-footnote font-medium text-ds-fg',
-                doUsuario ? 'border border-ds-border bg-ds-bg-muted' : 'ds-espectro-borda',
+                'flex size-32 shrink-0 items-center justify-center rounded-ds-full text-ds-footnote font-medium text-ds-fg',
+                doUsuario ? 'border border-ds-border bg-ds-bg-muted' : 'border border-ds-brand bg-ds-brand-subtle text-ds-brand-fg',
               )}
             >
               {quem.charAt(0).toUpperCase()}
@@ -95,7 +92,7 @@ export function ChatBubble({
               <motion.span
                 key={ponto}
                 aria-hidden="true"
-                className={cn('size-6 rounded-ds-full', doUsuario ? 'bg-current opacity-60' : pontos[ponto])}
+                className={cn('size-6 rounded-ds-full', doUsuario ? 'bg-current opacity-60' : 'bg-ds-brand-fg')}
                 animate={reduzir ? undefined : { y: [0, -4, 0], opacity: doUsuario ? [0.4, 1, 0.4] : [0.55, 1, 0.55] }}
                 transition={{ duration: 1.1, ease: 'easeInOut', repeat: Infinity, delay: ponto * 0.14 }}
               />
@@ -123,7 +120,7 @@ export function ChatBubble({
               </span>
               <span className="flex min-w-0 flex-col">
                 <span className="truncate text-ds-footnote font-medium text-ds-fg">{anexo.name}</span>
-                {anexo.meta && <span className="font-ds-mono text-ds-caption2 text-ds-fg-subtle">{anexo.meta}</span>}
+                {anexo.meta && <span className="text-ds-caption2 text-ds-fg-subtle">{anexo.meta}</span>}
               </span>
             </li>
           ))}

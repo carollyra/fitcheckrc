@@ -31,7 +31,7 @@ export type PainelChatEdicaoProps = {
   title?: string
   /** Linha de apoio do cabeçalho, como o cargo e a empresa da vaga. */
   subtitle?: string
-  /** Metadado em mono à direita do cabeçalho, como "CV-0427 · v3". */
+  /** Metadado à direita do cabeçalho, como "CV-0427 · v3". */
   meta?: string
   messages: MensagemChat[]
   /** O assistente está escrevendo: mostra os três pontos e segura o envio. */

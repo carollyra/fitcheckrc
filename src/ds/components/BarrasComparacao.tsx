@@ -3,13 +3,13 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 import { curva, duracao, molaSuave } from '../tokens/motion'
 
-export type BarraComparacaoTone = 'espectro' | 'neutro'
+export type BarraComparacaoTone = 'marca' | 'neutro'
 export type BarrasComparacaoSize = 'md' | 'lg'
 
 export type BarraComparacao = {
   label: string
   value: number
-  /** `espectro` para o lado do Fitcheck, `neutro` para a referência. */
+  /** `marca` (vinho) para o lado do Fitcheck, `neutro` para a referência. */
   tone?: BarraComparacaoTone
   /** Marca o valor como exemplo, com a etiqueta ao lado do rótulo e no texto lido por leitores de tela. */
   illustrative?: boolean
@@ -23,7 +23,7 @@ export type BarrasComparacaoProps = {
   format?: (value: number) => string
   /** O que as barras medem, para leitores de tela: "Aderência à vaga". */
   label: string
-  /** Linha em mono sob as barras, para dizer de onde vêm os números. */
+  /** Linha em rótulo sob as barras, para dizer de onde vêm os números. */
   note?: ReactNode
   size?: BarrasComparacaoSize
   className?: string
@@ -35,7 +35,7 @@ const tamanhos: Record<BarrasComparacaoSize, { trilho: string; valor: string; va
 }
 
 const tons: Record<BarraComparacaoTone, string> = {
-  espectro: 'bg-ds-espectro',
+  marca: 'bg-ds-brand',
   neutro: 'bg-ds-gray-400',
 }
 
@@ -113,7 +113,7 @@ function Barra({ item, teto, format, medida, ativa, reduzir }: BarraProps) {
           {item.label}
           {item.illustrative && <span className="ds-rotulo">Exemplo</span>}
         </span>
-        <span data-barra-valor="" className={cn('shrink-0 font-ds-mono font-medium text-ds-fg tabular-nums', medida.valor)}>
+        <span data-barra-valor="" className={cn('shrink-0 font-medium text-ds-fg tabular-nums', medida.valor)}>
           {format(parado && !reduzir ? 0 : value * contado)}
         </span>
       </div>

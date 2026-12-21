@@ -1,9 +1,10 @@
 import { animate, motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 import { curvaVaiEVolta, duracao, molaSuave } from '../tokens/motion'
 
-export type CartaoFinish = 'claro' | 'escuro' | 'vidro' | 'espectro' | 'blueprint'
+/** `papel` é a folha clara com borda de linha; os outros são blocos sólidos da paleta. */
+export type CartaoFinish = 'papel' | 'vinho' | 'marinho' | 'musgo' | 'mostarda'
 export type CartaoSize = 'sm' | 'md' | 'lg'
 export type CartaoTagStatus = 'tem' | 'parcial' | 'adicionada'
 export type CartaoTag = string | { label: string; status?: CartaoTagStatus }
@@ -75,26 +76,13 @@ const GIRO_Y = 15
 const MOLA_PONTEIRO = { stiffness: 140, damping: 18, mass: 0.7 }
 const MOLA_ROLAGEM = { stiffness: 90, damping: 22, mass: 0.6 }
 
-type Espectro = [ciano: string, azul: string, violeta: string, rosa: string, laranja: string]
-
-const ESPECTRO_CLARO: Espectro = ['#22d3ee', '#3b82f6', '#8b5cf6', '#ec4899', '#f97316']
-const ESPECTRO_ESCURO: Espectro = ['#67e8f9', '#60a5fa', '#a78bfa', '#f472b6', '#fb923c']
-const ESPECTRO_DO_TEMA: Espectro = [
-  'var(--ds-espectro-ciano)',
-  'var(--ds-espectro-azul)',
-  'var(--ds-espectro-violeta)',
-  'var(--ds-espectro-rosa)',
-  'var(--ds-espectro-laranja)',
-]
-
-const TEM = '#22c55e'
-const PARCIAL = '#f59e0b'
+type Ponto = Pick<CSSProperties, 'background' | 'boxShadow'>
 
 type Material = {
   fundo: string
   borda: string
   /** Segunda folha um pouco atrás, que dá espessura quando o cartão inclina. */
-  verso?: string
+  verso: string
   tinta: string
   tintaSuave: string
   tintaSutil: string
@@ -104,88 +92,72 @@ type Material = {
   etiquetaBorda: string
   chip: string
   chipTinta: string
-  chipBorda: string
-  espectro: Espectro
-  /** Força do fundo dos trechos reescritos, em %. */
-  trecho: number
-  /** Força do brilho que segue o cursor, em %. */
-  luz: number
+  /** Traço do anel de nota, da linha de leitura e da borda das tags adicionadas. */
+  destaque: string
+  /** Fundo dos trechos reescritos. */
+  marcaTexto: string
+  /** Reflexo neutro que segue o cursor. */
+  luz: string
+  pontoTem: Ponto
+  pontoParcial: Ponto
   sombra: string
-  desfoque?: boolean
 }
 
-const folhaClara = {
-  tinta: '#09090b',
-  tintaSuave: '#52525b',
-  tintaSutil: '#71717a',
-  tracejado: '#d4d4d8',
-  trilho: '#e4e4e7',
-  etiqueta: '#ffffff',
-  etiquetaBorda: '#e4e4e7',
-  chip: '#09090b',
-  chipTinta: '#fafafa',
-  chipBorda: 'rgb(255 255 255 / 0.14)',
-  espectro: ESPECTRO_CLARO,
-  trecho: 13,
-  luz: 13,
-  sombra: 'rgb(9 9 11 / 0.16)',
-} satisfies Partial<Material>
+const sobre = (cor: string, forca: number) => `color-mix(in srgb, ${cor} ${forca}%, transparent)`
 
-const folhaEscura = {
-  tinta: '#fafafa',
-  tintaSuave: '#a1a1aa',
-  tintaSutil: '#8b8b94',
-  tracejado: '#3f3f46',
-  trilho: '#27272a',
-  etiqueta: '#18181b',
-  etiquetaBorda: '#3f3f46',
-  // Sobre a folha preta o chip inverte, senão some.
-  chip: '#fafafa',
-  chipTinta: '#09090b',
-  chipBorda: 'rgb(9 9 11 / 0.1)',
-  espectro: ESPECTRO_ESCURO,
-  trecho: 24,
-  luz: 22,
-  sombra: 'rgb(0 0 0 / 0.4)',
-} satisfies Partial<Material>
+/** Bloco de cor sólido: toda a tinta sai da cor de texto do bloco, em forças diferentes. */
+const bloco = (fundo: string, tinta: string, extras: Pick<Material, 'chip' | 'chipTinta' | 'destaque' | 'marcaTexto' | 'luz'>): Material => ({
+  fundo,
+  borda: sobre(tinta, 14),
+  verso: `color-mix(in srgb, ${fundo} 78%, var(--ds-tinta))`,
+  tinta,
+  tintaSuave: sobre(tinta, 82),
+  tintaSutil: sobre(tinta, 66),
+  tracejado: sobre(tinta, 30),
+  trilho: sobre(tinta, 18),
+  etiqueta: sobre(tinta, 9),
+  etiquetaBorda: sobre(tinta, 24),
+  pontoTem: { background: tinta },
+  pontoParcial: { background: 'transparent', boxShadow: `inset 0 0 0 1px ${tinta}` },
+  sombra: 'rgb(40 25 15 / 0.28)',
+  ...extras,
+})
 
+const noEscuro = { chip: 'var(--ds-creme)', chipTinta: 'var(--ds-tinta)', marcaTexto: 'rgb(184 134 43 / 0.6)', luz: 'rgb(255 255 255 / 0.1)' }
+
+/** As cores são as da paleta, fixas: o cartão não muda com o tema da página. */
 const materiais: Record<CartaoFinish, Material> = {
-  claro: { ...folhaClara, fundo: '#ffffff', borda: '#e4e4e7', verso: '#e4e4e7' },
-  escuro: { ...folhaEscura, fundo: '#09090b', borda: 'rgb(255 255 255 / 0.14)', verso: '#27272a' },
-  // O vidro deixa passar o que está atrás, então a tinta acompanha o tema da página.
-  vidro: {
-    fundo: 'linear-gradient(160deg, color-mix(in srgb, var(--ds-surface) 62%, transparent), color-mix(in srgb, var(--ds-surface) 34%, transparent))',
-    borda: 'color-mix(in srgb, var(--ds-fg) 12%, transparent)',
-    tinta: 'var(--ds-fg)',
-    tintaSuave: 'var(--ds-fg-muted)',
-    tintaSutil: 'var(--ds-fg-subtle)',
-    tracejado: 'color-mix(in srgb, var(--ds-fg) 22%, transparent)',
-    trilho: 'color-mix(in srgb, var(--ds-fg) 12%, transparent)',
-    etiqueta: 'var(--ds-surface)',
-    etiquetaBorda: 'var(--ds-border-strong)',
-    chip: 'var(--ds-surface-inverse)',
-    chipTinta: 'var(--ds-fg-inverse)',
-    chipBorda: 'transparent',
-    espectro: ESPECTRO_DO_TEMA,
-    trecho: 18,
-    luz: 16,
-    sombra: 'rgb(9 9 11 / 0.1)',
-    desfoque: true,
+  papel: {
+    fundo: 'var(--ds-papel)',
+    borda: 'var(--ds-linha)',
+    verso: 'var(--ds-linha)',
+    tinta: 'var(--ds-tinta)',
+    tintaSuave: 'var(--ds-pedra)',
+    tintaSutil: 'var(--ds-pedra)',
+    tracejado: 'var(--ds-gray-300)',
+    trilho: 'var(--ds-linha)',
+    etiqueta: 'var(--ds-creme)',
+    etiquetaBorda: 'var(--ds-linha)',
+    chip: 'var(--ds-tinta)',
+    chipTinta: 'var(--ds-creme)',
+    destaque: 'var(--ds-vinho)',
+    marcaTexto: 'rgb(184 134 43 / 0.35)',
+    luz: 'rgb(255 255 255 / 0.7)',
+    pontoTem: { background: 'var(--ds-success-solid)' },
+    pontoParcial: { background: 'var(--ds-warning-solid)' },
+    sombra: 'rgb(40 25 15 / 0.16)',
   },
-  espectro: { ...folhaEscura, fundo: '#09090b', borda: 'transparent', sombra: 'rgb(0 0 0 / 0.3)' },
-  blueprint: { ...folhaClara, fundo: '#fafafa', borda: '#d4d4d8', verso: '#e4e4e7' },
+  vinho: bloco('var(--ds-vinho)', 'var(--ds-on-vinho)', { ...noEscuro, destaque: 'var(--ds-on-vinho)' }),
+  marinho: bloco('var(--ds-marinho)', 'var(--ds-on-marinho)', { ...noEscuro, destaque: 'var(--ds-on-marinho)' }),
+  musgo: bloco('var(--ds-musgo)', 'var(--ds-on-musgo)', { ...noEscuro, destaque: 'var(--ds-on-musgo)' }),
+  mostarda: bloco('var(--ds-mostarda)', 'var(--ds-on-mostarda)', {
+    chip: 'var(--ds-tinta)',
+    chipTinta: 'var(--ds-creme)',
+    destaque: 'var(--ds-on-mostarda)',
+    marcaTexto: 'rgb(243 238 228 / 0.55)',
+    luz: 'rgb(255 255 255 / 0.18)',
+  }),
 }
-
-/** Grade fina com uma linha mais forte a cada cinco módulos. */
-const GRADE_BLUEPRINT = [
-  'linear-gradient(to right, rgb(9 9 11 / 0.07) 1px, transparent 1px) 0 0 / 60px 60px',
-  'linear-gradient(to bottom, rgb(9 9 11 / 0.07) 1px, transparent 1px) 0 0 / 60px 60px',
-  'linear-gradient(to right, rgb(9 9 11 / 0.035) 1px, transparent 1px) 0 0 / 12px 12px',
-  'linear-gradient(to bottom, rgb(9 9 11 / 0.035) 1px, transparent 1px) 0 0 / 12px 12px',
-].join(', ')
-
-const gradiente = (cores: Espectro, direcao = '90deg') => `linear-gradient(${direcao}, ${cores.join(', ')})`
-const diluir = (cor: string, forca: number) => `color-mix(in srgb, ${cor} ${forca}%, transparent)`
 
 const semHoverConsulta = '(hover: none)'
 const assinarSemHover = (avisar: () => void) => {
@@ -214,7 +186,7 @@ const TAGS: CartaoTag[] = [
 ]
 
 export type CartaoCurriculo3DProps = {
-  /** Acabamento do material. É o mesmo nos dois temas da página, menos o `vidro`, que acompanha o fundo. */
+  /** Acabamento: `papel` ou um bloco sólido da paleta. É o mesmo nos dois temas da página. */
   finish?: CartaoFinish
   /** Largura máxima de 200, 280 ou 360px. O cartão encolhe junto se o contêiner for menor. */
   size?: CartaoSize
@@ -244,9 +216,9 @@ export type CartaoCurriculo3DProps = {
   fileName?: string
   /** Inclinação fixa, de -1 a 1 em cada eixo. Desliga o mouse e a rolagem. */
   tilt?: { x: number; y: number }
-  /** Força o estado de hover (brilho e chip). Para documentação e capturas. */
+  /** Força o estado de hover (reflexo e chip). Para documentação e capturas. */
   hovered?: boolean
-  /** Fixa o feixe de leitura numa altura, de 0 (topo) a 1 (base). Para documentação e capturas. */
+  /** Fixa a linha de leitura numa altura, de 0 (topo) a 1 (base). Para documentação e capturas. */
   scan?: number
   className?: string
   /** Substitui o documento. Fica numa camada à frente da folha, dentro de um contexto 3D. */
@@ -254,11 +226,11 @@ export type CartaoCurriculo3DProps = {
 }
 
 /**
- * Currículo como documento técnico, que inclina em perspectiva seguindo o mouse; sem hover (toque), a inclinação
- * vem da posição do cartão na janela. O brilho e a sombra derivam dos mesmos valores da inclinação.
+ * Currículo como documento, que inclina em perspectiva seguindo o mouse; sem hover (toque), a inclinação
+ * vem da posição do cartão na janela. O reflexo e a sombra derivam dos mesmos valores da inclinação.
  */
 export function CartaoCurriculo3D({
-  finish = 'claro',
+  finish = 'papel',
   size = 'md',
   docId = 'CV-0427',
   version = 'v3',
@@ -288,7 +260,7 @@ export function CartaoCurriculo3D({
   const material = materiais[finish]
   const medida = size === 'sm' ? compacta : completa
   const [escala, setEscala] = useState(larguras[size] / medida.largura)
-  const [sobre, setSobre] = useState(false)
+  const [emCima, setEmCima] = useState(false)
 
   const ponteiroX = useMotionValue(0)
   const ponteiroY = useMotionValue(0)
@@ -306,7 +278,7 @@ export function CartaoCurriculo3D({
   const fixoY = tilt?.y ?? 0
   const porRolagem = semHover && !fixo && !reduzir
   const feixeFixo = scan !== undefined
-  const emHover = hovered ?? sobre
+  const emHover = hovered ?? emCima
 
   useEffect(() => {
     fonte.set(porRolagem ? 1 : 0)
@@ -331,24 +303,24 @@ export function CartaoCurriculo3D({
     presenca.set(emHover && !reduzir ? 1 : 0)
   }, [presenca, emHover, reduzir])
 
-  // O feixe passa uma vez quando o cartão entra na tela e fica varrendo enquanto o mouse está em cima.
+  // A linha de leitura passa uma vez quando o cartão entra na tela e fica varrendo enquanto o mouse está em cima.
   useEffect(() => {
-    if (reduzir || feixeFixo || (!sobre && !naTela)) return
+    if (reduzir || feixeFixo || (!emCima && !naTela)) return
     varredura.set(0)
     const controle = animate(varredura, 1, {
       duration: 1.5,
       ease: curvaVaiEVolta,
-      repeat: sobre ? Infinity : 0,
+      repeat: emCima ? Infinity : 0,
       repeatDelay: 0.9,
     })
     return () => {
       controle.stop()
-      // Ao sair, o feixe termina a descida em vez de sumir no meio da folha.
+      // Ao sair, a linha termina a descida em vez de sumir no meio da folha.
       animate(varredura, 1, { duration: duracao.media })
     }
-  }, [varredura, reduzir, feixeFixo, sobre, naTela])
+  }, [varredura, reduzir, feixeFixo, emCima, naTela])
 
-  // Inclinação normalizada de -0.5 a 0.5. Tudo o mais (giro, brilho, sombra) sai daqui.
+  // Inclinação normalizada de -0.5 a 0.5. Tudo o mais (giro, reflexo, sombra) sai daqui.
   const inclX = useTransform<number, number>([molaX, rolagem, fonte], ([x, r, f]) => (f ? limitar((r - 0.5) * -0.45) : x))
   const inclY = useTransform<number, number>([molaY, rolagem, fonte], ([y, r, f]) => (f ? limitar((r - 0.5) * 1.5) : y))
 
@@ -372,11 +344,11 @@ export function CartaoCurriculo3D({
   }
 
   const entrar = (evento: PointerEvent<HTMLDivElement>) => {
-    if (evento.pointerType !== 'touch') setSobre(true)
+    if (evento.pointerType !== 'touch') setEmCima(true)
   }
 
   const soltar = () => {
-    setSobre(false)
+    setEmCima(false)
     if (fixo) return
     ponteiroX.set(0)
     ponteiroY.set(0)
@@ -384,8 +356,6 @@ export function CartaoCurriculo3D({
 
   const camada = 'pointer-events-none absolute'
   const { largura, altura, raio } = medida
-  const [ciano, , violeta, rosa] = material.espectro
-  const comEspectro = finish === 'espectro'
   // No toque não há hover: o chip aparece junto com a primeira varredura e fica.
   const chipVisivel = emHover || (semHover && naTela)
   const lado = altura * 1.5
@@ -411,54 +381,11 @@ export function CartaoCurriculo3D({
           style={{ inset: '7% 8% 2%', borderRadius: raio * 2, background: material.sombra, filter: 'blur(20px)', x: sombraX, y: sombraY }}
         />
 
-        {comEspectro && (
-          <motion.div
-            className={camada}
-            style={{
-              inset: '4%',
-              borderRadius: raio * 2,
-              background: gradiente(material.espectro, '135deg'),
-              filter: 'blur(30px)',
-              opacity: 0.55,
-              x: sombraX,
-              y: sombraY,
-            }}
-          />
-        )}
-
         <motion.div data-cartao-folha className="absolute inset-0" style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}>
-          {material.verso && (
-            <div className={cn(camada, 'inset-0')} style={{ borderRadius: raio, background: material.verso, transform: 'translateZ(-3px)' }} />
-          )}
+          <div className={cn(camada, 'inset-0')} style={{ borderRadius: raio, background: material.verso, transform: 'translateZ(-3px)' }} />
 
-          {/* A folha é chata e recorta o brilho e o feixe; o conteúdo fica fora dela para poder ter profundidade. */}
-          <div
-            className={cn('absolute inset-0 isolate overflow-hidden', comEspectro && 'animate-ds-espectro motion-reduce:animate-none')}
-            style={{
-              borderRadius: raio,
-              ...(comEspectro
-                ? {
-                    border: '1.5px solid transparent',
-                    background: `linear-gradient(${material.fundo}, ${material.fundo}) padding-box, conic-gradient(from var(--ds-angulo), ${material.espectro.join(', ')}, ${ciano}) border-box`,
-                  }
-                : { background: material.fundo }),
-              ...(material.desfoque ? { backdropFilter: 'saturate(180%) blur(18px)', WebkitBackdropFilter: 'saturate(180%) blur(18px)' } : null),
-            }}
-          >
-            {finish === 'blueprint' && (
-              // A grade é desenhada na medida final e sem escala, para as linhas caírem em pixels inteiros.
-              <div
-                className={cn(camada, 'top-0 left-0')}
-                style={{
-                  width: largura * escala,
-                  height: altura * escala,
-                  transform: `scale(${1 / escala})`,
-                  transformOrigin: 'top left',
-                  background: GRADE_BLUEPRINT,
-                }}
-              />
-            )}
-
+          {/* A folha é chata e recorta o reflexo e a linha de leitura; o conteúdo fica fora dela para poder ter profundidade. */}
+          <div className="absolute inset-0 isolate overflow-hidden" style={{ borderRadius: raio, background: material.fundo }}>
             <motion.div
               data-cartao-luz
               className={camada}
@@ -469,7 +396,7 @@ export function CartaoCurriculo3D({
                 height: lado,
                 marginLeft: lado / -2,
                 marginTop: lado / -2,
-                backgroundImage: `radial-gradient(circle, ${diluir(violeta, material.luz)} 0%, ${diluir(ciano, material.luz / 2)} 30%, transparent 62%)`,
+                backgroundImage: `radial-gradient(circle, ${material.luz} 0%, transparent 62%)`,
                 x: luzX,
                 y: luzY,
                 opacity: luzOpacidade,
@@ -480,26 +407,11 @@ export function CartaoCurriculo3D({
               <motion.div
                 data-cartao-feixe
                 className={cn(camada, 'inset-x-0 top-0')}
-                style={{ height: 0, y: feixeFixo ? scan * altura : feixeY, opacity: feixeFixo ? 1 : feixeOpacidade }}
-              >
-                {/* Rastro acima da linha, a linha e o brilho dela. */}
-                <div
-                  className="absolute inset-x-0"
-                  style={{
-                    bottom: 0,
-                    height: 44,
-                    backgroundImage: gradiente(material.espectro),
-                    opacity: material.trecho / 100,
-                    maskImage: 'linear-gradient(to top, #000, transparent)',
-                    WebkitMaskImage: 'linear-gradient(to top, #000, transparent)',
-                  }}
-                />
-                <div className="absolute inset-x-0" style={{ top: -3, height: 6, backgroundImage: gradiente(material.espectro), filter: 'blur(6px)', opacity: 0.7 }} />
-                <div className="absolute inset-x-0" style={{ top: -0.75, height: 1.5, backgroundImage: gradiente(material.espectro) }} />
-              </motion.div>
+                style={{ height: 1.5, marginTop: -0.75, background: material.destaque, y: feixeFixo ? scan * altura : feixeY, opacity: feixeFixo ? 1 : feixeOpacidade }}
+              />
             )}
 
-            {!comEspectro && <div className={cn(camada, 'inset-0')} style={{ borderRadius: raio, boxShadow: `inset 0 0 0 1px ${material.borda}` }} />}
+            <div className={cn(camada, 'inset-0')} style={{ borderRadius: raio, boxShadow: `inset 0 0 0 1px ${material.borda}` }} />
           </div>
 
           <div className="absolute inset-0" style={{ transformStyle: 'preserve-3d', color: material.tinta }}>
@@ -529,7 +441,6 @@ export function CartaoCurriculo3D({
                 reduzir={Boolean(reduzir)}
                 updatedAt={updatedAt}
                 fileName={fileName}
-                trecho={`linear-gradient(90deg, ${diluir(ciano, material.trecho)}, ${diluir(violeta, material.trecho)}, ${diluir(rosa, material.trecho)})`}
               />
             )}
           </div>
@@ -548,8 +459,6 @@ type DocumentoProps = Required<
     compacto: boolean
     chipVisivel: boolean
     reduzir: boolean
-    /** Fundo dos trechos reescritos. */
-    trecho: string
   }
 
 function Documento({
@@ -573,9 +482,7 @@ function Documento({
   reduzir,
   updatedAt,
   fileName,
-  trecho,
 }: DocumentoProps) {
-  const idGradiente = useId()
   const nota = Math.round(Math.min(100, Math.max(0, score)))
   const raioAnel = medida.anel / 2 - 3
   const volta = 2 * Math.PI * raioAnel
@@ -587,13 +494,12 @@ function Documento({
   const visiveis = etiquetas.slice(0, medida.etiquetas)
   const escondidas = etiquetas.length - visiveis.length
 
-  const mono = 'font-ds-mono'
   const meta: CSSProperties = { fontSize: medida.meta, lineHeight: `${medida.meta + 4}px`, letterSpacing: '0.01em', color: material.tintaSutil }
   const rotulo: CSSProperties = {
     fontSize: medida.rotulo,
     lineHeight: `${medida.rotulo + 4}px`,
     fontWeight: 500,
-    letterSpacing: '0.07em',
+    letterSpacing: '0.08em',
     textTransform: 'uppercase',
     color: material.tintaSutil,
   }
@@ -619,7 +525,7 @@ function Documento({
 
   return (
     <div className="absolute inset-0 flex flex-col" style={{ padding: medida.recuo, transformStyle: 'preserve-3d' }}>
-      <div className={cn(mono, 'flex items-center justify-between')} style={{ ...aFrente(10), ...meta, gap: 12 }}>
+      <div className="flex items-center justify-between" style={{ ...aFrente(10), ...meta, gap: 12 }}>
         <span className="shrink-0">
           {docId} · {version}
         </span>
@@ -630,7 +536,7 @@ function Documento({
 
       <div className="flex items-center justify-between" style={{ gap: 12, transformStyle: 'preserve-3d' }}>
         <div className="flex min-w-0 flex-col" style={{ ...aFrente(26), gap: 1 }}>
-          <span className="truncate" style={{ fontSize: medida.nome[0], lineHeight: `${medida.nome[1]}px`, fontWeight: 600, letterSpacing: '-0.02em' }}>
+          <span className="truncate" style={{ fontSize: medida.nome[0], lineHeight: `${medida.nome[1]}px`, fontWeight: 600, letterSpacing: '-0.035em' }}>
             {name}
           </span>
           <span className="truncate" style={{ fontSize: medida.cargo[0], lineHeight: `${medida.cargo[1]}px`, color: material.tintaSuave }}>
@@ -645,26 +551,19 @@ function Documento({
 
         <div className="relative shrink-0" style={{ ...aFrente(44), width: medida.anel, height: medida.anel }}>
           <svg viewBox={`0 0 ${medida.anel} ${medida.anel}`} width={medida.anel} height={medida.anel} style={{ transform: 'rotate(-90deg)' }}>
-            <defs>
-              <linearGradient id={idGradiente} x1="0" y1="0" x2="1" y2="1">
-                {material.espectro.map((cor, indice) => (
-                  <stop key={indice} offset={`${indice * 25}%`} stopColor={cor} />
-                ))}
-              </linearGradient>
-            </defs>
             <circle cx={medida.anel / 2} cy={medida.anel / 2} r={raioAnel} fill="none" stroke={material.trilho} strokeWidth="3.5" />
             <circle
               cx={medida.anel / 2}
               cy={medida.anel / 2}
               r={raioAnel}
               fill="none"
-              stroke={`url(#${idGradiente})`}
+              stroke={material.destaque}
               strokeWidth="3.5"
               strokeLinecap="round"
               strokeDasharray={`${(nota / 100) * volta} ${volta}`}
             />
           </svg>
-          <span className={cn(mono, 'absolute inset-0 flex flex-col items-center justify-center')}>
+          <span className="absolute inset-0 flex flex-col items-center justify-center">
             <span style={{ fontSize: medida.nota, lineHeight: 1, fontWeight: 600, letterSpacing: '-0.04em' }}>{nota}</span>
             <span style={{ fontSize: 7, lineHeight: '9px', color: material.tintaSutil }}>/100</span>
           </span>
@@ -674,14 +573,14 @@ function Documento({
       <div style={divisor(6)} />
 
       <div className="flex flex-col" style={{ ...aFrente(14), gap: compacto ? 5 : 7, transformStyle: 'preserve-3d' }}>
-        <span className={mono} style={rotulo}>
+        <span style={rotulo}>
           Experiência · {ajustes} {ajustes === 1 ? 'ajuste' : 'ajustes'}
         </span>
         {linhas.slice(0, medida.itens).map((linha, indice) => {
           const corte = linha.highlight ? linha.text.indexOf(linha.highlight) : -1
           return (
             <div key={indice} className="relative flex" style={{ gap: 8, transformStyle: 'preserve-3d' }}>
-              <span className={cn(mono, 'shrink-0')} style={{ fontSize: medida.rotulo, lineHeight: `${medida.item[1]}px`, color: material.tintaSutil }}>
+              <span className="shrink-0" style={{ fontSize: medida.rotulo, lineHeight: `${medida.item[1]}px`, color: material.tintaSutil }}>
                 {String(indice + 1).padStart(2, '0')}
               </span>
               <span className="line-clamp-2" style={{ fontSize: medida.item[0], lineHeight: `${medida.item[1]}px`, color: material.tintaSuave }}>
@@ -693,10 +592,7 @@ function Documento({
                     <span
                       data-cartao-trecho
                       style={{
-                        backgroundImage: trecho,
-                        borderRadius: 3,
-                        padding: '1px 2px',
-                        margin: '0 -2px',
+                        backgroundImage: `linear-gradient(transparent 55%, ${material.marcaTexto} 55%)`,
                         color: material.tinta,
                         boxDecorationBreak: 'clone',
                         WebkitBoxDecorationBreak: 'clone',
@@ -711,7 +607,7 @@ function Documento({
               {chip && indice === comChip && (
                 <motion.span
                   data-cartao-chip
-                  className={cn(mono, 'absolute right-0 flex items-center')}
+                  className="absolute right-0 flex items-center"
                   initial={false}
                   animate={{ opacity: chipVisivel ? 1 : 0, y: chipVisivel || reduzir ? 0 : 5, scale: chipVisivel || reduzir ? 1 : 0.96 }}
                   transition={reduzir ? { duration: duracao.rapida } : molaSuave}
@@ -728,8 +624,7 @@ function Documento({
                     transformOrigin: 'bottom right',
                     background: material.chip,
                     color: material.chipTinta,
-                    border: `1px solid ${material.chipBorda}`,
-                    boxShadow: '0 4px 12px rgb(0 0 0 / 0.2)',
+                    boxShadow: '0 4px 12px rgb(40 25 15 / 0.2)',
                   }}
                 >
                   <span style={{ opacity: 0.6 }}>↳</span>
@@ -744,7 +639,7 @@ function Documento({
       <div style={divisor(6)} />
 
       <div className="flex flex-col" style={{ ...aFrente(28), gap: compacto ? 6 : 8 }}>
-        <span className={mono} style={rotulo}>
+        <span style={rotulo}>
           Palavras da vaga · {etiquetas.length}/{tagsTotal ?? etiquetas.length}
         </span>
         <div className="flex flex-wrap" style={{ gap: 5 }}>
@@ -752,37 +647,27 @@ function Documento({
             <span
               key={tag.label}
               className="inline-flex items-center"
-              style={{
-                ...etiqueta,
-                ...(tag.status === 'adicionada'
-                  ? {
-                      border: '1px solid transparent',
-                      background: `linear-gradient(${material.etiqueta}, ${material.etiqueta}) padding-box, ${gradiente(material.espectro, '135deg')} border-box`,
-                    }
-                  : null),
-              }}
+              style={tag.status === 'adicionada' ? { ...etiqueta, border: `1px solid ${material.destaque}` } : etiqueta}
             >
               {tag.status === 'adicionada' ? (
-                <span className={mono} style={{ color: material.tintaSutil }}>
-                  +
-                </span>
+                <span style={{ color: material.tintaSuave }}>+</span>
               ) : (
-                <span className="rounded-ds-full" style={{ width: 5, height: 5, background: tag.status === 'parcial' ? PARCIAL : TEM }} />
+                <span className="rounded-ds-full" style={{ width: 5, height: 5, ...(tag.status === 'parcial' ? material.pontoParcial : material.pontoTem) }} />
               )}
               {tag.label}
             </span>
           ))}
           {escondidas > 0 && (
-            <span className={cn(mono, 'inline-flex items-center')} style={{ ...etiqueta, color: material.tintaSutil }}>
+            <span className="inline-flex items-center" style={{ ...etiqueta, color: material.tintaSutil }}>
               +{escondidas}
             </span>
           )}
         </div>
       </div>
 
-      <div className={cn(mono, 'mt-auto flex items-center justify-between')} style={{ ...aFrente(10), ...meta, gap: 12 }}>
+      <div className="mt-auto flex items-center justify-between" style={{ ...aFrente(10), ...meta, gap: 12 }}>
         <span className="flex shrink-0 items-center" style={{ gap: 5 }}>
-          <span className="rounded-ds-full" style={{ width: 5, height: 5, background: TEM }} />
+          <span className="rounded-ds-full" style={{ width: 5, height: 5, ...material.pontoTem }} />
           {updatedAt}
         </span>
         <span className="truncate">{fileName}</span>

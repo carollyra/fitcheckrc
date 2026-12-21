@@ -124,7 +124,7 @@ export function Tabs({ items, value, defaultValue, onValueChange, variant = 'und
                   {item.count !== undefined && (
                     <span
                       className={cn(
-                        'rounded-ds-xs px-6 font-ds-mono text-ds-caption2 font-medium transition-colors duration-200 ease-ds',
+                        'rounded-ds-xs px-6 text-ds-caption2 font-medium transition-colors duration-200 ease-ds',
                         selecionada ? 'bg-ds-brand-subtle text-ds-brand-fg' : 'bg-ds-bg-muted text-ds-fg-muted',
                         variant === 'pill' && !selecionada && 'bg-ds-border',
                         item.disabled && 'text-ds-fg-disabled',

@@ -77,7 +77,7 @@ export function Codigo({ codigo, className }: { codigo: string; className?: stri
 
   return (
     <div className={cn('group/codigo relative bg-ds-bg-subtle', className)}>
-      <pre className="overflow-x-auto p-16 pr-48 font-ds-mono text-ds-footnote text-ds-fg-secondary">
+      <pre className="overflow-x-auto p-16 pr-48 text-ds-footnote text-ds-fg-secondary [font-family:ui-monospace,Menlo,Consolas,monospace]">
         <code>{realcar(texto)}</code>
       </pre>
       <button
@@ -148,7 +148,7 @@ export function Variante({ rotulo, className, children }: { rotulo: string; clas
   return (
     <div className="flex min-w-0 flex-col items-center justify-between gap-16 bg-ds-bg p-20 outline outline-ds-border">
       <div className={cn('flex min-h-48 w-full flex-1 items-center justify-center', className)}>{children}</div>
-      <span className="font-ds-mono text-ds-caption1 text-ds-fg-subtle">{rotulo}</span>
+      <span className="text-ds-caption1 text-ds-fg-subtle">{rotulo}</span>
     </div>
   )
 }
@@ -157,7 +157,7 @@ export function Variante({ rotulo, className, children }: { rotulo: string; clas
 export function Props({ titulo, linhas }: { titulo?: string; linhas: PropDoc[] }) {
   return (
     <div className="flex flex-col gap-10">
-      {titulo && <h3 className="font-ds-mono text-ds-subheadline text-ds-fg">{titulo}</h3>}
+      {titulo && <h3 className="text-ds-subheadline text-ds-fg">{titulo}</h3>}
       <div className="overflow-x-auto rounded-ds-md border border-ds-border">
         <table className="w-full min-w-ds-prosa border-collapse text-left text-ds-footnote">
           <thead className="bg-ds-bg-subtle text-ds-fg-muted">
@@ -172,12 +172,12 @@ export function Props({ titulo, linhas }: { titulo?: string; linhas: PropDoc[] }
           <tbody>
             {linhas.map((linha) => (
               <tr key={linha.nome} className="border-t border-ds-border align-top">
-                <th scope="row" className="px-16 py-10 font-ds-mono font-normal whitespace-nowrap text-ds-fg">
+                <th scope="row" className="px-16 py-10 font-normal whitespace-nowrap text-ds-fg">
                   {linha.nome}
                   {linha.obrigatoria && <span className="text-ds-danger-fg" aria-label="obrigatória">*</span>}
                 </th>
-                <td className="px-16 py-10 font-ds-mono text-ds-brand-fg">{linha.tipo}</td>
-                <td className="px-16 py-10 font-ds-mono whitespace-nowrap text-ds-fg-muted">{linha.padrao ?? '–'}</td>
+                <td className="px-16 py-10 text-ds-brand-fg">{linha.tipo}</td>
+                <td className="px-16 py-10 whitespace-nowrap text-ds-fg-muted">{linha.padrao ?? '–'}</td>
                 <td className="px-16 py-10 text-ds-fg-secondary">{linha.descricao}</td>
               </tr>
             ))}

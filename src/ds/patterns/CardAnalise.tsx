@@ -29,7 +29,7 @@ export type CardAnaliseProps = {
   /** Cargo da vaga. */
   role: string
   company: string
-  /** Identificador e versão da análise, em mono: "CV-0427 · v3". */
+  /** Identificador e versão da análise: "CV-0427 · v3". */
   analysisId?: string
   /** Quando a análise rodou, já formatado: "Atualizado há 2 min". */
   updatedAt?: string
@@ -58,7 +58,7 @@ const legenda: Array<{ estado: CardAnaliseKeywordState; rotulo: string; ponto: s
   { estado: 'tem', rotulo: 'Tem', ponto: 'bg-ds-success-solid' },
   { estado: 'parcial', rotulo: 'Parcial', ponto: 'bg-ds-warning-solid' },
   { estado: 'faltando', rotulo: 'Faltando', ponto: 'bg-ds-danger-solid' },
-  { estado: 'sugerida', rotulo: 'Sugerida', ponto: 'bg-ds-espectro-diagonal' },
+  { estado: 'sugerida', rotulo: 'Sugerida', ponto: 'bg-ds-brand' },
 ]
 
 const numero = (posicao: number) => String(posicao).padStart(2, '0')
@@ -99,7 +99,7 @@ export function CardAnalise({
             <div className="flex min-w-0 flex-1 flex-col gap-2">
               <h3 className="truncate text-ds-headline text-ds-fg">{role}</h3>
               <p className="truncate text-ds-footnote text-ds-fg-muted">
-                {analysisId && <span className="font-ds-mono text-ds-caption1 text-ds-fg-subtle">{analysisId} · </span>}
+                {analysisId && <span className="text-ds-caption1 text-ds-fg-subtle">{analysisId} · </span>}
                 {company}
               </p>
             </div>
@@ -112,7 +112,7 @@ export function CardAnalise({
                 </li>
               ))}
             </ul>
-            <p className="shrink-0 font-ds-mono text-ds-footnote font-medium text-ds-fg-secondary">
+            <p className="shrink-0 text-ds-footnote font-medium text-ds-fg-secondary">
               {contagem}
               <span className="sr-only"> palavras da vaga encontradas</span>
             </p>
@@ -131,7 +131,7 @@ export function CardAnalise({
               <p className="ds-rotulo">{['Análise', analysisId].filter(Boolean).join(' · ')}</p>
               <h3 className="text-ds-title2 text-ds-fg @min-[600px]:text-ds-title1">{role}</h3>
               <p className="text-ds-subheadline text-ds-fg-muted">{company}</p>
-              {updatedAt && <p className="font-ds-mono text-ds-caption1 text-ds-fg-subtle">{updatedAt}</p>}
+              {updatedAt && <p className="text-ds-caption1 text-ds-fg-subtle">{updatedAt}</p>}
             </div>
             <div className="flex shrink-0 justify-center @min-[600px]:justify-end">
               {meter === 'regua' ? (
@@ -188,7 +188,7 @@ export function CardAnalise({
                     )}
                   >
                     <div className="flex min-w-0 flex-1 gap-12">
-                      <span aria-hidden="true" className="w-20 shrink-0 pt-2 font-ds-mono text-ds-footnote font-medium text-ds-fg-subtle">
+                      <span aria-hidden="true" className="w-20 shrink-0 pt-2 text-ds-footnote font-medium text-ds-fg-subtle">
                         {numero(indice + 1)}
                       </span>
                       <div className="flex min-w-0 flex-col gap-2">

@@ -1,7 +1,6 @@
 import { motion, type Variants } from 'framer-motion'
-import { useId } from 'react'
 import { molaBrincalhona, molaSuave } from '../tokens/motion'
-import { Espectro, janela, Moldura, mono, tracejado, traco, volta, type IlustracaoProps } from './comum'
+import { DESTAQUE, janela, Moldura, legenda, tracejado, traco, volta, type IlustracaoProps } from './comum'
 
 export type TagAdicionadaProps = IlustracaoProps & {
   /** Texto da tag que entra. Até 7 letras cabem na fileira. */
@@ -38,25 +37,18 @@ function Mais({ x, y, stroke }: { x: number; y: number; stroke: string }) {
   return <path d={`M${x - 3} ${y}h6M${x} ${y - 3}v6`} stroke={stroke} strokeWidth={1.5} strokeLinecap="round" />
 }
 
-/** Uma nova tag entra na fileira com a borda em espectro, e o contador fecha a conta. */
+/** Uma nova tag entra na fileira com a borda vinho sólida, e o contador fecha a conta. */
 export function TagAdicionada({ label = 'Kanban', ...moldura }: TagAdicionadaProps) {
-  const id = useId()
-  const espectro = `${id}-tag`
-  const espectroRegua = `${id}-regua`
   const centro = NOVA.y + NOVA.h / 2
-  const xUltimo = 30 + (PASSOS - 1) * (PASSO.w + PASSO.vao)
 
   return (
     <Moldura duracao={TOTAL} {...moldura}>
       {({ v }) => (
         <>
-          <Espectro id={espectro} x1={NOVA.x} y1={NOVA.y} x2={NOVA.x + NOVA.w} y2={NOVA.y + NOVA.h} />
-          <Espectro id={espectroRegua} x1={xUltimo} x2={xUltimo + PASSO.w} />
-
-          <text {...mono} fontSize={8} letterSpacing="0.06em" x={30} y={38}>
+          <text {...legenda} fontSize={8} letterSpacing="0.08em" x={30} y={38}>
             PALAVRAS-CHAVE
           </text>
-          <g {...mono} fontSize={11} textAnchor="end">
+          <g {...legenda} fontSize={11} textAnchor="end">
             <motion.text x={196.5} y={38} fill="var(--ds-fg)" variants={v({ repouso: { opacity: 1, transition: volta }, vivo: janela(TOTAL, 0, TROCA) })}>
               {PASSOS - 1}
             </motion.text>
@@ -72,21 +64,21 @@ export function TagAdicionada({ label = 'Kanban', ...moldura }: TagAdicionadaPro
             <g key={tag.texto}>
               <rect {...traco} stroke="var(--ds-border-strong)" fill="var(--ds-surface)" x={tag.x} y={tag.y} width={tag.w} height={22} rx={6} />
               <circle cx={tag.x + 11} cy={tag.y + 11} r={2.5} fill="var(--ds-fg-subtle)" />
-              <text {...mono} fill="var(--ds-fg)" x={tag.x + 19} y={tag.y + 14.2}>
+              <text {...legenda} fill="var(--ds-fg)" x={tag.x + 19} y={tag.y + 14.2}>
                 {tag.texto}
               </text>
             </g>
           ))}
 
-          {/* A vaga da tag que falta: tracejada, com o único detalhe em espectro do repouso. */}
+          {/* A vaga da tag que falta: tracejada, com o único detalhe em vinho do repouso. */}
           <motion.g variants={v(fantasma)}>
             <rect {...tracejado} x={NOVA.x} y={NOVA.y} width={NOVA.w} height={NOVA.h} rx={6} />
-            <Mais x={NOVA.x + NOVA.w / 2} y={centro} stroke={`url(#${espectro})`} />
+            <Mais x={NOVA.x + NOVA.w / 2} y={centro} stroke={DESTAQUE} />
           </motion.g>
           <motion.g variants={v(tagNova)}>
-            <rect x={NOVA.x} y={NOVA.y} width={NOVA.w} height={NOVA.h} rx={6} fill="var(--ds-surface)" stroke={`url(#${espectro})`} strokeWidth={1.5} />
-            <Mais x={NOVA.x + 11} y={centro} stroke={`url(#${espectro})`} />
-            <text {...mono} fill="var(--ds-fg)" x={NOVA.x + 19} y={NOVA.y + 14.2}>
+            <rect x={NOVA.x} y={NOVA.y} width={NOVA.w} height={NOVA.h} rx={6} fill="var(--ds-surface)" stroke={DESTAQUE} strokeWidth={1.5} />
+            <Mais x={NOVA.x + 11} y={centro} stroke={DESTAQUE} />
+            <text {...legenda} fill="var(--ds-fg)" x={NOVA.x + 19} y={NOVA.y + 14.2}>
               {label}
             </text>
           </motion.g>
@@ -98,7 +90,7 @@ export function TagAdicionada({ label = 'Kanban', ...moldura }: TagAdicionadaPro
             return (
               <g key={i}>
                 <rect x={x} y={134} width={PASSO.w} height={3} rx={1.5} fill={ultimo ? 'var(--ds-border-strong)' : 'var(--ds-fg)'} />
-                {ultimo && <motion.rect x={x} y={134} width={PASSO.w} height={3} rx={1.5} fill={`url(#${espectroRegua})`} style={{ originX: 0 }} variants={v(ultimoPasso)} />}
+                {ultimo && <motion.rect x={x} y={134} width={PASSO.w} height={3} rx={1.5} fill={DESTAQUE} style={{ originX: 0 }} variants={v(ultimoPasso)} />}
               </g>
             )
           })}

@@ -40,10 +40,9 @@ const estados: Record<TagEtiquetaState, Tom> = {
     leitura: 'falta no currículo',
   },
   sugerida: {
-    // A borda de verdade some: quem desenha o contorno é a camada com o espectro.
-    caixa: 'border-transparent bg-transparent text-ds-fg',
-    hover: '',
-    ponto: 'bg-ds-espectro-diagonal',
+    caixa: 'border-ds-brand bg-ds-brand-subtle text-ds-fg',
+    hover: 'hover:bg-ds-brand-subtle-hover',
+    ponto: 'bg-ds-brand',
     leitura: 'sugerida pelo Fitcheck',
   },
 }
@@ -58,7 +57,7 @@ export type TagEtiquetaProps = {
    */
   state?: TagEtiquetaState
   size?: TagEtiquetaSize
-  /** Contador ou atalho em mono depois da palavra, como `3x` ou `K`. */
+  /** Contador ou atalho depois da palavra, como `3x` ou `K`. */
   count?: ReactNode
   /** @deprecated Sem efeito. A tag não tem mais cordão; a prop só continua aceita para não quebrar usos antigos. */
   cord?: boolean
@@ -70,7 +69,7 @@ export type TagEtiquetaProps = {
 }
 
 /**
- * Tag técnica de palavra-chave com ponto de status. A troca de estado é animada e o estado
+ * Tag de palavra-chave com ponto de status. A troca de estado é animada e o estado
  * também é lido por leitores de tela, não só indicado pela cor.
  */
 export function TagEtiqueta({ state = 'apagada', size = 'md', count, onClick, disabled = false, className, children }: TagEtiquetaProps) {
@@ -82,14 +81,6 @@ export function TagEtiqueta({ state = 'apagada', size = 'md', count, onClick, di
 
   const conteudo = (
     <>
-      {/* Contorno em espectro da tag sugerida. Fica sempre montado para a troca de estado ser um esmaecer. */}
-      <span
-        aria-hidden="true"
-        className={cn(
-          'ds-espectro-borda pointer-events-none absolute -inset-px rounded-[inherit] transition-opacity duration-300 ease-ds motion-reduce:transition-none',
-          state === 'sugerida' ? 'opacity-100' : 'opacity-0',
-        )}
-      />
       <span aria-hidden="true" className={cn('relative inline-flex shrink-0', medida.ponto)}>
         <AnimatePresence initial={false}>
           <motion.span
@@ -114,7 +105,7 @@ export function TagEtiqueta({ state = 'apagada', size = 'md', count, onClick, di
       <span className="relative">{children}</span>
       <span className="sr-only">, {tom.leitura}</span>
       {count !== undefined && count !== null && (
-        <span className={cn('relative font-ds-mono font-medium text-ds-fg-subtle', medida.meta)}>{count}</span>
+        <span className={cn('relative font-medium text-ds-fg-subtle', medida.meta)}>{count}</span>
       )}
       {aceitar && (
         <svg
@@ -156,7 +147,6 @@ export function TagEtiqueta({ state = 'apagada', size = 'md', count, onClick, di
         forma,
         'ds-foco cursor-pointer select-none before:absolute before:-inset-4 aria-disabled:cursor-not-allowed',
         interativa && tom.hover,
-        interativa && state === 'sugerida' && '[--ds-espectro-base:var(--ds-surface)] hover:[--ds-espectro-base:var(--ds-bg-subtle)]',
         className,
       )}
     >

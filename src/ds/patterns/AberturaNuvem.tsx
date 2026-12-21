@@ -25,7 +25,7 @@ export type AberturaNuvemProps = {
   children: ReactNode
   /** Mídia que cresce do centro. Recebe `true` enquanto está aparecendo, para o vídeo só tocar quando visível. */
   media: (active: boolean) => ReactNode
-  /** Legenda da mídia, em mono. */
+  /** Legenda da mídia. */
   caption?: ReactNode
   /** Proporção da mídia (largura dividida pela altura). */
   mediaRatio?: number
@@ -37,7 +37,7 @@ export type AberturaNuvemProps = {
   length?: number
   /** Espaço reservado no topo, em px, para uma barra de navegação fixa. */
   offsetTop?: number
-  /** Fundo do palco (grade, aura). Fica atrás de tudo. */
+  /** Fundo do palco. Fica atrás de tudo. */
   background?: ReactNode
   className?: string
 }

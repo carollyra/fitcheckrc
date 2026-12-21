@@ -8,7 +8,7 @@ export type DividerVariant = 'liso' | 'tracejado' | 'linha' | 'costura'
 export type DividerOrientation = 'horizontal' | 'vertical'
 
 export type DividerProps = {
-  /** `liso` é o fio contínuo; `tracejado` é o divisor técnico. */
+  /** `liso` é o fio contínuo; `tracejado` é o divisor pontilhado. */
   variant?: DividerVariant
   orientation?: DividerOrientation
   /** O traço se desenha quando o divisor entra na tela, uma única vez. */
@@ -16,7 +16,7 @@ export type DividerProps = {
   /** Sem valor semântico: some dos leitores de tela. */
   decorative?: boolean
   className?: string
-  /** Rótulo em mono no meio do divisor. */
+  /** Rótulo no meio do divisor. */
   children?: ReactNode
 }
 

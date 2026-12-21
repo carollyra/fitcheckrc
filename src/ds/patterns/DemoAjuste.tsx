@@ -5,7 +5,6 @@ import { cn } from '../../lib/cn'
 import { Button } from '../components/Button'
 import { CartaoCurriculo3D, type CartaoCurriculo3DProps, type CartaoItem, type CartaoTag } from '../components/CartaoCurriculo3D'
 import type { Glifo } from '../components/Icon'
-import { FundoGrade } from '../fundos/FundoGrade'
 import { curva, duracao, molaSuave } from '../tokens/motion'
 import { BarraComando } from './BarraComando'
 
@@ -42,7 +41,7 @@ export type DemoAjusteProps = {
   className?: string
 }
 
-/** `enviando` acende a sugestão e arma o feixe; `lendo` é a varredura do cartão antes de o texto mudar. */
+/** `enviando` acende a sugestão e arma a leitura; `lendo` é a varredura do cartão antes de o texto mudar. */
 type Fase = 'espera' | 'digitando' | 'enviando' | 'lendo' | 'pronto'
 
 /** Tempo de cada passo, em ms. */
@@ -184,8 +183,7 @@ export function DemoAjuste({ demos, initial, baseScore, baseItems, baseTags, loo
         </p>
       </div>
 
-      <div className="relative flex min-w-0 justify-center overflow-hidden rounded-ds-xl border border-ds-border bg-ds-surface px-20 py-32 md:py-48">
-        <FundoGrade fade="radial" />
+      <div className="relative flex min-w-0 justify-center overflow-hidden rounded-ds-xl border border-ds-border bg-ds-bg-subtle px-20 py-32 md:py-48">
         <motion.div
           className="relative flex w-full justify-center"
           initial={false}
@@ -199,7 +197,7 @@ export function DemoAjuste({ demos, initial, baseScore, baseItems, baseTags, loo
             items={pronto ? demo.items : baseItems}
             tags={pronto ? (demo.tags ?? baseTags) : baseTags}
             chip={pronto ? (demo.chip ?? null) : null}
-            // O feixe fica armado no topo enquanto o pedido é enviado e desce quando a leitura começa.
+            // A leitura fica armada no topo enquanto o pedido é enviado e desce quando ela começa.
             scan={fase === 'enviando' ? 0 : undefined}
           />
         </motion.div>

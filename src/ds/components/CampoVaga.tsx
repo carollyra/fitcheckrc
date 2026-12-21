@@ -57,7 +57,7 @@ export type CampoVagaProps = {
 
 /**
  * Campo de colar a vaga. Aceita o link ou o texto do anúncio e descobre sozinho qual dos dois chegou,
- * trocando o selo no rodapé. Enquanto a vaga é lida, um feixe com o espectro varre o campo.
+ * trocando o selo no rodapé. Enquanto a vaga é lida, uma linha vinho varre o campo.
  */
 export function CampoVaga({
   value,
@@ -176,18 +176,12 @@ export function CampoVaga({
                 left: { duration: 1.6, ease: curvaVaiEVolta, repeat: Infinity, repeatType: 'mirror' },
                 opacity: transicao(),
               }}
-              className="absolute inset-y-0 flex w-48 -translate-x-1/2 justify-center"
-              style={{
-                backgroundImage:
-                  'linear-gradient(90deg, transparent, color-mix(in srgb, var(--ds-espectro-violeta) 14%, transparent), transparent)',
-              }}
-            >
-              <span className="h-full w-px" style={{ backgroundImage: 'linear-gradient(to bottom, var(--ds-espectro-pontos))' }} />
-            </motion.span>
+              className="absolute inset-y-0 w-px -translate-x-1/2 bg-ds-brand-fg"
+            />
           </span>
         )}
 
-        <div aria-hidden="true" className={cn('mx-14', loading && reduzir ? 'h-px bg-ds-espectro' : 'ds-costura')} />
+        <div aria-hidden="true" className={cn('mx-14', loading && reduzir ? 'h-px bg-ds-brand-fg' : 'ds-costura')} />
 
         <div className="flex min-h-48 items-center justify-between gap-12 py-8 pr-8 pl-14">
           <div role="status" className="flex min-w-0 items-center">
@@ -201,7 +195,7 @@ export function CampoVaga({
                   transition={transicao()}
                   className="flex items-center gap-8 text-ds-footnote text-ds-fg-muted"
                 >
-                  <span className="size-6 rounded-ds-full bg-ds-espectro-diagonal motion-safe:animate-ds-pulso" />
+                  <span className="size-6 rounded-ds-full bg-ds-brand-fg motion-safe:animate-ds-pulso" />
                   Lendo a vaga…
                 </motion.span>
               ) : tipo ? (
@@ -237,7 +231,7 @@ export function CampoVaga({
 
           <div className="flex shrink-0 items-center gap-8">
             {tipo === 'text' && (
-              <span aria-hidden="true" className={cn('font-ds-mono text-ds-caption1', disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-muted')}>
+              <span aria-hidden="true" className={cn('text-ds-caption1', disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-muted')}>
                 {numero.format(texto.length)} / {numero.format(maxLength)}
               </span>
             )}

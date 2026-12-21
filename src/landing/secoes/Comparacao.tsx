@@ -36,7 +36,7 @@ const ABAS: Aba[] = [
     max: 100,
     format: (valor) => `${Math.round(valor)}/100`,
     barras: [
-      { label: 'Currículo Fitcheck', value: versoes.lista[0].nota, tone: 'espectro' },
+      { label: 'Currículo Fitcheck', value: versoes.lista[0].nota, tone: 'marca' },
       { label: 'Currículo genérico', value: 52, tone: 'neutro', illustrative: true },
     ],
   },
@@ -48,7 +48,7 @@ const ABAS: Aba[] = [
     max: TOTAL_PALAVRAS,
     format: (valor) => `${Math.round(valor)} de ${TOTAL_PALAVRAS}`,
     barras: [
-      { label: 'Currículo Fitcheck', value: TOTAL_PALAVRAS, tone: 'espectro' },
+      { label: 'Currículo Fitcheck', value: TOTAL_PALAVRAS, tone: 'marca' },
       { label: 'Currículo genérico', value: triagem.generico.encontradas.length, tone: 'neutro' },
     ],
   },
@@ -60,7 +60,7 @@ const ABAS: Aba[] = [
     max: 40 * 60,
     format: escreverTempo,
     barras: [
-      { label: 'Fitcheck, até ver a nota', value: SEGUNDOS_ATE_A_NOTA, tone: 'espectro' },
+      { label: 'Fitcheck, até ver a nota', value: SEGUNDOS_ATE_A_NOTA, tone: 'marca' },
       { label: 'Currículo genérico, adaptado à mão', value: 40 * 60, tone: 'neutro', illustrative: true },
     ],
   },

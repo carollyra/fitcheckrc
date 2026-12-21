@@ -62,7 +62,7 @@ function Documentacao() {
         </button>
         <Link to={RAIZ} className="ds-foco flex items-baseline gap-8 rounded-ds-xs text-ds-headline text-ds-fg">
           Fitcheck
-          <span className="font-ds-mono text-ds-caption1 text-ds-fg-subtle">sob medida</span>
+          <span className="text-ds-caption1 text-ds-fg-subtle">sob medida</span>
         </Link>
         <div className="ml-auto flex items-center gap-8">
           <Busca valor={busca} aoMudar={setBusca} resultados={filtradas} className="hidden w-240 md:block" />
@@ -123,7 +123,7 @@ function Menu({ lista, atual, aoNavegar }: { lista: PaginaDoc[]; atual: string; 
             <p className="px-12 text-ds-footnote font-semibold text-ds-fg">{grupo}</p>
             {secoes.map((secao) => (
               <div key={secao.titulo ?? grupo} className="flex flex-col">
-                {secao.titulo && <p className="px-12 pt-8 pb-4 text-ds-caption2 tracking-rotulo text-ds-fg-subtle uppercase">{secao.titulo}</p>}
+                {secao.titulo && <p className="ds-rotulo px-12 pt-8 pb-4">{secao.titulo}</p>}
                 <ul role="list">
                   {secao.paginas.map((item) => (
                     <li key={item.slug}>
@@ -189,7 +189,7 @@ function Busca({ valor, aoMudar, resultados, className }: { valor: string; aoMud
         aria-label="Buscar no design system"
         className="ds-foco h-36 w-full rounded-ds-sm border border-ds-border bg-ds-bg-muted pr-32 pl-32 text-ds-footnote text-ds-fg placeholder:text-ds-fg-subtle"
       />
-      <kbd className="pointer-events-none absolute top-1/2 right-8 hidden -translate-y-1/2 rounded-ds-xs border border-ds-border bg-ds-surface px-6 font-ds-mono text-ds-caption2 text-ds-fg-subtle md:block">
+      <kbd className="pointer-events-none absolute top-1/2 right-8 hidden -translate-y-1/2 rounded-ds-xs border border-ds-border bg-ds-surface px-6 text-ds-caption2 text-ds-fg-subtle md:block">
         /
       </kbd>
     </form>
@@ -257,7 +257,7 @@ function NestaPagina({ chave }: { chave: string }) {
 
   return (
     <nav aria-label="Nesta página" className="sticky top-56 hidden h-[calc(100dvh-56px)] w-200 shrink-0 overflow-y-auto pt-48 pr-24 xl:block">
-      <p className="mb-10 text-ds-caption2 tracking-rotulo text-ds-fg-subtle uppercase">Nesta página</p>
+      <p className="ds-rotulo mb-10">Nesta página</p>
       <ul role="list" className="flex flex-col border-l border-ds-border">
         {ancoras.map((ancora) => (
           <li key={ancora.id}>

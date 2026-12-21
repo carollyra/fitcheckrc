@@ -20,7 +20,7 @@ export type TooltipPlacement = 'top' | 'bottom' | 'left' | 'right'
 export type TooltipProps = {
   /** Texto da dica. Curto: uma frase. */
   content: ReactNode
-  /** Atalho de teclado mostrado em mono depois do texto: `['⌘', 'K']`. */
+  /** Atalho de teclado mostrado depois do texto: `['⌘', 'K']`. */
   shortcut?: string[]
   placement?: TooltipPlacement
   /** Espera, em ms, antes de abrir no hover. No foco abre na hora. */
@@ -180,7 +180,7 @@ export function Tooltip({
               >
                 <span className="min-w-0">{content}</span>
                 {shortcut && shortcut.length > 0 && (
-                  <kbd className="inline-flex shrink-0 items-center gap-2 font-ds-mono text-ds-caption2">
+                  <kbd className="inline-flex shrink-0 items-center gap-2 text-ds-caption2">
                     {shortcut.map((tecla, indice) => (
                       <kbd key={`${tecla}-${indice}`} className="inline-flex h-16 min-w-16 items-center justify-center border border-ds-fg-inverse/25 px-4 text-ds-fg-inverse/80" style={{ borderRadius: 4 }}>
                         {tecla}

@@ -4,13 +4,12 @@ import { cn } from '../../lib/cn'
 import { curvaVaiEVolta, molaSuave } from '../tokens/motion'
 
 /** `accent` é obsoleto e cai no tom `brand`. */
-export type ProgressTone = 'neutral' | 'brand' | 'espectro' | 'success' | 'warning' | 'danger' | 'accent'
+export type ProgressTone = 'neutral' | 'brand' | 'success' | 'warning' | 'danger' | 'accent'
 export type ProgressSize = 'sm' | 'md' | 'lg'
 
 const tons: Record<ProgressTone, string> = {
   neutral: 'bg-ds-fg',
   brand: 'bg-ds-brand',
-  espectro: 'bg-ds-espectro',
   success: 'bg-ds-success-solid',
   warning: 'bg-ds-warning-solid',
   danger: 'bg-ds-danger-solid',
@@ -27,7 +26,7 @@ export type ProgressProps = {
   /** Divide a barra em segmentos; `value` passa a ser o número de passos concluídos. */
   steps?: number
   size?: ProgressSize
-  /** `neutral` para progresso comum; `espectro` só para o progresso de uma análise do Fitcheck. */
+  /** `neutral` para progresso comum; `brand` (vinho) só para o progresso de uma análise do Fitcheck. */
   tone?: ProgressTone
   /** Rótulo visível acima da barra. Sem ele, informe `aria-label`. */
   label?: ReactNode
@@ -55,7 +54,7 @@ export function Progress({ value, max = 100, steps, size = 'md', tone = 'neutral
             {label}
           </span>
           {showValue && !indeterminada && (
-            <span aria-hidden="true" className="font-ds-mono text-ds-caption1 text-ds-fg-muted tabular-nums">
+            <span aria-hidden="true" className="text-ds-caption1 text-ds-fg-muted tabular-nums">
               {texto}
             </span>
           )}
@@ -75,12 +74,6 @@ export function Progress({ value, max = 100, steps, size = 'md', tone = 'neutral
           Array.from({ length: steps }, (_, indice) => (
             <span
               key={indice}
-              // No espectro, cada segmento mostra só o seu pedaço do gradiente, que atravessa a barra inteira.
-              style={
-                tone === 'espectro' && indice < atual && steps > 1
-                  ? { backgroundSize: `${steps * 100}% 100%`, backgroundPosition: `${(indice / (steps - 1)) * 100}% 0` }
-                  : undefined
-              }
               className={cn(
                 'h-full flex-1 rounded-ds-full transition-colors duration-300 ease-ds motion-reduce:transition-none',
                 indice < atual ? tons[tone] : 'bg-ds-bg-muted',

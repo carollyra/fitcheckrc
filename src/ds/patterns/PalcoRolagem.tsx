@@ -32,10 +32,8 @@ export type PalcoRolagemProps = {
   stepLength?: number
   /** Altura do card: px ou qualquer medida de CSS. */
   cardHeight?: number | string
-  /** Contorno do card: hairline ou o espectro, para quando o card mostra o Fitcheck agindo. */
-  border?: 'hairline' | 'espectro'
-  /** Fundo do palco: grade técnica esmaecida ou nada. */
-  backdrop?: 'grade' | 'nenhum'
+  /** Contorno do card: hairline ou a borda vinho, para quando o card mostra o Fitcheck agindo. */
+  border?: 'hairline' | 'destaque'
   /** Contêiner com rolagem própria. Sem ele, vale a rolagem da janela. */
   scrollContainer?: RefObject<HTMLElement | null>
   /** Espaço reservado no topo do palco preso, em px, para uma barra de navegação fixa. */
@@ -70,7 +68,6 @@ function Rolagem({
   stepLength = 125,
   cardHeight = ALTURA_PADRAO,
   border = 'hairline',
-  backdrop = 'grade',
   scrollContainer,
   offsetTop = 0,
   label = 'Etapas',
@@ -146,8 +143,6 @@ function Rolagem({
             ref={conteudo}
             className="pointer-events-auto relative mx-auto flex w-full max-w-ds-conteudo items-start gap-48 px-20 md:px-32 @min-[1200px]:gap-64"
           >
-            {backdrop === 'grade' && <Grade />}
-
             <div className="relative hidden w-1/3 shrink-0 flex-col gap-32 @min-[800px]:flex">
               <div
                 className="overflow-hidden"
@@ -228,21 +223,10 @@ function Rolagem({
   )
 }
 
-/** Grade técnica atrás do palco, esmaecida nas bordas para não virar um fundo. */
-function Grade() {
-  return (
-    <span
-      aria-hidden="true"
-      className="ds-grade pointer-events-none absolute -inset-x-20 -inset-y-64 -z-10 opacity-70"
-      style={{ maskImage: 'radial-gradient(ellipse 62% 58% at 62% 46%, black 20%, transparent 100%)' }}
-    />
-  )
-}
-
 function Moldura({ border, height, children }: { border: PalcoRolagemProps['border']; height: number | string; children: ReactNode }) {
   return (
     <div
-      className={cn('relative rounded-ds-xl shadow-ds-2', border === 'espectro' ? 'ds-espectro-borda' : 'border border-ds-border bg-ds-surface')}
+      className={cn('relative rounded-ds-xl shadow-ds-2', 'border bg-ds-surface', border === 'destaque' ? 'border-ds-brand' : 'border-ds-border')}
       style={{ height }}
     >
       {/* O raio de dentro desconta a borda, para o conteúdo acompanhar o contorno. */}

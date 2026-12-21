@@ -27,9 +27,6 @@ function iniciaisDe(nome: string) {
   return (primeira + ultima).toUpperCase()
 }
 
-// O anel é um disco cônico vazado por máscara, então funciona sobre qualquer fundo.
-const VAZADO = 'radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px))'
-
 export type AvatarMolduraProps = {
   /** Nome da pessoa: vira as iniciais, o texto alternativo e o texto ao lado. */
   name: string
@@ -37,12 +34,12 @@ export type AvatarMolduraProps = {
   /** Texto alternativo da foto. Por padrão, o nome. */
   alt?: string
   size?: AvatarMolduraSize
-  /** Troca o anel fino pelo anel do espectro, girando devagar: o currículo dessa pessoa está em análise. */
+  /** Troca o anel fino por um arco vinho, girando devagar: o currículo dessa pessoa está em análise. */
   analyzing?: boolean
   /** Marcas de registro nos quatro cantos. */
   marks?: boolean
   status?: AvatarMolduraStatus
-  /** Metadado em mono embaixo do nome, como "CV-0427 · v3". */
+  /** Metadado embaixo do nome, como "CV-0427 · v3". */
   meta?: string
   /** Mostra só o avatar, sem o nome e o metadado ao lado. */
   hideName?: boolean
@@ -50,7 +47,7 @@ export type AvatarMolduraProps = {
   className?: string
 }
 
-/** Avatar com moldura técnica: anel fino, marcas de registro e ponto de status. */
+/** Avatar com moldura: anel fino, marcas de registro e ponto de status. */
 export function AvatarMoldura({
   name,
   src,
@@ -74,8 +71,7 @@ export function AvatarMoldura({
         {analyzing ? (
           <motion.span
             data-avatar-anel
-            className="absolute inset-0 rounded-ds-full bg-ds-espectro-conico"
-            style={{ maskImage: VAZADO, WebkitMaskImage: VAZADO }}
+            className="absolute inset-0 rounded-ds-full border-[1.5px] border-ds-border-strong border-t-ds-brand-fg"
             animate={reduzir ? undefined : { rotate: 360 }}
             transition={{ duration: 6, ease: 'linear', repeat: Infinity }}
           />
@@ -96,7 +92,7 @@ export function AvatarMoldura({
       {!hideName && (
         <span aria-hidden="true" className="flex min-w-0 flex-col gap-2">
           <span className={cn('truncate font-semibold text-ds-fg', medida.nome)}>{name}</span>
-          {meta && <span className="truncate font-ds-mono text-ds-caption2 text-ds-fg-subtle">{meta}</span>}
+          {meta && <span className="truncate text-ds-caption2 text-ds-fg-subtle">{meta}</span>}
         </span>
       )}
     </span>

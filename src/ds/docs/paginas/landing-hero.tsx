@@ -84,7 +84,7 @@ import { CampoAnalise } from '@/ds/components/CampoAnalise'
         </Variantes>
       </Secao>
 
-      <Secao titulo="Estados" descricao="O contorno em espectro aparece com o foco dentro do campo. O erro de campo vazio some ao digitar.">
+      <Secao titulo="Estados" descricao="O contorno vinho aparece com o foco dentro do campo. O erro de campo vazio some ao digitar.">
         <Variantes colunas={2}>
           <Variante rotulo="default">
             <CampoAnalise attach />
@@ -93,7 +93,7 @@ import { CampoAnalise } from '@/ds/components/CampoAnalise'
             <CampoAnalise attach defaultValue="Product Designer Pleno. Figma, design system, métricas e pesquisa com usuários." />
           </Variante>
           <Variante rotulo="focus-within">
-            <CampoAnalise attach className="[&_.ds-espectro-borda]:opacity-100" />
+            <CampoAnalise attach className="[&_.border-ds-brand]:opacity-100" />
           </Variante>
           <Variante rotulo="erro">
             <CampoAnalise attach error="Cole a descrição da vaga para continuar." />
@@ -150,7 +150,7 @@ import { CampoAnalise } from '@/ds/components/CampoAnalise'
 
 function Palco({ children, alto = false }: { children: ReactNode; alto?: boolean }) {
   return (
-    <div className="ds-grade relative w-full overflow-hidden" style={{ height: alto ? 480 : 280 }}>
+    <div className="relative w-full overflow-hidden bg-ds-bg-subtle" style={{ height: alto ? 480 : 280 }}>
       {children}
     </div>
   )
@@ -165,7 +165,7 @@ function Centro({ texto }: { texto: string }) {
   )
 }
 
-const ACABAMENTOS: MiniCurriculoFinish[] = ['claro', 'escuro', 'vidro', 'espectro', 'blueprint']
+const ACABAMENTOS: MiniCurriculoFinish[] = ['papel', 'vinho', 'marinho', 'musgo', 'mostarda']
 
 function PaginaNuvem3D() {
   const [quantidade, setQuantidade] = useState('36')
@@ -248,18 +248,18 @@ const dispersao = useMotionValue(0) // ligue ao progresso da rolagem
                   </Nuvem3D>
                 </Palco>
               </div>
-              <span className="font-ds-mono text-ds-caption1 text-ds-fg-subtle">{rotulo}</span>
+              <span className="text-ds-caption1 text-ds-fg-subtle">{rotulo}</span>
             </div>
           ))}
         </div>
       </Secao>
 
-      <Secao titulo="Miniaturas" descricao="Os objetos da lista padrão. A maioria é neutra; o espectro entra em poucos, como acento. Tags e anel são os componentes TagEtiqueta e ScoreRing.">
+      <Secao titulo="Miniaturas" descricao="Os objetos da lista padrão. A maioria é em papel; os blocos de cor entram em poucos, como acento. Tags e anel são os componentes TagEtiqueta e ScoreRing.">
         <Exemplo
           codigo={`
 import { MiniCurriculo, MiniVaga, MiniChipAcao, MiniArquivo, MiniContagem, MiniNota } from '@/ds/patterns/NuvemMiniaturas'
 
-<MiniCurriculo finish="blueprint" docId="CV-0502" score={88} />
+<MiniCurriculo finish="vinho" docId="CV-0502" score={88} />
 <MiniVaga title="Product Designer" detail="Pleno · Remoto" />
 <MiniChipAcao>ajustando 'métricas'</MiniChipAcao>
 <MiniArquivo name="curriculo-v3.pdf" />
@@ -338,7 +338,6 @@ import { VideoVisivel } from '@/ds/midia/VideoVisivel'
 <AberturaNuvem
   offsetTop={72}
   caption="Da vaga à entrevista."
-  background={<FundoGrade fade="radial" />}
   media={(ativa) => <VideoVisivel sources={fontes} poster={poster} alt="Entrevista de emprego." active={ativa} />}
 >
   <h1>Seu currículo, na medida da vaga.</h1>
@@ -364,13 +363,13 @@ import { VideoVisivel } from '@/ds/midia/VideoVisivel'
       <Secao titulo="Variantes" descricao="A quantidade de objetos e a escala acompanham a largura da janela. No celular não há parallax de mouse; a dispersão pela rolagem continua.">
         <Variantes colunas={3}>
           <Variante rotulo="desktop, 1024px ou mais">
-            <span className="font-ds-mono text-ds-title2 text-ds-fg">36</span>
+            <span className="text-ds-title2 text-ds-fg">36</span>
           </Variante>
           <Variante rotulo="tablet, 768px ou mais">
-            <span className="font-ds-mono text-ds-title2 text-ds-fg">20</span>
+            <span className="text-ds-title2 text-ds-fg">20</span>
           </Variante>
           <Variante rotulo="celular">
-            <span className="font-ds-mono text-ds-title2 text-ds-fg">12</span>
+            <span className="text-ds-title2 text-ds-fg">12</span>
           </Variante>
         </Variantes>
       </Secao>
@@ -398,7 +397,7 @@ import { VideoVisivel } from '@/ds/midia/VideoVisivel'
           linhas={[
             { nome: 'children', tipo: 'ReactNode', obrigatoria: true, descricao: 'Conteúdo do centro. Some subindo quando a rolagem começa.' },
             { nome: 'media', tipo: '(active: boolean) => ReactNode', obrigatoria: true, descricao: 'Mídia que cresce do centro. Recebe true enquanto está aparecendo.' },
-            { nome: 'caption', tipo: 'ReactNode', descricao: 'Legenda da mídia, em mono.' },
+            { nome: 'caption', tipo: 'ReactNode', descricao: 'Legenda da mídia.' },
             { nome: 'mediaRatio', tipo: 'number', padrao: '16 / 9', descricao: 'Proporção da mídia, largura dividida pela altura.' },
             { nome: 'items', tipo: 'NuvemItem[]', padrao: 'itensDaNuvem', descricao: 'Objetos da nuvem.' },
             { nome: 'counts', tipo: '{ mobile, tablet, desktop }', padrao: '12, 20, 36', descricao: 'Quantos objetos entram em cada porte de tela.' },

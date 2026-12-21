@@ -1,9 +1,9 @@
 import { motion, useReducedMotion, useSpring, useTransform } from 'framer-motion'
-import { useEffect, useId, type ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 
 export type ScoreRingSize = 'sm' | 'md' | 'lg'
-export type ScoreRingTone = 'espectro' | 'auto' | 'brand' | 'neutral' | 'success' | 'warning' | 'danger'
+export type ScoreRingTone = 'auto' | 'brand' | 'neutral' | 'success' | 'warning' | 'danger'
 
 const tamanhos: Record<ScoreRingSize, { lado: number; traco: number; numero: string; maximo: string; rotulo: string }> = {
   sm: { lado: 48, traco: 4, numero: 'text-ds-subheadline', maximo: 'text-ds-caption2', rotulo: 'text-ds-caption1' },
@@ -11,7 +11,7 @@ const tamanhos: Record<ScoreRingSize, { lado: number; traco: number; numero: str
   lg: { lado: 120, traco: 8, numero: 'text-ds-h3', maximo: 'text-ds-caption1', rotulo: 'text-ds-footnote' },
 }
 
-const tons: Record<Exclude<ScoreRingTone, 'auto' | 'espectro'>, string> = {
+const tons: Record<Exclude<ScoreRingTone, 'auto'>, string> = {
   brand: 'stroke-ds-brand',
   neutral: 'stroke-ds-fg',
   success: 'stroke-ds-success-solid',
@@ -26,7 +26,7 @@ export type ScoreRingProps = {
   /** Nota de 0 a 100. */
   value: number
   size?: ScoreRingSize
-  /** `espectro` traça o arco com o gradiente do espectro; `auto` escolhe a cor semântica pelo nível. */
+  /** `brand` traça o arco em vinho sólido; `auto` escolhe a cor semântica pelo nível. */
   tone?: ScoreRingTone
   /** Limites entre nível baixo, médio e alto, usados pelo tom `auto`. */
   thresholds?: [number, number]
@@ -40,11 +40,11 @@ export type ScoreRingProps = {
   'aria-label'?: string
 }
 
-/** Anel de nota de 0 a 100, com o arco em espectro e o número em mono animados juntos. */
+/** Anel de nota de 0 a 100, com o arco em traço sólido e o número animados juntos. */
 export function ScoreRing({
   value,
   size = 'md',
-  tone = 'espectro',
+  tone = 'brand',
   thresholds = [50, 75],
   showMax = false,
   label,
@@ -53,13 +53,12 @@ export function ScoreRing({
   ...resto
 }: ScoreRingProps) {
   const reduzir = useReducedMotion()
-  const idGradiente = useId()
   const nota = Math.min(100, Math.max(0, Math.round(value)))
   const medida = tamanhos[size]
   const raio = (medida.lado - medida.traco) / 2
   const centro = medida.lado / 2
   const cor =
-    tone === 'espectro' ? undefined : tone === 'auto' ? (nota < thresholds[0] ? tons.danger : nota < thresholds[1] ? tons.warning : tons.success) : tons[tone]
+    tone === 'auto' ? (nota < thresholds[0] ? tons.danger : nota < thresholds[1] ? tons.warning : tons.success) : tons[tone]
 
   const mola = useSpring(animateOnMount && !reduzir ? 0 : nota, molaDoArco)
   useEffect(() => {
@@ -84,18 +83,6 @@ export function ScoreRing({
     >
       <div className="relative" style={{ width: medida.lado, height: medida.lado }}>
         <svg aria-hidden="true" width={medida.lado} height={medida.lado} viewBox={`0 0 ${medida.lado} ${medida.lado}`} fill="none">
-          {tone === 'espectro' && (
-            <defs>
-              {/* Em coordenadas do desenho, para o gradiente não depender da caixa do arco, que muda enquanto ele enche. */}
-              <linearGradient id={idGradiente} gradientUnits="userSpaceOnUse" x1={0} y1={0} x2={medida.lado} y2={medida.lado}>
-                <stop offset="0" stopColor="var(--ds-espectro-ciano)" />
-                <stop offset="0.25" stopColor="var(--ds-espectro-azul)" />
-                <stop offset="0.5" stopColor="var(--ds-espectro-violeta)" />
-                <stop offset="0.75" stopColor="var(--ds-espectro-rosa)" />
-                <stop offset="1" stopColor="var(--ds-espectro-laranja)" />
-              </linearGradient>
-            </defs>
-          )}
           <circle cx={centro} cy={centro} r={raio} strokeWidth={medida.traco} className="stroke-ds-bg-muted" />
           <g transform={`rotate(-90 ${centro} ${centro})`}>
             <motion.circle
@@ -104,13 +91,12 @@ export function ScoreRing({
               r={raio}
               strokeWidth={medida.traco}
               strokeLinecap="round"
-              stroke={tone === 'espectro' ? `url(#${idGradiente})` : undefined}
               style={{ pathLength: arco, opacity: visivel }}
               className={cn('transition-colors duration-300 ease-ds', cor)}
             />
           </g>
         </svg>
-        <span aria-hidden="true" className="absolute inset-0 flex flex-col items-center justify-center font-ds-mono">
+        <span aria-hidden="true" className="absolute inset-0 flex flex-col items-center justify-center">
           <motion.span className={cn('font-medium text-ds-fg tabular-nums', medida.numero)}>{contagem}</motion.span>
           {showMax && size !== 'sm' && <span className={cn('text-ds-fg-subtle', medida.maximo)}>/100</span>}
         </span>

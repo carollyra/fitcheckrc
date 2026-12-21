@@ -7,6 +7,7 @@ import { CartaoCurriculo3D } from '../components/CartaoCurriculo3D'
 import { ChatBubble } from '../components/ChatBubble'
 import { molaSuave } from '../tokens/motion'
 import { BarrasSubindo, DiffReescrevendo, EstadoCelulaBento, FeixeLendo, ReguaMedindo, TagsEntrando } from './bentoAnimacoes'
+import { papeisDoBloco, type BlocoCor } from './blocoCor'
 
 export type GridBentoColumns = 4 | 6
 
@@ -39,7 +40,7 @@ export function GridBento({ columns = 4, rowHeight = 232, className, children }:
 }
 
 export type CelulaBentoColSpan = 1 | 2 | 3 | 4 | 6
-export type CelulaBentoTone = 'surface' | 'suave' | 'grade' | 'escura'
+export type CelulaBentoTone = 'papel' | 'creme' | BlocoCor
 
 export type CelulaBentoProps = {
   /** Colunas ocupadas na largura cheia. */
@@ -48,8 +49,9 @@ export type CelulaBentoProps = {
   rowSpan?: 1 | 2
   /** Colunas ocupadas na grade de 2 colunas. Por padrão, 2 quando `colSpan` passa de 1. */
   tabletColSpan?: 1 | 2
+  /** Papel, creme ou um dos quatro blocos de cor sólidos. */
   tone?: CelulaBentoTone
-  /** Rótulo técnico acima do título, em mono: "01 · Nota". */
+  /** Rótulo pequeno acima do título: "01 · Nota". */
   label?: string
   title: ReactNode
   description?: ReactNode
@@ -79,11 +81,12 @@ const colunasMedias: Record<1 | 2, string> = {
 }
 
 const tons: Record<CelulaBentoTone, string> = {
-  surface: 'border-ds-border bg-ds-surface',
-  suave: 'border-ds-border bg-ds-bg-subtle',
-  grade: 'border-ds-border bg-ds-surface',
-  // Preto fixo: a célula escura é a mesma nos dois temas.
-  escura: 'border-ds-border bg-ds-gray-950',
+  papel: 'border-ds-border bg-ds-surface hover:border-ds-border-strong',
+  creme: 'border-ds-border bg-ds-bg-subtle hover:border-ds-border-strong',
+  vinho: 'border-transparent bg-ds-vinho',
+  marinho: 'border-transparent bg-ds-marinho',
+  musgo: 'border-transparent bg-ds-musgo',
+  mostarda: 'border-transparent bg-ds-mostarda',
 }
 
 /**
@@ -94,7 +97,7 @@ export function CelulaBento({
   colSpan = 1,
   rowSpan = 1,
   tabletColSpan,
-  tone = 'surface',
+  tone = 'papel',
   label,
   title,
   description,
@@ -110,6 +113,7 @@ export function CelulaBento({
   const [hover, setHover] = useState(false)
   const Titulo = `h${headingLevel}` as const
   const medio = tabletColSpan ?? (colSpan > 1 ? 2 : 1)
+  const bloco = tone === 'papel' || tone === 'creme' ? null : tone
 
   const texto = (
     <div className="flex min-w-0 flex-col gap-6">
@@ -127,15 +131,14 @@ export function CelulaBento({
   return (
     <motion.div
       ref={raiz}
-      // O que vai dentro da célula escura usa sempre os papéis do tema escuro.
-      data-ds-theme={tone === 'escura' ? 'dark' : undefined}
+      style={bloco ? papeisDoBloco(bloco) : undefined}
       onHoverStart={() => setHover(true)}
       onHoverEnd={() => setHover(false)}
       whileHover={reduzir ? undefined : { y: -2 }}
       transition={molaSuave}
       className={cn(
         'group/celula @container relative isolate flex min-w-0 flex-col rounded-ds-lg border',
-        'transition-colors duration-200 ease-ds hover:border-ds-border-strong',
+        'transition-colors duration-200 ease-ds',
         tons[tone],
         colunasMedias[medio],
         colunasCheias[colSpan],
@@ -147,13 +150,6 @@ export function CelulaBento({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 rounded-ds-lg opacity-0 shadow-ds-2 transition-opacity duration-300 ease-ds group-hover/celula:opacity-100"
       />
-      {tone === 'grade' && (
-        <span
-          aria-hidden="true"
-          className="ds-grade pointer-events-none absolute inset-0 -z-10 rounded-ds-lg"
-          style={{ maskImage: 'linear-gradient(to bottom, #000, transparent 85%)' }}
-        />
-      )}
       <EstadoCelulaBento ativa={naTela} hover={hover}>
         <div
           className={cn(
@@ -205,7 +201,7 @@ export function BentoFitcheck({ onStart, className }: BentoFitcheckProps) {
 
       <CelulaBento
         colSpan={2}
-        tone="suave"
+        tone="creme"
         label="02 · Vaga"
         title="O que a vaga pede, uma a uma"
         description="As palavras-chave que o recrutador procura: as que você já tem e as que o Fitcheck sugere incluir."
@@ -214,7 +210,7 @@ export function BentoFitcheck({ onStart, className }: BentoFitcheckProps) {
 
       <CelulaBento
         rowSpan={2}
-        tone="escura"
+        tone="marinho"
         label="03 · Versões"
         title="Uma versão por vaga"
         description="Cada candidatura ganha o seu currículo, guardado e pronto para baixar."
@@ -222,7 +218,7 @@ export function BentoFitcheck({ onStart, className }: BentoFitcheckProps) {
           <div className="flex w-full justify-center self-center">
             <CartaoCurriculo3D
               size="sm"
-              finish="espectro"
+              finish="papel"
               name="Ana Souza"
               role="Designer de produto"
               score={86}
@@ -242,7 +238,7 @@ export function BentoFitcheck({ onStart, className }: BentoFitcheckProps) {
       />
 
       <CelulaBento
-        tone="grade"
+        tone="vinho"
         visualPosition="topo"
         label="05 · Preço"
         title={
@@ -252,13 +248,13 @@ export function BentoFitcheck({ onStart, className }: BentoFitcheckProps) {
         }
         description="Três análises por dia, sem cartão."
         visual={
-          <p aria-hidden="true" className="flex items-baseline gap-6 self-center font-ds-mono text-ds-fg">
+          <p aria-hidden="true" className="flex items-baseline gap-6 self-center text-ds-fg">
             <span className="text-ds-subheadline text-ds-fg-muted">R$</span>
             <span className="text-ds-h1 font-medium">0</span>
           </p>
         }
       >
-        <Button variant="primary" size="sm" rightIcon={ArrowRight} onClick={onStart}>
+        <Button variant="secondary" size="sm" rightIcon={ArrowRight} onClick={onStart}>
           Começar
         </Button>
       </CelulaBento>
@@ -281,7 +277,7 @@ export function BentoFitcheck({ onStart, className }: BentoFitcheckProps) {
       />
 
       <CelulaBento
-        tone="suave"
+        tone="musgo"
         label="07 · Origem"
         title="Nada inventado"
         description="Cada trecho reescrito aponta para algo que você já escreveu."

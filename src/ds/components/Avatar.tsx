@@ -148,7 +148,7 @@ export function AvatarGroup({ max, size = 'md', className, children, ...resto }:
             aria-label={`mais ${sobra}`}
             role="img"
             className={cn(
-              'inline-flex shrink-0 items-center justify-center rounded-ds-full bg-ds-bg-muted font-ds-mono font-medium text-ds-fg-secondary ring-2 ring-ds-bg',
+              'inline-flex shrink-0 items-center justify-center rounded-ds-full bg-ds-bg-muted font-medium text-ds-fg-secondary ring-2 ring-ds-bg',
               medida.caixa,
               medida.sobra,
             )}

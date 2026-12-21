@@ -20,17 +20,13 @@ const BRILHO = 280
 /** Contorno tracejado no lugar da borda contínua. */
 const tracejado = 'border-dashed border-ds-border-strong'
 
-// O gradiente é escrito aqui, e não herdado, para o ângulo animado valer no próprio cartão.
-const BORDA_VIVA =
-  'linear-gradient(var(--ds-surface), var(--ds-surface)) padding-box, conic-gradient(from var(--ds-angulo), var(--ds-espectro-pontos), var(--ds-espectro-ciano)) border-box'
-
 export type CardProps = {
   variant?: CardVariant
   /** Preenchimento interno: 16, 24 ou 32px. */
   padding?: CardPadding
   /** Contorno tracejado no `simples` e no `interativo`, para o que ainda é rascunho ou opcional. */
   dashed?: boolean
-  /** Só no `destaque`: a borda do espectro gira devagar. Use em um cartão por tela. */
+  /** @deprecated Sem efeito. A borda do `destaque` é vinho sólida e não se move; a prop só continua aceita para não quebrar usos antigos. */
   animated?: boolean
   /** @deprecated Use `dashed`. */
   costurado?: boolean
@@ -57,7 +53,6 @@ export function Card({
   variant = 'simples',
   padding = 'md',
   dashed = false,
-  animated = false,
   costurado = false,
   href,
   target,
@@ -91,12 +86,10 @@ export function Card({
       <div
         className={cn(
           superficie,
-          'shadow-ds-2',
-          animated ? 'animate-ds-espectro border border-transparent motion-reduce:animate-none' : 'ds-espectro-borda',
+          'border border-ds-brand shadow-ds-2',
           preenchimentos[padding],
           className,
         )}
-        style={animated ? { background: BORDA_VIVA } : undefined}
         {...resto}
       >
         {children}
@@ -155,8 +148,7 @@ function CartaoInterativo({ padding, dashed, href, target, rel, onClick, disable
               y: brilhoY,
               width: BRILHO,
               height: BRILHO,
-              background:
-                'radial-gradient(circle, color-mix(in srgb, var(--ds-espectro-violeta) 14%, transparent), color-mix(in srgb, var(--ds-espectro-ciano) 6%, transparent) 36%, transparent 68%)',
+              background: 'radial-gradient(circle, var(--ds-hover), transparent 68%)',
             }}
           />
         </span>
