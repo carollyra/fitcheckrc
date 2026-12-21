@@ -40,7 +40,7 @@ export type BarraComandoProps = {
   className?: string
 }
 
-const texto = 'text-ds-corpo text-ds-fg'
+const texto = 'text-ds-corpo text-ds-strong'
 
 /**
  * Barra de comando do chat de edição: campo de duas linhas com ícone, atalho e botão de enviar,
@@ -101,15 +101,15 @@ export function BarraComando({
         onSubmit={enviar}
         onMouseDown={disabled ? undefined : focarCampo}
         className={cn(
-          'flex flex-col gap-8 rounded-ds-lg border bg-ds-surface p-12 shadow-ds-1 transition-colors duration-200 ease-ds',
+          'flex flex-col gap-8 rounded-ds-lg border bg-ds-base p-12 shadow-ds-1 transition-colors duration-200 ease-ds',
           disabled
-            ? 'border-ds-border bg-ds-bg-muted'
-            : 'border-ds-border hover:border-ds-border-strong has-[textarea:focus-visible]:border-ds-brand has-[textarea:focus-visible]:outline-2 has-[textarea:focus-visible]:outline-offset-2 has-[textarea:focus-visible]:outline-ds-focus',
+            ? 'border-ds-hairline bg-ds-recessed'
+            : 'border-ds-hairline hover:border-ds-line has-[textarea:focus-visible]:border-ds-brand has-[textarea:focus-visible]:outline-2 has-[textarea:focus-visible]:outline-offset-2 has-[textarea:focus-visible]:outline-ds-focus',
         )}
       >
         <div className="flex gap-10 px-4 pt-4">
           <span className="flex h-24 shrink-0 items-center">
-            <Icon icon={icon} size={20} className={disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-muted'} />
+            <Icon icon={icon} size={20} className={disabled ? 'text-ds-placeholder' : 'text-ds-subtle'} />
           </span>
           <div className="relative min-w-0 flex-1">
             <textarea
@@ -123,7 +123,7 @@ export function BarraComando({
               readOnly={readOnly}
               disabled={disabled}
               className={cn(
-                'block w-full resize-none bg-transparent outline-none placeholder:text-ds-fg-subtle disabled:cursor-not-allowed disabled:text-ds-fg-disabled disabled:placeholder:text-ds-fg-disabled',
+                'block w-full resize-none bg-transparent outline-none placeholder:text-ds-subtle disabled:cursor-not-allowed disabled:text-ds-placeholder disabled:placeholder:text-ds-placeholder',
                 texto,
                 // Durante a digitação quem aparece é a camada de cima, que tem o cursor.
                 typing && 'text-transparent placeholder:text-transparent',
@@ -161,10 +161,10 @@ export function BarraComando({
                 onClick={() => onSuggestionSelect?.(sugestao.value)}
                 className={cn(
                   'ds-foco inline-flex h-32 cursor-pointer items-center gap-6 rounded-ds-full px-12 text-ds-legenda font-medium transition-colors duration-200 ease-ds select-none',
-                  'disabled:cursor-not-allowed disabled:text-ds-fg-disabled',
+                  'disabled:cursor-not-allowed disabled:text-ds-placeholder',
                   acesa
-                    ? 'border border-ds-brand bg-ds-brand-subtle text-ds-brand-fg'
-                    : 'border border-ds-border bg-ds-surface text-ds-fg-muted hover:border-ds-border-strong hover:text-ds-fg active:bg-ds-bg-muted',
+                    ? 'border border-ds-brand bg-ds-brand-tint text-ds-link'
+                    : 'border border-ds-hairline bg-ds-base text-ds-subtle hover:border-ds-line hover:text-ds-strong active:bg-ds-recessed',
                 )}
               >
                 {sugestao.icon && <Icon icon={sugestao.icon} size={14} />}

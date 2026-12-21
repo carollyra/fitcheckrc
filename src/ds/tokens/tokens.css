@@ -1,124 +1,14 @@
 /*
  * Design system do Fitcheck, paleta Inverno: fundamentos.
- * As variáveis --ds-* guardam os valores (claro por padrão, escuro com data-ds-theme="dark" no <html>)
- * e o bloco @theme as expõe como utilitários do Tailwind com o prefixo ds (bg-ds-surface, text-ds-body…).
+ * As variáveis --ds-* guardam os valores (claro por padrão, escuro com data-mode="dark" em qualquer elemento pai)
+ * e o bloco @theme as expõe como utilitários do Tailwind com o prefixo ds (bg-ds-base, text-ds-subtle…).
  */
 :root {
-  color-scheme: light;
-
   /* ---------- Tamanhos que mudam no celular ---------- */
   --ds-tam-gigante: 112px;
   --ds-tam-hero: 80px;
   --ds-tam-secao: 56px;
   --ds-tam-subtitulo: 40px;
-
-  /* ---------- Paleta Inverno ---------- */
-  --ds-creme: #f3eee4;
-  --ds-papel: #fbf8f2;
-  --ds-linha: #e4ded3;
-  --ds-tinta: #161412;
-  --ds-pedra: #6e675e;
-  --ds-cinza-quente: #9a9286;
-  /* Tinta quente: bloco escuro de cards, marrom quase preto. */
-  --ds-tinta-quente: #2a2320;
-  --ds-papel-fundo: #f0eae0;
-
-  /* Blocos de cor sólidos: cards e grandes áreas de fundo. Nunca em gradiente. */
-  --ds-vinho: #5a1e2b;
-  --ds-marinho: #14213d;
-  --ds-musgo: #2f3b2a;
-  --ds-mostarda: #b8862b;
-  --ds-on-vinho: #f3eee4;
-  --ds-on-marinho: #f3eee4;
-  --ds-on-musgo: #f3eee4;
-  --ds-on-mostarda: #161412;
-
-  /* ---------- Neutros quentes ---------- */
-  --ds-gray-0: #ffffff;
-  --ds-gray-50: #fbf8f2;
-  --ds-gray-100: #f3eee4;
-  --ds-gray-200: #e4ded3;
-  --ds-gray-300: #d3cbbd;
-  --ds-gray-400: #9a9286;
-  --ds-gray-500: #6e675e;
-  --ds-gray-600: #4f4942;
-  --ds-gray-800: #2a2622;
-  --ds-gray-900: #1e1b18;
-  --ds-gray-950: #161412;
-
-  /* ---------- Marca: vinho ---------- */
-  --ds-vinho-50: #f6eaec;
-  --ds-vinho-100: #ebd3d8;
-  --ds-vinho-200: #d2a3ad;
-  --ds-vinho-300: #a86474;
-  --ds-vinho-400: #7e3545;
-  --ds-vinho-500: #5a1e2b;
-  --ds-vinho-600: #4c1924;
-  --ds-vinho-700: #3e141d;
-  --ds-vinho-800: #301017;
-  --ds-vinho-900: #220b10;
-
-  /* Marca-texto: destaque de trecho reescrito. */
-  --ds-marca-texto: rgb(184 134 43 / 0.35);
-
-  /* ---------- Papéis ---------- */
-  --ds-bg: #f3eee4;
-  --ds-bg-subtle: #eee8dc;
-  --ds-bg-muted: #ece5d8;
-  --ds-surface: #fbf8f2;
-  --ds-surface-raised: #fbf8f2;
-  --ds-surface-inverse: #161412;
-  --ds-border: #e4ded3;
-  --ds-border-strong: #d3cbbd;
-  --ds-fg: #161412;
-  --ds-fg-secondary: #333333;
-  --ds-fg-muted: #6e675e;
-  --ds-fg-subtle: #6e675e;
-  --ds-fg-quiet: #9a9286;
-  --ds-fg-disabled: #b3ab9e;
-  --ds-fg-inverse: #f3eee4;
-  --ds-brand: #5a1e2b;
-  --ds-brand-hover: #4c1924;
-  --ds-brand-pressed: #3e141d;
-  --ds-brand-subtle: #f0e2e1;
-  --ds-brand-subtle-hover: #ebd3d8;
-  --ds-brand-fg: #5a1e2b;
-  --ds-on-brand: #ffffff;
-  --ds-focus: #5a1e2b;
-  --ds-overlay: rgb(22 20 18 / 0.45);
-  --ds-glass: rgb(250 247 241 / 0.92);
-  --ds-glass-border: rgb(228 222 211 / 0.6);
-  --ds-hover: rgb(22 20 18 / 0.05);
-  --ds-pressed: rgb(22 20 18 / 0.09);
-  --ds-costura: #d3cbbd;
-  --ds-grade: #e4ded3;
-
-  /* ---------- Semânticas ---------- */
-  --ds-success-bg: #e3e8da;
-  --ds-success-fg: #2f3b2a;
-  --ds-success-border: #c9d2bb;
-  --ds-success-solid: #4c6b3c;
-  --ds-on-success: #ffffff;
-  --ds-warning-bg: #f4e8cc;
-  --ds-warning-fg: #7a5613;
-  --ds-warning-border: #e3cd95;
-  --ds-warning-solid: #b8862b;
-  --ds-on-warning: #161412;
-  --ds-danger-bg: #f6e3df;
-  --ds-danger-fg: #9b2c1f;
-  --ds-danger-border: #e8bdb4;
-  --ds-danger-solid: #b3372a;
-  --ds-danger-solid-hover: #9b2c1f;
-  --ds-info-bg: #e1e6f0;
-  --ds-info-fg: #14213d;
-  --ds-info-border: #bfc8db;
-  --ds-info-solid: #2c477f;
-
-  /* ---------- Sombras ---------- */
-  --ds-shadow-1: 0 1px 2px rgb(40 25 15 / 0.06);
-  --ds-shadow-2: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 30px rgb(0 0 0 / 0.06);
-  --ds-shadow-3: 0 1px 2px rgb(40 25 15 / 0.06), 0 12px 32px rgb(40 25 15 / 0.08);
-  --ds-shadow-4: 0 4px 8px rgb(40 25 15 / 0.06), 0 24px 60px rgb(40 25 15 / 0.16);
 
   /* ---------- Camadas ---------- */
   --ds-z-base: 0;
@@ -150,155 +40,185 @@
   }
 }
 
-[data-ds-theme="dark"] {
+/* Cores nomeadas pelo papel. O modo troca pelo atributo data-mode em qualquer elemento pai. */
+:root,
+[data-mode="light"] {
+  color-scheme: light;
+  --ds-canvas: #f3eee4;
+  --ds-base: #fbf8f2;
+  --ds-elevated: #ffffff;
+  --ds-recessed: #efe8dc;
+  --ds-tint: #f6f1e8;
+  --ds-contrast: #161412;
+  --ds-strong: #161412;
+  --ds-default: #2b2622;
+  --ds-subtle: #6e675e;
+  --ds-inactive: #9a9286;
+  --ds-placeholder: #a8a094;
+  --ds-inverse: #f3eee4;
+  --ds-link: #5a1e2b;
+  --ds-hairline: #e4ded3;
+  --ds-line: #d8d0c2;
+  --ds-brand: #5a1e2b;
+  --ds-brand-hover: #4a1823;
+  --ds-brand-tint: #f3e4e6;
+  --ds-on-brand: #ffffff;
+  --ds-marinho: #14213d;
+  --ds-musgo: #2f3b2a;
+  --ds-mostarda: #b8862b;
+  --ds-tinta-quente: #2a2320;
+  --ds-on-apoio: #f3eee4;
+  --ds-on-mostarda: #161412;
+  --ds-info: #14213d;
+  --ds-info-tint: #eaedf3;
+  --ds-info-texto: #14213d;
+  --ds-info-borda: #cdd4e2;
+  --ds-sucesso: #2f3b2a;
+  --ds-sucesso-tint: #e8ebe3;
+  --ds-sucesso-texto: #263021;
+  --ds-sucesso-borda: #cfd6c6;
+  --ds-alerta: #b8862b;
+  --ds-alerta-tint: #f6eedc;
+  --ds-alerta-texto: #6f4e12;
+  --ds-alerta-borda: #e6d5a9;
+  --ds-erro: #5a1e2b;
+  --ds-erro-tint: #f3e4e6;
+  --ds-erro-texto: #4a1823;
+  --ds-erro-borda: #e3c3c8;
+  --ds-on-status: #ffffff;
+  --ds-on-alerta: #161412;
+  --ds-focus: #5a1e2b;
+  --ds-hover: rgb(22 20 18 / 0.05);
+  --ds-pressed: rgb(22 20 18 / 0.09);
+  --ds-overlay: rgb(22 20 18 / 0.45);
+  --ds-glass: rgb(250 247 241 / 0.92);
+  --ds-marca-texto: rgb(184 134 43 / 0.35);
+  --ds-sobre-midia: #ffffff;
+  --ds-sobre-midia-texto: #161412;
+  --ds-sobre-midia-hover: #f3eee4;
+
+  /* Sombras quase invisíveis: a separação vem das linhas finas. */
+  --ds-shadow-1: 0 1px 2px rgb(22 20 18 / 0.04);
+  --ds-shadow-2: 0 1px 2px rgb(22 20 18 / 0.04), 0 4px 12px rgb(22 20 18 / 0.04);
+  --ds-shadow-3: 0 2px 4px rgb(22 20 18 / 0.04), 0 12px 28px rgb(22 20 18 / 0.06);
+  --ds-shadow-4: 0 4px 8px rgb(22 20 18 / 0.05), 0 24px 48px rgb(22 20 18 / 0.1);
+}
+
+[data-mode="dark"] {
   color-scheme: dark;
-
-  --ds-marca-texto: rgb(184 134 43 / 0.4);
-
-  --ds-bg: #161412;
-  --ds-bg-subtle: #1c1917;
-  --ds-bg-muted: #262220;
-  --ds-surface: #1e1b18;
-  --ds-surface-raised: #2a2622;
-  --ds-surface-inverse: #f3eee4;
-  --ds-border: #2f2a26;
-  --ds-border-strong: #443e38;
-  --ds-fg: #f3eee4;
-  --ds-fg-secondary: #d9d2c5;
-  --ds-fg-muted: #a8a094;
-  --ds-fg-subtle: #9a9286;
-  --ds-fg-quiet: #7d766b;
-  --ds-fg-disabled: #5c554d;
-  --ds-fg-inverse: #161412;
+  --ds-canvas: #12100e;
+  --ds-base: #1a1715;
+  --ds-elevated: #221e1b;
+  --ds-recessed: #0e0c0b;
+  --ds-tint: #1e1a17;
+  --ds-contrast: #f3eee4;
+  --ds-strong: #f3eee4;
+  --ds-default: #ddd5c8;
+  --ds-subtle: #a8a094;
+  --ds-inactive: #857d72;
+  --ds-placeholder: #6e675e;
+  --ds-inverse: #161412;
+  --ds-link: #e0a3af;
+  --ds-hairline: #2a2521;
+  --ds-line: #3a332e;
   --ds-brand: #7a2a3b;
   --ds-brand-hover: #8c3347;
-  --ds-brand-pressed: #9c3d52;
-  --ds-brand-subtle: #2a1319;
-  --ds-brand-subtle-hover: #381a22;
-  --ds-brand-fg: #dba0ac;
+  --ds-brand-tint: #2a1319;
   --ds-on-brand: #ffffff;
-  --ds-focus: #c97b8b;
-  --ds-overlay: rgb(0 0 0 / 0.64);
-  --ds-glass: rgb(30 27 24 / 0.86);
-  --ds-glass-border: rgb(255 255 255 / 0.08);
+  --ds-marinho: #14213d;
+  --ds-musgo: #2f3b2a;
+  --ds-mostarda: #b8862b;
+  --ds-tinta-quente: #2a2320;
+  --ds-on-apoio: #f3eee4;
+  --ds-on-mostarda: #161412;
+  --ds-info: #9db2dc;
+  --ds-info-tint: #131b2e;
+  --ds-info-texto: #c3d0ea;
+  --ds-info-borda: #22335a;
+  --ds-sucesso: #a9c399;
+  --ds-sucesso-tint: #1a2117;
+  --ds-sucesso-texto: #c4d8b8;
+  --ds-sucesso-borda: #2f3b2a;
+  --ds-alerta: #d9a94a;
+  --ds-alerta-tint: #2a2010;
+  --ds-alerta-texto: #e7c377;
+  --ds-alerta-borda: #4d3a14;
+  --ds-erro: #e0a3af;
+  --ds-erro-tint: #2a1319;
+  --ds-erro-texto: #edc0c8;
+  --ds-erro-borda: #4f202b;
+  --ds-on-status: #12100e;
+  --ds-on-alerta: #12100e;
+  --ds-focus: #e0a3af;
   --ds-hover: rgb(255 255 255 / 0.06);
   --ds-pressed: rgb(255 255 255 / 0.1);
-  --ds-costura: #443e38;
-  --ds-grade: #262220;
+  --ds-overlay: rgb(0 0 0 / 0.64);
+  --ds-glass: rgb(26 23 21 / 0.88);
+  --ds-marca-texto: rgb(184 134 43 / 0.4);
+  --ds-sobre-midia: #ffffff;
+  --ds-sobre-midia-texto: #161412;
+  --ds-sobre-midia-hover: #f3eee4;
 
-  --ds-success-bg: #1d2619;
-  --ds-success-fg: #a9c399;
-  --ds-success-border: #2f3b2a;
-  --ds-success-solid: #4c6b3c;
-  --ds-warning-bg: #2a2010;
-  --ds-warning-fg: #dcae55;
-  --ds-warning-border: #4d3a14;
-  --ds-warning-solid: #b8862b;
-  --ds-danger-bg: #2c1512;
-  --ds-danger-fg: #e58d80;
-  --ds-danger-border: #55231c;
-  --ds-danger-solid: #b3372a;
-  --ds-danger-solid-hover: #c84a3c;
-  --ds-info-bg: #131b2e;
-  --ds-info-fg: #9db2dc;
-  --ds-info-border: #22335a;
-  --ds-info-solid: #2c477f;
-
-  --ds-shadow-1: 0 1px 2px rgb(0 0 0 / 0.5);
-  --ds-shadow-2: 0 2px 4px rgb(0 0 0 / 0.4), 0 6px 16px rgb(0 0 0 / 0.4);
-  --ds-shadow-3: 0 4px 8px rgb(0 0 0 / 0.4), 0 16px 40px rgb(0 0 0 / 0.5);
-  --ds-shadow-4: 0 8px 16px rgb(0 0 0 / 0.5), 0 32px 80px rgb(0 0 0 / 0.6);
+  --ds-shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --ds-shadow-2: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 12px rgb(0 0 0 / 0.3);
+  --ds-shadow-3: 0 2px 4px rgb(0 0 0 / 0.4), 0 12px 28px rgb(0 0 0 / 0.4);
+  --ds-shadow-4: 0 4px 8px rgb(0 0 0 / 0.5), 0 24px 48px rgb(0 0 0 / 0.5);
 }
 
 @theme inline {
   /* Cores */
-  --color-ds-gray-0: var(--ds-gray-0);
-  --color-ds-gray-50: var(--ds-gray-50);
-  --color-ds-gray-100: var(--ds-gray-100);
-  --color-ds-gray-200: var(--ds-gray-200);
-  --color-ds-gray-300: var(--ds-gray-300);
-  --color-ds-gray-400: var(--ds-gray-400);
-  --color-ds-gray-500: var(--ds-gray-500);
-  --color-ds-gray-600: var(--ds-gray-600);
-  --color-ds-gray-800: var(--ds-gray-800);
-  --color-ds-gray-900: var(--ds-gray-900);
-  --color-ds-gray-950: var(--ds-gray-950);
-  --color-ds-vinho-50: var(--ds-vinho-50);
-  --color-ds-vinho-100: var(--ds-vinho-100);
-  --color-ds-vinho-200: var(--ds-vinho-200);
-  --color-ds-vinho-300: var(--ds-vinho-300);
-  --color-ds-vinho-400: var(--ds-vinho-400);
-  --color-ds-vinho-500: var(--ds-vinho-500);
-  --color-ds-vinho-600: var(--ds-vinho-600);
-  --color-ds-vinho-700: var(--ds-vinho-700);
-  --color-ds-vinho-800: var(--ds-vinho-800);
-  --color-ds-vinho-900: var(--ds-vinho-900);
-  --color-ds-creme: var(--ds-creme);
-  --color-ds-papel: var(--ds-papel);
-  --color-ds-linha: var(--ds-linha);
-  --color-ds-tinta: var(--ds-tinta);
-  --color-ds-pedra: var(--ds-pedra);
-  --color-ds-cinza-quente: var(--ds-cinza-quente);
-  --color-ds-tinta-quente: var(--ds-tinta-quente);
-  --color-ds-papel-fundo: var(--ds-papel-fundo);
-  --color-ds-vinho: var(--ds-vinho);
+  --color-ds-canvas: var(--ds-canvas);
+  --color-ds-base: var(--ds-base);
+  --color-ds-elevated: var(--ds-elevated);
+  --color-ds-recessed: var(--ds-recessed);
+  --color-ds-tint: var(--ds-tint);
+  --color-ds-contrast: var(--ds-contrast);
+  --color-ds-strong: var(--ds-strong);
+  --color-ds-default: var(--ds-default);
+  --color-ds-subtle: var(--ds-subtle);
+  --color-ds-inactive: var(--ds-inactive);
+  --color-ds-placeholder: var(--ds-placeholder);
+  --color-ds-inverse: var(--ds-inverse);
+  --color-ds-link: var(--ds-link);
+  --color-ds-hairline: var(--ds-hairline);
+  --color-ds-line: var(--ds-line);
+  --color-ds-brand: var(--ds-brand);
+  --color-ds-brand-hover: var(--ds-brand-hover);
+  --color-ds-brand-tint: var(--ds-brand-tint);
+  --color-ds-on-brand: var(--ds-on-brand);
   --color-ds-marinho: var(--ds-marinho);
   --color-ds-musgo: var(--ds-musgo);
   --color-ds-mostarda: var(--ds-mostarda);
-  --color-ds-on-vinho: var(--ds-on-vinho);
-  --color-ds-on-marinho: var(--ds-on-marinho);
-  --color-ds-on-musgo: var(--ds-on-musgo);
+  --color-ds-tinta-quente: var(--ds-tinta-quente);
+  --color-ds-on-apoio: var(--ds-on-apoio);
   --color-ds-on-mostarda: var(--ds-on-mostarda);
-  --color-ds-marca-texto: var(--ds-marca-texto);
-  --color-ds-bg: var(--ds-bg);
-  --color-ds-bg-subtle: var(--ds-bg-subtle);
-  --color-ds-bg-muted: var(--ds-bg-muted);
-  --color-ds-surface: var(--ds-surface);
-  --color-ds-surface-raised: var(--ds-surface-raised);
-  --color-ds-surface-inverse: var(--ds-surface-inverse);
-  --color-ds-border: var(--ds-border);
-  --color-ds-border-strong: var(--ds-border-strong);
-  --color-ds-fg: var(--ds-fg);
-  --color-ds-fg-secondary: var(--ds-fg-secondary);
-  --color-ds-fg-muted: var(--ds-fg-muted);
-  --color-ds-fg-subtle: var(--ds-fg-subtle);
-  --color-ds-fg-quiet: var(--ds-fg-quiet);
-  --color-ds-fg-disabled: var(--ds-fg-disabled);
-  --color-ds-fg-inverse: var(--ds-fg-inverse);
-  --color-ds-brand: var(--ds-brand);
-  --color-ds-brand-hover: var(--ds-brand-hover);
-  --color-ds-brand-pressed: var(--ds-brand-pressed);
-  --color-ds-brand-subtle: var(--ds-brand-subtle);
-  --color-ds-brand-subtle-hover: var(--ds-brand-subtle-hover);
-  --color-ds-brand-fg: var(--ds-brand-fg);
-  --color-ds-on-brand: var(--ds-on-brand);
+  --color-ds-info: var(--ds-info);
+  --color-ds-info-tint: var(--ds-info-tint);
+  --color-ds-info-texto: var(--ds-info-texto);
+  --color-ds-info-borda: var(--ds-info-borda);
+  --color-ds-sucesso: var(--ds-sucesso);
+  --color-ds-sucesso-tint: var(--ds-sucesso-tint);
+  --color-ds-sucesso-texto: var(--ds-sucesso-texto);
+  --color-ds-sucesso-borda: var(--ds-sucesso-borda);
+  --color-ds-alerta: var(--ds-alerta);
+  --color-ds-alerta-tint: var(--ds-alerta-tint);
+  --color-ds-alerta-texto: var(--ds-alerta-texto);
+  --color-ds-alerta-borda: var(--ds-alerta-borda);
+  --color-ds-erro: var(--ds-erro);
+  --color-ds-erro-tint: var(--ds-erro-tint);
+  --color-ds-erro-texto: var(--ds-erro-texto);
+  --color-ds-erro-borda: var(--ds-erro-borda);
+  --color-ds-on-status: var(--ds-on-status);
+  --color-ds-on-alerta: var(--ds-on-alerta);
   --color-ds-focus: var(--ds-focus);
-  --color-ds-overlay: var(--ds-overlay);
-  --color-ds-glass: var(--ds-glass);
-  --color-ds-glass-border: var(--ds-glass-border);
   --color-ds-hover: var(--ds-hover);
   --color-ds-pressed: var(--ds-pressed);
-  --color-ds-costura: var(--ds-costura);
-  --color-ds-grade: var(--ds-grade);
-  --color-ds-on-success: var(--ds-on-success);
-  --color-ds-on-warning: var(--ds-on-warning);
-  --color-ds-success-bg: var(--ds-success-bg);
-  --color-ds-success-fg: var(--ds-success-fg);
-  --color-ds-success-border: var(--ds-success-border);
-  --color-ds-success-solid: var(--ds-success-solid);
-  --color-ds-warning-bg: var(--ds-warning-bg);
-  --color-ds-warning-fg: var(--ds-warning-fg);
-  --color-ds-warning-border: var(--ds-warning-border);
-  --color-ds-warning-solid: var(--ds-warning-solid);
-  --color-ds-danger-bg: var(--ds-danger-bg);
-  --color-ds-danger-fg: var(--ds-danger-fg);
-  --color-ds-danger-border: var(--ds-danger-border);
-  --color-ds-danger-solid: var(--ds-danger-solid);
-  --color-ds-danger-solid-hover: var(--ds-danger-solid-hover);
-  --color-ds-info-bg: var(--ds-info-bg);
-  --color-ds-info-fg: var(--ds-info-fg);
-  --color-ds-info-border: var(--ds-info-border);
-  --color-ds-info-solid: var(--ds-info-solid);
+  --color-ds-overlay: var(--ds-overlay);
+  --color-ds-glass: var(--ds-glass);
+  --color-ds-marca-texto: var(--ds-marca-texto);
+  --color-ds-sobre-midia: var(--ds-sobre-midia);
+  --color-ds-sobre-midia-texto: var(--ds-sobre-midia-texto);
+  --color-ds-sobre-midia-hover: var(--ds-sobre-midia-hover);
 
   /* Sombras */
   --shadow-ds-1: var(--ds-shadow-1);
@@ -415,8 +335,8 @@
 @layer components {
   /* Raiz de qualquer tela feita com o design system. */
   .ds {
-    background-color: var(--ds-bg);
-    color: var(--ds-fg);
+    background-color: var(--ds-canvas);
+    color: var(--ds-default);
     font-family: var(--font-ds-sans);
     font-optical-sizing: auto;
     font-variant-numeric: tabular-nums;
@@ -434,7 +354,7 @@
 
   /* Segunda linha de um título, em cinza quente. */
   .ds-destaque {
-    color: var(--ds-fg-quiet);
+    color: var(--ds-inactive);
   }
 
   /* Rótulo: 12px, peso 500, caixa alta, espaçado. */
@@ -444,7 +364,7 @@
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--ds-fg-subtle);
+    color: var(--ds-subtle);
   }
 
   /* Trecho reescrito: marca-texto mostarda na metade de baixo da linha. */
@@ -455,10 +375,10 @@
   }
 
   /* Grade fina de 32px. */
-  .ds-grade {
+  .ds-hairline {
     background-image:
-      linear-gradient(to right, var(--ds-grade) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--ds-grade) 1px, transparent 1px);
+      linear-gradient(to right, var(--ds-hairline) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--ds-hairline) 1px, transparent 1px);
     background-size: 32px 32px;
   }
 
@@ -469,36 +389,35 @@
   }
 
   /* Divisor tracejado, na horizontal ou na vertical. */
-  .ds-costura {
+  .ds-line {
     height: 1px;
-    background-image: linear-gradient(to right, var(--ds-costura) 4px, transparent 4px);
+    background-image: linear-gradient(to right, var(--ds-line) 4px, transparent 4px);
     background-size: 8px 1px;
     background-repeat: repeat-x;
   }
 
   .ds-costura-vertical {
     width: 1px;
-    background-image: linear-gradient(to bottom, var(--ds-costura) 4px, transparent 4px);
+    background-image: linear-gradient(to bottom, var(--ds-line) 4px, transparent 4px);
     background-size: 1px 8px;
     background-repeat: repeat-y;
   }
 
   /* Contorno tracejado por dentro da peça. */
   .ds-pesponto {
-    outline: 1px dashed var(--ds-costura);
+    outline: 1px dashed var(--ds-line);
     outline-offset: -6px;
   }
 
   /* Vidro. */
   .ds-vidro {
-    border: 1px solid var(--ds-glass-border);
     background-color: var(--ds-glass);
     backdrop-filter: blur(16px);
   }
 
   /* Esqueleto com brilho passando. */
   .ds-esqueleto {
-    background-image: linear-gradient(90deg, var(--ds-bg-muted) 25%, var(--ds-border) 50%, var(--ds-bg-muted) 75%);
+    background-image: linear-gradient(90deg, var(--ds-recessed) 25%, var(--ds-hairline) 50%, var(--ds-recessed) 75%);
     background-size: 200% 100%;
     animation: var(--animate-ds-brilho);
   }

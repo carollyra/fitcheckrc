@@ -79,7 +79,7 @@ import { BolhaFala } from '@/ds/components/BolhaFala'
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-muted">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-subtle">
           O avatar leva o nome como texto alternativo e a marca do produto fica escondida de leitores de tela, já que o nome vem logo ao lado. A
           foto só é pedida quando a bolha chega perto da tela; até lá aparecem as iniciais.
         </p>
@@ -251,7 +251,7 @@ const itens: MapaConexoesItem[] = [
       </Secao>
 
       <Secao titulo="Responsivo e acessibilidade">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-muted">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-subtle">
           A partir de 1024px de janela o palco abre com as posições e as linhas. Abaixo disso os itens viram uma grade de duas colunas (768px) ou
           uma coluna, as linhas somem e o nó central fecha a lista. A marcação é uma lista comum, com o nó central como último item, e as linhas
           ficam fora da leitura de tela.

@@ -114,7 +114,7 @@ function Rolagem({
           style={{ opacity: midiaOpacidade, scale: midiaEscala, paddingTop: offsetTop }}
         >
           <div
-            className="overflow-hidden rounded-ds-xl border border-ds-border bg-ds-bg-muted shadow-ds-4 md:rounded-ds-2xl"
+            className="overflow-hidden rounded-ds-xl border border-ds-hairline bg-ds-recessed shadow-ds-4 md:rounded-ds-2xl"
             style={{ width: `min(92vw, calc((100svh - ${offsetTop + 96}px) * ${mediaRatio}))`, aspectRatio: mediaRatio }}
           >
             {media(midiaAtiva && aVista)}
@@ -144,7 +144,7 @@ function Parada({ children, media, caption, mediaRatio = 16 / 9, items, counts =
         </Nuvem3D>
       </div>
       <figure data-abertura-midia="" className="mx-auto flex w-full max-w-ds-conteudo flex-col items-center gap-16 px-20 pb-80 md:px-32">
-        <div className="w-full overflow-hidden rounded-ds-xl border border-ds-border bg-ds-bg-muted shadow-ds-3 md:rounded-ds-2xl" style={{ aspectRatio: mediaRatio }}>
+        <div className="w-full overflow-hidden rounded-ds-xl border border-ds-hairline bg-ds-recessed shadow-ds-3 md:rounded-ds-2xl" style={{ aspectRatio: mediaRatio }}>
           {media(false)}
         </div>
         {caption && <figcaption className="ds-rotulo">{caption}</figcaption>}

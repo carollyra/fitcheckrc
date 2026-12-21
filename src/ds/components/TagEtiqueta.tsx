@@ -16,32 +16,32 @@ type Tom = { caixa: string; hover: string; ponto: string; leitura: string }
 
 const estados: Record<TagEtiquetaState, Tom> = {
   apagada: {
-    caixa: 'border-ds-border bg-ds-bg-subtle text-ds-fg-muted',
-    hover: 'hover:border-ds-border-strong hover:bg-ds-bg-muted',
-    ponto: 'border border-ds-fg-disabled',
+    caixa: 'border-ds-hairline bg-ds-tint text-ds-subtle',
+    hover: 'hover:border-ds-line hover:bg-ds-recessed',
+    ponto: 'border border-ds-placeholder',
     leitura: 'não avaliada',
   },
   acesa: {
-    caixa: 'border-ds-border-strong bg-ds-surface text-ds-fg',
-    hover: 'hover:bg-ds-bg-subtle',
-    ponto: 'bg-ds-success-solid',
+    caixa: 'border-ds-line bg-ds-base text-ds-strong',
+    hover: 'hover:bg-ds-tint',
+    ponto: 'bg-ds-sucesso',
     leitura: 'encontrada',
   },
   parcial: {
-    caixa: 'border-ds-border-strong bg-ds-surface text-ds-fg',
-    hover: 'hover:bg-ds-bg-subtle',
-    ponto: 'bg-ds-warning-solid',
+    caixa: 'border-ds-line bg-ds-base text-ds-strong',
+    hover: 'hover:bg-ds-tint',
+    ponto: 'bg-ds-alerta',
     leitura: 'encontrada em parte',
   },
   faltando: {
-    caixa: 'border-dashed border-ds-danger-solid/60 bg-transparent text-ds-fg-secondary',
-    hover: 'hover:bg-ds-danger-bg',
-    ponto: 'bg-ds-danger-solid',
+    caixa: 'border-dashed border-ds-erro/60 bg-transparent text-ds-default',
+    hover: 'hover:bg-ds-erro-tint',
+    ponto: 'bg-ds-erro',
     leitura: 'falta no currículo',
   },
   sugerida: {
-    caixa: 'border-ds-brand bg-ds-brand-subtle text-ds-fg',
-    hover: 'hover:bg-ds-brand-subtle-hover',
+    caixa: 'border-ds-brand bg-ds-brand-tint text-ds-strong',
+    hover: 'hover:bg-ds-brand-tint',
     ponto: 'bg-ds-brand',
     leitura: 'sugerida pelo Fitcheck',
   },
@@ -96,7 +96,7 @@ export function TagEtiqueta({ state = 'apagada', size = 'md', count, onClick, di
                 initial={{ scale: 1, opacity: 0.6 }}
                 animate={{ scale: 3.2, opacity: 0 }}
                 transition={{ duration: 0.5, ease: 'easeOut' }}
-                className="absolute inset-0 rounded-ds-full bg-ds-success-solid"
+                className="absolute inset-0 rounded-ds-full bg-ds-sucesso"
               />
             )}
           </motion.span>
@@ -105,7 +105,7 @@ export function TagEtiqueta({ state = 'apagada', size = 'md', count, onClick, di
       <span className="relative">{children}</span>
       <span className="sr-only">, {tom.leitura}</span>
       {count !== undefined && count !== null && (
-        <span className={cn('relative font-medium text-ds-fg-subtle', medida.meta)}>{count}</span>
+        <span className={cn('relative font-medium text-ds-subtle', medida.meta)}>{count}</span>
       )}
       {aceitar && (
         <svg
@@ -117,7 +117,7 @@ export function TagEtiqueta({ state = 'apagada', size = 'md', count, onClick, di
           stroke="currentColor"
           strokeWidth="1.5"
           strokeLinecap="round"
-          className="relative shrink-0 text-ds-fg-muted"
+          className="relative shrink-0 text-ds-subtle"
         >
           <path d="M5 1.5v7M1.5 5h7" />
         </svg>

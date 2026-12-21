@@ -167,7 +167,7 @@ export function Popover({ children, content, placement = 'bottom', arrow = false
               transition={reduzir ? transicao(0.12) : molaSuave}
               style={{ top: lugar?.top ?? 0, left: lugar?.left ?? 0, transformOrigin: origem[lado], maxWidth: 'calc(100vw - 16px)' }}
               className={cn(
-                'fixed w-max rounded-ds-md border border-ds-border bg-ds-surface-raised p-16 font-ds-sans text-ds-legenda text-ds-fg shadow-ds-3 outline-none',
+                'fixed w-max rounded-ds-md border border-ds-hairline bg-ds-elevated p-16 font-ds-sans text-ds-legenda text-ds-strong shadow-ds-3 outline-none',
                 /* Aberto de dentro de um modal, precisa ficar na camada dele. */
                 sobreModal ? 'z-(--ds-z-modal)' : 'z-(--ds-z-dropdown)',
                 className,
@@ -180,7 +180,7 @@ export function Popover({ children, content, placement = 'bottom', arrow = false
                     [vertical ? 'left' : 'top']: lugar.seta - 5,
                     [lado === 'bottom' ? 'top' : lado === 'top' ? 'bottom' : lado === 'right' ? 'left' : 'right']: -6,
                   }}
-                  className={cn('absolute size-10 rotate-45 border-ds-border bg-ds-surface-raised', bordaDaSeta[lado])}
+                  className={cn('absolute size-10 rotate-45 border-ds-hairline bg-ds-elevated', bordaDaSeta[lado])}
                 />
               )}
               {typeof content === 'function' ? content(fecharDevolvendo) : content}

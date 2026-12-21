@@ -55,9 +55,9 @@ const ordem: Record<CardAnaliseKeywordState, number> = { tem: 0, parcial: 1, fal
 const estadoDaTag: Record<CardAnaliseKeywordState, TagEtiquetaState> = { tem: 'acesa', parcial: 'parcial', faltando: 'faltando', sugerida: 'sugerida' }
 
 const legenda: Array<{ estado: CardAnaliseKeywordState; rotulo: string; ponto: string }> = [
-  { estado: 'tem', rotulo: 'Tem', ponto: 'bg-ds-success-solid' },
-  { estado: 'parcial', rotulo: 'Parcial', ponto: 'bg-ds-warning-solid' },
-  { estado: 'faltando', rotulo: 'Faltando', ponto: 'bg-ds-danger-solid' },
+  { estado: 'tem', rotulo: 'Tem', ponto: 'bg-ds-sucesso' },
+  { estado: 'parcial', rotulo: 'Parcial', ponto: 'bg-ds-alerta' },
+  { estado: 'faltando', rotulo: 'Faltando', ponto: 'bg-ds-erro' },
   { estado: 'sugerida', rotulo: 'Sugerida', ponto: 'bg-ds-brand' },
 ]
 
@@ -97,9 +97,9 @@ export function CardAnalise({
           <div className="flex items-center gap-16">
             <ScoreRing value={score} size="sm" aria-label={`Aderência à vaga de ${role}`} animateOnMount={animateOnMount} />
             <div className="flex min-w-0 flex-1 flex-col gap-2">
-              <h3 className="truncate text-ds-corpo font-semibold text-ds-fg">{role}</h3>
-              <p className="truncate text-ds-legenda text-ds-fg-muted">
-                {analysisId && <span className="text-ds-pequeno text-ds-fg-subtle">{analysisId} · </span>}
+              <h3 className="truncate text-ds-corpo font-semibold text-ds-strong">{role}</h3>
+              <p className="truncate text-ds-legenda text-ds-subtle">
+                {analysisId && <span className="text-ds-pequeno text-ds-subtle">{analysisId} · </span>}
                 {company}
               </p>
             </div>
@@ -112,7 +112,7 @@ export function CardAnalise({
                 </li>
               ))}
             </ul>
-            <p className="shrink-0 text-ds-legenda font-medium text-ds-fg-secondary">
+            <p className="shrink-0 text-ds-legenda font-medium text-ds-default">
               {contagem}
               <span className="sr-only"> palavras da vaga encontradas</span>
             </p>
@@ -129,9 +129,9 @@ export function CardAnalise({
           <div className="flex flex-col gap-24 @min-[600px]:flex-row @min-[600px]:items-center @min-[600px]:justify-between">
             <div className="flex min-w-0 flex-col gap-8">
               <p className="ds-rotulo">{['Análise', analysisId].filter(Boolean).join(' · ')}</p>
-              <h3 className="text-ds-texto-grande font-semibold text-ds-fg @min-[600px]:text-ds-titulo-card">{role}</h3>
-              <p className="text-ds-legenda text-ds-fg-muted">{company}</p>
-              {updatedAt && <p className="text-ds-pequeno text-ds-fg-subtle">{updatedAt}</p>}
+              <h3 className="text-ds-texto-grande font-semibold text-ds-strong @min-[600px]:text-ds-titulo-card">{role}</h3>
+              <p className="text-ds-legenda text-ds-subtle">{company}</p>
+              {updatedAt && <p className="text-ds-pequeno text-ds-subtle">{updatedAt}</p>}
             </div>
             <div className="flex shrink-0 justify-center @min-[600px]:justify-end">
               {meter === 'regua' ? (
@@ -142,12 +142,12 @@ export function CardAnalise({
             </div>
           </div>
 
-          <div aria-hidden="true" className="ds-costura w-full" />
+          <div aria-hidden="true" className="ds-line w-full" />
 
           <section aria-label="Palavras da vaga" className="flex flex-col gap-14">
             <div className="flex flex-wrap items-center justify-between gap-x-16 gap-y-8">
               <h4 className="ds-rotulo">
-                Palavras da vaga · <span className="text-ds-fg">{contagem}</span>
+                Palavras da vaga · <span className="text-ds-strong">{contagem}</span>
                 <span className="sr-only"> encontradas</span>
               </h4>
               <ul role="list" aria-hidden="true" className="ds-rotulo flex flex-wrap items-center gap-x-12 gap-y-4">
@@ -176,7 +176,7 @@ export function CardAnalise({
           {improvements.length > 0 && (
             <section aria-label="Pontos a melhorar" className="flex flex-col gap-4">
               <h4 className="ds-rotulo">
-                Pontos a melhorar · <span className="text-ds-fg">{improvements.length}</span>
+                Pontos a melhorar · <span className="text-ds-strong">{improvements.length}</span>
               </h4>
               <ol role="list" className="flex flex-col">
                 {improvements.map((ponto, indice) => (
@@ -184,16 +184,16 @@ export function CardAnalise({
                     key={ponto.id}
                     className={cn(
                       'flex flex-col gap-12 py-14 @min-[600px]:flex-row @min-[600px]:items-center @min-[600px]:gap-16',
-                      indice > 0 && 'border-t border-ds-border',
+                      indice > 0 && 'border-t border-ds-hairline',
                     )}
                   >
                     <div className="flex min-w-0 flex-1 gap-12">
-                      <span aria-hidden="true" className="w-20 shrink-0 pt-2 text-ds-legenda font-medium text-ds-fg-subtle">
+                      <span aria-hidden="true" className="w-20 shrink-0 pt-2 text-ds-legenda font-medium text-ds-subtle">
                         {numero(indice + 1)}
                       </span>
                       <div className="flex min-w-0 flex-col gap-2">
-                        <p className="text-ds-legenda font-medium text-ds-fg">{ponto.title}</p>
-                        {ponto.description && <p className="text-ds-legenda text-ds-fg-muted">{ponto.description}</p>}
+                        <p className="text-ds-legenda font-medium text-ds-strong">{ponto.title}</p>
+                        {ponto.description && <p className="text-ds-legenda text-ds-subtle">{ponto.description}</p>}
                       </div>
                     </div>
                     {onImprove && (
@@ -251,7 +251,7 @@ function Esqueleto({ compact, className }: { compact: boolean; className?: strin
               <Skeleton variant="block" width={200} height={96} />
             </span>
           </div>
-          <div aria-hidden="true" className="ds-costura w-full" />
+          <div aria-hidden="true" className="ds-line w-full" />
           <div className="flex flex-col gap-14">
             <Skeleton width={140} height={12} />
             <div className="flex flex-wrap gap-8">

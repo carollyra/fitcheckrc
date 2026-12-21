@@ -26,7 +26,7 @@ function Traco({ tracejado, vertical, animar, atraso = 0 }: TracoProps) {
   const classes = cn(
     'block flex-1',
     vertical ? 'w-px' : 'h-px',
-    !tracejado ? 'bg-ds-border' : vertical ? 'ds-costura-vertical' : 'ds-costura',
+    !tracejado ? 'bg-ds-hairline' : vertical ? 'ds-costura-vertical' : 'ds-line',
   )
   if (!animar) return <span className={classes} />
 

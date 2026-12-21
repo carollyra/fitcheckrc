@@ -61,7 +61,7 @@ export function DiffReescrevendo({ label = 'exp_02 · L12', ...moldura }: DiffRe
     <Moldura duracao={TOTAL} {...moldura}>
       {({ v }) => (
         <>
-          <rect {...traco} x={20} y={30} width={200} height={120} rx={8} fill="var(--ds-surface)" />
+          <rect {...traco} x={20} y={30} width={200} height={120} rx={8} fill="var(--ds-base)" />
           <text {...legenda} x={32} y={51}>
             {label}
           </text>
@@ -96,7 +96,7 @@ export function DiffReescrevendo({ label = 'exp_02 · L12', ...moldura }: DiffRe
 
           <motion.g variants={v(antigo)}>
             {ANTIGAS.map((w, i) => (
-              <rect key={i} x={X_ANTIGAS[i]} y={Y - 4} width={w} height={8} rx={2.5} fill="var(--ds-border-strong)" />
+              <rect key={i} x={X_ANTIGAS[i]} y={Y - 4} width={w} height={8} rx={2.5} fill="var(--ds-line)" />
             ))}
             <motion.path variants={v(risco)} {...traco} d={`M${INICIO - 2} ${Y}H${FIM_ANTIGO + 2}`} />
           </motion.g>
@@ -110,7 +110,7 @@ export function DiffReescrevendo({ label = 'exp_02 · L12', ...moldura }: DiffRe
               width={w}
               height={8}
               rx={2.5}
-              fill="var(--ds-fg)"
+              fill="var(--ds-strong)"
             />
           ))}
 

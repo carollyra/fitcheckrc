@@ -82,15 +82,15 @@ export function CardPlano({
         {/* Com espaço, o respiro interno sobe de 24 para 32px. */}
         <article aria-labelledby={idNome} className="flex h-full flex-col gap-24 @min-[300px]:p-8">
           <div className="flex flex-col gap-8">
-            <h3 id={idNome} className="text-ds-texto-grande font-semibold text-ds-fg">
+            <h3 id={idNome} className="text-ds-texto-grande font-semibold text-ds-strong">
               {name}
             </h3>
-            <p className="min-h-40 text-ds-legenda text-ds-fg-muted">{description}</p>
+            <p className="min-h-40 text-ds-legenda text-ds-subtle">{description}</p>
           </div>
 
           <div className="flex flex-col gap-6">
-            <p className="flex items-baseline gap-6 text-ds-fg">
-              <span className="text-ds-legenda text-ds-fg-muted">R$</span>
+            <p className="flex items-baseline gap-6 text-ds-strong">
+              <span className="text-ds-legenda text-ds-subtle">R$</span>
               <span className="relative inline-flex shrink-0 overflow-hidden text-ds-subtitulo font-medium tabular-nums">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span
@@ -105,11 +105,11 @@ export function CardPlano({
                   </motion.span>
                 </AnimatePresence>
               </span>
-              <span className="text-ds-legenda text-ds-fg-muted">/mês</span>
+              <span className="text-ds-legenda text-ds-subtle">/mês</span>
             </p>
-            <p className="min-h-36 text-ds-legenda text-ds-fg-muted">
+            <p className="min-h-36 text-ds-legenda text-ds-subtle">
               {apoio}
-              {period === 'anual' && !gratis && desconto && <span className="font-medium text-ds-success-fg"> · {desconto}</span>}
+              {period === 'anual' && !gratis && desconto && <span className="font-medium text-ds-sucesso-texto"> · {desconto}</span>}
             </p>
           </div>
 
@@ -125,7 +125,7 @@ export function CardPlano({
             {current ? 'Seu plano atual' : ctaLabel}
           </Button>
 
-          <div aria-hidden="true" className="ds-costura w-full" />
+          <div aria-hidden="true" className="ds-line w-full" />
 
           <p className="ds-rotulo -mb-8">
             Recursos · {incluidos}/{features.length}
@@ -134,11 +134,11 @@ export function CardPlano({
             {features.map((recurso) => {
               const { label, included = true } = typeof recurso === 'string' ? { label: recurso } : recurso
               return (
-                <li key={label} className={cn('flex gap-10 text-ds-legenda', included ? 'text-ds-fg-secondary' : 'text-ds-fg-disabled')}>
+                <li key={label} className={cn('flex gap-10 text-ds-legenda', included ? 'text-ds-default' : 'text-ds-placeholder')}>
                   <Icon
                     icon={included ? TickSquare : Minus}
                     size={20}
-                    className={included ? 'text-ds-fg' : undefined}
+                    className={included ? 'text-ds-strong' : undefined}
                   />
                   <span>
                     {!included && <span className="sr-only">Não inclui: </span>}
@@ -239,7 +239,7 @@ export function GradePlanos({
           ]}
         />
         {yearlyBadge && (
-          <span className="absolute top-1/2 left-full ml-12 -translate-y-1/2 text-ds-legenda font-medium whitespace-nowrap text-ds-success-fg">
+          <span className="absolute top-1/2 left-full ml-12 -translate-y-1/2 text-ds-legenda font-medium whitespace-nowrap text-ds-sucesso-texto">
             <span className="sr-only">No anual: </span>
             {yearlyBadge}
           </span>

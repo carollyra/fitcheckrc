@@ -27,9 +27,9 @@ export type FaixaCTAProps = {
 }
 
 const fundos: Record<FaixaCTAVariant, string> = {
-  clara: 'border border-ds-border bg-ds-surface',
-  creme: 'border border-ds-border bg-ds-bg-subtle',
-  vinho: 'bg-ds-vinho',
+  clara: 'border border-ds-hairline bg-ds-base',
+  creme: 'border border-ds-hairline bg-ds-tint',
+  vinho: 'bg-ds-brand',
   marinho: 'bg-ds-marinho',
 }
 
@@ -85,10 +85,10 @@ export function FaixaCTA({
       >
         <div className={cn('flex flex-col gap-16', centro && 'items-center')}>
           {eyebrow && <p className="ds-rotulo">{eyebrow}</p>}
-          <Titulo id={idTitulo} className="max-w-ds-prosa text-ds-titulo-card text-balance text-ds-fg @min-[640px]:text-ds-subtitulo">
+          <Titulo id={idTitulo} className="max-w-ds-prosa text-ds-titulo-card text-balance text-ds-strong @min-[640px]:text-ds-subtitulo">
             {comDestaque(title, highlight)}
           </Titulo>
-          {description && <p className="max-w-ds-prosa text-ds-corpo text-pretty text-ds-fg-muted">{description}</p>}
+          {description && <p className="max-w-ds-prosa text-ds-corpo text-pretty text-ds-subtle">{description}</p>}
         </div>
 
         <div className={cn('flex flex-col gap-14', centro && 'items-center')}>
@@ -102,7 +102,7 @@ export function FaixaCTA({
               </Button>
             )}
           </div>
-          {note && <p className="text-ds-pequeno text-ds-fg-subtle">{note}</p>}
+          {note && <p className="text-ds-pequeno text-ds-subtle">{note}</p>}
         </div>
       </div>
     </section>

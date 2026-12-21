@@ -30,26 +30,26 @@ const PROPS_COMUNS: PropDoc[] = [
 /** Conteúdo de verdade na frente do fundo, para dar noção de peso: rótulo, título com destaque e um card. */
 function Cena({ children }: { children: ReactNode }) {
   return (
-    <div className="relative isolate w-full overflow-hidden rounded-ds-sm border border-ds-border bg-ds-bg" style={{ minHeight: 320 }}>
+    <div className="relative isolate w-full overflow-hidden rounded-ds-sm border border-ds-hairline bg-ds-canvas" style={{ minHeight: 320 }}>
       {children}
       <div className="relative flex flex-col gap-24 p-24 md:flex-row md:items-center md:justify-between md:p-48">
         <div className="flex max-w-ds-prosa flex-col gap-12">
           <span className="ds-rotulo">Análise · CV-0427</span>
-          <h3 className="text-ds-texto-grande font-semibold text-ds-fg md:text-ds-titulo-card">
+          <h3 className="text-ds-texto-grande font-semibold text-ds-strong md:text-ds-titulo-card">
             Seu currículo, <span className="ds-destaque">sob medida</span> para a vaga
           </h3>
-          <p className="text-ds-legenda text-ds-fg-muted" style={{ maxWidth: 400 }}>
+          <p className="text-ds-legenda text-ds-subtle" style={{ maxWidth: 400 }}>
             O Fitcheck compara cada linha com o que a vaga pede e mostra onde ajustar.
           </p>
         </div>
-        <div className="flex w-full shrink-0 flex-col gap-12 rounded-ds-md border border-ds-border bg-ds-surface p-16 shadow-ds-2 md:w-240">
+        <div className="flex w-full shrink-0 flex-col gap-12 rounded-ds-md border border-ds-hairline bg-ds-base p-16 shadow-ds-2 md:w-240">
           <span className="ds-rotulo">Aderência</span>
           <span className="flex items-baseline gap-4">
-            <span className="text-ds-titulo-card font-medium text-ds-fg">92</span>
-            <span className="text-ds-legenda text-ds-fg-subtle">/100</span>
+            <span className="text-ds-titulo-card font-medium text-ds-strong">92</span>
+            <span className="text-ds-legenda text-ds-subtle">/100</span>
           </span>
-          <div className="ds-costura" />
-          <span className="text-ds-legenda text-ds-fg-muted">14 de 16 palavras da vaga presentes.</span>
+          <div className="ds-line" />
+          <span className="text-ds-legenda text-ds-subtle">14 de 16 palavras da vaga presentes.</span>
         </div>
       </div>
     </div>
@@ -59,7 +59,7 @@ function Cena({ children }: { children: ReactNode }) {
 /** Quadro pequeno para as grades de variantes. */
 function Quadro({ children, alto = false }: { children: ReactNode; alto?: boolean }) {
   return (
-    <div className={`relative w-full overflow-hidden rounded-ds-xs border border-ds-border bg-ds-bg ${alto ? 'h-200' : 'h-144'}`}>{children}</div>
+    <div className={`relative w-full overflow-hidden rounded-ds-xs border border-ds-hairline bg-ds-canvas ${alto ? 'h-200' : 'h-144'}`}>{children}</div>
   )
 }
 
@@ -445,7 +445,7 @@ import { FundoAura } from '@/ds/fundos/FundoAura'
       </Secao>
 
       <Secao titulo="Movimento">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-muted">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-subtle">
           Cada mancha faz um percurso curto em 19 a 30 segundos, só com transform. Com movimento reduzido, ficam paradas.
         </p>
       </Secao>
@@ -490,7 +490,7 @@ import { Brilho } from '@/ds/formas/Brilho'
             ]}
           />
           <div className="relative flex items-center gap-12">
-            <span className="text-ds-texto-grande font-semibold text-ds-fg">3 trechos reescritos</span>
+            <span className="text-ds-texto-grande font-semibold text-ds-strong">3 trechos reescritos</span>
             <Brilho size={24} variant="vinho" twinkle={pisca === 'sim'} />
             <Brilho size={12} twinkle={pisca === 'sim'} delay={0.8} className="-ml-6 self-start" />
           </div>
@@ -505,7 +505,7 @@ import { Brilho } from '@/ds/formas/Brilho'
             </Variante>
           ))}
           <Variante rotulo="neutro forte">
-            <Brilho size={32} className="text-ds-fg" />
+            <Brilho size={32} className="text-ds-strong" />
           </Variante>
           <Variante rotulo="twinkle">
             <Brilho size={32} variant="mostarda" twinkle />
@@ -533,7 +533,7 @@ import { Brilho } from '@/ds/formas/Brilho'
         <Props
           linhas={[
             { nome: 'size', tipo: 'number', padrao: '16', descricao: 'Lado, em px.' },
-            { nome: 'variant', tipo: "'neutro' | 'vinho' | 'mostarda'", padrao: "'neutro'", descricao: 'No neutro a cor vem de currentColor (text-ds-fg-subtle por padrão). Vinho e mostarda são sólidos.' },
+            { nome: 'variant', tipo: "'neutro' | 'vinho' | 'mostarda'", padrao: "'neutro'", descricao: 'No neutro a cor vem de currentColor (text-ds-subtle por padrão). Vinho e mostarda são sólidos.' },
             { nome: 'twinkle', tipo: 'boolean', padrao: 'false', descricao: 'Pisca devagar, encolhendo e voltando. Parado com movimento reduzido.' },
             { nome: 'delay', tipo: 'number', padrao: '0', descricao: 'Atraso do piscar, em segundos, para vários brilhos não piscarem juntos.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes extras, como a cor do neutro.' },
@@ -564,7 +564,7 @@ import { FormaPilula } from '@/ds/formas/FormaPilula'
           <div className="relative flex h-144 w-full items-center justify-center" style={{ maxWidth: 320 }}>
             <FormaPilula width={220} height={64} variant={variante} rotate={-8} className="absolute" />
             <FormaPilula width={160} height={48} filled rotate={4} className="absolute" />
-            <span className="relative text-ds-legenda text-ds-fg-muted">design system</span>
+            <span className="relative text-ds-legenda text-ds-subtle">design system</span>
           </div>
         </div>
       </Exemplo>
@@ -589,7 +589,7 @@ import { FormaPilula } from '@/ds/formas/FormaPilula'
             <FormaPilula width={48} height={48} variant="tracejada" />
           </Variante>
           <Variante rotulo="cor por className">
-            <FormaPilula className="text-ds-fg-subtle" />
+            <FormaPilula className="text-ds-subtle" />
           </Variante>
         </Variantes>
       </Secao>
@@ -632,11 +632,11 @@ import { Marcador } from '@/ds/formas/Marcador'
         <div className="flex w-full flex-col items-center gap-32">
           <SegmentedControl size="sm" aria-label="Forma" value={forma} onValueChange={(valor) => setForma(valor as MarcadorShape)} options={MARCAS.map((valor) => ({ value: valor, label: valor }))} />
           <div className="flex w-full flex-col items-center gap-12" style={{ maxWidth: 320 }}>
-            <div className="relative w-full rounded-ds-sm border border-ds-border bg-ds-surface p-16">
+            <div className="relative w-full rounded-ds-sm border border-ds-hairline bg-ds-base p-16">
               {forma === 'cantos' && <Marcador shape="cantos" offset={8} size={10} />}
               {forma === 'mira' && <Marcador shape="mira" className="absolute -top-12 -right-12" />}
               <span className="ds-rotulo">Resumo</span>
-              <p className="mt-4 text-ds-legenda text-ds-fg-muted">Designer de produto com 6 anos em fintechs, com foco em onboarding e métricas de ativação.</p>
+              <p className="mt-4 text-ds-legenda text-ds-subtle">Designer de produto com 6 anos em fintechs, com foco em onboarding e métricas de ativação.</p>
             </div>
             {forma === 'cota' && <Marcador shape="cota" label="320 px" />}
           </div>
@@ -646,17 +646,17 @@ import { Marcador } from '@/ds/formas/Marcador'
       <Secao titulo="Variantes">
         <Variantes colunas={3}>
           <Variante rotulo='shape="cantos"'>
-            <div className="relative h-48 w-104 rounded-ds-xs bg-ds-bg-muted">
+            <div className="relative h-48 w-104 rounded-ds-xs bg-ds-recessed">
               <Marcador shape="cantos" />
             </div>
           </Variante>
           <Variante rotulo="cantos para dentro (offset={-6})">
-            <div className="relative h-48 w-104 rounded-ds-xs bg-ds-bg-muted">
+            <div className="relative h-48 w-104 rounded-ds-xs bg-ds-recessed">
               <Marcador shape="cantos" offset={-6} />
             </div>
           </Variante>
           <Variante rotulo="cantos grandes (size={16})">
-            <div className="relative h-48 w-104 rounded-ds-xs bg-ds-bg-muted">
+            <div className="relative h-48 w-104 rounded-ds-xs bg-ds-recessed">
               <Marcador shape="cantos" size={16} offset={8} />
             </div>
           </Variante>
@@ -667,7 +667,7 @@ import { Marcador } from '@/ds/formas/Marcador'
             <Marcador shape="mira" size={40} />
           </Variante>
           <Variante rotulo="mira forte">
-            <Marcador shape="mira" className="text-ds-fg" />
+            <Marcador shape="mira" className="text-ds-strong" />
           </Variante>
           <Variante rotulo='shape="cota"'>
             <Marcador shape="cota" label="320 px" />

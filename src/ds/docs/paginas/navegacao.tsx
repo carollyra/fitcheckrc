@@ -31,7 +31,7 @@ const anular = (evento: { preventDefault: () => void }) => evento.preventDefault
 /* ---------------------------------- Navbar ---------------------------------- */
 
 const marca = (
-  <a href="#topo" onClick={anular} className="ds-foco rounded-ds-xs text-ds-corpo font-semibold text-ds-fg">
+  <a href="#topo" onClick={anular} className="ds-foco rounded-ds-xs text-ds-corpo font-semibold text-ds-strong">
     Fitcheck
   </a>
 )
@@ -51,7 +51,7 @@ const acoesDaBarra = (
 
 /** Fundo com a grade fina, para a barra translúcida ter o que deixar passar. */
 function Palco({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={`ds-grade relative isolate overflow-hidden bg-ds-bg ${className ?? ''}`}>{children}</div>
+  return <div className={`ds-hairline relative isolate overflow-hidden bg-ds-canvas ${className ?? ''}`}>{children}</div>
 }
 
 function PaginaNavbar() {
@@ -87,18 +87,18 @@ import { Button } from '@/ds/components/Button'
           </div>
           <Palco className="-mt-64 px-24 pt-144 pb-48">
             <div className="mx-auto flex max-w-ds-prosa flex-col items-center gap-12 text-center">
-              <p className="text-ds-titulo-card text-ds-fg">
+              <p className="text-ds-titulo-card text-ds-strong">
                 Seu currículo, <span className="ds-destaque">sob medida</span> para a vaga
               </p>
-              <p className="text-ds-legenda text-ds-fg-muted">Role para ver a barra flutuar sobre o conteúdo.</p>
+              <p className="text-ds-legenda text-ds-subtle">Role para ver a barra flutuar sobre o conteúdo.</p>
             </div>
           </Palco>
           <div className="flex flex-col gap-16 p-24">
             {['Aderência à vaga', 'Palavras-chave que faltam', 'Sugestões de ajuste', 'Edição por chat', 'Versão final em PDF'].map((titulo) => (
-              <div key={titulo} className="flex flex-col gap-8 rounded-ds-lg border border-ds-border bg-ds-surface p-20">
-                <p className="text-ds-corpo font-semibold text-ds-fg">{titulo}</p>
-                <div className="h-8 w-2/3 rounded-ds-full bg-ds-bg-muted" />
-                <div className="h-8 w-1/2 rounded-ds-full bg-ds-bg-muted" />
+              <div key={titulo} className="flex flex-col gap-8 rounded-ds-lg border border-ds-hairline bg-ds-base p-20">
+                <p className="text-ds-corpo font-semibold text-ds-strong">{titulo}</p>
+                <div className="h-8 w-2/3 rounded-ds-full bg-ds-recessed" />
+                <div className="h-8 w-1/2 rounded-ds-full bg-ds-recessed" />
               </div>
             ))}
           </div>
@@ -126,16 +126,16 @@ import { Button } from '@/ds/components/Button'
       <Secao titulo="Estados" descricao="Os links são texto, sem fundo: escurecem no hover e o da página atual fica em peso médio. NavbarAcao segue o mesmo peso, para ações de texto como Entrar.">
         <Variantes colunas={4}>
           <Variante rotulo="link">
-            <span className="inline-flex items-center text-ds-legenda text-ds-fg-secondary">Preços</span>
+            <span className="inline-flex items-center text-ds-legenda text-ds-default">Preços</span>
           </Variante>
           <Variante rotulo="link hover">
-            <span className="inline-flex items-center text-ds-legenda text-ds-fg">Preços</span>
+            <span className="inline-flex items-center text-ds-legenda text-ds-strong">Preços</span>
           </Variante>
           <Variante rotulo="link focus-visible">
-            <span className="inline-flex items-center rounded-ds-xs text-ds-legenda text-ds-fg-secondary outline-2 outline-offset-2 outline-ds-focus">Preços</span>
+            <span className="inline-flex items-center rounded-ds-xs text-ds-legenda text-ds-default outline-2 outline-offset-2 outline-ds-focus">Preços</span>
           </Variante>
           <Variante rotulo="link ativo">
-            <span className="inline-flex items-center text-ds-legenda font-medium text-ds-fg">Análise</span>
+            <span className="inline-flex items-center text-ds-legenda font-medium text-ds-strong">Análise</span>
           </Variante>
         </Variantes>
       </Secao>
@@ -145,13 +145,13 @@ import { Button } from '@/ds/components/Button'
         descricao="Quando o contêiner tem menos de 768px, links e ações vão para um painel. Ao abrir, o foco entra no primeiro link; Esc fecha e devolve o foco ao botão."
       >
         <Exemplo fundo="suave">
-          <div style={{ width: 360, height: 400 }} className="relative isolate max-w-full overflow-y-auto rounded-ds-lg border border-ds-border bg-ds-bg">
+          <div style={{ width: 360, height: 400 }} className="relative isolate max-w-full overflow-y-auto rounded-ds-lg border border-ds-hairline bg-ds-canvas">
             <div className="sticky top-12 z-(--ds-z-sticky) px-12">
               <Navbar fixed={false} brand={marca} links={linksDaBarra} actions={acoesDaBarra} />
             </div>
             <div className="flex flex-col gap-12 p-20">
               {[1, 2, 3, 4, 5].map((linha) => (
-                <div key={linha} className="h-72 rounded-ds-md bg-ds-bg-muted" />
+                <div key={linha} className="h-72 rounded-ds-md bg-ds-recessed" />
               ))}
             </div>
           </div>
@@ -159,7 +159,7 @@ import { Button } from '@/ds/components/Button'
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-default">
           Os links ficam dentro de um nav com nome e o link da página atual leva aria-current="page". O botão do menu informa aria-expanded e
           aria-controls. Com movimento reduzido, o painel abre e fecha só com fade.
         </p>
@@ -269,22 +269,22 @@ import { Home2 } from 'iconsax-react'
       <Secao titulo="Estados">
         <Variantes colunas={4}>
           <Variante rotulo="link">
-            <span className="text-ds-legenda text-ds-fg-muted">Análises</span>
+            <span className="text-ds-legenda text-ds-subtle">Análises</span>
           </Variante>
           <Variante rotulo="link hover">
-            <span className="text-ds-legenda text-ds-fg underline underline-offset-4">Análises</span>
+            <span className="text-ds-legenda text-ds-strong underline underline-offset-4">Análises</span>
           </Variante>
           <Variante rotulo="link focus-visible">
-            <span className="rounded-ds-xs text-ds-legenda text-ds-fg-muted outline-2 outline-offset-2 outline-ds-focus">Análises</span>
+            <span className="rounded-ds-xs text-ds-legenda text-ds-subtle outline-2 outline-offset-2 outline-ds-focus">Análises</span>
           </Variante>
           <Variante rotulo="atual">
-            <span className="text-ds-legenda font-medium text-ds-fg">Aderência</span>
+            <span className="text-ds-legenda font-medium text-ds-strong">Aderência</span>
           </Variante>
           <Variante rotulo="recolhido">
             <Breadcrumbs maxItems={2} items={trilha} />
           </Variante>
           <Variante rotulo="reticências hover">
-            <span className="flex min-h-28 items-center rounded-ds-xs bg-ds-hover px-6 text-ds-legenda text-ds-fg">…</span>
+            <span className="flex min-h-28 items-center rounded-ds-xs bg-ds-hover px-6 text-ds-legenda text-ds-strong">…</span>
           </Variante>
           <Variante rotulo="rótulo longo">
             <Breadcrumbs items={[{ label: 'Análises', href: '#a' }, { label: 'Pessoa desenvolvedora front-end sênior com foco em acessibilidade' }]} />
@@ -296,7 +296,7 @@ import { Home2 } from 'iconsax-react'
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-default">
           A trilha é um nav com nome e uma lista ordenada. O último item não é link e leva aria-current="page". Os separadores ficam fora da
           leitura e o botão das reticências diz quantos níveis esconde.
         </p>
@@ -357,7 +357,7 @@ const [aba, setAba] = useState('aderencia')
 `}
       >
         <Tabs label="Resultado da análise" value={aba} onValueChange={setAba} items={abas} />
-        <p className="mt-16 text-ds-pequeno text-ds-fg-subtle">value: {aba}</p>
+        <p className="mt-16 text-ds-pequeno text-ds-subtle">value: {aba}</p>
       </Exemplo>
 
       <Secao titulo="Variantes" descricao="Underline separa seções de uma página. Pill funciona como um seletor compacto, para trocar a visão de um mesmo conteúdo.">
@@ -421,45 +421,45 @@ const [aba, setAba] = useState('aderencia')
       <Secao titulo="Estados">
         <Variantes colunas={4}>
           <Variante rotulo="default">
-            <span className="inline-flex h-40 items-center text-ds-legenda font-medium text-ds-fg-muted">Etiquetas</span>
+            <span className="inline-flex h-40 items-center text-ds-legenda font-medium text-ds-subtle">Etiquetas</span>
           </Variante>
           <Variante rotulo="hover">
-            <span className="inline-flex h-40 items-center text-ds-legenda font-medium text-ds-fg">Etiquetas</span>
+            <span className="inline-flex h-40 items-center text-ds-legenda font-medium text-ds-strong">Etiquetas</span>
           </Variante>
           <Variante rotulo="selecionada">
-            <span className="relative inline-flex h-40 items-center text-ds-legenda font-medium text-ds-fg">
+            <span className="relative inline-flex h-40 items-center text-ds-legenda font-medium text-ds-strong">
               Etiquetas
-              <span className="absolute inset-x-0 bottom-0 h-2 rounded-ds-full bg-ds-fg" />
+              <span className="absolute inset-x-0 bottom-0 h-2 rounded-ds-full bg-ds-strong" />
             </span>
           </Variante>
           <Variante rotulo="focus-visible">
-            <span className="inline-flex h-40 items-center rounded-ds-xs px-4 text-ds-legenda font-medium text-ds-fg outline-2 outline-offset-2 outline-ds-focus">
+            <span className="inline-flex h-40 items-center rounded-ds-xs px-4 text-ds-legenda font-medium text-ds-strong outline-2 outline-offset-2 outline-ds-focus">
               Etiquetas
             </span>
           </Variante>
           <Variante rotulo="disabled">
-            <span className="inline-flex h-40 items-center text-ds-legenda font-medium text-ds-fg-disabled">Histórico</span>
+            <span className="inline-flex h-40 items-center text-ds-legenda font-medium text-ds-placeholder">Histórico</span>
           </Variante>
           <Variante rotulo="pill selecionada">
-            <span className="inline-flex rounded-ds-full bg-ds-bg-muted p-4">
-              <span className="inline-flex h-32 items-center rounded-ds-full bg-ds-surface-raised px-14 text-ds-legenda font-medium text-ds-fg shadow-ds-1">Etiquetas</span>
+            <span className="inline-flex rounded-ds-full bg-ds-recessed p-4">
+              <span className="inline-flex h-32 items-center rounded-ds-full bg-ds-elevated px-14 text-ds-legenda font-medium text-ds-strong shadow-ds-1">Etiquetas</span>
             </span>
           </Variante>
           <Variante rotulo="pill hover">
-            <span className="inline-flex rounded-ds-full bg-ds-bg-muted p-4">
-              <span className="inline-flex h-32 items-center rounded-ds-full px-14 text-ds-legenda font-medium text-ds-fg">Etiquetas</span>
+            <span className="inline-flex rounded-ds-full bg-ds-recessed p-4">
+              <span className="inline-flex h-32 items-center rounded-ds-full px-14 text-ds-legenda font-medium text-ds-strong">Etiquetas</span>
             </span>
           </Variante>
           <Variante rotulo="pill disabled">
-            <span className="inline-flex rounded-ds-full bg-ds-bg-muted p-4">
-              <span className="inline-flex h-32 items-center rounded-ds-full px-14 text-ds-legenda font-medium text-ds-fg-disabled">Histórico</span>
+            <span className="inline-flex rounded-ds-full bg-ds-recessed p-4">
+              <span className="inline-flex h-32 items-center rounded-ds-full px-14 text-ds-legenda font-medium text-ds-placeholder">Histórico</span>
             </span>
           </Variante>
         </Variantes>
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-default">
           Segue o padrão de abas com ativação automática: Tab entra na aba selecionada, as setas esquerda e direita trocam de aba, Home e End vão
           para a primeira e a última, e as desabilitadas são puladas. O painel recebe foco logo depois da lista, para o conteúdo ser lido sem
           passar pelas outras abas.
@@ -514,7 +514,7 @@ const [pagina, setPagina] = useState(3)
       >
         <div className="flex flex-col items-center gap-16">
           <Pagination count={12} page={pagina} onPageChange={setPagina} />
-          <p className="text-ds-legenda text-ds-fg-muted">
+          <p className="text-ds-legenda text-ds-subtle">
             Análises {(pagina - 1) * 10 + 1} a {pagina * 10} de 120
           </p>
         </div>
@@ -550,19 +550,19 @@ const [pagina, setPagina] = useState(3)
       <Secao titulo="Estados" descricao="Nas pontas, anterior ou próxima ficam desabilitadas, mas continuam alcançáveis pelo teclado.">
         <Variantes colunas={4}>
           <Variante rotulo="página">
-            <span className="flex size-40 items-center justify-center rounded-ds-full text-ds-legenda font-medium text-ds-fg-secondary">4</span>
+            <span className="flex size-40 items-center justify-center rounded-ds-full text-ds-legenda font-medium text-ds-default">4</span>
           </Variante>
           <Variante rotulo="hover">
-            <span className="flex size-40 items-center justify-center rounded-ds-full bg-ds-hover text-ds-legenda font-medium text-ds-fg">4</span>
+            <span className="flex size-40 items-center justify-center rounded-ds-full bg-ds-hover text-ds-legenda font-medium text-ds-strong">4</span>
           </Variante>
           <Variante rotulo="pressed">
-            <span className="flex size-40 items-center justify-center rounded-ds-full bg-ds-pressed text-ds-legenda font-medium text-ds-fg">4</span>
+            <span className="flex size-40 items-center justify-center rounded-ds-full bg-ds-pressed text-ds-legenda font-medium text-ds-strong">4</span>
           </Variante>
           <Variante rotulo="focus-visible">
-            <span className="flex size-40 items-center justify-center rounded-ds-full text-ds-legenda font-medium text-ds-fg-secondary outline-2 outline-offset-2 outline-ds-focus">4</span>
+            <span className="flex size-40 items-center justify-center rounded-ds-full text-ds-legenda font-medium text-ds-default outline-2 outline-offset-2 outline-ds-focus">4</span>
           </Variante>
           <Variante rotulo="atual">
-            <span className="flex size-40 items-center justify-center rounded-ds-full bg-ds-fg text-ds-legenda font-medium text-ds-fg-inverse">4</span>
+            <span className="flex size-40 items-center justify-center rounded-ds-full bg-ds-strong text-ds-legenda font-medium text-ds-inverse">4</span>
           </Variante>
           <Variante rotulo="primeira página">
             <Pagination compact count={12} page={1} label="Na primeira página" />
@@ -577,7 +577,7 @@ const [pagina, setPagina] = useState(3)
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-default">
           A paginação é um nav com nome. Cada botão diz a página a que leva, a atual leva aria-current="page" e as reticências ficam fora da
           leitura. Na versão compacta, o resumo "3 de 12" é anunciado quando muda.
         </p>
@@ -630,18 +630,18 @@ function gruposDaBarra(ativo: string, aoEscolher: (id: string) => void = () => {
   ]
 }
 
-const cabecalhoDaBarra = <span className="text-ds-corpo font-semibold text-ds-fg">Fitcheck</span>
+const cabecalhoDaBarra = <span className="text-ds-corpo font-semibold text-ds-strong">Fitcheck</span>
 
 function RodapeDaBarra({ recolhida = false }: { recolhida?: boolean }) {
   return (
     <div className="flex items-center gap-10">
-      <span className="flex size-32 shrink-0 items-center justify-center rounded-ds-full bg-ds-brand-subtle text-ds-brand-fg">
+      <span className="flex size-32 shrink-0 items-center justify-center rounded-ds-full bg-ds-brand-tint text-ds-link">
         <Profile size={16} color="currentColor" aria-hidden="true" />
       </span>
       {!recolhida && (
         <span className="flex min-w-0 flex-col">
-          <span className="truncate text-ds-legenda font-medium text-ds-fg">Carol Mendes</span>
-          <span className="truncate text-ds-pequeno text-ds-fg-muted">Plano Sob medida</span>
+          <span className="truncate text-ds-legenda font-medium text-ds-strong">Carol Mendes</span>
+          <span className="truncate text-ds-pequeno text-ds-subtle">Plano Sob medida</span>
         </span>
       )}
     </div>
@@ -699,9 +699,9 @@ const [recolhida, setRecolhida] = useState(false)
             groups={gruposDaBarra(ativo, setAtivo)}
           />
           <div className="flex min-w-0 flex-1 flex-col gap-12 p-24">
-            <p className="text-ds-texto-grande font-semibold text-ds-fg">{titulo}</p>
-            <div className="h-8 w-2/3 rounded-ds-full bg-ds-bg-muted" />
-            <div className="h-8 w-1/2 rounded-ds-full bg-ds-bg-muted" />
+            <p className="text-ds-texto-grande font-semibold text-ds-strong">{titulo}</p>
+            <div className="h-8 w-2/3 rounded-ds-full bg-ds-recessed" />
+            <div className="h-8 w-1/2 rounded-ds-full bg-ds-recessed" />
           </div>
         </div>
       </Exemplo>
@@ -709,12 +709,12 @@ const [recolhida, setRecolhida] = useState(false)
       <Secao titulo="Variantes" descricao="Expandida mostra rótulos, títulos de grupo e selos. Recolhida fica só com os ícones: o nome aparece numa dica ao passar o mouse ou focar, e o selo vira um ponto.">
         <Variantes colunas={2}>
           <Variante rotulo="expandida" className="items-stretch">
-            <div style={{ height: 420 }} className="overflow-hidden rounded-ds-md border border-ds-border">
+            <div style={{ height: 420 }} className="overflow-hidden rounded-ds-md border border-ds-hairline">
               <Sidebar header={cabecalhoDaBarra} footer={<RodapeDaBarra />} groups={gruposDaBarra('painel')} label="Barra expandida" />
             </div>
           </Variante>
           <Variante rotulo="collapsed" className="items-stretch">
-            <div style={{ height: 420 }} className="overflow-hidden rounded-ds-md border border-ds-border">
+            <div style={{ height: 420 }} className="overflow-hidden rounded-ds-md border border-ds-hairline">
               <Sidebar collapsed footer={<RodapeDaBarra recolhida />} groups={gruposDaBarra('painel')} label="Barra recolhida" />
             </div>
           </Variante>
@@ -724,10 +724,10 @@ const [recolhida, setRecolhida] = useState(false)
       <Secao titulo="Estados">
         <Variantes colunas={4}>
           {[
-            { rotulo: 'default', classe: 'text-ds-fg-secondary' },
-            { rotulo: 'hover', classe: 'bg-ds-hover text-ds-fg' },
-            { rotulo: 'pressed', classe: 'bg-ds-pressed text-ds-fg' },
-            { rotulo: 'focus-visible', classe: 'text-ds-fg-secondary outline-2 outline-offset-2 outline-ds-focus' },
+            { rotulo: 'default', classe: 'text-ds-default' },
+            { rotulo: 'hover', classe: 'bg-ds-hover text-ds-strong' },
+            { rotulo: 'pressed', classe: 'bg-ds-pressed text-ds-strong' },
+            { rotulo: 'focus-visible', classe: 'text-ds-default outline-2 outline-offset-2 outline-ds-focus' },
           ].map(({ rotulo, classe }) => (
             <Variante key={rotulo} rotulo={rotulo}>
               <span className={`flex h-36 w-full items-center gap-10 rounded-ds-sm px-10 text-ds-legenda ${classe}`}>
@@ -762,7 +762,7 @@ const [recolhida, setRecolhida] = useState(false)
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-default">
           A barra é um nav com nome e o item da página atual leva aria-current="page". O título de um grupo recolhível é um botão com
           aria-expanded, e os itens de um grupo fechado saem da ordem de tabulação. No modo recolhido, o nome de cada item continua disponível
           para leitores de tela.
@@ -821,7 +821,7 @@ const legais = [
   { label: 'Privacidade', href: '#privacidade' },
 ]
 
-const marcaDoRodape = <span className="text-ds-corpo font-semibold text-ds-fg">Fitcheck</span>
+const marcaDoRodape = <span className="text-ds-corpo font-semibold text-ds-strong">Fitcheck</span>
 
 function PaginaFooter() {
   const [variante, setVariante] = useState('completo')
@@ -922,13 +922,13 @@ import { Footer } from '@/ds/components/Footer'
       <Secao titulo="Estados" descricao="Os links do rodapé usam o Link na variante muted.">
         <Variantes colunas={4}>
           <Variante rotulo="link">
-            <span className="text-ds-legenda text-ds-fg-muted">Privacidade</span>
+            <span className="text-ds-legenda text-ds-subtle">Privacidade</span>
           </Variante>
           <Variante rotulo="link hover">
-            <span className="text-ds-legenda text-ds-fg underline underline-offset-4">Privacidade</span>
+            <span className="text-ds-legenda text-ds-strong underline underline-offset-4">Privacidade</span>
           </Variante>
           <Variante rotulo="link focus-visible">
-            <span className="rounded-ds-xs text-ds-legenda text-ds-fg-muted outline-2 outline-offset-2 outline-ds-focus">Privacidade</span>
+            <span className="rounded-ds-xs text-ds-legenda text-ds-subtle outline-2 outline-offset-2 outline-ds-focus">Privacidade</span>
           </Variante>
           <Variante rotulo="link externo">
             <div onClick={anular}>
@@ -939,7 +939,7 @@ import { Footer } from '@/ds/components/Footer'
           </Variante>
         </Variantes>
         <Exemplo titulo="Em contêiner estreito" descricao="As colunas se reorganizam pela largura do próprio rodapé." fundo="suave">
-          <div style={{ width: 360 }} className="max-w-full overflow-hidden rounded-ds-lg border border-ds-border" onClick={anular}>
+          <div style={{ width: 360 }} className="max-w-full overflow-hidden rounded-ds-lg border border-ds-hairline" onClick={anular}>
             <Footer brand={marcaDoRodape} tagline="Seu currículo medido contra cada vaga." columns={colunasDoRodape} legal={legais} copyright="© 2026 Fitcheck" version="v2.4.0" status={{ label: 'Operacional' }} />
           </div>
         </Exemplo>
@@ -989,7 +989,7 @@ import { Link } from '@/ds/components/Link'
 `}
       >
         <div className="flex max-w-ds-prosa flex-col items-start gap-16">
-          <p className="text-ds-corpo text-ds-fg-secondary">
+          <p className="text-ds-corpo text-ds-default">
             Sua aderência subiu para 82%. Veja{' '}
             <Link href="#mudancas" onClick={contar}>
               o que mudou
@@ -999,7 +999,7 @@ import { Link } from '@/ds/components/Link'
           <Link variant="standalone" href="#analises" onClick={contar}>
             Ver todas as análises
           </Link>
-          <p className="text-ds-pequeno text-ds-fg-subtle">cliques: {cliques}</p>
+          <p className="text-ds-pequeno text-ds-subtle">cliques: {cliques}</p>
         </div>
       </Exemplo>
 
@@ -1049,14 +1049,14 @@ import { Link } from '@/ds/components/Link'
           </Variante>
           <Variante rotulo="hover">
             <div onClick={anular}>
-              <Link size="md" href="#exemplo" className="decoration-ds-brand-fg">
+              <Link size="md" href="#exemplo" className="decoration-ds-link">
                 Ver etiquetas
               </Link>
             </div>
           </Variante>
           <Variante rotulo="pressed">
             <div onClick={anular}>
-              <Link size="md" href="#exemplo" className="text-ds-brand-pressed decoration-ds-brand-fg">
+              <Link size="md" href="#exemplo" className="text-ds-brand-hover decoration-ds-link">
                 Ver etiquetas
               </Link>
             </div>
@@ -1088,7 +1088,7 @@ import { Link } from '@/ds/components/Link'
           </Variante>
           <Variante rotulo="muted hover">
             <div onClick={anular}>
-              <Link variant="muted" href="#exemplo" className="text-ds-fg underline">
+              <Link variant="muted" href="#exemplo" className="text-ds-strong underline">
                 Ver etiquetas
               </Link>
             </div>
@@ -1097,7 +1097,7 @@ import { Link } from '@/ds/components/Link'
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-default">
           Link leva a algum lugar, botão faz alguma coisa: para ações, use o Button na variante link. O link externo abre em nova aba com
           rel="noopener noreferrer" e avisa isso a leitores de tela. Desabilitado, perde o destino e é anunciado como indisponível.
         </p>

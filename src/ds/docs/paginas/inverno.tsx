@@ -98,7 +98,7 @@ function PaginaHeroVideo() {
         titulo="Como se comporta"
         descricao="O pattern ocupa a janela inteira e depende da rolagem da página, por isso não tem exemplo vivo aqui: veja na página inicial."
       >
-        <ol className="flex max-w-ds-prosa list-decimal flex-col gap-8 pl-20 text-ds-legenda text-ds-fg-muted">
+        <ol className="flex max-w-ds-prosa list-decimal flex-col gap-8 pl-20 text-ds-legenda text-ds-subtle">
           <li>No topo, o vídeo cobre a tela, com o título em branco, o subtítulo e a chamada por cima.</li>
           <li>O trilho tem 230vh e o palco fica preso. Na rolagem, o vídeo encolhe até 70% e ganha cantos de 36px, enquanto o texto sobe 80px e some.</li>
           <li>Com o vídeo já em card, aparece a legenda abaixo dele.</li>
@@ -137,7 +137,7 @@ import { HeroVideo } from '@/ds/patterns/HeroVideo'
       </Secao>
 
       <Secao titulo="Acessibilidade e movimento reduzido">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-muted">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-subtle">
           O vídeo é decorativo e fica escondido de leitores de tela; ele só roda enquanto o palco aparece. Com movimento reduzido, o vídeo não é
           carregado: fica o poster parado em tela cheia, com o texto por cima, sem palco preso nem legenda.
         </p>
@@ -228,7 +228,7 @@ const itens: RodaItem[] = [
       </Secao>
 
       <Secao titulo="Comportamento">
-        <ul className="flex max-w-ds-prosa list-disc flex-col gap-8 pl-20 text-ds-legenda text-ds-fg-muted">
+        <ul className="flex max-w-ds-prosa list-disc flex-col gap-8 pl-20 text-ds-legenda text-ds-subtle">
           <li>Uma volta a cada 30 segundos, em velocidade constante. Os cards de baixo ficam maiores e por cima dos de trás.</li>
           <li>Cada card é um objeto com espessura: inclina até 14 graus na direção do cursor, tem uma leve rotação própria e um reflexo que acompanha a inclinação.</li>
           <li>O movimento horizontal do cursor soma ao giro; parado, a roda volta sozinha à velocidade de base.</li>
@@ -238,7 +238,7 @@ const itens: RodaItem[] = [
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-muted">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-subtle">
           Os cards são ilustração e ficam escondidos de leitores de tela; o que é lido é o título e o parágrafo. Só transform e opacity mudam a
           cada quadro.
         </p>

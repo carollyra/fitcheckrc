@@ -141,9 +141,9 @@ export function CampoAnalise({
       <div
         data-invalido={invalido || undefined}
         className={cn(
-          'group/campo relative flex flex-col gap-6 border bg-ds-surface shadow-ds-2 transition-shadow duration-200 ease-ds focus-within:shadow-ds-3',
+          'group/campo relative flex flex-col gap-6 border bg-ds-base shadow-ds-2 transition-shadow duration-200 ease-ds focus-within:shadow-ds-3',
           medida.caixa,
-          disabled ? 'border-ds-border bg-ds-bg-subtle' : invalido ? 'border-ds-danger-solid' : 'border-ds-border-strong',
+          disabled ? 'border-ds-hairline bg-ds-tint' : invalido ? 'border-ds-erro' : 'border-ds-line',
         )}
       >
         {/* Contorno vinho: aparece com o foco, para marcar onde a análise começa. */}
@@ -172,8 +172,8 @@ export function CampoAnalise({
             evento.currentTarget.form?.requestSubmit()
           }}
           className={cn(
-            'relative block w-full min-w-0 resize-none bg-transparent text-ds-fg outline-none placeholder:text-ds-fg-subtle',
-            'disabled:cursor-not-allowed disabled:text-ds-fg-disabled disabled:placeholder:text-ds-fg-disabled',
+            'relative block w-full min-w-0 resize-none bg-transparent text-ds-strong outline-none placeholder:text-ds-subtle',
+            'disabled:cursor-not-allowed disabled:text-ds-placeholder disabled:placeholder:text-ds-placeholder',
             medida.texto,
           )}
         />
@@ -199,7 +199,7 @@ export function CampoAnalise({
                   disabled={parado}
                   aria-label={arquivo ? `Trocar currículo anexado: ${arquivo.name}` : undefined}
                   onClick={() => seletor.current?.click()}
-                  className={cn('min-w-0 shrink', arquivo ? 'text-ds-fg' : 'text-ds-fg-muted')}
+                  className={cn('min-w-0 shrink', arquivo ? 'text-ds-strong' : 'text-ds-subtle')}
                 >
                   <span className={cn('truncate', arquivo && 'max-w-160')}>{arquivo ? arquivo.name : attachLabel}</span>
                 </Button>
@@ -217,13 +217,13 @@ export function CampoAnalise({
       </div>
 
       {erro ? (
-        <p id={`${id}-erro`} role="alert" className="flex items-center justify-center gap-6 text-center text-ds-legenda text-ds-danger-fg">
+        <p id={`${id}-erro`} role="alert" className="flex items-center justify-center gap-6 text-center text-ds-legenda text-ds-erro-texto">
           <Icon icon={InfoCircle} size={14} />
           {erro}
         </p>
       ) : (
         hint && (
-          <p id={`${id}-dica`} className="text-center text-ds-legenda text-ds-fg-muted">
+          <p id={`${id}-dica`} className="text-center text-ds-legenda text-ds-subtle">
             {hint}
           </p>
         )

@@ -59,7 +59,7 @@ export function Sheet({ open, onOpenChange, side = 'right', size = 'md', title, 
   return createPortal(
     <AnimatePresence>
       {open && (
-        <div key="sheet" className={cn('fixed inset-0 z-(--ds-z-modal) flex overflow-hidden font-ds-sans text-ds-fg', lado.moldura)}>
+        <div key="sheet" className={cn('fixed inset-0 z-(--ds-z-modal) flex overflow-hidden font-ds-sans text-ds-strong', lado.moldura)}>
           <motion.div
             aria-hidden="true"
             initial={{ opacity: 0 }}
@@ -87,7 +87,7 @@ export function Sheet({ open, onOpenChange, side = 'right', size = 'md', title, 
             dragElastic={{ top: 0, bottom: 1 }}
             onDragEnd={aoSoltar}
             style={{ maxWidth: larguras[side][size], maxHeight: embaixo ? '90dvh' : undefined }}
-            className={cn('relative flex w-full flex-col border border-ds-border bg-ds-surface-raised shadow-ds-4 outline-none', lado.painel, className)}
+            className={cn('relative flex w-full flex-col border border-ds-hairline bg-ds-elevated shadow-ds-4 outline-none', lado.painel, className)}
           >
             {embaixo && (
               <div
@@ -95,16 +95,16 @@ export function Sheet({ open, onOpenChange, side = 'right', size = 'md', title, 
                 onPointerDown={arrastavel ? (evento) => arraste.start(evento) : undefined}
                 className={cn('flex h-24 shrink-0 touch-none items-center justify-center', arrastavel && 'cursor-grab active:cursor-grabbing')}
               >
-                <span className="h-4 w-36 rounded-ds-full bg-ds-border-strong" />
+                <span className="h-4 w-36 rounded-ds-full bg-ds-line" />
               </div>
             )}
             <div className={cn('flex items-start gap-16 px-24 pb-4', embaixo ? 'pt-4' : 'pt-24')}>
               <div className="flex min-w-0 flex-1 flex-col gap-6">
-                <h2 id={`${id}-titulo`} className="text-ds-texto-grande font-semibold text-ds-fg">
+                <h2 id={`${id}-titulo`} className="text-ds-texto-grande font-semibold text-ds-strong">
                   {title}
                 </h2>
                 {description && (
-                  <p id={`${id}-descricao`} className="text-ds-legenda text-ds-fg-muted">
+                  <p id={`${id}-descricao`} className="text-ds-legenda text-ds-subtle">
                     {description}
                   </p>
                 )}
@@ -113,13 +113,13 @@ export function Sheet({ open, onOpenChange, side = 'right', size = 'md', title, 
                 type="button"
                 aria-label="Fechar"
                 onClick={fechar}
-                className="ds-foco -mt-4 -mr-8 flex size-32 shrink-0 cursor-pointer items-center justify-center rounded-ds-full text-ds-fg-muted transition-colors duration-200 ease-ds hover:bg-ds-hover hover:text-ds-fg active:bg-ds-pressed"
+                className="ds-foco -mt-4 -mr-8 flex size-32 shrink-0 cursor-pointer items-center justify-center rounded-ds-full text-ds-subtle transition-colors duration-200 ease-ds hover:bg-ds-hover hover:text-ds-strong active:bg-ds-pressed"
               >
                 <Icon icon={Add} size={24} className="rotate-45" />
               </button>
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto px-24 py-16 text-ds-legenda text-ds-fg-secondary">{children}</div>
-            {footer && <div className="flex flex-col-reverse gap-8 border-t border-ds-border px-24 py-16 sm:flex-row sm:justify-end">{footer}</div>}
+            <div className="min-h-0 flex-1 overflow-y-auto px-24 py-16 text-ds-legenda text-ds-default">{children}</div>
+            {footer && <div className="flex flex-col-reverse gap-8 border-t border-ds-hairline px-24 py-16 sm:flex-row sm:justify-end">{footer}</div>}
           </motion.div>
         </div>
       )}

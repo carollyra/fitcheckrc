@@ -81,10 +81,10 @@ export function HeroVideo({ id, sources, poster, title, description, action, cap
 
   const texto = (
     <>
-      <h1 id={titleId} className="m-0 text-[36px] text-ds-gray-0 leading-none font-semibold tracking-[-0.035em] text-balance @tela-md:text-[64px] @tela-lg:text-ds-hero">
+      <h1 id={titleId} className="m-0 text-[36px] text-ds-sobre-midia leading-none font-semibold tracking-[-0.035em] text-balance @tela-md:text-[64px] @tela-lg:text-ds-hero">
         {title}
       </h1>
-      {description && <p className="mx-auto mt-[22px] mb-[30px] max-w-[560px] text-ds-corpo text-ds-gray-0 opacity-90 @tela-md:text-ds-texto-grande">{description}</p>}
+      {description && <p className="mx-auto mt-[22px] mb-[30px] max-w-[560px] text-ds-corpo text-ds-sobre-midia opacity-90 @tela-md:text-ds-texto-grande">{description}</p>}
       {action}
     </>
   )
@@ -97,7 +97,7 @@ export function HeroVideo({ id, sources, poster, title, description, action, cap
           <img src={poster} alt="" className="size-full object-cover" />
           {sombra}
         </div>
-        <div className="relative z-2 max-w-[980px] px-24 text-center text-ds-gray-0">{texto}</div>
+        <div className="relative z-2 max-w-[980px] px-24 text-center text-ds-sobre-midia">{texto}</div>
       </section>
     )
   }
@@ -115,14 +115,14 @@ export function HeroVideo({ id, sources, poster, title, description, action, cap
         </motion.div>
         <motion.div
           style={{ opacity: opacidadeTexto, y: subidaTexto, pointerEvents: eventosTexto }}
-          className="relative z-2 max-w-[980px] px-24 text-center text-ds-gray-0"
+          className="relative z-2 max-w-[980px] px-24 text-center text-ds-sobre-midia"
         >
           {texto}
         </motion.div>
         {caption && (
           <motion.p
             style={{ opacity: opacidadeLegenda }}
-            className="absolute bottom-[7vh] left-1/2 z-3 m-0 w-max max-w-[calc(100%-48px)] -translate-x-1/2 text-center text-ds-corpo text-ds-fg-muted"
+            className="absolute bottom-[7vh] left-1/2 z-3 m-0 w-max max-w-[calc(100%-48px)] -translate-x-1/2 text-center text-ds-corpo text-ds-subtle"
           >
             {caption}
           </motion.p>

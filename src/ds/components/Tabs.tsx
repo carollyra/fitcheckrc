@@ -85,7 +85,7 @@ export function Tabs({ items, value, defaultValue, onValueChange, variant = 'und
           onKeyDown={aoTeclar}
           className={cn(
             'relative flex',
-            variant === 'underline' ? 'gap-20 border-b border-ds-border' : 'w-fit gap-2 rounded-ds-full bg-ds-bg-muted p-4',
+            variant === 'underline' ? 'gap-20 border-b border-ds-hairline' : 'w-fit gap-2 rounded-ds-full bg-ds-recessed p-4',
             fullWidth && 'w-full',
           )}
         >
@@ -105,9 +105,9 @@ export function Tabs({ items, value, defaultValue, onValueChange, variant = 'und
                 onClick={() => !item.disabled && escolher(item.value)}
                 className={cn(
                   'ds-foco group/aba relative inline-flex shrink-0 cursor-pointer items-center justify-center font-medium whitespace-nowrap transition-colors duration-200 ease-ds select-none',
-                  'aria-disabled:cursor-not-allowed aria-disabled:text-ds-fg-disabled',
+                  'aria-disabled:cursor-not-allowed aria-disabled:text-ds-placeholder',
                   variant === 'underline' ? cn('rounded-ds-xs', medida.underline) : cn('rounded-ds-full', medida.pill),
-                  selecionada ? 'text-ds-fg' : 'text-ds-fg-muted hover:text-ds-fg aria-disabled:hover:text-ds-fg-disabled',
+                  selecionada ? 'text-ds-strong' : 'text-ds-subtle hover:text-ds-strong aria-disabled:hover:text-ds-placeholder',
                   fullWidth && 'flex-1',
                 )}
               >
@@ -115,7 +115,7 @@ export function Tabs({ items, value, defaultValue, onValueChange, variant = 'und
                   <motion.span
                     layoutId={`${id}-indicador`}
                     transition={transicao}
-                    className="absolute inset-0 rounded-ds-full bg-ds-surface-raised shadow-ds-1"
+                    className="absolute inset-0 rounded-ds-full bg-ds-elevated shadow-ds-1"
                   />
                 )}
                 <span style={{ gap: 'inherit' }} className="relative inline-flex items-center">
@@ -125,9 +125,9 @@ export function Tabs({ items, value, defaultValue, onValueChange, variant = 'und
                     <span
                       className={cn(
                         'rounded-ds-xs px-6 text-ds-pequeno font-medium transition-colors duration-200 ease-ds',
-                        selecionada ? 'bg-ds-brand-subtle text-ds-brand-fg' : 'bg-ds-bg-muted text-ds-fg-muted',
-                        variant === 'pill' && !selecionada && 'bg-ds-border',
-                        item.disabled && 'text-ds-fg-disabled',
+                        selecionada ? 'bg-ds-brand-tint text-ds-link' : 'bg-ds-recessed text-ds-subtle',
+                        variant === 'pill' && !selecionada && 'bg-ds-hairline',
+                        item.disabled && 'text-ds-placeholder',
                       )}
                     >
                       {item.count}
@@ -138,7 +138,7 @@ export function Tabs({ items, value, defaultValue, onValueChange, variant = 'und
                   <motion.span
                     layoutId={`${id}-indicador`}
                     transition={transicao}
-                    className="absolute inset-x-0 -bottom-px h-2 rounded-ds-full bg-ds-fg"
+                    className="absolute inset-x-0 -bottom-px h-2 rounded-ds-full bg-ds-strong"
                   />
                 )}
               </button>
@@ -153,7 +153,7 @@ export function Tabs({ items, value, defaultValue, onValueChange, variant = 'und
           id={`${id}-painel-${ativa.value}`}
           aria-labelledby={`${id}-aba-${ativa.value}`}
           tabIndex={0}
-          className="ds-foco rounded-ds-sm text-ds-legenda text-ds-fg-secondary"
+          className="ds-foco rounded-ds-sm text-ds-legenda text-ds-default"
         >
           {ativa.content}
         </div>

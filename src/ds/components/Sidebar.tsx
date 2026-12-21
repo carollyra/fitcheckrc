@@ -49,7 +49,7 @@ type Dica = { texto: string; topo: number; esquerda: number }
 
 const classeItem =
   'ds-foco group/item relative flex h-36 w-full cursor-pointer items-center gap-10 rounded-ds-sm text-left text-ds-legenda transition-colors duration-200 ease-ds select-none ' +
-  'aria-disabled:cursor-not-allowed aria-disabled:text-ds-fg-disabled aria-disabled:hover:bg-transparent'
+  'aria-disabled:cursor-not-allowed aria-disabled:text-ds-placeholder aria-disabled:hover:bg-transparent'
 
 /** Navegação lateral agrupada, com grupos que recolhem e um modo estreito só com ícones. */
 export function Sidebar({ groups, collapsed = false, onCollapsedChange, header, footer, label = 'Seções', className }: SidebarProps) {
@@ -65,7 +65,7 @@ export function Sidebar({ groups, collapsed = false, onCollapsedChange, header, 
   return (
     <aside
       className={cn(
-        'flex h-full shrink-0 flex-col border-r border-ds-border bg-ds-bg-subtle font-ds-sans text-ds-fg transition-[width] duration-300 ease-ds motion-reduce:transition-none',
+        'flex h-full shrink-0 flex-col border-r border-ds-hairline bg-ds-tint font-ds-sans text-ds-strong transition-[width] duration-300 ease-ds motion-reduce:transition-none',
         collapsed ? 'w-64' : 'w-240',
         className,
       )}
@@ -82,7 +82,7 @@ export function Sidebar({ groups, collapsed = false, onCollapsedChange, header, 
                 esconderDica()
                 onCollapsedChange(!collapsed)
               }}
-              className="ds-foco flex size-32 shrink-0 cursor-pointer items-center justify-center rounded-ds-sm text-ds-fg-muted transition-colors duration-200 ease-ds hover:bg-ds-hover hover:text-ds-fg active:bg-ds-pressed"
+              className="ds-foco flex size-32 shrink-0 cursor-pointer items-center justify-center rounded-ds-sm text-ds-subtle transition-colors duration-200 ease-ds hover:bg-ds-hover hover:text-ds-strong active:bg-ds-pressed"
             >
               <Icon icon={collapsed ? SidebarRight : SidebarLeft} size={16} />
             </button>
@@ -105,7 +105,7 @@ export function Sidebar({ groups, collapsed = false, onCollapsedChange, header, 
 
       {footer && (
         <div className="shrink-0">
-          <div aria-hidden="true" className="ds-costura mx-12" />
+          <div aria-hidden="true" className="ds-line mx-12" />
           <div className={cn('overflow-hidden p-12', collapsed && 'flex justify-center')}>{footer}</div>
         </div>
       )}
@@ -115,7 +115,7 @@ export function Sidebar({ groups, collapsed = false, onCollapsedChange, header, 
           <div
             aria-hidden="true"
             style={{ top: dica.topo, left: dica.esquerda }}
-            className="pointer-events-none fixed z-(--ds-z-tooltip) -translate-y-1/2 rounded-ds-xs bg-ds-surface-inverse px-8 py-4 font-ds-sans text-ds-pequeno font-medium whitespace-nowrap text-ds-fg-inverse shadow-ds-2"
+            className="pointer-events-none fixed z-(--ds-z-tooltip) -translate-y-1/2 rounded-ds-xs bg-ds-contrast px-8 py-4 font-ds-sans text-ds-pequeno font-medium whitespace-nowrap text-ds-inverse shadow-ds-2"
           >
             {dica.texto}
           </div>,
@@ -154,14 +154,14 @@ function Grupo({ grupo, recolhida, primeiro, mostrarDica, esconderDica }: GrupoP
     <div className="flex flex-col gap-4">
       {grupo.title &&
         (recolhida ? (
-          !primeiro && <div aria-hidden="true" className="ds-costura mx-4 mb-8" />
+          !primeiro && <div aria-hidden="true" className="ds-line mx-4 mb-8" />
         ) : grupo.collapsible ? (
           <button
             type="button"
             aria-expanded={aberto}
             aria-controls={id}
             onClick={() => setAberto((valor) => !valor)}
-            className="ds-foco ds-rotulo flex h-28 w-full cursor-pointer items-center justify-between rounded-ds-xs px-10 transition-colors duration-200 ease-ds hover:text-ds-fg"
+            className="ds-foco ds-rotulo flex h-28 w-full cursor-pointer items-center justify-between rounded-ds-xs px-10 transition-colors duration-200 ease-ds hover:text-ds-strong"
           >
             <span className="truncate">{grupo.title}</span>
             <Icon
@@ -200,7 +200,7 @@ function Item({ item, recolhida, aoEntrar, aoSair }: ItemProps) {
   const classes = cn(
     classeItem,
     recolhida ? 'justify-center px-0' : 'px-10',
-    item.active ? 'bg-ds-pressed font-medium text-ds-fg' : 'text-ds-fg-secondary hover:bg-ds-hover hover:text-ds-fg active:bg-ds-pressed',
+    item.active ? 'bg-ds-pressed font-medium text-ds-strong' : 'text-ds-default hover:bg-ds-hover hover:text-ds-strong active:bg-ds-pressed',
   )
 
   const conteudo = (
@@ -208,7 +208,7 @@ function Item({ item, recolhida, aoEntrar, aoSair }: ItemProps) {
       <span className="relative flex">
         <Icon icon={item.icon} size={16} variant={item.active ? 'Bold' : 'Linear'} />
         {recolhida && item.badge !== undefined && (
-          <span aria-hidden="true" className="absolute -top-2 -right-2 size-6 rounded-ds-full bg-ds-brand ring-2 ring-ds-bg-subtle" />
+          <span aria-hidden="true" className="absolute -top-2 -right-2 size-6 rounded-ds-full bg-ds-brand ring-2 ring-ds-tint" />
         )}
       </span>
       <span className={cn('min-w-0 flex-1 truncate', recolhida && 'sr-only')}>{item.label}</span>
@@ -217,8 +217,8 @@ function Item({ item, recolhida, aoEntrar, aoSair }: ItemProps) {
           className={cn(
             'shrink-0 rounded-ds-xs text-ds-pequeno font-medium',
             recolhida && 'sr-only',
-            numero ? 'min-w-20 bg-ds-border px-6 py-2 text-center text-ds-fg-secondary' : 'bg-ds-brand-subtle px-6 py-2 text-ds-brand-fg',
-            item.disabled && 'bg-ds-bg-muted text-ds-fg-disabled',
+            numero ? 'min-w-20 bg-ds-hairline px-6 py-2 text-center text-ds-default' : 'bg-ds-brand-tint px-6 py-2 text-ds-link',
+            item.disabled && 'bg-ds-recessed text-ds-placeholder',
           )}
         >
           {item.badge}

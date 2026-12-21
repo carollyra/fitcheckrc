@@ -25,7 +25,7 @@ export function FormaPilula({ width = 120, height = 40, variant = 'linha', fille
       viewBox={`0 0 ${width} ${height}`}
       width={width}
       height={height}
-      className={cn('inline-block max-w-full shrink-0 text-ds-border-strong', className)}
+      className={cn('inline-block max-w-full shrink-0 text-ds-line', className)}
       style={rotate ? { transform: `rotate(${rotate}deg)` } : undefined}
     >
       <rect
@@ -34,8 +34,8 @@ export function FormaPilula({ width = 120, height = 40, variant = 'linha', fille
         width={width - 1}
         height={height - 1}
         rx={raio}
-        fill={filled ? 'var(--ds-surface)' : 'none'}
-        stroke={variant === 'vinho' ? 'var(--ds-brand-fg)' : 'currentColor'}
+        fill={filled ? 'var(--ds-base)' : 'none'}
+        stroke={variant === 'vinho' ? 'var(--ds-link)' : 'currentColor'}
         strokeWidth="1"
         strokeDasharray={variant === 'tracejada' ? '4 4' : undefined}
       />

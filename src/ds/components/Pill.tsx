@@ -9,24 +9,24 @@ export type PillSize = 'sm' | 'md' | 'lg'
 
 const variantes: Record<PillVariant, { base: string; clicavel: string; selecionada: string }> = {
   surface: {
-    base: 'border border-ds-border bg-ds-surface text-ds-fg',
-    clicavel: 'hover:border-ds-border-strong hover:bg-ds-bg-subtle active:bg-ds-bg-muted',
-    selecionada: 'border border-ds-fg bg-ds-fg text-ds-fg-inverse hover:bg-ds-fg-secondary active:bg-ds-fg-secondary',
+    base: 'border border-ds-hairline bg-ds-base text-ds-strong',
+    clicavel: 'hover:border-ds-line hover:bg-ds-tint active:bg-ds-recessed',
+    selecionada: 'border border-ds-strong bg-ds-strong text-ds-inverse hover:bg-ds-default active:bg-ds-default',
   },
   muted: {
-    base: 'border border-transparent bg-ds-bg-muted text-ds-fg-secondary',
-    clicavel: 'hover:bg-ds-border active:bg-ds-border-strong',
-    selecionada: 'border border-transparent bg-ds-fg text-ds-fg-inverse hover:bg-ds-fg-secondary active:bg-ds-fg-secondary',
+    base: 'border border-transparent bg-ds-recessed text-ds-default',
+    clicavel: 'hover:bg-ds-hairline active:bg-ds-line',
+    selecionada: 'border border-transparent bg-ds-strong text-ds-inverse hover:bg-ds-default active:bg-ds-default',
   },
   brand: {
-    base: 'border border-transparent bg-ds-brand-subtle text-ds-brand-fg',
-    clicavel: 'hover:bg-ds-brand-subtle-hover active:bg-ds-brand-subtle-hover',
-    selecionada: 'border border-transparent bg-ds-brand text-ds-on-brand hover:bg-ds-brand-hover active:bg-ds-brand-pressed',
+    base: 'border border-transparent bg-ds-brand-tint text-ds-link',
+    clicavel: 'hover:bg-ds-brand-tint active:bg-ds-brand-tint',
+    selecionada: 'border border-transparent bg-ds-brand text-ds-on-brand hover:bg-ds-brand-hover active:bg-ds-brand-hover',
   },
   glass: {
-    base: 'ds-vidro text-ds-fg',
-    clicavel: 'hover:bg-ds-surface active:bg-ds-surface',
-    selecionada: 'border border-ds-fg bg-ds-fg text-ds-fg-inverse hover:bg-ds-fg-secondary active:bg-ds-fg-secondary',
+    base: 'ds-vidro text-ds-strong',
+    clicavel: 'hover:bg-ds-base active:bg-ds-base',
+    selecionada: 'border border-ds-strong bg-ds-strong text-ds-inverse hover:bg-ds-default active:bg-ds-default',
   },
 }
 

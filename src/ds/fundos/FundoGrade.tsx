@@ -5,8 +5,8 @@ import { camadaDeFundo, mascara, type FundoComumProps, type FundoIntensity } fro
 export type FundoGradeMarks = 'none' | 'cruzes' | 'pontos'
 
 const tintas: Record<FundoIntensity, { linha: string; mestra: string; marca: string; opacidadeDaMarca: number }> = {
-  sutil: { linha: 'var(--ds-grade)', mestra: 'var(--ds-border-strong)', marca: 'var(--ds-fg-subtle)', opacidadeDaMarca: 0.55 },
-  media: { linha: 'var(--ds-border-strong)', mestra: 'var(--ds-fg-disabled)', marca: 'var(--ds-fg-subtle)', opacidadeDaMarca: 0.9 },
+  sutil: { linha: 'var(--ds-hairline)', mestra: 'var(--ds-line)', marca: 'var(--ds-subtle)', opacidadeDaMarca: 0.55 },
+  media: { linha: 'var(--ds-line)', mestra: 'var(--ds-placeholder)', marca: 'var(--ds-subtle)', opacidadeDaMarca: 0.9 },
 }
 
 /** Meio braço da cruz, em px. */

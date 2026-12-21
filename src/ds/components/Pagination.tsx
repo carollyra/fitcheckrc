@@ -70,9 +70,9 @@ export function Pagination({
   }
 
   const resumo = (
-    <span aria-live="polite" className={cn('px-8 whitespace-nowrap text-ds-fg-secondary', medida.texto, disabled && 'text-ds-fg-disabled')}>
+    <span aria-live="polite" className={cn('px-8 whitespace-nowrap text-ds-default', medida.texto, disabled && 'text-ds-placeholder')}>
       <span className="sr-only">Página </span>
-      <span className="font-medium text-ds-fg">{atual}</span> de <span className="">{total}</span>
+      <span className="font-medium text-ds-strong">{atual}</span> de <span className="">{total}</span>
     </span>
   )
 
@@ -95,7 +95,7 @@ export function Pagination({
           <ol role="list" className="hidden items-center gap-4 sm:flex">
             {intervalo(total, atual, siblings).map((item) =>
               typeof item === 'string' ? (
-                <li key={item} aria-hidden="true" className={cn('flex items-end justify-center pb-8 text-ds-fg-subtle', medida.caixa, medida.texto)}>
+                <li key={item} aria-hidden="true" className={cn('flex items-end justify-center pb-8 text-ds-subtle', medida.caixa, medida.texto)}>
                   …
                 </li>
               ) : (
@@ -112,8 +112,8 @@ export function Pagination({
                       medida.caixa,
                       medida.texto,
                       item === atual
-                        ? 'bg-ds-fg text-ds-fg-inverse aria-disabled:bg-ds-bg-muted aria-disabled:text-ds-fg-disabled'
-                        : 'text-ds-fg-secondary hover:bg-ds-hover hover:text-ds-fg active:bg-ds-pressed aria-disabled:bg-transparent aria-disabled:text-ds-fg-disabled',
+                        ? 'bg-ds-strong text-ds-inverse aria-disabled:bg-ds-recessed aria-disabled:text-ds-placeholder'
+                        : 'text-ds-default hover:bg-ds-hover hover:text-ds-strong active:bg-ds-pressed aria-disabled:bg-transparent aria-disabled:text-ds-placeholder',
                     )}
                   >
                     {item}

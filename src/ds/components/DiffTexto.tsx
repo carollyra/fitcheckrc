@@ -12,8 +12,8 @@ type Tipo = 'igual' | 'removido' | 'adicionado'
 type Trecho = { tipo: Tipo; palavras: string[]; /** Posição da primeira palavra entre as do mesmo tipo, para a sequência da animação. */ ordem: number }
 
 const tons: Record<DiffTone, string> = {
-  destaque: 'ds-marca-texto text-ds-fg',
-  success: 'rounded-ds-xs bg-ds-success-bg text-ds-success-fg',
+  destaque: 'ds-marca-texto text-ds-strong',
+  success: 'rounded-ds-xs bg-ds-sucesso-tint text-ds-sucesso-texto',
 }
 
 /** Diff de palavras pela maior subsequência comum: o bastante para uma linha de currículo. */
@@ -105,7 +105,7 @@ export function DiffTexto({
         if (trecho.tipo === 'removido') {
           return (
             <span key={chave}>
-              <del className="text-ds-fg-subtle no-underline">
+              <del className="text-ds-subtle no-underline">
                 <span className="sr-only">Removido: </span>
                 {trecho.palavras.map((palavra, posicao) => (
                   <span key={posicao}>
@@ -113,7 +113,7 @@ export function DiffTexto({
                       {palavra}
                       <motion.span
                         aria-hidden="true"
-                        className="absolute -inset-x-2 top-1/2 origin-left rounded-ds-full bg-ds-fg-subtle"
+                        className="absolute -inset-x-2 top-1/2 origin-left rounded-ds-full bg-ds-subtle"
                         style={{ height: 1.5 }}
                         initial={animar ? { scaleX: 0 } : false}
                         animate={{ scaleX: 1 }}
@@ -163,7 +163,7 @@ export function DiffTexto({
       <p className="ds-rotulo flex items-center gap-6">
         <span
           aria-hidden="true"
-          className={cn('size-6 shrink-0 rounded-ds-full', depois ? (tone === 'destaque' ? 'bg-ds-mostarda' : 'bg-ds-success-solid') : 'border border-ds-fg-subtle')}
+          className={cn('size-6 shrink-0 rounded-ds-full', depois ? (tone === 'destaque' ? 'bg-ds-mostarda' : 'bg-ds-sucesso') : 'border border-ds-subtle')}
         />
         <span className="min-w-0 truncate">{rotulo}</span>
         {/* Contador de palavras que saem ou entram. */}
@@ -173,20 +173,20 @@ export function DiffTexto({
           </span>
         )}
       </p>
-      <p className={cn('text-ds-legenda', depois ? 'text-ds-fg' : 'text-ds-fg-secondary')}>{desenhar(mostrar)}</p>
+      <p className={cn('text-ds-legenda', depois ? 'text-ds-strong' : 'text-ds-default')}>{desenhar(mostrar)}</p>
     </div>
   )
 
   let miolo: ReactNode
   if (mode === 'inline') {
-    miolo = <p className="p-16 text-ds-legenda text-ds-fg">{desenhar(['igual', 'removido', 'adicionado'])}</p>
+    miolo = <p className="p-16 text-ds-legenda text-ds-strong">{desenhar(['igual', 'removido', 'adicionado'])}</p>
   } else {
     const ladoALado = mode === 'lado-a-lado'
     miolo = (
       // A troca para colunas segue a largura do próprio componente, não a da janela.
       <div className={cn('flex flex-col', ladoALado && '@min-[480px]:flex-row')}>
         {painel(labels.before, ['igual', 'removido'], false)}
-        <div aria-hidden="true" className={cn('ds-costura mx-16', ladoALado && '@min-[480px]:hidden')} />
+        <div aria-hidden="true" className={cn('ds-line mx-16', ladoALado && '@min-[480px]:hidden')} />
         {ladoALado && <div aria-hidden="true" className="ds-costura-vertical my-16 hidden @min-[480px]:block" />}
         {painel(labels.after, ['igual', 'adicionado'], true)}
       </div>
@@ -197,11 +197,11 @@ export function DiffTexto({
     <div
       role="group"
       aria-label="Alteração sugerida"
-      className={cn('@container w-full overflow-hidden rounded-ds-lg border border-ds-border bg-ds-surface', className)}
+      className={cn('@container w-full overflow-hidden rounded-ds-lg border border-ds-hairline bg-ds-base', className)}
     >
       {miolo}
       {(onAccept || onReject) && (
-        <div className="flex items-center justify-end gap-8 border-t border-ds-border bg-ds-bg-subtle px-16 py-10">
+        <div className="flex items-center justify-end gap-8 border-t border-ds-hairline bg-ds-tint px-16 py-10">
           {onReject && (
             <Button variant="ghost" size="sm" onClick={onReject}>
               {rejectLabel}

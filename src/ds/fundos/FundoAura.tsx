@@ -12,9 +12,9 @@ const alturas: Record<FundoAuraPosition, string> = { top: '0%', center: '50%', b
 type Mancha = { cor: string; /** Centro, em % da largura. */ x: number; /** Lado, em % da largura. */ lado: number; desvioX: number[]; desvioY: number[]; segundos: number }
 
 const manchas: Mancha[] = [
-  { cor: 'var(--ds-border-strong)', x: 42, lado: 16, desvioX: [0, 28, -12, 0], desvioY: [0, -14, 10, 0], segundos: 24 },
-  { cor: 'var(--ds-border)', x: 51, lado: 19, desvioX: [0, -22, 16, 0], desvioY: [0, 12, -8, 0], segundos: 30 },
-  { cor: 'var(--ds-border-strong)', x: 60, lado: 14, desvioX: [0, -30, 8, 0], desvioY: [0, -10, 14, 0], segundos: 19 },
+  { cor: 'var(--ds-line)', x: 42, lado: 16, desvioX: [0, 28, -12, 0], desvioY: [0, -14, 10, 0], segundos: 24 },
+  { cor: 'var(--ds-hairline)', x: 51, lado: 19, desvioX: [0, -22, 16, 0], desvioY: [0, 12, -8, 0], segundos: 30 },
+  { cor: 'var(--ds-line)', x: 60, lado: 14, desvioX: [0, -30, 8, 0], desvioY: [0, -10, 14, 0], segundos: 19 },
 ]
 
 export type FundoAuraProps = FundoComumProps & {

@@ -49,10 +49,10 @@ export function TagAdicionada({ label = 'Kanban', ...moldura }: TagAdicionadaPro
             PALAVRAS-CHAVE
           </text>
           <g {...legenda} fontSize={11} textAnchor="end">
-            <motion.text x={196.5} y={38} fill="var(--ds-fg)" variants={v({ repouso: { opacity: 1, transition: volta }, vivo: janela(TOTAL, 0, TROCA) })}>
+            <motion.text x={196.5} y={38} fill="var(--ds-strong)" variants={v({ repouso: { opacity: 1, transition: volta }, vivo: janela(TOTAL, 0, TROCA) })}>
               {PASSOS - 1}
             </motion.text>
-            <motion.text x={196.5} y={38} fill="var(--ds-fg)" variants={v({ repouso: { opacity: 0, transition: volta }, vivo: janela(TOTAL, TROCA) })}>
+            <motion.text x={196.5} y={38} fill="var(--ds-strong)" variants={v({ repouso: { opacity: 0, transition: volta }, vivo: janela(TOTAL, TROCA) })}>
               {PASSOS}
             </motion.text>
             <text x={210} y={38}>
@@ -62,9 +62,9 @@ export function TagAdicionada({ label = 'Kanban', ...moldura }: TagAdicionadaPro
 
           {TAGS.map((tag) => (
             <g key={tag.texto}>
-              <rect {...traco} stroke="var(--ds-border-strong)" fill="var(--ds-surface)" x={tag.x} y={tag.y} width={tag.w} height={22} rx={6} />
-              <circle cx={tag.x + 11} cy={tag.y + 11} r={2.5} fill="var(--ds-fg-subtle)" />
-              <text {...legenda} fill="var(--ds-fg)" x={tag.x + 19} y={tag.y + 14.2}>
+              <rect {...traco} stroke="var(--ds-line)" fill="var(--ds-base)" x={tag.x} y={tag.y} width={tag.w} height={22} rx={6} />
+              <circle cx={tag.x + 11} cy={tag.y + 11} r={2.5} fill="var(--ds-subtle)" />
+              <text {...legenda} fill="var(--ds-strong)" x={tag.x + 19} y={tag.y + 14.2}>
                 {tag.texto}
               </text>
             </g>
@@ -76,9 +76,9 @@ export function TagAdicionada({ label = 'Kanban', ...moldura }: TagAdicionadaPro
             <Mais x={NOVA.x + NOVA.w / 2} y={centro} stroke={DESTAQUE} />
           </motion.g>
           <motion.g variants={v(tagNova)}>
-            <rect x={NOVA.x} y={NOVA.y} width={NOVA.w} height={NOVA.h} rx={6} fill="var(--ds-surface)" stroke={DESTAQUE} strokeWidth={1.5} />
+            <rect x={NOVA.x} y={NOVA.y} width={NOVA.w} height={NOVA.h} rx={6} fill="var(--ds-base)" stroke={DESTAQUE} strokeWidth={1.5} />
             <Mais x={NOVA.x + 11} y={centro} stroke={DESTAQUE} />
-            <text {...legenda} fill="var(--ds-fg)" x={NOVA.x + 19} y={NOVA.y + 14.2}>
+            <text {...legenda} fill="var(--ds-strong)" x={NOVA.x + 19} y={NOVA.y + 14.2}>
               {label}
             </text>
           </motion.g>
@@ -89,7 +89,7 @@ export function TagAdicionada({ label = 'Kanban', ...moldura }: TagAdicionadaPro
             const ultimo = i === PASSOS - 1
             return (
               <g key={i}>
-                <rect x={x} y={134} width={PASSO.w} height={3} rx={1.5} fill={ultimo ? 'var(--ds-border-strong)' : 'var(--ds-fg)'} />
+                <rect x={x} y={134} width={PASSO.w} height={3} rx={1.5} fill={ultimo ? 'var(--ds-line)' : 'var(--ds-strong)'} />
                 {ultimo && <motion.rect x={x} y={134} width={PASSO.w} height={3} rx={1.5} fill={DESTAQUE} style={{ originX: 0 }} variants={v(ultimoPasso)} />}
               </g>
             )

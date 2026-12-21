@@ -114,28 +114,28 @@ export function PainelChatEdicao({
   return (
     <section
       aria-labelledby={idTitulo}
-      className={cn('@container flex w-full min-w-0 flex-col overflow-hidden rounded-ds-lg border border-ds-border bg-ds-surface text-ds-fg', className)}
+      className={cn('@container flex w-full min-w-0 flex-col overflow-hidden rounded-ds-lg border border-ds-hairline bg-ds-base text-ds-strong', className)}
     >
-      <header className="flex items-center gap-12 border-b border-ds-border px-16 py-12">
+      <header className="flex items-center gap-12 border-b border-ds-hairline px-16 py-12">
         <span
           aria-hidden="true"
-          className="flex size-36 shrink-0 items-center justify-center rounded-ds-sm border border-ds-border bg-ds-bg-subtle text-ds-fg-secondary"
+          className="flex size-36 shrink-0 items-center justify-center rounded-ds-sm border border-ds-hairline bg-ds-tint text-ds-default"
         >
           <Icon icon={MessageEdit} size={16} />
         </span>
         <div className="flex min-w-0 flex-1 flex-col">
-          <h3 id={idTitulo} className="truncate text-ds-corpo font-semibold text-ds-fg">
+          <h3 id={idTitulo} className="truncate text-ds-corpo font-semibold text-ds-strong">
             {title}
           </h3>
-          {subtitle && <p className="truncate text-ds-legenda text-ds-fg-muted">{subtitle}</p>}
+          {subtitle && <p className="truncate text-ds-legenda text-ds-subtle">{subtitle}</p>}
         </div>
         {meta && <p className="ds-rotulo hidden shrink-0 @min-[420px]:block">{meta}</p>}
         {headerAction}
       </header>
 
-      <div ref={rolagem} tabIndex={0} aria-label="Mensagens" className="ds-foco overflow-y-auto bg-ds-bg-subtle px-16 py-20" style={{ height }}>
+      <div ref={rolagem} tabIndex={0} aria-label="Mensagens" className="ds-foco overflow-y-auto bg-ds-tint px-16 py-20" style={{ height }}>
         {messages.length === 0 && !typing && (
-          <p className="mx-auto flex h-full max-w-4/5 items-center text-center text-ds-legenda text-pretty text-ds-fg-muted">{emptyText}</p>
+          <p className="mx-auto flex h-full max-w-4/5 items-center text-center text-ds-legenda text-pretty text-ds-subtle">{emptyText}</p>
         )}
         <ChatThread aria-label={title}>
           {messages.map((mensagem) => {
@@ -184,7 +184,7 @@ export function PainelChatEdicao({
         </ChatThread>
       </div>
 
-      <div className="flex flex-col gap-10 border-t border-ds-border p-12">
+      <div className="flex flex-col gap-10 border-t border-ds-hairline p-12">
         {shortcuts.length > 0 && (
           <ul role="list" aria-label="Atalhos de mensagem" className="-mx-12 flex gap-6 overflow-x-auto px-12 py-2 contain-inline-size">
             {shortcuts.map((atalho) => (

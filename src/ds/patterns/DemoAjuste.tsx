@@ -173,7 +173,7 @@ export function DemoAjuste({ demos, initial, baseScore, baseItems, baseTags, loo
           onSuggestionSelect={escolher}
         />
         {!reduzir && (
-          <Button variant="ghost" size="sm" leftIcon={controle.icone} aria-label={controle.nome} onClick={alternar} className="-ml-12 self-start text-ds-fg-muted">
+          <Button variant="ghost" size="sm" leftIcon={controle.icone} aria-label={controle.nome} onClick={alternar} className="-ml-12 self-start text-ds-subtle">
             {controle.rotulo}
           </Button>
         )}
@@ -183,7 +183,7 @@ export function DemoAjuste({ demos, initial, baseScore, baseItems, baseTags, loo
         </p>
       </div>
 
-      <div className="relative flex min-w-0 justify-center overflow-hidden rounded-ds-xl border border-ds-border bg-ds-bg-subtle px-20 py-32 md:py-48">
+      <div className="relative flex min-w-0 justify-center overflow-hidden rounded-ds-xl border border-ds-hairline bg-ds-tint px-20 py-32 md:py-48">
         <motion.div
           className="relative flex w-full justify-center"
           initial={false}

@@ -141,14 +141,14 @@ export function Textarea({
           aria-describedby={cn(descritoPor, mensagem) || undefined}
           onChange={aoMudar}
           className={cn(
-            'block w-full min-w-0 bg-transparent outline-none placeholder:text-ds-fg-subtle disabled:cursor-not-allowed disabled:placeholder:text-ds-fg-disabled',
+            'block w-full min-w-0 bg-transparent outline-none placeholder:text-ds-subtle disabled:cursor-not-allowed disabled:placeholder:text-ds-placeholder',
             autoGrow ? 'resize-none' : 'resize-y',
             medida.campo,
             loading && 'pr-36',
           )}
           {...resto}
         />
-        {loading && <Spinner size={16} className="absolute top-10 right-12 text-ds-fg-muted" />}
+        {loading && <Spinner size={16} className="absolute top-10 right-12 text-ds-subtle" />}
       </div>
     </Field>
   )

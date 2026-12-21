@@ -17,10 +17,10 @@ export function Secao({ titulo, descricao, children }: { titulo: string; descric
   return (
     <section className="flex flex-col gap-16">
       <div className="flex flex-col gap-6">
-        <h2 id={paraId(titulo)} data-doc-ancora className="scroll-mt-96 text-ds-texto-grande font-semibold text-ds-fg">
+        <h2 id={paraId(titulo)} data-doc-ancora className="scroll-mt-96 text-ds-texto-grande font-semibold text-ds-strong">
           {titulo}
         </h2>
-        {descricao && <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-muted">{descricao}</p>}
+        {descricao && <p className="max-w-ds-prosa text-ds-legenda text-ds-subtle">{descricao}</p>}
       </div>
       {children}
     </section>
@@ -39,7 +39,7 @@ const TOKENS = new RegExp(
   ].join('|'),
   'g',
 )
-const CORES = ['text-ds-fg-subtle', 'text-ds-success-fg', 'text-ds-brand-fg', 'text-ds-danger-fg', 'text-ds-info-fg', 'text-ds-warning-fg']
+const CORES = ['text-ds-subtle', 'text-ds-sucesso-texto', 'text-ds-link', 'text-ds-erro-texto', 'text-ds-info-texto', 'text-ds-alerta-texto']
 
 /** Realce de sintaxe mínimo para TSX: o bastante para o exemplo ser lido de relance. */
 function realcar(codigo: string) {
@@ -76,17 +76,17 @@ export function Codigo({ codigo, className }: { codigo: string; className?: stri
   }
 
   return (
-    <div className={cn('group/codigo relative bg-ds-bg-subtle', className)}>
-      <pre className="overflow-x-auto p-16 pr-48 text-ds-legenda text-ds-fg-secondary [font-family:ui-monospace,Menlo,Consolas,monospace]">
+    <div className={cn('group/codigo relative bg-ds-tint', className)}>
+      <pre className="overflow-x-auto p-16 pr-48 text-ds-legenda text-ds-default [font-family:ui-monospace,monospace]">
         <code>{realcar(texto)}</code>
       </pre>
       <button
         type="button"
         onClick={copiar}
         aria-label={copiado ? 'Código copiado' : 'Copiar código'}
-        className="ds-foco absolute top-8 right-8 flex size-32 cursor-pointer items-center justify-center rounded-ds-sm bg-ds-bg-subtle text-ds-fg-muted transition-colors duration-200 hover:bg-ds-hover hover:text-ds-fg"
+        className="ds-foco absolute top-8 right-8 flex size-32 cursor-pointer items-center justify-center rounded-ds-sm bg-ds-tint text-ds-subtle transition-colors duration-200 hover:bg-ds-hover hover:text-ds-strong"
       >
-        <Icon icon={copiado ? TickCircle : Copy} size={16} className={copiado ? 'text-ds-success-fg' : undefined} />
+        <Icon icon={copiado ? TickCircle : Copy} size={16} className={copiado ? 'text-ds-sucesso-texto' : undefined} />
       </button>
       <span aria-live="polite" className="sr-only">
         {copiado ? 'Código copiado' : ''}
@@ -113,20 +113,20 @@ type ExemploProps = {
 export function Exemplo({ titulo, descricao, codigo, disposicao = 'centro', fundo = 'liso', className, children }: ExemploProps) {
   return (
     <div className="flex flex-col gap-10">
-      {titulo && <h3 className="text-ds-corpo font-semibold text-ds-fg">{titulo}</h3>}
-      {descricao && <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-muted">{descricao}</p>}
-      <div className="overflow-hidden rounded-ds-md border border-ds-border">
+      {titulo && <h3 className="text-ds-corpo font-semibold text-ds-strong">{titulo}</h3>}
+      {descricao && <p className="max-w-ds-prosa text-ds-legenda text-ds-subtle">{descricao}</p>}
+      <div className="overflow-hidden rounded-ds-md border border-ds-hairline">
         <div
           className={cn(
             'min-w-0 p-24 md:p-32',
-            fundo === 'suave' ? 'bg-ds-bg-muted' : 'bg-ds-bg',
+            fundo === 'suave' ? 'bg-ds-recessed' : 'bg-ds-canvas',
             disposicao === 'centro' && 'flex min-h-144 flex-wrap items-center justify-center gap-16',
             className,
           )}
         >
           {children}
         </div>
-        {codigo && <Codigo codigo={codigo} className="border-t border-ds-border" />}
+        {codigo && <Codigo codigo={codigo} className="border-t border-ds-hairline" />}
       </div>
     </div>
   )
@@ -141,14 +141,14 @@ export function Variantes({ colunas = 4, children }: { colunas?: 2 | 3 | 4 | 5 |
     5: 'grid-cols-2 md:grid-cols-3 lg:grid-cols-5',
     6: 'grid-cols-2 md:grid-cols-3 lg:grid-cols-6',
   }[colunas]
-  return <div className={cn('grid gap-px overflow-hidden rounded-ds-md border border-ds-border bg-ds-bg', grade)}>{children}</div>
+  return <div className={cn('grid gap-px overflow-hidden rounded-ds-md border border-ds-hairline bg-ds-canvas', grade)}>{children}</div>
 }
 
 export function Variante({ rotulo, className, children }: { rotulo: string; className?: string; children: ReactNode }) {
   return (
-    <div className="flex min-w-0 flex-col items-center justify-between gap-16 bg-ds-bg p-20 outline outline-ds-border">
+    <div className="flex min-w-0 flex-col items-center justify-between gap-16 bg-ds-canvas p-20 outline outline-ds-hairline">
       <div className={cn('flex min-h-48 w-full flex-1 items-center justify-center', className)}>{children}</div>
-      <span className="text-ds-pequeno text-ds-fg-subtle">{rotulo}</span>
+      <span className="text-ds-pequeno text-ds-subtle">{rotulo}</span>
     </div>
   )
 }
@@ -157,10 +157,10 @@ export function Variante({ rotulo, className, children }: { rotulo: string; clas
 export function Props({ titulo, linhas }: { titulo?: string; linhas: PropDoc[] }) {
   return (
     <div className="flex flex-col gap-10">
-      {titulo && <h3 className="text-ds-legenda text-ds-fg">{titulo}</h3>}
-      <div className="overflow-x-auto rounded-ds-md border border-ds-border">
+      {titulo && <h3 className="text-ds-legenda text-ds-strong">{titulo}</h3>}
+      <div className="overflow-x-auto rounded-ds-md border border-ds-hairline">
         <table className="w-full min-w-ds-prosa border-collapse text-left text-ds-legenda">
-          <thead className="bg-ds-bg-subtle text-ds-fg-muted">
+          <thead className="bg-ds-tint text-ds-subtle">
             <tr>
               {['Prop', 'Tipo', 'Padrão', 'Descrição'].map((coluna) => (
                 <th key={coluna} scope="col" className="px-16 py-10 font-medium">
@@ -171,14 +171,14 @@ export function Props({ titulo, linhas }: { titulo?: string; linhas: PropDoc[] }
           </thead>
           <tbody>
             {linhas.map((linha) => (
-              <tr key={linha.nome} className="border-t border-ds-border align-top">
-                <th scope="row" className="px-16 py-10 font-normal whitespace-nowrap text-ds-fg">
+              <tr key={linha.nome} className="border-t border-ds-hairline align-top">
+                <th scope="row" className="px-16 py-10 font-normal whitespace-nowrap text-ds-strong">
                   {linha.nome}
-                  {linha.obrigatoria && <span className="text-ds-danger-fg" aria-label="obrigatória">*</span>}
+                  {linha.obrigatoria && <span className="text-ds-erro-texto" aria-label="obrigatória">*</span>}
                 </th>
-                <td className="px-16 py-10 text-ds-brand-fg">{linha.tipo}</td>
-                <td className="px-16 py-10 whitespace-nowrap text-ds-fg-muted">{linha.padrao ?? '–'}</td>
-                <td className="px-16 py-10 text-ds-fg-secondary">{linha.descricao}</td>
+                <td className="px-16 py-10 text-ds-link">{linha.tipo}</td>
+                <td className="px-16 py-10 whitespace-nowrap text-ds-subtle">{linha.padrao ?? '–'}</td>
+                <td className="px-16 py-10 text-ds-default">{linha.descricao}</td>
               </tr>
             ))}
           </tbody>
@@ -205,8 +205,8 @@ export function Regras({ pode, naoPode }: { pode: string[]; naoPode: string[] })
   )
   return (
     <div className="grid gap-16 md:grid-cols-2">
-      {coluna('Pode', pode, 'border-ds-success-border bg-ds-success-bg text-ds-success-fg', '✓')}
-      {coluna('Não pode', naoPode, 'border-ds-danger-border bg-ds-danger-bg text-ds-danger-fg', '✕')}
+      {coluna('Pode', pode, 'border-ds-sucesso-borda bg-ds-sucesso-tint text-ds-sucesso-texto', '✓')}
+      {coluna('Não pode', naoPode, 'border-ds-erro-borda bg-ds-erro-tint text-ds-erro-texto', '✕')}
     </div>
   )
 }

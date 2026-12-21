@@ -63,21 +63,21 @@ export function BarrasSubindo({ bars = 7, value = 88, className }: BarrasSubindo
   return (
     <div ref={raiz} aria-hidden="true" className={cn('flex h-full min-h-76 w-full flex-col gap-4', className)}>
       <motion.span
-        className="self-end text-ds-pequeno font-medium text-ds-fg"
+        className="self-end text-ds-pequeno font-medium text-ds-strong"
         initial={false}
         animate={{ opacity: ciclo ? [0, 1, 1, 0] : 1 }}
         transition={ciclo ? { ...noCiclo, delay: (total - 1) * 0.09 } : { duration: 0.2 }}
       >
         {value}
       </motion.span>
-      <div className="relative flex min-h-0 flex-1 items-end gap-6 border-b border-ds-border-strong">
+      <div className="relative flex min-h-0 flex-1 items-end gap-6 border-b border-ds-line">
         {/* Linhas de referência atrás das barras. */}
-        <span className="ds-costura absolute inset-x-0 top-0" />
-        <span className="ds-costura absolute inset-x-0 top-1/2" />
+        <span className="ds-line absolute inset-x-0 top-0" />
+        <span className="ds-line absolute inset-x-0 top-1/2" />
         {alturas.map((altura, indice) => (
           <motion.span
             key={indice}
-            className={cn('relative h-full flex-1 rounded-t-ds-xs', indice === total - 1 ? 'bg-ds-brand' : 'bg-ds-border-strong')}
+            className={cn('relative h-full flex-1 rounded-t-ds-xs', indice === total - 1 ? 'bg-ds-brand' : 'bg-ds-line')}
             style={{ originY: 1 }}
             initial={false}
             animate={{ scaleY: ciclo ? [0.06, altura, altura, 0.06] : altura }}
@@ -120,7 +120,7 @@ export function TagsEntrando({ tags = TAGS, interval = 700, size = 'md', classNa
     <div ref={raiz} aria-hidden="true" className={cn('flex w-full flex-col gap-12', className)}>
       <p className="ds-rotulo">
         Palavras da vaga ·{' '}
-        <span className="text-ds-fg">
+        <span className="text-ds-strong">
           {visiveis}/{tags.length}
         </span>
       </p>
@@ -195,14 +195,14 @@ export function FeixeLendo({ lines = [0.92, 0.74, 0.86, 0.6, 0.8], rewritten = [
         const reescrita = rewritten.includes(indice)
         return (
           <div key={indice} className="flex items-center gap-10">
-            <span className={cn('text-ds-pequeno transition-colors duration-200 ease-ds', lida ? 'text-ds-fg-muted' : 'text-ds-fg-disabled')}>
+            <span className={cn('text-ds-pequeno transition-colors duration-200 ease-ds', lida ? 'text-ds-subtle' : 'text-ds-placeholder')}>
               {numero(indice + 1)}
             </span>
             <span className="relative h-8 flex-1">
               <span
                 className={cn(
                   'absolute inset-y-0 left-0 rounded-ds-full transition-colors duration-300 ease-ds',
-                  lida && !reescrita ? 'bg-ds-border-strong' : 'bg-ds-border',
+                  lida && !reescrita ? 'bg-ds-line' : 'bg-ds-hairline',
                 )}
                 style={{ width: `${largura * 100}%` }}
               />
@@ -268,7 +268,7 @@ export function DiffReescrevendo({ swaps = TROCAS, interval = 1700, className }:
   const trocada = hover || !rodando || passo % 2 === 1
 
   return (
-    <p ref={raiz} aria-hidden="true" className={cn('min-h-40 text-ds-legenda text-ds-fg', className)}>
+    <p ref={raiz} aria-hidden="true" className={cn('min-h-40 text-ds-legenda text-ds-strong', className)}>
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={troca.before}
@@ -279,13 +279,13 @@ export function DiffReescrevendo({ swaps = TROCAS, interval = 1700, className }:
           transition={{ duration: 0.2 }}
         >
           <span
-            className={cn('decoration-ds-fg-subtle transition-colors duration-300 ease-ds', trocada ? 'text-ds-fg-subtle line-through' : 'text-ds-fg')}
+            className={cn('decoration-ds-subtle transition-colors duration-300 ease-ds', trocada ? 'text-ds-subtle line-through' : 'text-ds-strong')}
           >
             {troca.before}
           </span>{' '}
           {trocada && (
             <motion.span
-              className="ds-marca-texto inline-block px-4 font-medium text-ds-fg"
+              className="ds-marca-texto inline-block px-4 font-medium text-ds-strong"
               initial={rodando ? { opacity: 0, y: 6 } : false}
               animate={{ opacity: 1, y: 0 }}
               transition={molaSuave}

@@ -36,7 +36,7 @@ export type BreadcrumbsProps = {
 }
 
 const classeLink =
-  'ds-foco inline-flex items-center gap-6 rounded-ds-xs text-ds-fg-muted underline-offset-4 transition-colors duration-200 ease-ds hover:text-ds-fg hover:underline'
+  'ds-foco inline-flex items-center gap-6 rounded-ds-xs text-ds-subtle underline-offset-4 transition-colors duration-200 ease-ds hover:text-ds-strong hover:underline'
 
 /** Trilha de navegação: mostra onde a pessoa está e deixa voltar um ou mais níveis. */
 export function Breadcrumbs({ items, maxItems = 0, homeIcon, separator, size = 'md', label = 'Trilha', className }: BreadcrumbsProps) {
@@ -55,7 +55,7 @@ export function Breadcrumbs({ items, maxItems = 0, homeIcon, separator, size = '
         {visiveis.map((item, posicao) => {
           const ultimo = posicao === visiveis.length - 1
           const separadorDepois = !ultimo && (
-            <span aria-hidden="true" className="flex items-center text-ds-fg-subtle">
+            <span aria-hidden="true" className="flex items-center text-ds-subtle">
               {separator ?? <Icon icon={ArrowRight2} size={14} />}
             </span>
           )
@@ -68,7 +68,7 @@ export function Breadcrumbs({ items, maxItems = 0, homeIcon, separator, size = '
                   aria-label={`Mostrar ${ocultos} ${ocultos === 1 ? 'nível oculto' : 'níveis ocultos'}`}
                   onClick={() => setExpandido(true)}
                   className={cn(
-                    'ds-foco flex cursor-pointer items-center justify-center rounded-ds-xs px-6 text-ds-fg-muted transition-colors duration-200 ease-ds hover:bg-ds-hover hover:text-ds-fg active:bg-ds-pressed',
+                    'ds-foco flex cursor-pointer items-center justify-center rounded-ds-xs px-6 text-ds-subtle transition-colors duration-200 ease-ds hover:bg-ds-hover hover:text-ds-strong active:bg-ds-pressed',
                     medida.altura,
                   )}
                 >
@@ -90,7 +90,7 @@ export function Breadcrumbs({ items, maxItems = 0, homeIcon, separator, size = '
           return (
             <li key={`${item.label}-${posicao}`} className={cn('flex min-w-0 items-center', medida.vao, medida.altura)}>
               {ultimo ? (
-                <span aria-current="page" className="inline-flex min-w-0 items-center gap-6 font-medium text-ds-fg">
+                <span aria-current="page" className="inline-flex min-w-0 items-center gap-6 font-medium text-ds-strong">
                   {conteudo}
                 </span>
               ) : item.to !== undefined ? (

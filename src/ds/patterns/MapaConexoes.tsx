@@ -395,7 +395,7 @@ function Linhas({
               strokeWidth={TRACO}
               strokeLinecap="round"
               strokeDasharray={TRACEJADO.join(' ')}
-              className="stroke-ds-fg-subtle"
+              className="stroke-ds-subtle"
             />
             <Conexao id={`${id}-${indice}`} linha={linha} area={area} acesa={ativo === indice} reduzir={reduzir} />
           </g>
@@ -434,7 +434,7 @@ function Conexao({
     y1,
     x2,
     y2,
-    stroke: 'var(--ds-brand-fg)',
+    stroke: 'var(--ds-link)',
     strokeWidth: TRACO,
     strokeLinecap: 'round' as const,
     strokeDasharray: TRACEJADO.join(' '),

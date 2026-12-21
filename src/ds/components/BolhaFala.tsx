@@ -7,17 +7,17 @@ export type BolhaFalaVariant = 'neutra' | 'inversa'
 
 const variantes: Record<BolhaFalaVariant, { caixa: string; nome: string; detalhe: string; fala: string }> = {
   neutra: {
-    caixa: 'border border-ds-border bg-ds-surface',
-    nome: 'text-ds-fg-secondary',
-    detalhe: 'text-ds-fg-subtle',
-    fala: 'text-ds-fg',
+    caixa: 'border border-ds-hairline bg-ds-base',
+    nome: 'text-ds-default',
+    detalhe: 'text-ds-subtle',
+    fala: 'text-ds-strong',
   },
   // Só para a fala do Fitcheck: bloco sólido vinho.
   inversa: {
-    caixa: 'border border-ds-vinho bg-ds-vinho',
-    nome: 'text-ds-on-vinho',
-    detalhe: 'text-ds-on-vinho/70',
-    fala: 'text-ds-on-vinho',
+    caixa: 'border border-ds-brand bg-ds-brand',
+    nome: 'text-ds-on-apoio',
+    detalhe: 'text-ds-on-apoio/70',
+    fala: 'text-ds-on-apoio',
   },
 }
 

@@ -92,7 +92,7 @@ export function ComparacaoCurriculos({
         </div>
 
         {/* O divisor acompanha a disposição: deitado quando os painéis empilham, em pé quando ficam lado a lado. */}
-        <div aria-hidden="true" className="ds-costura w-full @min-[680px]:hidden" />
+        <div aria-hidden="true" className="ds-line w-full @min-[680px]:hidden" />
         <div aria-hidden="true" className="ds-costura-vertical hidden @min-[680px]:block" />
 
         <div className="flex min-w-0 flex-1">
@@ -138,14 +138,14 @@ function Lado({ meta, titulo, descricao, palavras, estado, encontradas, leitura,
     <div className="flex h-full flex-col gap-20">
       <div className="flex flex-col gap-6">
         <p className="ds-rotulo">{meta}</p>
-        <h3 className="text-ds-texto-grande font-semibold text-ds-fg">{titulo}</h3>
-        <p className="text-ds-legenda text-ds-fg-muted">{descricao}</p>
+        <h3 className="text-ds-texto-grande font-semibold text-ds-strong">{titulo}</h3>
+        <p className="text-ds-legenda text-ds-subtle">{descricao}</p>
       </div>
 
       <div className="flex flex-col gap-12">
         <p className="ds-rotulo">
           Palavras da vaga ·{' '}
-          <span className="text-ds-fg">
+          <span className="text-ds-strong">
             {encontradas}/{total}
           </span>
         </p>

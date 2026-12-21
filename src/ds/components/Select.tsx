@@ -252,22 +252,22 @@ export function Select({
           'flex w-full cursor-pointer items-center border text-left outline-4 outline-transparent transition-colors duration-200 ease-ds',
           medida.botao,
           disabled
-            ? 'cursor-not-allowed border-ds-border bg-ds-bg-muted text-ds-fg-disabled'
+            ? 'cursor-not-allowed border-ds-hairline bg-ds-recessed text-ds-placeholder'
             : invalido
-              ? 'border-ds-danger-solid bg-ds-surface focus-visible:outline-ds-danger-solid/20'
-              : 'border-ds-border-strong bg-ds-surface hover:border-ds-fg-subtle focus-visible:border-ds-focus focus-visible:outline-ds-focus/20',
-          aberto && (invalido ? 'outline-ds-danger-solid/20' : 'border-ds-focus! outline-ds-focus/20'),
+              ? 'border-ds-erro bg-ds-base focus-visible:outline-ds-erro/20'
+              : 'border-ds-line bg-ds-base hover:border-ds-subtle focus-visible:border-ds-focus focus-visible:outline-ds-focus/20',
+          aberto && (invalido ? 'outline-ds-erro/20' : 'border-ds-focus! outline-ds-focus/20'),
           boxClassName,
         )}
       >
-        {escolhida?.icon && <Icon icon={escolhida.icon} size={medida.icone} className={disabled ? undefined : 'text-ds-fg-muted'} />}
-        <span className={cn('min-w-0 flex-1 truncate', !escolhida && (disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-subtle'))}>
+        {escolhida?.icon && <Icon icon={escolhida.icon} size={medida.icone} className={disabled ? undefined : 'text-ds-subtle'} />}
+        <span className={cn('min-w-0 flex-1 truncate', !escolhida && (disabled ? 'text-ds-placeholder' : 'text-ds-subtle'))}>
           {escolhida?.label ?? placeholder}
         </span>
         <Icon
           icon={ArrowDown2}
           size={medida.icone === 20 ? 16 : medida.icone}
-          className={cn('transition-transform duration-200 ease-ds motion-reduce:transition-none', aberto && 'rotate-180', !disabled && 'text-ds-fg-muted')}
+          className={cn('transition-transform duration-200 ease-ds motion-reduce:transition-none', aberto && 'rotate-180', !disabled && 'text-ds-subtle')}
         />
       </button>
 
@@ -290,7 +290,7 @@ export function Select({
               onMouseDown={(evento) => evento.preventDefault()}
               style={{ ...lugar, visibility: lugar ? undefined : 'hidden' }}
               // Mesma camada do modal: aberto de dentro de um, o portal entra depois no DOM e fica por cima.
-              className="fixed z-(--ds-z-modal) flex flex-col gap-2 overflow-y-auto overscroll-contain rounded-ds-md border border-ds-border bg-ds-surface-raised p-4 font-ds-sans text-ds-fg shadow-ds-3"
+              className="fixed z-(--ds-z-modal) flex flex-col gap-2 overflow-y-auto overscroll-contain rounded-ds-md border border-ds-hairline bg-ds-elevated p-4 font-ds-sans text-ds-strong shadow-ds-3"
             >
               {options.map((opcao, indice) => {
                 const marcada = indice === selecionado
@@ -306,22 +306,22 @@ export function Select({
                     className={cn(
                       'flex shrink-0 items-center rounded-ds-sm transition-colors duration-100 ease-ds',
                       medida.opcao,
-                      opcao.disabled ? 'cursor-not-allowed text-ds-fg-disabled' : 'cursor-pointer',
+                      opcao.disabled ? 'cursor-not-allowed text-ds-placeholder' : 'cursor-pointer',
                       !opcao.disabled && indice === ativo && 'bg-ds-hover',
                       marcada && 'font-medium',
                     )}
                   >
-                    {opcao.icon && <Icon icon={opcao.icon} size={medida.icone} className={opcao.disabled ? undefined : 'text-ds-fg-muted'} />}
+                    {opcao.icon && <Icon icon={opcao.icon} size={medida.icone} className={opcao.disabled ? undefined : 'text-ds-subtle'} />}
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="truncate">{opcao.label}</span>
                       {opcao.description && (
-                        <span className={cn('text-ds-legenda font-normal', opcao.disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-muted')}>
+                        <span className={cn('text-ds-legenda font-normal', opcao.disabled ? 'text-ds-placeholder' : 'text-ds-subtle')}>
                           {opcao.description}
                         </span>
                       )}
                     </span>
                     {marcada && (
-                      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" className="shrink-0 text-ds-brand-fg">
+                      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" className="shrink-0 text-ds-link">
                         <motion.path
                           d="M3.5 8.5l3 3 6-7"
                           stroke="currentColor"

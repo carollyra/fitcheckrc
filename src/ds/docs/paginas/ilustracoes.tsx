@@ -183,11 +183,11 @@ function BlocoVazio({ desenho, titulo, texto, acao }: { desenho: (ativa: boolean
       onPointerLeave={() => setSobre(false)}
       onFocus={() => setSobre(true)}
       onBlur={() => setSobre(false)}
-      className="flex h-full flex-col items-center gap-12 rounded-ds-md border border-ds-border bg-ds-surface px-20 py-28 text-center"
+      className="flex h-full flex-col items-center gap-12 rounded-ds-md border border-ds-hairline bg-ds-base px-20 py-28 text-center"
     >
       {desenho(sobre)}
-      <h3 className="text-ds-corpo font-semibold text-ds-fg">{titulo}</h3>
-      <p className="text-ds-legenda text-ds-fg-muted">{texto}</p>
+      <h3 className="text-ds-corpo font-semibold text-ds-strong">{titulo}</h3>
+      <p className="text-ds-legenda text-ds-subtle">{texto}</p>
       {acao && (
         <Button size="sm" variant="tertiary" className="mt-auto">
           {acao}

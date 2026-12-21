@@ -8,9 +8,9 @@ export type FooterVariant = 'completo' | 'simples'
 export type FooterStatus = { label: string; tone?: 'success' | 'warning' | 'danger' }
 
 const tonsDoStatus: Record<NonNullable<FooterStatus['tone']>, string> = {
-  success: 'bg-ds-success-solid',
-  warning: 'bg-ds-warning-solid',
-  danger: 'bg-ds-danger-solid',
+  success: 'bg-ds-sucesso',
+  warning: 'bg-ds-alerta',
+  danger: 'bg-ds-erro',
 }
 
 export type FooterProps = {
@@ -55,7 +55,7 @@ function Metadados({ version, status }: Pick<FooterProps, 'version' | 'status'>)
   return (
     <p className="ds-rotulo flex flex-wrap items-center gap-x-12 gap-y-4">
       {version && <span className="normal-case">{version}</span>}
-      {version && status && <span aria-hidden="true" className="h-12 w-px bg-ds-border-strong" />}
+      {version && status && <span aria-hidden="true" className="h-12 w-px bg-ds-line" />}
       {status && (
         <span className="flex items-center gap-6">
           <span aria-hidden="true" className={cn('size-6 rounded-ds-full', tonsDoStatus[status.tone ?? 'success'])} />
@@ -68,13 +68,13 @@ function Metadados({ version, status }: Pick<FooterProps, 'version' | 'status'>)
 
 /** Rodapé da página, separado do conteúdo por um divisor tracejado, com os metadados na linha final. */
 export function Footer({ variant = 'completo', brand, tagline, columns = [], legal = [], copyright, version, status, extra, className }: FooterProps) {
-  const direitos = copyright && <p className="text-ds-pequeno text-ds-fg-subtle">{copyright}</p>
+  const direitos = copyright && <p className="text-ds-pequeno text-ds-subtle">{copyright}</p>
   const metadados = <Metadados version={version} status={status} />
 
   if (variant === 'simples') {
     return (
-      <footer className={cn('@container w-full bg-ds-bg font-ds-sans text-ds-fg', className)}>
-        <div aria-hidden="true" className="ds-costura" />
+      <footer className={cn('@container w-full bg-ds-canvas font-ds-sans text-ds-strong', className)}>
+        <div aria-hidden="true" className="ds-line" />
         <div className="mx-auto flex max-w-ds-conteudo flex-col gap-16 px-20 py-24 @tela-md:flex-row @tela-md:items-center @tela-md:gap-24">
           <div className="flex flex-wrap items-center gap-x-16 gap-y-8">
             {brand}
@@ -95,13 +95,13 @@ export function Footer({ variant = 'completo', brand, tagline, columns = [], leg
   }
 
   return (
-    <footer className={cn('@container w-full bg-ds-bg font-ds-sans text-ds-fg', className)}>
-      <div aria-hidden="true" className="ds-costura" />
+    <footer className={cn('@container w-full bg-ds-canvas font-ds-sans text-ds-strong', className)}>
+      <div aria-hidden="true" className="ds-line" />
       <div className="mx-auto flex max-w-ds-conteudo flex-col gap-40 px-20 pt-48 pb-24 @tela-md:gap-56 @tela-md:pt-64">
         <div className="flex flex-col gap-40 @tela-md:flex-row @tela-md:gap-48">
           <div className="flex flex-col items-start gap-12 @tela-md:w-200 @tela-md:shrink-0">
             {brand}
-            {tagline && <p className="text-ds-legenda text-ds-fg-muted">{tagline}</p>}
+            {tagline && <p className="text-ds-legenda text-ds-subtle">{tagline}</p>}
           </div>
           {columns.length > 0 && (
             <nav aria-label="Rodapé" className="grid flex-1 grid-cols-2 gap-x-24 gap-y-32 @tela-sm:auto-cols-fr @tela-sm:grid-flow-col @tela-sm:grid-cols-none">
@@ -123,7 +123,7 @@ export function Footer({ variant = 'completo', brand, tagline, columns = [], leg
           )}
         </div>
 
-        <div className="flex flex-col gap-16 border-t border-ds-border pt-24 @tela-sm:flex-row @tela-sm:items-center @tela-sm:justify-between">
+        <div className="flex flex-col gap-16 border-t border-ds-hairline pt-24 @tela-sm:flex-row @tela-sm:items-center @tela-sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-16 gap-y-8">
             {direitos}
             {metadados}

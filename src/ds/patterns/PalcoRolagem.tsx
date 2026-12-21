@@ -163,8 +163,8 @@ function Rolagem({
                 </motion.ol>
               </div>
               <div className="flex items-center gap-12">
-                <div className="h-2 w-full max-w-200 min-w-0 overflow-hidden rounded-ds-full bg-ds-border">
-                  <motion.span style={{ scaleX: progresso }} className="block h-full origin-left bg-ds-fg" />
+                <div className="h-2 w-full max-w-200 min-w-0 overflow-hidden rounded-ds-full bg-ds-hairline">
+                  <motion.span style={{ scaleX: progresso }} className="block h-full origin-left bg-ds-strong" />
                 </div>
                 <span aria-hidden="true" className="ds-rotulo shrink-0 whitespace-nowrap tabular-nums">
                   {doisDigitos(etapa + 1)} / {doisDigitos(n)}
@@ -184,7 +184,7 @@ function Rolagem({
                     {doisDigitos(etapa + 1)} / {doisDigitos(n)}
                   </span>
                 </div>
-                <div className="grid text-ds-texto-grande font-semibold text-ds-fg">
+                <div className="grid text-ds-texto-grande font-semibold text-ds-strong">
                   {steps.map((item, indice) => (
                     <Passagem key={item.id} p={p} indice={indice} total={n} margem={0.04} className="col-start-1 row-start-1">
                       {item.title}
@@ -226,7 +226,7 @@ function Rolagem({
 function Moldura({ border, height, children }: { border: PalcoRolagemProps['border']; height: number | string; children: ReactNode }) {
   return (
     <div
-      className={cn('relative rounded-ds-xl shadow-ds-2', 'border bg-ds-surface', border === 'destaque' ? 'border-ds-brand' : 'border-ds-border')}
+      className={cn('relative rounded-ds-xl shadow-ds-2', 'border bg-ds-base', border === 'destaque' ? 'border-ds-brand' : 'border-ds-hairline')}
       style={{ height }}
     >
       {/* O raio de dentro desconta a borda, para o conteúdo acompanhar o contorno. */}
@@ -244,8 +244,8 @@ function Legenda({ etapa, indice, total }: { etapa: EtapaPalco; indice: number; 
       <p className="sr-only">
         Etapa {indice + 1} de {total}: {etapa.title}
       </p>
-      {etapa.heading && <h3 className="text-ds-corpo font-semibold text-ds-fg @min-[800px]:text-ds-texto-grande @min-[800px]:font-semibold">{etapa.heading}</h3>}
-      {etapa.description && <p className="text-ds-legenda text-ds-fg-muted @min-[800px]:text-ds-corpo">{etapa.description}</p>}
+      {etapa.heading && <h3 className="text-ds-corpo font-semibold text-ds-strong @min-[800px]:text-ds-texto-grande @min-[800px]:font-semibold">{etapa.heading}</h3>}
+      {etapa.description && <p className="text-ds-legenda text-ds-subtle @min-[800px]:text-ds-corpo">{etapa.description}</p>}
     </div>
   )
 }
@@ -309,13 +309,13 @@ function BotaoEtapa({
       type="button"
       aria-current={atual ? 'step' : undefined}
       onClick={onClick}
-      className="ds-foco group/etapa relative flex h-44 cursor-pointer items-baseline gap-12 rounded-ds-sm text-left text-ds-texto-grande font-semibold whitespace-nowrap text-ds-fg-disabled @min-[960px]:text-ds-texto-grande @min-[960px]:font-semibold @min-[1200px]:text-ds-titulo-card"
+      className="ds-foco group/etapa relative flex h-44 cursor-pointer items-baseline gap-12 rounded-ds-sm text-left text-ds-texto-grande font-semibold whitespace-nowrap text-ds-placeholder @min-[960px]:text-ds-texto-grande @min-[960px]:font-semibold @min-[1200px]:text-ds-titulo-card"
     >
       <span className="ds-rotulo w-20 shrink-0 tabular-nums">{doisDigitos(indice + 1)}</span>
       <span className="relative">
-        <span className="transition-colors duration-200 ease-ds group-hover/etapa:text-ds-fg-subtle">{texto}</span>
+        <span className="transition-colors duration-200 ease-ds group-hover/etapa:text-ds-subtle">{texto}</span>
         {/* A cor cheia fica por cima, com a opacidade vinda da distância até a etapa em foco. */}
-        <motion.span aria-hidden="true" style={{ opacity }} className="absolute inset-0 text-ds-fg">
+        <motion.span aria-hidden="true" style={{ opacity }} className="absolute inset-0 text-ds-strong">
           {texto}
         </motion.span>
       </span>
@@ -326,8 +326,8 @@ function BotaoEtapa({
 function Ponto({ foco, indice }: { foco: MotionValue<number>; indice: number }) {
   const opacity = usePresenca(foco, indice)
   return (
-    <span className="relative size-6 rounded-ds-full bg-ds-border-strong">
-      <motion.span style={{ opacity }} className="absolute inset-0 rounded-ds-full bg-ds-fg" />
+    <span className="relative size-6 rounded-ds-full bg-ds-line">
+      <motion.span style={{ opacity }} className="absolute inset-0 rounded-ds-full bg-ds-strong" />
     </span>
   )
 }
@@ -345,14 +345,14 @@ function Empilhado({ steps, renderCard, cardHeight = ALTURA_PADRAO, border = 'ha
               <span aria-hidden="true" className="ds-rotulo tabular-nums">
                 {doisDigitos(indice + 1)} / {doisDigitos(n)}
               </span>
-              <h3 className="text-ds-texto-grande font-semibold text-ds-fg md:text-ds-titulo-card">{item.title}</h3>
+              <h3 className="text-ds-texto-grande font-semibold text-ds-strong md:text-ds-titulo-card">{item.title}</h3>
             </div>
             <Moldura border={border} height={cardHeight}>
               <div className="absolute inset-0">{renderCard(item, indice, { progress: fim, active: false, static: true, goTo: () => {} })}</div>
             </Moldura>
             <div className="flex max-w-ds-prosa flex-col gap-6">
-              {item.heading && <p className="text-ds-corpo font-semibold text-ds-fg">{item.heading}</p>}
-              {item.description && <p className="text-ds-legenda text-ds-fg-muted">{item.description}</p>}
+              {item.heading && <p className="text-ds-corpo font-semibold text-ds-strong">{item.heading}</p>}
+              {item.description && <p className="text-ds-legenda text-ds-subtle">{item.description}</p>}
             </div>
           </li>
         ))}

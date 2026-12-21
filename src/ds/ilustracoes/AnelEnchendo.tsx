@@ -40,7 +40,7 @@ function Numero({ value, fase, estatico }: { value: number; fase: Fase; estatico
   }, [contagem, value, fase, estatico])
 
   return (
-    <motion.text className="" fontSize={30} fontWeight={500} fill="var(--ds-fg)" textAnchor="middle" x={CX} y={CY + 7}>
+    <motion.text className="" fontSize={30} fontWeight={500} fill="var(--ds-strong)" textAnchor="middle" x={CX} y={CY + 7}>
       {texto}
     </motion.text>
   )
@@ -72,7 +72,7 @@ export function AnelEnchendo({ value = 92, ...moldura }: AnelEnchendoProps) {
             )
           })}
 
-          <circle cx={CX} cy={CY} r={RAIO} stroke="var(--ds-border)" strokeWidth={6} />
+          <circle cx={CX} cy={CY} r={RAIO} stroke="var(--ds-hairline)" strokeWidth={6} />
           <g transform={`rotate(-90 ${CX} ${CY})`}>
             {/* No repouso a nota já está lá, em traço fino e neutro. */}
             <circle {...tracoSutil} cx={CX} cy={CY} r={RAIO} pathLength={100} strokeDasharray={`${nota} 100`} strokeLinecap="butt" />

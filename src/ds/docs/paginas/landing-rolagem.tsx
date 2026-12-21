@@ -43,8 +43,8 @@ function CenaNota({ t }: { t: MotionValue<number> }) {
   return (
     <div className="flex h-full flex-col justify-center gap-12 p-20">
       <p className="ds-rotulo">Aderência</p>
-      <motion.p className="text-ds-subtitulo text-ds-fg tabular-nums">{nota}</motion.p>
-      <div className="h-4 overflow-hidden rounded-ds-full bg-ds-bg-muted">
+      <motion.p className="text-ds-subtitulo text-ds-strong tabular-nums">{nota}</motion.p>
+      <div className="h-4 overflow-hidden rounded-ds-full bg-ds-recessed">
         <motion.div style={{ scaleX: cheio }} className="h-full origin-left bg-ds-brand" />
       </div>
     </div>
@@ -109,7 +109,7 @@ function Demonstracao({ border }: { border: 'hairline' | 'destaque' }) {
     >
       <div className="flex h-200 flex-col items-center justify-center gap-8 text-center">
         <p className="ds-rotulo">Role dentro deste quadro</p>
-        <p className="text-ds-legenda text-ds-fg-muted">O palco prende quando chega ao topo e solta depois da última etapa.</p>
+        <p className="text-ds-legenda text-ds-subtle">O palco prende quando chega ao topo e solta depois da última etapa.</p>
       </div>
       <PalcoRolagem steps={ETAPAS} renderCard={cenaDoExemplo} scrollContainer={rolavel} cardHeight={220} stepLength={90} border={border} label="Etapas do exemplo" />
       <div className="flex h-200 items-center justify-center">
@@ -161,18 +161,18 @@ function PaginaPalcoRolagem() {
         titulo="Rolagem própria"
         descricao="Por padrão o palco segue a rolagem da janela e ocupa a altura dela. Para usar dentro de um quadro com rolagem própria, passe a referência do contêiner em scrollContainer e uma altura de card em px."
       >
-        <Codigo codigo={CODIGO_CONTEINER} className="overflow-hidden rounded-ds-md border border-ds-border" />
+        <Codigo codigo={CODIGO_CONTEINER} className="overflow-hidden rounded-ds-md border border-ds-hairline" />
       </Secao>
 
       <Secao
         titulo="Auxiliares"
         descricao="O arquivo rolagem.ts traz o hook de progresso e as funções que as cenas usam para transformar o progresso em movimento."
       >
-        <Codigo codigo={CODIGO_AUXILIARES} className="overflow-hidden rounded-ds-md border border-ds-border" />
+        <Codigo codigo={CODIGO_AUXILIARES} className="overflow-hidden rounded-ds-md border border-ds-hairline" />
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-default">
           Os títulos são botões numa lista, com aria-current na etapa atual, e levam a rolagem até a etapa. As cenas fora de vista saem do teclado e dos leitores de
           tela. Com prefers-reduced-motion não há palco preso: as etapas aparecem empilhadas, cada cena recebe o progresso parado em 1 e static verdadeiro, para
           mostrar o estado final.

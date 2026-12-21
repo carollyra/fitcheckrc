@@ -59,7 +59,7 @@ export function FeixeLendoVaga({ keywords = ['React', 'SQL', 'Scrum', 'inglês']
             const achada = i < palavras.length
             return (
               <g key={linha.y}>
-                <rect x={x} y={linha.y - 4} width={w} height={8} rx={2.5} fill="var(--ds-bg-subtle)" stroke="var(--ds-border-strong)" strokeWidth={1.25} />
+                <rect x={x} y={linha.y - 4} width={w} height={8} rx={2.5} fill="var(--ds-tint)" stroke="var(--ds-line)" strokeWidth={1.25} />
                 {achada && (
                   <motion.g variants={v({ repouso: { opacity: 0, transition: volta }, vivo: janela(TOTAL, momentos[i]) })}>
                     <rect x={x} y={linha.y - 4} width={w} height={8} rx={2.5} fill={MOSTARDA} fillOpacity={0.4} stroke={MOSTARDA} strokeWidth={1.25} />
@@ -82,9 +82,9 @@ export function FeixeLendoVaga({ keywords = ['React', 'SQL', 'Scrum', 'inglês']
                     vivo: { opacity: 1, x: 0, scale: 1, transition: { ...molaBrincalhona, delay: momentos[i] } },
                   })}
                 >
-                  <rect {...traco} x={156} y={y - 9} width={largura} height={18} rx={5} fill="var(--ds-surface)" />
+                  <rect {...traco} x={156} y={y - 9} width={largura} height={18} rx={5} fill="var(--ds-base)" />
                   <circle cx={166} cy={y} r={2.5} fill={DESTAQUE} />
-                  <text {...legenda} fill="var(--ds-fg)" x={174} y={y + 3.2}>
+                  <text {...legenda} fill="var(--ds-strong)" x={174} y={y + 3.2}>
                     {palavra}
                   </text>
                 </motion.g>
@@ -99,7 +99,7 @@ export function FeixeLendoVaga({ keywords = ['React', 'SQL', 'Scrum', 'inglês']
                 key={i}
                 x={156}
                 y={156}
-                fill="var(--ds-fg)"
+                fill="var(--ds-strong)"
                 variants={v({ repouso: { opacity: i === 0 ? 1 : 0, transition: volta }, vivo: janela(TOTAL, momento, momentos[i]) })}
               >
                 {i}

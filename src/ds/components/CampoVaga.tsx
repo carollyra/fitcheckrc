@@ -160,9 +160,9 @@ export function CampoVaga({
           onChange={(evento) => definir(evento.target.value)}
           onBlur={() => setTocado(true)}
           className={cn(
-            'block w-full min-w-0 resize-none bg-transparent px-14 pt-12 pb-8 outline-none placeholder:text-ds-fg-subtle',
-            'disabled:cursor-not-allowed disabled:placeholder:text-ds-fg-disabled',
-            loading && 'text-ds-fg-muted',
+            'block w-full min-w-0 resize-none bg-transparent px-14 pt-12 pb-8 outline-none placeholder:text-ds-subtle',
+            'disabled:cursor-not-allowed disabled:placeholder:text-ds-placeholder',
+            loading && 'text-ds-subtle',
           )}
         />
 
@@ -176,12 +176,12 @@ export function CampoVaga({
                 left: { duration: 1.6, ease: curvaVaiEVolta, repeat: Infinity, repeatType: 'mirror' },
                 opacity: transicao(),
               }}
-              className="absolute inset-y-0 w-px -translate-x-1/2 bg-ds-brand-fg"
+              className="absolute inset-y-0 w-px -translate-x-1/2 bg-ds-link"
             />
           </span>
         )}
 
-        <div aria-hidden="true" className={cn('mx-14', loading && reduzir ? 'h-px bg-ds-brand-fg' : 'ds-costura')} />
+        <div aria-hidden="true" className={cn('mx-14', loading && reduzir ? 'h-px bg-ds-link' : 'ds-line')} />
 
         <div className="flex min-h-48 items-center justify-between gap-12 py-8 pr-8 pl-14">
           <div role="status" className="flex min-w-0 items-center">
@@ -193,9 +193,9 @@ export function CampoVaga({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, transition: transicao(duracao.instante) }}
                   transition={transicao()}
-                  className="flex items-center gap-8 text-ds-legenda text-ds-fg-muted"
+                  className="flex items-center gap-8 text-ds-legenda text-ds-subtle"
                 >
-                  <span className="size-6 rounded-ds-full bg-ds-brand-fg motion-safe:animate-ds-pulso" />
+                  <span className="size-6 rounded-ds-full bg-ds-link motion-safe:animate-ds-pulso" />
                   Lendo a vaga…
                 </motion.span>
               ) : tipo ? (
@@ -206,11 +206,11 @@ export function CampoVaga({
                   exit={{ opacity: 0, transition: transicao(duracao.instante) }}
                   transition={molaSuave}
                   className={cn(
-                    'ds-rotulo flex h-24 items-center gap-6 rounded-ds-xs border border-ds-border bg-ds-bg-subtle pr-8 pl-6',
-                    disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-secondary',
+                    'ds-rotulo flex h-24 items-center gap-6 rounded-ds-xs border border-ds-hairline bg-ds-tint pr-8 pl-6',
+                    disabled ? 'text-ds-placeholder' : 'text-ds-default',
                   )}
                 >
-                  <Icon icon={tipo === 'link' ? Link21 : TextalignLeft} size={14} className={disabled ? undefined : 'text-ds-brand-fg'} />
+                  <Icon icon={tipo === 'link' ? Link21 : TextalignLeft} size={14} className={disabled ? undefined : 'text-ds-link'} />
                   <span className="sr-only">Detectado: </span>
                   {selos[tipo]}
                 </motion.span>
@@ -221,7 +221,7 @@ export function CampoVaga({
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0, transition: transicao(duracao.instante) }}
                   transition={transicao()}
-                  className={cn('text-ds-legenda', disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-subtle')}
+                  className={cn('text-ds-legenda', disabled ? 'text-ds-placeholder' : 'text-ds-subtle')}
                 >
                   Aceita link ou texto
                 </motion.span>
@@ -231,7 +231,7 @@ export function CampoVaga({
 
           <div className="flex shrink-0 items-center gap-8">
             {tipo === 'text' && (
-              <span aria-hidden="true" className={cn('text-ds-pequeno', disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-muted')}>
+              <span aria-hidden="true" className={cn('text-ds-pequeno', disabled ? 'text-ds-placeholder' : 'text-ds-subtle')}>
                 {numero.format(texto.length)} / {numero.format(maxLength)}
               </span>
             )}

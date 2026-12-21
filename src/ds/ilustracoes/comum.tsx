@@ -40,17 +40,17 @@ const larguras: Record<IlustracaoSize, number> = { sm: 160, md: 240, lg: 360 }
 const PAUSA_FINAL = 1.4
 const PAUSA_REPOUSO = 0.9
 
-export const traco = { fill: 'none', stroke: 'var(--ds-fg)', strokeWidth: 1.25, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
-export const tracoSutil = { ...traco, stroke: 'var(--ds-fg-subtle)' } as const
-export const tracoFraco = { ...traco, stroke: 'var(--ds-border-strong)' } as const
+export const traco = { fill: 'none', stroke: 'var(--ds-strong)', strokeWidth: 1.25, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
+export const tracoSutil = { ...traco, stroke: 'var(--ds-subtle)' } as const
+export const tracoFraco = { ...traco, stroke: 'var(--ds-line)' } as const
 export const tracejado = { ...tracoFraco, strokeDasharray: '3 3' } as const
 
 /** Detalhe das cenas: vinho sólido, e mostarda para o que é marcado. */
-export const DESTAQUE = 'var(--ds-brand-fg)'
+export const DESTAQUE = 'var(--ds-link)'
 export const MOSTARDA = 'var(--ds-mostarda)'
 
 /** Texto das cenas: sempre pequeno. */
-export const legenda = { fontSize: 9, fontWeight: 500, fill: 'var(--ds-fg-subtle)' } as const
+export const legenda = { fontSize: 9, fontWeight: 500, fill: 'var(--ds-subtle)' } as const
 
 /** Volta ao repouso: curta, para não competir com a próxima rodada. */
 export const volta: Transition = { duration: 0.25, ease: curva }
@@ -171,7 +171,7 @@ type FolhaProps = {
 }
 
 /** Folha de documento com o canto dobrado. */
-export function Folha({ x, y, w, h, tracejada = false, stroke = 'var(--ds-fg)', fill = 'var(--ds-surface)' }: FolhaProps) {
+export function Folha({ x, y, w, h, tracejada = false, stroke = 'var(--ds-strong)', fill = 'var(--ds-base)' }: FolhaProps) {
   const direita = x + w
   const base = y + h
   const contorno =

@@ -271,7 +271,7 @@ import { Pill } from '@/ds/components/Pill'
       <Secao titulo="Variantes" descricao="A variante glass é para cima de fotos e de fundos com grade. Nas outras superfícies, prefira surface ou muted.">
         <Variantes colunas={4}>
           {PILLS.map((variante) => (
-            <Variante key={variante} rotulo={variante} className={variante === 'glass' ? 'ds-grade rounded-ds-sm bg-ds-bg-muted' : undefined}>
+            <Variante key={variante} rotulo={variante} className={variante === 'glass' ? 'ds-hairline rounded-ds-sm bg-ds-recessed' : undefined}>
               <Pill variant={variante}>Sob medida</Pill>
             </Variante>
           ))}
@@ -302,12 +302,12 @@ import { Pill } from '@/ds/components/Pill'
             </Pill>
           </Variante>
           <Variante rotulo="hover">
-            <Pill variant="muted" onClick={() => {}} className="bg-ds-border!">
+            <Pill variant="muted" onClick={() => {}} className="bg-ds-hairline!">
               Faltando
             </Pill>
           </Variante>
           <Variante rotulo="pressed">
-            <Pill variant="muted" onClick={() => {}} className="scale-97 bg-ds-border-strong!">
+            <Pill variant="muted" onClick={() => {}} className="scale-97 bg-ds-line!">
               Faltando
             </Pill>
           </Variante>
@@ -357,7 +357,7 @@ import { Pill } from '@/ds/components/Pill'
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-default">
           Com onClick a pílula vira um button de verdade e, se receber selected, anuncia o estado com aria-pressed. O botão de remover tem nome próprio em
           removeLabel: inclua o nome do item, como "Remover React". O alvo de toque do x passa da área visível para chegar a 32px.
         </p>
@@ -425,7 +425,7 @@ import { TagEtiqueta } from '@/ds/components/TagEtiqueta'
           controles={
             <>
               <Opcoes rotulo="Estado da tag grande" opcoes={ESTADOS_TAG} valor={estado} aoMudar={setEstado} />
-              <p className="text-center text-ds-legenda text-ds-fg-muted">
+              <p className="text-center text-ds-legenda text-ds-subtle">
                 Clique nas sugeridas para aceitar: a borda vinho some e o ponto vira verde.
               </p>
             </>
@@ -502,12 +502,12 @@ import { TagEtiqueta } from '@/ds/components/TagEtiqueta'
             <TagEtiqueta onClick={() => {}}>Scrum</TagEtiqueta>
           </Variante>
           <Variante rotulo="hover">
-            <TagEtiqueta onClick={() => {}} className="border-ds-border-strong! bg-ds-bg-muted!">
+            <TagEtiqueta onClick={() => {}} className="border-ds-line! bg-ds-recessed!">
               Scrum
             </TagEtiqueta>
           </Variante>
           <Variante rotulo="pressed">
-            <TagEtiqueta onClick={() => {}} className="scale-97 border-ds-border-strong! bg-ds-bg-muted!">
+            <TagEtiqueta onClick={() => {}} className="scale-97 border-ds-line! bg-ds-recessed!">
               Scrum
             </TagEtiqueta>
           </Variante>
@@ -538,7 +538,7 @@ import { TagEtiqueta } from '@/ds/components/TagEtiqueta'
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-default">
           O estado nunca depende só da cor: cada tag leva um texto para leitores de tela ("encontrada", "encontrada em parte", "falta no currículo",
           "sugerida pelo Fitcheck", "não avaliada"), a faltando tem contorno tracejado e a sugerida, borda vinho sólida sobre fundo vinho claro. Com onClick a tag é um button
           nativo, com foco visível e alvo de toque de 32px mesmo no tamanho sm. As animações somem com prefers-reduced-motion.
@@ -646,7 +646,7 @@ const [aderencia, setAderencia] = useState(72)
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-default">
           O medidor usa role="meter" com aria-valuenow, aria-valuemin e aria-valuemax, e descreve o valor em aria-valuetext, por exemplo "72 de 100,
           aderência média". A régua e o número animado são decorativos e ficam fora da leitura. O nome vem de label ou de aria-label.
         </p>
@@ -749,7 +749,7 @@ import { ScoreRing } from '@/ds/components/ScoreRing'
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-default">
           O anel usa role="meter" e anuncia "82 de 100". O nome vem de label, quando é texto, ou de aria-label. Com movimento reduzido o arco e o número
           vão direto ao valor.
         </p>
@@ -891,7 +891,7 @@ import { Progress } from '@/ds/components/Progress'
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-default">
           A barra usa role="progressbar". Na versão indeterminada ela não informa aria-valuenow, que é como leitores de tela entendem "em andamento,
           sem previsão". Sem label visível, passe aria-label. Com movimento reduzido a barra indeterminada fica parada.
         </p>
@@ -954,8 +954,8 @@ import { Avatar } from '@/ds/components/Avatar'
         >
           <Avatar name="Júlia Andrade" src={comFoto ? foto('julia') : undefined} size="xl" status={estado} />
           <div className="flex flex-col">
-            <span className="text-ds-corpo font-semibold text-ds-fg">Júlia Andrade</span>
-            <span className="text-ds-legenda text-ds-fg-muted">Product Designer, aderência de 86</span>
+            <span className="text-ds-corpo font-semibold text-ds-strong">Júlia Andrade</span>
+            <span className="text-ds-legenda text-ds-subtle">Product Designer, aderência de 86</span>
           </div>
         </Palco>
       </Exemplo>
@@ -1010,7 +1010,7 @@ import { Avatar } from '@/ds/components/Avatar'
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-default">
           O avatar é anunciado como uma imagem com o nome da pessoa e, quando há status, com o status em texto: "Marina Sato, online". O ponto colorido é
           só reforço visual. Se o nome já aparece ao lado, esconda o avatar com aria-hidden no contêiner.
         </p>
@@ -1056,7 +1056,7 @@ import { Avatar, AvatarGroup } from '@/ds/components/Avatar'
               <Avatar key={pessoa.nome} name={pessoa.nome} src={pessoa.foto} />
             ))}
           </AvatarGroup>
-          <span className="text-ds-legenda text-ds-fg-muted">6 pessoas revisaram este currículo</span>
+          <span className="text-ds-legenda text-ds-subtle">6 pessoas revisaram este currículo</span>
         </Palco>
       </Exemplo>
 
@@ -1164,7 +1164,7 @@ import { Kbd } from '@/ds/components/Kbd'
         <Palco controles={<Opcoes rotulo="Sistema" opcoes={['macOS', 'Windows'] as const} valor={sistema} aoMudar={setSistema} />}>
           <ul role="list" className="flex w-full max-w-ds-prosa flex-col">
             {ATALHOS.map((atalho) => (
-              <li key={atalho.acao} className="flex items-center justify-between gap-16 border-b border-ds-border py-10 text-ds-legenda text-ds-fg last:border-b-0">
+              <li key={atalho.acao} className="flex items-center justify-between gap-16 border-b border-ds-hairline py-10 text-ds-legenda text-ds-strong last:border-b-0">
                 {atalho.acao}
                 {sistema === 'macOS' ? <Kbd keys={atalho.mac} /> : <Kbd keys={atalho.pc} separator="+" />}
               </li>
@@ -1207,7 +1207,7 @@ import { Kbd } from '@/ds/components/Kbd'
       <Secao titulo="Estados" descricao="A tecla é só leitura, sem hover nem foco. O que muda é o contexto em que aparece.">
         <Variantes colunas={3}>
           <Variante rotulo="no texto">
-            <p className="text-ds-legenda text-ds-fg-secondary">
+            <p className="text-ds-legenda text-ds-default">
               Aperte <Kbd size="sm">Esc</Kbd> para fechar.
             </p>
           </Variante>
@@ -1264,9 +1264,9 @@ import { Divider } from '@/ds/components/Divider'
           }
         >
           <div key={rodada} className="flex w-full max-w-ds-prosa flex-col gap-20">
-            <p className="text-ds-legenda text-ds-fg-secondary">Experiência: 4 anos como Product Designer em fintech.</p>
+            <p className="text-ds-legenda text-ds-default">Experiência: 4 anos como Product Designer em fintech.</p>
             <Divider variant={variante} animated />
-            <p className="text-ds-legenda text-ds-fg-secondary">Formação: Design Digital, 2019.</p>
+            <p className="text-ds-legenda text-ds-default">Formação: Design Digital, 2019.</p>
             <Divider variant={variante} animated>
               ou cole o texto da vaga
             </Divider>
@@ -1288,10 +1288,10 @@ import { Divider } from '@/ds/components/Divider'
           <Variante rotulo="tracejado com rótulo">
             <Divider variant="tracejado">Etapa 02</Divider>
           </Variante>
-          <Variante rotulo="liso vertical" className="h-48 gap-12 text-ds-legenda text-ds-fg-secondary">
+          <Variante rotulo="liso vertical" className="h-48 gap-12 text-ds-legenda text-ds-default">
             Currículo <Divider orientation="vertical" /> Vaga
           </Variante>
-          <Variante rotulo="tracejado vertical" className="h-48 gap-12 text-ds-legenda text-ds-fg-secondary">
+          <Variante rotulo="tracejado vertical" className="h-48 gap-12 text-ds-legenda text-ds-default">
             Currículo <Divider variant="tracejado" orientation="vertical" /> Vaga
           </Variante>
         </Variantes>
@@ -1311,7 +1311,7 @@ import { Divider } from '@/ds/components/Divider'
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-default">
           O divisor usa role="separator" com a orientação. Quando ele é só enfeite, como entre itens que já estão em uma lista, passe decorative para
           tirá-lo da leitura.
         </p>
@@ -1363,7 +1363,7 @@ import { Skeleton } from '@/ds/components/Skeleton'
             </Button>
           }
         >
-          <section aria-busy={carregando} aria-label="Resumo da análise" className="flex w-full max-w-ds-prosa items-start gap-16 rounded-ds-md border border-ds-border bg-ds-surface p-20">
+          <section aria-busy={carregando} aria-label="Resumo da análise" className="flex w-full max-w-ds-prosa items-start gap-16 rounded-ds-md border border-ds-hairline bg-ds-base p-20">
             {carregando ? (
               <>
                 <Skeleton variant="circle" width={48} />
@@ -1376,8 +1376,8 @@ import { Skeleton } from '@/ds/components/Skeleton'
               <>
                 <Avatar name="Júlia Andrade" src={foto('julia')} size="lg" />
                 <div className="flex min-w-0 flex-1 flex-col gap-6">
-                  <p className="text-ds-corpo font-semibold text-ds-fg">Júlia Andrade</p>
-                  <p className="text-ds-legenda text-ds-fg-secondary">
+                  <p className="text-ds-corpo font-semibold text-ds-strong">Júlia Andrade</p>
+                  <p className="text-ds-legenda text-ds-default">
                     Seu currículo cobre 12 das 16 palavras-chave da vaga de Product Designer. Faltam acessibilidade, testes A/B, métricas de produto e
                     pesquisa com usuários.
                   </p>
@@ -1417,7 +1417,7 @@ import { Skeleton } from '@/ds/components/Skeleton'
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-default">
           O esqueleto é decorativo e leva aria-hidden. Quem avisa o carregamento é o contêiner: marque a região com aria-busy="true" enquanto os dados
           não chegam e dê a ela um nome com aria-label, como no exemplo do topo.
         </p>
@@ -1516,7 +1516,7 @@ import { Tooltip } from '@/ds/components/Tooltip'
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-default">
           A dica abre no foco do teclado e no hover (com atraso), fecha com Esc e continua aberta enquanto o ponteiro estiver sobre ela. O conteúdo é
           ligado ao controle por aria-describedby, então ele complementa o nome do controle e não o substitui: botões só de ícone continuam precisando de
           aria-label. Não coloque ações dentro da dica.

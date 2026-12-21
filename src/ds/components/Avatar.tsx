@@ -14,19 +14,19 @@ const tamanhos: Record<AvatarSize, { caixa: string; texto: string; status: strin
 }
 
 const status: Record<AvatarStatus, { cor: string; nome: string }> = {
-  online: { cor: 'bg-ds-success-solid', nome: 'online' },
-  busy: { cor: 'bg-ds-danger-solid', nome: 'ocupado' },
-  away: { cor: 'bg-ds-warning-solid', nome: 'ausente' },
-  offline: { cor: 'bg-ds-fg-subtle', nome: 'offline' },
+  online: { cor: 'bg-ds-sucesso', nome: 'online' },
+  busy: { cor: 'bg-ds-erro', nome: 'ocupado' },
+  away: { cor: 'bg-ds-alerta', nome: 'ausente' },
+  offline: { cor: 'bg-ds-subtle', nome: 'offline' },
 }
 
 // Só neutros: a cor fica para o que o produto faz, não para decorar pessoas.
 const neutros = [
-  'bg-ds-bg-muted text-ds-fg-secondary',
-  'bg-ds-border text-ds-fg',
-  'bg-ds-border-strong text-ds-fg',
-  'bg-ds-fg-muted text-ds-fg-inverse',
-  'bg-ds-surface-inverse text-ds-fg-inverse',
+  'bg-ds-recessed text-ds-default',
+  'bg-ds-hairline text-ds-strong',
+  'bg-ds-line text-ds-strong',
+  'bg-ds-subtle text-ds-inverse',
+  'bg-ds-contrast text-ds-inverse',
 ]
 
 /** O mesmo nome cai sempre no mesmo tom. */
@@ -71,7 +71,7 @@ export function Avatar({ name, src, size, status: estado, className }: AvatarPro
       <span
         className={cn(
           // Fio de borda por cima da foto, para ela não se perder em fundos claros.
-          'flex size-full items-center justify-center overflow-hidden rounded-ds-full font-medium outline -outline-offset-1 outline-ds-fg/10',
+          'flex size-full items-center justify-center overflow-hidden rounded-ds-full font-medium outline -outline-offset-1 outline-ds-strong/10',
           !comImagem && corDoNome(name),
         )}
       >
@@ -84,7 +84,7 @@ export function Avatar({ name, src, size, status: estado, className }: AvatarPro
       {estado && (
         <span
           aria-hidden="true"
-          className={cn('absolute right-0 bottom-0 rounded-ds-full ring-2 ring-ds-bg', medida.status, status[estado].cor)}
+          className={cn('absolute right-0 bottom-0 rounded-ds-full ring-2 ring-ds-canvas', medida.status, status[estado].cor)}
         />
       )}
     </span>
@@ -136,7 +136,7 @@ export function AvatarGroup({ max, size = 'md', className, children, ...resto }:
             key={indice}
             variants={indice === 0 ? undefined : variantes}
             transition={molaSuave}
-            className="inline-flex rounded-ds-full ring-2 ring-ds-bg"
+            className="inline-flex rounded-ds-full ring-2 ring-ds-canvas"
           >
             {avatar}
           </motion.span>
@@ -148,7 +148,7 @@ export function AvatarGroup({ max, size = 'md', className, children, ...resto }:
             aria-label={`mais ${sobra}`}
             role="img"
             className={cn(
-              'inline-flex shrink-0 items-center justify-center rounded-ds-full bg-ds-bg-muted font-medium text-ds-fg-secondary ring-2 ring-ds-bg',
+              'inline-flex shrink-0 items-center justify-center rounded-ds-full bg-ds-recessed font-medium text-ds-default ring-2 ring-ds-canvas',
               medida.caixa,
               medida.sobra,
             )}

@@ -37,7 +37,7 @@ export function Carregando({ label = 'Carregando', showLabel = false, loop = tru
               <path {...tracoFraco} strokeWidth={1.5} d={LINHAS.map((y, i) => `M96 ${y}H${[138, 126, 144, 118, 140, 130, 110][i]}`).join('')} />
               <motion.g variants={feixe}>
                 <Feixe x1={74} x2={166} y={TOPO} />
-                <path d={`M58 ${TOPO}h6`} stroke="var(--ds-fg)" strokeWidth={1.5} strokeLinecap="round" />
+                <path d={`M58 ${TOPO}h6`} stroke="var(--ds-strong)" strokeWidth={1.5} strokeLinecap="round" />
               </motion.g>
               {showLabel && (
                 <text {...legenda} textAnchor="middle" x={120} y={164}>

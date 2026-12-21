@@ -9,9 +9,9 @@ export type ChatAuthor = 'user' | 'assistant'
 export type ChatAttachment = { name: string; /** Detalhe curto, como tamanho ou tipo do arquivo. */ meta?: string }
 
 const baloes: Record<ChatAuthor, string> = {
-  user: 'rounded-br-ds-xs border border-transparent bg-ds-surface-inverse text-ds-fg-inverse',
+  user: 'rounded-br-ds-xs border border-transparent bg-ds-contrast text-ds-inverse',
   // Tom e borda próprios, para o balão não sumir sobre uma superfície no tema escuro.
-  assistant: 'rounded-bl-ds-xs border border-ds-border bg-ds-surface-raised text-ds-fg',
+  assistant: 'rounded-bl-ds-xs border border-ds-hairline bg-ds-elevated text-ds-strong',
 }
 
 export type ChatBubbleProps = {
@@ -61,9 +61,9 @@ export function ChatBubble({
       className={cn('flex w-full flex-col gap-6', doUsuario ? 'items-end' : 'items-start', className)}
     >
       {(name || time) && (
-        <p className={cn('flex items-baseline gap-6 text-ds-pequeno text-ds-fg-muted', recuo)}>
-          {name && <span className="font-medium text-ds-fg-secondary">{name}</span>}
-          {time && <time className="text-ds-pequeno text-ds-fg-subtle">{time}</time>}
+        <p className={cn('flex items-baseline gap-6 text-ds-pequeno text-ds-subtle', recuo)}>
+          {name && <span className="font-medium text-ds-default">{name}</span>}
+          {time && <time className="text-ds-pequeno text-ds-subtle">{time}</time>}
         </p>
       )}
 
@@ -72,13 +72,13 @@ export function ChatBubble({
       <div className={cn('flex w-full items-end gap-8', doUsuario && 'flex-row-reverse')}>
         {temFoto &&
           (avatar ? (
-            <img src={avatar} alt="" className="size-32 shrink-0 rounded-ds-full bg-ds-bg-muted object-cover" />
+            <img src={avatar} alt="" className="size-32 shrink-0 rounded-ds-full bg-ds-recessed object-cover" />
           ) : (
             <span
               aria-hidden="true"
               className={cn(
-                'flex size-32 shrink-0 items-center justify-center rounded-ds-full text-ds-legenda font-medium text-ds-fg',
-                doUsuario ? 'border border-ds-border bg-ds-bg-muted' : 'border border-ds-brand bg-ds-brand-subtle text-ds-brand-fg',
+                'flex size-32 shrink-0 items-center justify-center rounded-ds-full text-ds-legenda font-medium text-ds-strong',
+                doUsuario ? 'border border-ds-hairline bg-ds-recessed' : 'border border-ds-brand bg-ds-brand-tint text-ds-link',
               )}
             >
               {quem.charAt(0).toUpperCase()}
@@ -92,7 +92,7 @@ export function ChatBubble({
               <motion.span
                 key={ponto}
                 aria-hidden="true"
-                className={cn('size-6 rounded-ds-full', doUsuario ? 'bg-current opacity-60' : 'bg-ds-brand-fg')}
+                className={cn('size-6 rounded-ds-full', doUsuario ? 'bg-current opacity-60' : 'bg-ds-link')}
                 animate={reduzir ? undefined : { y: [0, -4, 0], opacity: doUsuario ? [0.4, 1, 0.4] : [0.55, 1, 0.55] }}
                 transition={{ duration: 1.1, ease: 'easeInOut', repeat: Infinity, delay: ponto * 0.14 }}
               />
@@ -113,14 +113,14 @@ export function ChatBubble({
           {attachments.map((anexo) => (
             <li
               key={anexo.name}
-              className="flex max-w-full items-center gap-8 rounded-ds-md border border-ds-border bg-ds-surface py-6 pr-12 pl-6"
+              className="flex max-w-full items-center gap-8 rounded-ds-md border border-ds-hairline bg-ds-base py-6 pr-12 pl-6"
             >
-              <span className="flex size-32 shrink-0 items-center justify-center rounded-ds-sm bg-ds-bg-muted text-ds-fg-muted">
+              <span className="flex size-32 shrink-0 items-center justify-center rounded-ds-sm bg-ds-recessed text-ds-subtle">
                 <Icon icon={DocumentText} size={16} />
               </span>
               <span className="flex min-w-0 flex-col">
-                <span className="truncate text-ds-legenda font-medium text-ds-fg">{anexo.name}</span>
-                {anexo.meta && <span className="text-ds-pequeno text-ds-fg-subtle">{anexo.meta}</span>}
+                <span className="truncate text-ds-legenda font-medium text-ds-strong">{anexo.name}</span>
+                {anexo.meta && <span className="text-ds-pequeno text-ds-subtle">{anexo.meta}</span>}
               </span>
             </li>
           ))}

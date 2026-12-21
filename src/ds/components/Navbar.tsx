@@ -31,13 +31,13 @@ export type NavbarProps = {
 }
 
 const classeLink =
-  'ds-foco inline-flex items-center whitespace-nowrap rounded-ds-xs text-ds-legenda transition-colors duration-200 ease-ds hover:text-ds-fg'
+  'ds-foco inline-flex items-center whitespace-nowrap rounded-ds-xs text-ds-legenda transition-colors duration-200 ease-ds hover:text-ds-strong'
 
 function ItemDeLink({ link, className, aoClicar }: { link: NavbarLink; className?: string; aoClicar?: () => void }) {
   const props = {
     'aria-current': link.active ? ('page' as const) : undefined,
     onClick: aoClicar,
-    className: cn(classeLink, link.active ? 'font-medium text-ds-fg' : 'text-ds-fg-secondary', className),
+    className: cn(classeLink, link.active ? 'font-medium text-ds-strong' : 'text-ds-default', className),
   }
   return link.to !== undefined ? (
     <LinkDeRota to={link.to} {...props}>
@@ -52,7 +52,7 @@ function ItemDeLink({ link, className, aoClicar }: { link: NavbarLink; className
 
 /** Ação de texto da barra, no mesmo peso dos links (por exemplo, "Entrar"). */
 export function NavbarAcao({ className, type = 'button', ...resto }: ComponentProps<'button'>) {
-  return <button type={type} className={cn(classeLink, 'cursor-pointer text-ds-fg-secondary', className)} {...resto} />
+  return <button type={type} className={cn(classeLink, 'cursor-pointer text-ds-default', className)} {...resto} />
 }
 
 /**
@@ -92,7 +92,7 @@ export function Navbar({ brand, links = [], actions, fixed = true, label = 'Prin
         if (menu && evento.relatedTarget && !evento.currentTarget.contains(evento.relatedTarget)) setMenu(false)
       }}
       className={cn(
-        '@container z-(--ds-z-sticky) font-ds-sans text-ds-fg',
+        '@container z-(--ds-z-sticky) font-ds-sans text-ds-strong',
         fixed ? 'fixed top-[18px] left-1/2 w-[min(1100px,calc(100%-32px))] -translate-x-1/2' : 'relative w-full',
         className,
       )}
@@ -122,7 +122,7 @@ export function Navbar({ brand, links = [], actions, fixed = true, label = 'Prin
             aria-expanded={menu}
             aria-controls={idPainel}
             onClick={() => setMenu((aberto) => !aberto)}
-            className="ds-foco ml-auto flex size-[43px] shrink-0 cursor-pointer items-center justify-center rounded-ds-sm text-ds-fg transition-colors duration-200 ease-ds hover:bg-ds-hover active:bg-ds-pressed @tela-md:hidden"
+            className="ds-foco ml-auto flex size-[43px] shrink-0 cursor-pointer items-center justify-center rounded-ds-sm text-ds-strong transition-colors duration-200 ease-ds hover:bg-ds-hover active:bg-ds-pressed @tela-md:hidden"
           >
             <Icon icon={menu ? Add : HambergerMenu} size={20} className={cn('transition-transform duration-200 ease-ds', menu && 'rotate-45')} />
           </button>
@@ -155,7 +155,7 @@ export function Navbar({ brand, links = [], actions, fixed = true, label = 'Prin
                 // O clique sobe das ações até aqui: quem agiu não precisa mais do menu aberto.
                 <div
                   onClick={() => fechar(false)}
-                  className={cn('flex flex-col gap-8 p-4 *:min-h-44 *:w-full *:justify-center', links.length > 0 && 'mt-8 border-t border-ds-border pt-12')}
+                  className={cn('flex flex-col gap-8 p-4 *:min-h-44 *:w-full *:justify-center', links.length > 0 && 'mt-8 border-t border-ds-hairline pt-12')}
                 >
                   {actions}
                 </div>

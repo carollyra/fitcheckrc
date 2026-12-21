@@ -139,8 +139,8 @@ export function Slider({
             {...resto}
           />
 
-          <div aria-hidden="true" className={cn('pointer-events-none w-full overflow-hidden rounded-ds-full bg-ds-border', medida.trilho)}>
-            <div style={{ width: posicao(atual) }} className={cn('h-full', disabled ? 'bg-ds-fg-disabled' : 'bg-ds-brand')} />
+          <div aria-hidden="true" className={cn('pointer-events-none w-full overflow-hidden rounded-ds-full bg-ds-hairline', medida.trilho)}>
+            <div style={{ width: posicao(atual) }} className={cn('h-full', disabled ? 'bg-ds-placeholder' : 'bg-ds-brand')} />
           </div>
 
           {regua.map((marca) => (
@@ -150,7 +150,7 @@ export function Slider({
               style={{ left: posicao(marca.value), top: `calc(50% + ${medida.miolo / 2 - 2}px)` }}
               className={cn(
                 'pointer-events-none absolute w-px -translate-x-1/2 rounded-ds-full',
-                comprido(marca) ? 'h-6 bg-ds-fg-subtle' : 'h-4 bg-ds-border-strong',
+                comprido(marca) ? 'h-6 bg-ds-subtle' : 'h-4 bg-ds-line',
               )}
             />
           ))}
@@ -165,7 +165,7 @@ export function Slider({
               transition={molaSuave}
               className={cn(
                 'size-full rounded-ds-full border',
-                disabled ? 'border-ds-border-strong bg-ds-bg-muted' : 'border-ds-border-strong bg-ds-gray-0 shadow-ds-2',
+                disabled ? 'border-ds-line bg-ds-recessed' : 'border-ds-line bg-ds-sobre-midia shadow-ds-2',
                 boxClassName,
               )}
             />
@@ -178,10 +178,10 @@ export function Slider({
                   exit={{ opacity: 0, scale: reduzir ? 1 : 0.9, transition: transicao(duracao.instante) }}
                   transition={reduzir ? { duration: 0 } : molaSuave}
                   style={{ x: '-50%' }}
-                  className="absolute bottom-full left-1/2 mb-8 flex h-24 origin-bottom items-center rounded-ds-xs bg-ds-surface-inverse px-8 text-ds-pequeno font-medium whitespace-nowrap text-ds-fg-inverse shadow-ds-2"
+                  className="absolute bottom-full left-1/2 mb-8 flex h-24 origin-bottom items-center rounded-ds-xs bg-ds-contrast px-8 text-ds-pequeno font-medium whitespace-nowrap text-ds-inverse shadow-ds-2"
                 >
                   {formatValue(atual)}
-                  <span className="absolute top-full left-1/2 -mt-4 size-6 -translate-x-1/2 rotate-45 bg-ds-surface-inverse" />
+                  <span className="absolute top-full left-1/2 -mt-4 size-6 -translate-x-1/2 rotate-45 bg-ds-contrast" />
                 </motion.output>
               )}
             </AnimatePresence>
@@ -198,7 +198,7 @@ export function Slider({
                     style={{ left: posicao(marca.value) }}
                     className={cn(
                       'absolute top-0 -translate-x-1/2 text-ds-pequeno whitespace-nowrap',
-                      disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-muted',
+                      disabled ? 'text-ds-placeholder' : 'text-ds-subtle',
                     )}
                   >
                     {marca.label}

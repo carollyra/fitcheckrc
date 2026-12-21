@@ -24,21 +24,21 @@ type Superficie = { caixa: string; secundario: string; tag: string; nota: string
 /* A mostarda entra só como detalhe: o número da nota em papel e tinta, e o ponto antes das tags. */
 const superficies: Record<CartaoMiniCor, Superficie> = {
   papel: {
-    caixa: 'border border-ds-linha bg-ds-papel text-ds-tinta',
-    secundario: 'text-ds-pedra',
-    tag: 'bg-ds-papel-fundo text-ds-pedra',
+    caixa: 'border border-ds-hairline bg-ds-base text-ds-strong',
+    secundario: 'text-ds-subtle',
+    tag: 'bg-ds-recessed text-ds-subtle',
     nota: 'text-ds-mostarda',
   },
   vinho: {
-    caixa: 'bg-ds-vinho text-ds-creme',
-    secundario: 'text-ds-creme/65',
-    tag: 'bg-ds-creme/12 text-ds-creme',
-    nota: 'text-ds-creme',
+    caixa: 'bg-ds-brand text-ds-canvas',
+    secundario: 'text-ds-canvas/65',
+    tag: 'bg-ds-canvas/12 text-ds-canvas',
+    nota: 'text-ds-canvas',
   },
   tinta: {
-    caixa: 'bg-ds-tinta-quente text-ds-creme',
-    secundario: 'text-ds-creme/60',
-    tag: 'bg-ds-creme/12 text-ds-creme',
+    caixa: 'bg-ds-tinta-quente text-ds-canvas',
+    secundario: 'text-ds-canvas/60',
+    tag: 'bg-ds-canvas/12 text-ds-canvas',
     nota: 'text-ds-mostarda',
   },
 }
@@ -103,9 +103,9 @@ export function CartaoMini({ color = 'papel', size = 'sm', className, style, ref
             </div>
           </div>
           <div aria-hidden="true">
-            <i className="mt-[7px] block h-[5px] rounded-[3px] bg-ds-bg-muted" />
-            <i className="mt-[7px] block h-[5px] w-[78%] rounded-[3px] bg-ds-bg-muted" />
-            <i className="mt-[7px] block h-[5px] w-[56%] rounded-[3px] bg-ds-bg-muted" />
+            <i className="mt-[7px] block h-[5px] rounded-[3px] bg-ds-recessed" />
+            <i className="mt-[7px] block h-[5px] w-[78%] rounded-[3px] bg-ds-recessed" />
+            <i className="mt-[7px] block h-[5px] w-[56%] rounded-[3px] bg-ds-recessed" />
           </div>
         </>
       )}

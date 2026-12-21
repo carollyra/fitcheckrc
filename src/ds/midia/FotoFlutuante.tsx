@@ -89,7 +89,7 @@ export function FotoFlutuante({
     <div onPointerMove={seguir} onPointerLeave={soltar} className={cn('relative w-full', className)} style={{ maxWidth: width }}>
       <motion.figure
         data-foto-moldura
-        className="flex flex-col gap-6 rounded-ds-md border border-ds-border bg-ds-surface p-6 shadow-ds-3"
+        className="flex flex-col gap-6 rounded-ds-md border border-ds-hairline bg-ds-base p-6 shadow-ds-3"
         style={{ rotate, x: molduraX, y: molduraY }}
       >
         <div className="relative w-full overflow-hidden rounded-ds-sm" style={{ aspectRatio: ratio }}>
@@ -98,7 +98,7 @@ export function FotoFlutuante({
             <Placeholder src={src} alt={alt} initials={initials} meta={meta} tone={tone} pattern={pattern} bleed={parallax * 2} />
           </motion.div>
         </div>
-        {caption && <figcaption className="truncate px-4 pb-2 text-ds-pequeno text-ds-fg-subtle">{caption}</figcaption>}
+        {caption && <figcaption className="truncate px-4 pb-2 text-ds-pequeno text-ds-subtle">{caption}</figcaption>}
       </motion.figure>
     </div>
   )

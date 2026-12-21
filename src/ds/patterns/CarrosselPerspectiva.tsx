@@ -404,8 +404,8 @@ export function CarrosselPerspectiva<T>({
             disabled={ativo === 0}
             onClick={() => irPara(ativoAtual.current - 1)}
           />
-          <p aria-hidden="true" data-carrossel-posicao className="min-w-64 text-center text-ds-legenda text-ds-fg-muted tabular-nums">
-            <span className="text-ds-fg">{doisDigitos(ativo + 1)}</span> / {doisDigitos(total)}
+          <p aria-hidden="true" data-carrossel-posicao className="min-w-64 text-center text-ds-legenda text-ds-subtle tabular-nums">
+            <span className="text-ds-strong">{doisDigitos(ativo + 1)}</span> / {doisDigitos(total)}
           </p>
           <Button
             variant="tertiary"

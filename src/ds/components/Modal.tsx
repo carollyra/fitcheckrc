@@ -40,7 +40,7 @@ export function Modal({ open, onOpenChange, title, description, footer, size = '
   return createPortal(
     <AnimatePresence>
       {open && (
-        <div key="modal" className="fixed inset-0 z-(--ds-z-modal) flex items-center justify-center p-16 font-ds-sans text-ds-fg md:p-24">
+        <div key="modal" className="fixed inset-0 z-(--ds-z-modal) flex items-center justify-center p-16 font-ds-sans text-ds-strong md:p-24">
           <motion.div
             aria-hidden="true"
             initial={{ opacity: 0 }}
@@ -63,17 +63,17 @@ export function Modal({ open, onOpenChange, title, description, footer, size = '
             transition={reduzir ? transicao(0.12) : molaSuave}
             style={{ maxWidth: larguras[size] }}
             className={cn(
-              'relative flex max-h-full w-full flex-col rounded-ds-xl border border-ds-border bg-ds-surface-raised shadow-ds-4 outline-none',
+              'relative flex max-h-full w-full flex-col rounded-ds-xl border border-ds-hairline bg-ds-elevated shadow-ds-4 outline-none',
               className,
             )}
           >
             <div className="flex items-start gap-16 px-24 pt-24 pb-4">
               <div className="flex min-w-0 flex-1 flex-col gap-6">
-                <h2 id={`${id}-titulo`} className="text-ds-texto-grande font-semibold text-ds-fg">
+                <h2 id={`${id}-titulo`} className="text-ds-texto-grande font-semibold text-ds-strong">
                   {title}
                 </h2>
                 {description && (
-                  <p id={`${id}-descricao`} className="text-ds-legenda text-ds-fg-muted">
+                  <p id={`${id}-descricao`} className="text-ds-legenda text-ds-subtle">
                     {description}
                   </p>
                 )}
@@ -83,13 +83,13 @@ export function Modal({ open, onOpenChange, title, description, footer, size = '
                 type="button"
                 aria-label="Fechar"
                 onClick={fechar}
-                className="ds-foco -mt-4 -mr-8 flex size-32 shrink-0 cursor-pointer items-center justify-center rounded-ds-full text-ds-fg-muted transition-colors duration-200 ease-ds hover:bg-ds-hover hover:text-ds-fg active:bg-ds-pressed"
+                className="ds-foco -mt-4 -mr-8 flex size-32 shrink-0 cursor-pointer items-center justify-center rounded-ds-full text-ds-subtle transition-colors duration-200 ease-ds hover:bg-ds-hover hover:text-ds-strong active:bg-ds-pressed"
               >
                 <Icon icon={Add} size={24} className="rotate-45" />
               </button>
             )}
             </div>
-            {children && <div className="min-h-0 flex-1 overflow-y-auto px-24 py-16 text-ds-legenda text-ds-fg-secondary">{children}</div>}
+            {children && <div className="min-h-0 flex-1 overflow-y-auto px-24 py-16 text-ds-legenda text-ds-default">{children}</div>}
             {footer && <div className="flex flex-col-reverse gap-8 px-24 pt-12 pb-24 sm:flex-row sm:justify-end">{footer}</div>}
             {!footer && <div className="h-8 shrink-0" />}
           </motion.div>

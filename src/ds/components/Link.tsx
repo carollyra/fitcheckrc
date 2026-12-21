@@ -8,13 +8,13 @@ export type LinkVariant = 'inline' | 'standalone' | 'muted'
 export type LinkSize = 'sm' | 'md' | 'lg'
 
 const base =
-  'ds-foco group/link rounded-ds-xs transition-colors duration-200 ease-ds aria-disabled:cursor-not-allowed aria-disabled:text-ds-fg-disabled aria-disabled:no-underline'
+  'ds-foco group/link rounded-ds-xs transition-colors duration-200 ease-ds aria-disabled:cursor-not-allowed aria-disabled:text-ds-placeholder aria-disabled:no-underline'
 
 const variantes: Record<LinkVariant, string> = {
   inline:
-    'text-ds-brand-fg underline decoration-ds-brand-fg/40 decoration-1 underline-offset-4 hover:decoration-ds-brand-fg active:text-ds-brand-pressed',
-  standalone: 'inline-flex items-center gap-4 font-medium text-ds-brand-fg hover:text-ds-brand-hover active:text-ds-brand-pressed',
-  muted: 'text-ds-fg-muted underline-offset-4 hover:text-ds-fg hover:underline active:text-ds-fg-secondary',
+    'text-ds-link underline decoration-ds-link/40 decoration-1 underline-offset-4 hover:decoration-ds-link active:text-ds-brand-hover',
+  standalone: 'inline-flex items-center gap-4 font-medium text-ds-link hover:text-ds-brand-hover active:text-ds-brand-hover',
+  muted: 'text-ds-subtle underline-offset-4 hover:text-ds-strong hover:underline active:text-ds-default',
 }
 
 const tamanhos: Record<LinkSize, { texto: string; icone: 14 | 16 }> = {

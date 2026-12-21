@@ -36,7 +36,7 @@ const tamanhos: Record<BarrasComparacaoSize, { trilho: string; valor: string; va
 
 const tons: Record<BarraComparacaoTone, string> = {
   marca: 'bg-ds-brand',
-  neutro: 'bg-ds-gray-400',
+  neutro: 'bg-ds-inactive',
 }
 
 /** Fração mínima desenhada, para um valor pequeno não sumir do trilho. */
@@ -109,15 +109,15 @@ function Barra({ item, teto, format, medida, ativa, reduzir }: BarraProps) {
   return (
     <div aria-hidden="true" data-barra={tone} data-valor={value} className="flex flex-col gap-10">
       <div className="flex items-baseline justify-between gap-16">
-        <span className="flex min-w-0 flex-wrap items-baseline gap-x-8 gap-y-2 text-ds-legenda font-medium text-ds-fg">
+        <span className="flex min-w-0 flex-wrap items-baseline gap-x-8 gap-y-2 text-ds-legenda font-medium text-ds-strong">
           {item.label}
           {item.illustrative && <span className="ds-rotulo">Exemplo</span>}
         </span>
-        <span data-barra-valor="" className={cn('shrink-0 font-medium text-ds-fg tabular-nums', medida.valor)}>
+        <span data-barra-valor="" className={cn('shrink-0 font-medium text-ds-strong tabular-nums', medida.valor)}>
           {format(parado && !reduzir ? 0 : value * contado)}
         </span>
       </div>
-      <div className={cn('relative overflow-hidden rounded-ds-full bg-ds-bg-muted', medida.trilho)}>
+      <div className={cn('relative overflow-hidden rounded-ds-full bg-ds-recessed', medida.trilho)}>
         <motion.div data-barra-cheia="" className={cn('absolute inset-0', tons[tone])} style={{ clipPath: recorte }} />
       </div>
     </div>

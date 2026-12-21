@@ -83,7 +83,7 @@ export function FAQ({
       value={`pergunta-${indice}`}
       title={
         <span className="flex items-baseline gap-12">
-          <span aria-hidden="true" className="text-ds-legenda font-normal text-ds-fg-subtle">
+          <span aria-hidden="true" className="text-ds-legenda font-normal text-ds-subtle">
             {String(indice + 1).padStart(2, '0')}
           </span>
           <span>{item.question}</span>
@@ -98,9 +98,9 @@ export function FAQ({
   const metade = Math.ceil(perguntas.length / 2)
   const lista = colunas ? (
     <>
-      <div className="flex min-w-0 flex-1 flex-col border-y border-ds-border">{perguntas.slice(0, metade)}</div>
+      <div className="flex min-w-0 flex-1 flex-col border-y border-ds-hairline">{perguntas.slice(0, metade)}</div>
       {/* Empilhada, a segunda coluna aproveita a linha de baixo da primeira. */}
-      <div className="flex min-w-0 flex-1 flex-col border-b border-ds-border @min-[760px]:border-t">{perguntas.slice(metade)}</div>
+      <div className="flex min-w-0 flex-1 flex-col border-b border-ds-hairline @min-[760px]:border-t">{perguntas.slice(metade)}</div>
     </>
   ) : (
     perguntas
@@ -119,8 +119,8 @@ export function FAQ({
             </AvatarGroup>
           )}
           <div className="flex flex-col gap-4">
-            <p className="text-ds-corpo font-semibold text-ds-fg">{contact.title}</p>
-            {contact.description && <p className="text-ds-legenda text-ds-fg-muted">{contact.description}</p>}
+            <p className="text-ds-corpo font-semibold text-ds-strong">{contact.title}</p>
+            {contact.description && <p className="text-ds-legenda text-ds-subtle">{contact.description}</p>}
           </div>
         </div>
         <Button variant="tertiary" leftIcon={Sms} onClick={contact.onAction} className="self-start">
@@ -141,10 +141,10 @@ export function FAQ({
           <div className={cn('flex flex-col gap-24', lado ? '@min-[760px]:w-2/5 @min-[760px]:shrink-0' : 'items-start')}>
             <div className="flex flex-col gap-12">
               <p className="ds-rotulo">{eyebrow ?? `FAQ · ${items.length} ${items.length === 1 ? 'pergunta' : 'perguntas'}`}</p>
-              <h2 id={idTitulo} className="text-ds-titulo-card text-balance text-ds-fg @min-[760px]:text-ds-subtitulo">
+              <h2 id={idTitulo} className="text-ds-titulo-card text-balance text-ds-strong @min-[760px]:text-ds-subtitulo">
                 {comDestaque(title, highlight)}
               </h2>
-              {description && <p className="max-w-ds-prosa text-ds-corpo text-ds-fg-muted">{description}</p>}
+              {description && <p className="max-w-ds-prosa text-ds-corpo text-ds-subtle">{description}</p>}
             </div>
             {/* No modo lado a lado o contato fica sob o título; em telas estreitas desce para depois das perguntas. */}
             {lado && chamada && <div className="hidden @min-[760px]:block">{chamada}</div>}

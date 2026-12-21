@@ -22,10 +22,10 @@ export type ToastOptions = {
 
 const tons: Record<ToastTone, { cor: string; glifo: Glifo | null }> = {
   neutral: { cor: '', glifo: null },
-  info: { cor: 'text-ds-info-fg', glifo: InfoCircle },
-  success: { cor: 'text-ds-success-fg', glifo: TickCircle },
-  warning: { cor: 'text-ds-warning-fg', glifo: Danger },
-  danger: { cor: 'text-ds-danger-fg', glifo: CloseCircle },
+  info: { cor: 'text-ds-info-texto', glifo: InfoCircle },
+  success: { cor: 'text-ds-sucesso-texto', glifo: TickCircle },
+  warning: { cor: 'text-ds-alerta-texto', glifo: Danger },
+  danger: { cor: 'text-ds-erro-texto', glifo: CloseCircle },
 }
 
 export type ToastProps = Omit<ToastOptions, 'duration'> & {
@@ -40,7 +40,7 @@ export function Toast({ title, description, tone = 'neutral', action, onClose, c
   return (
     <div
       className={cn(
-        'flex w-full items-start gap-12 rounded-ds-lg border border-ds-border bg-ds-surface-raised py-12 pr-12 pl-16 font-ds-sans text-ds-fg shadow-ds-3',
+        'flex w-full items-start gap-12 rounded-ds-lg border border-ds-hairline bg-ds-elevated py-12 pr-12 pl-16 font-ds-sans text-ds-strong shadow-ds-3',
         className,
       )}
     >
@@ -50,14 +50,14 @@ export function Toast({ title, description, tone = 'neutral', action, onClose, c
         </span>
       )}
       <div className="flex min-w-0 flex-1 flex-col gap-2 py-px">
-        <p className="text-ds-legenda font-semibold text-ds-fg">{title}</p>
-        {description && <p className="text-ds-legenda text-ds-fg-muted">{description}</p>}
+        <p className="text-ds-legenda font-semibold text-ds-strong">{title}</p>
+        {description && <p className="text-ds-legenda text-ds-subtle">{description}</p>}
       </div>
       {action && (
         <button
           type="button"
           onClick={action.onClick}
-          className="ds-foco -my-4 flex h-28 shrink-0 cursor-pointer items-center rounded-ds-full px-10 text-ds-legenda font-medium text-ds-brand-fg transition-colors duration-200 ease-ds hover:bg-ds-brand-subtle active:bg-ds-brand-subtle-hover"
+          className="ds-foco -my-4 flex h-28 shrink-0 cursor-pointer items-center rounded-ds-full px-10 text-ds-legenda font-medium text-ds-link transition-colors duration-200 ease-ds hover:bg-ds-brand-tint active:bg-ds-brand-tint"
         >
           {action.label}
         </button>
@@ -67,7 +67,7 @@ export function Toast({ title, description, tone = 'neutral', action, onClose, c
           type="button"
           aria-label="Fechar notificação"
           onClick={onClose}
-          className="ds-foco -my-4 flex size-28 shrink-0 cursor-pointer items-center justify-center rounded-ds-full text-ds-fg-muted transition-colors duration-200 ease-ds hover:bg-ds-hover hover:text-ds-fg active:bg-ds-pressed"
+          className="ds-foco -my-4 flex size-28 shrink-0 cursor-pointer items-center justify-center rounded-ds-full text-ds-subtle transition-colors duration-200 ease-ds hover:bg-ds-hover hover:text-ds-strong active:bg-ds-pressed"
         >
           <Icon icon={Add} size={24} className="rotate-45" />
         </button>

@@ -11,40 +11,40 @@ type Tom = Exclude<BadgeVariant, 'accent'>
 
 const aparencias: Record<BadgeAppearance, Record<Tom, string>> = {
   soft: {
-    neutral: 'bg-ds-bg-muted text-ds-fg-secondary',
-    brand: 'bg-ds-brand-subtle text-ds-brand-fg',
-    success: 'bg-ds-success-bg text-ds-success-fg',
-    warning: 'bg-ds-warning-bg text-ds-warning-fg',
-    danger: 'bg-ds-danger-bg text-ds-danger-fg',
-    info: 'bg-ds-info-bg text-ds-info-fg',
+    neutral: 'bg-ds-recessed text-ds-default',
+    brand: 'bg-ds-brand-tint text-ds-link',
+    success: 'bg-ds-sucesso-tint text-ds-sucesso-texto',
+    warning: 'bg-ds-alerta-tint text-ds-alerta-texto',
+    danger: 'bg-ds-erro-tint text-ds-erro-texto',
+    info: 'bg-ds-info-tint text-ds-info-texto',
   },
   solid: {
-    neutral: 'bg-ds-fg text-ds-fg-inverse',
+    neutral: 'bg-ds-strong text-ds-inverse',
     brand: 'bg-ds-brand text-ds-on-brand',
     // Verde e âmbar pedem texto escuro para manter o contraste.
-    success: 'bg-ds-success-solid text-ds-on-success',
-    warning: 'bg-ds-warning-solid text-ds-on-warning',
-    danger: 'bg-ds-danger-solid text-ds-gray-0',
-    info: 'bg-ds-info-solid text-ds-gray-0',
+    success: 'bg-ds-sucesso text-ds-on-status',
+    warning: 'bg-ds-alerta text-ds-on-alerta',
+    danger: 'bg-ds-erro text-ds-sobre-midia',
+    info: 'bg-ds-info text-ds-sobre-midia',
   },
   outline: {
-    neutral: 'border border-ds-border-strong text-ds-fg-secondary',
-    brand: 'border border-ds-brand/45 text-ds-brand-fg',
-    success: 'border border-ds-success-border text-ds-success-fg',
-    warning: 'border border-ds-warning-border text-ds-warning-fg',
-    danger: 'border border-ds-danger-border text-ds-danger-fg',
-    info: 'border border-ds-info-border text-ds-info-fg',
+    neutral: 'border border-ds-line text-ds-default',
+    brand: 'border border-ds-brand/45 text-ds-link',
+    success: 'border border-ds-sucesso-borda text-ds-sucesso-texto',
+    warning: 'border border-ds-alerta-borda text-ds-alerta-texto',
+    danger: 'border border-ds-erro-borda text-ds-erro-texto',
+    info: 'border border-ds-info-borda text-ds-info-texto',
   },
 }
 
 /** Cor do ponto de status nos estilos soft e outline. No sólido ele segue a cor do texto. */
 const pontos: Record<Tom, string> = {
-  neutral: 'bg-ds-fg-subtle',
+  neutral: 'bg-ds-subtle',
   brand: 'bg-ds-brand',
-  success: 'bg-ds-success-solid',
-  warning: 'bg-ds-warning-solid',
-  danger: 'bg-ds-danger-solid',
-  info: 'bg-ds-info-solid',
+  success: 'bg-ds-sucesso',
+  warning: 'bg-ds-alerta',
+  danger: 'bg-ds-erro',
+  info: 'bg-ds-info',
 }
 
 const tamanhos: Record<BadgeSize, { caixa: string; ponto: string }> = {

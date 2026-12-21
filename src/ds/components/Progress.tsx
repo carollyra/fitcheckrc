@@ -8,11 +8,11 @@ export type ProgressTone = 'neutral' | 'brand' | 'success' | 'warning' | 'danger
 export type ProgressSize = 'sm' | 'md' | 'lg'
 
 const tons: Record<ProgressTone, string> = {
-  neutral: 'bg-ds-fg',
+  neutral: 'bg-ds-strong',
   brand: 'bg-ds-brand',
-  success: 'bg-ds-success-solid',
-  warning: 'bg-ds-warning-solid',
-  danger: 'bg-ds-danger-solid',
+  success: 'bg-ds-sucesso',
+  warning: 'bg-ds-alerta',
+  danger: 'bg-ds-erro',
   accent: 'bg-ds-brand',
 }
 
@@ -50,11 +50,11 @@ export function Progress({ value, max = 100, steps, size = 'md', tone = 'neutral
     <div className={cn('flex w-full flex-col gap-8', className)}>
       {(label || (showValue && !indeterminada)) && (
         <div className="flex items-baseline justify-between gap-12 text-ds-legenda">
-          <span id={idRotulo} className="font-medium text-ds-fg">
+          <span id={idRotulo} className="font-medium text-ds-strong">
             {label}
           </span>
           {showValue && !indeterminada && (
-            <span aria-hidden="true" className="text-ds-pequeno text-ds-fg-muted tabular-nums">
+            <span aria-hidden="true" className="text-ds-pequeno text-ds-subtle tabular-nums">
               {texto}
             </span>
           )}
@@ -68,7 +68,7 @@ export function Progress({ value, max = 100, steps, size = 'md', tone = 'neutral
         aria-valuemax={total}
         aria-valuenow={indeterminada ? undefined : atual}
         aria-valuetext={indeterminada ? undefined : texto}
-        className={cn('relative w-full', alturas[size], steps ? 'flex gap-4' : 'overflow-hidden rounded-ds-full bg-ds-bg-muted')}
+        className={cn('relative w-full', alturas[size], steps ? 'flex gap-4' : 'overflow-hidden rounded-ds-full bg-ds-recessed')}
       >
         {steps ? (
           Array.from({ length: steps }, (_, indice) => (
@@ -76,7 +76,7 @@ export function Progress({ value, max = 100, steps, size = 'md', tone = 'neutral
               key={indice}
               className={cn(
                 'h-full flex-1 rounded-ds-full transition-colors duration-300 ease-ds motion-reduce:transition-none',
-                indice < atual ? tons[tone] : 'bg-ds-bg-muted',
+                indice < atual ? tons[tone] : 'bg-ds-recessed',
               )}
             />
           ))

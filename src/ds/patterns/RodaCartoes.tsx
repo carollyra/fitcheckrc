@@ -78,9 +78,9 @@ function criarPeca(indice: number): Peca {
 function Texto({ title, description, Titulo, className }: Pick<RodaCartoesProps, 'title' | 'description'> & { Titulo: 'h2' | 'h3'; className?: string }) {
   return (
     <div className={cn('text-center', className)}>
-      <Titulo className="m-0 text-[length:calc(46px*var(--fator,1))] leading-[1.05] font-semibold tracking-[-0.035em] text-balance text-ds-fg">{title}</Titulo>
+      <Titulo className="m-0 text-[length:calc(46px*var(--fator,1))] leading-[1.05] font-semibold tracking-[-0.035em] text-balance text-ds-strong">{title}</Titulo>
       {description && (
-        <p className="mx-auto mt-[22px] mb-0 max-w-[480px] text-[length:max(15px,calc(17px*var(--fator,1)))] leading-normal text-balance text-ds-fg-muted">
+        <p className="mx-auto mt-[22px] mb-0 max-w-[480px] text-[length:max(15px,calc(17px*var(--fator,1)))] leading-normal text-balance text-ds-subtle">
           {description}
         </p>
       )}
@@ -253,7 +253,7 @@ export function RodaCartoes({ id, title, description, items, lapSeconds = 30, in
   const metade = Math.ceil(items.length / 2)
 
   return (
-    <section id={id} className={cn('overflow-hidden bg-ds-bg py-40 font-ds-sans', className)}>
+    <section id={id} className={cn('overflow-hidden bg-ds-canvas py-40 font-ds-sans', className)}>
       <div
         ref={orbita}
         className="relative mx-auto max-w-[1440px]"

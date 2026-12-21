@@ -46,7 +46,7 @@ function Documentacao() {
 
   return (
     <div className="ds min-h-dvh">
-      <a href="#conteudo" className="ds-foco sr-only rounded-ds-sm bg-ds-surface px-12 py-8 focus:not-sr-only focus:fixed focus:top-8 focus:left-8 focus:z-(--ds-z-tooltip)">
+      <a href="#conteudo" className="ds-foco sr-only rounded-ds-sm bg-ds-base px-12 py-8 focus:not-sr-only focus:fixed focus:top-8 focus:left-8 focus:z-(--ds-z-tooltip)">
         Pular para o conteúdo
       </a>
 
@@ -56,13 +56,13 @@ function Documentacao() {
           onClick={() => setMenuAberto((aberto) => !aberto)}
           aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'}
           aria-expanded={menuAberto}
-          className="ds-foco flex size-36 cursor-pointer items-center justify-center rounded-ds-sm text-ds-fg hover:bg-ds-hover lg:hidden"
+          className="ds-foco flex size-36 cursor-pointer items-center justify-center rounded-ds-sm text-ds-strong hover:bg-ds-hover lg:hidden"
         >
           <Icon icon={menuAberto ? CloseCircle : HambergerMenu} size={20} />
         </button>
-        <Link to={RAIZ} className="ds-foco flex items-baseline gap-8 rounded-ds-xs text-ds-corpo font-semibold text-ds-fg">
+        <Link to={RAIZ} className="ds-foco flex items-baseline gap-8 rounded-ds-xs text-ds-corpo font-semibold text-ds-strong">
           Fitcheck
-          <span className="text-ds-pequeno text-ds-fg-subtle">sob medida</span>
+          <span className="text-ds-pequeno text-ds-subtle">sob medida</span>
         </Link>
         <div className="ml-auto flex items-center gap-8">
           <Busca valor={busca} aoMudar={setBusca} resultados={filtradas} className="hidden w-240 md:block" />
@@ -73,7 +73,7 @@ function Documentacao() {
       <div className="mx-auto flex w-full max-w-(--breakpoint-2xl)">
         <aside
           className={cn(
-            'fixed inset-x-0 top-56 bottom-0 z-(--ds-z-overlay) overflow-y-auto border-r border-ds-border bg-ds-bg px-12 pt-16 pb-40',
+            'fixed inset-x-0 top-56 bottom-0 z-(--ds-z-overlay) overflow-y-auto border-r border-ds-hairline bg-ds-canvas px-12 pt-16 pb-40',
             'lg:sticky lg:z-auto lg:block lg:h-[calc(100dvh-56px)] lg:w-240 lg:shrink-0',
             menuAberto ? 'block' : 'hidden',
           )}
@@ -84,20 +84,20 @@ function Documentacao() {
 
         <main id="conteudo" className="min-w-0 flex-1 px-20 pt-40 pb-96 md:px-40 lg:px-56">
           <article className="mx-auto flex max-w-ds-conteudo flex-col gap-48 xl:mr-0 xl:ml-0">
-            <header className="flex flex-col gap-10 border-b border-ds-border pb-32">
-              <p className="text-ds-legenda text-ds-fg-subtle">
+            <header className="flex flex-col gap-10 border-b border-ds-hairline pb-32">
+              <p className="text-ds-legenda text-ds-subtle">
                 {pagina.grupo}
                 {pagina.secao ? ` · ${pagina.secao}` : ''}
               </p>
-              <h1 className="text-ds-titulo-card font-semibold text-ds-fg md:text-ds-subtitulo">{pagina.titulo}</h1>
-              <p className="max-w-ds-prosa text-ds-corpo text-ds-fg-muted">{pagina.descricao}</p>
+              <h1 className="text-ds-titulo-card font-semibold text-ds-strong md:text-ds-subtitulo">{pagina.titulo}</h1>
+              <p className="max-w-ds-prosa text-ds-corpo text-ds-subtle">{pagina.descricao}</p>
             </header>
 
             <div key={pagina.slug} className="flex flex-col gap-56">
               <pagina.Conteudo />
             </div>
 
-            <nav aria-label="Páginas vizinhas" className="flex justify-between gap-16 border-t border-ds-border pt-24">
+            <nav aria-label="Páginas vizinhas" className="flex justify-between gap-16 border-t border-ds-hairline pt-24">
               <Vizinha pagina={paginas[indice - 1]} sentido="anterior" />
               <Vizinha pagina={paginas[indice + 1]} sentido="proxima" />
             </nav>
@@ -111,7 +111,7 @@ function Documentacao() {
 }
 
 function Menu({ lista, atual, aoNavegar }: { lista: PaginaDoc[]; atual: string; aoNavegar: () => void }) {
-  if (lista.length === 0) return <p className="px-12 text-ds-legenda text-ds-fg-muted">Nada encontrado.</p>
+  if (lista.length === 0) return <p className="px-12 text-ds-legenda text-ds-subtle">Nada encontrado.</p>
 
   return (
     <nav aria-label="Design system" className="flex flex-col gap-24">
@@ -120,7 +120,7 @@ function Menu({ lista, atual, aoNavegar }: { lista: PaginaDoc[]; atual: string; 
         if (secoes.length === 0) return null
         return (
           <div key={grupo} className="flex flex-col gap-8">
-            <p className="px-12 text-ds-legenda font-semibold text-ds-fg">{grupo}</p>
+            <p className="px-12 text-ds-legenda font-semibold text-ds-strong">{grupo}</p>
             {secoes.map((secao) => (
               <div key={secao.titulo ?? grupo} className="flex flex-col">
                 {secao.titulo && <p className="ds-rotulo px-12 pt-8 pb-4">{secao.titulo}</p>}
@@ -133,7 +133,7 @@ function Menu({ lista, atual, aoNavegar }: { lista: PaginaDoc[]; atual: string; 
                         onClick={aoNavegar}
                         className={cn(
                           'ds-foco block rounded-ds-sm px-12 py-6 text-ds-legenda transition-colors duration-200',
-                          item.slug === atual ? 'bg-ds-bg-muted font-medium text-ds-fg' : 'text-ds-fg-muted hover:bg-ds-hover hover:text-ds-fg',
+                          item.slug === atual ? 'bg-ds-recessed font-medium text-ds-strong' : 'text-ds-subtle hover:bg-ds-hover hover:text-ds-strong',
                         )}
                       >
                         {item.titulo}
@@ -177,7 +177,7 @@ function Busca({ valor, aoMudar, resultados, className }: { valor: string; aoMud
         aoMudar('')
       }}
     >
-      <span className="pointer-events-none absolute top-1/2 left-10 -translate-y-1/2 text-ds-fg-subtle">
+      <span className="pointer-events-none absolute top-1/2 left-10 -translate-y-1/2 text-ds-subtle">
         <Icon icon={SearchNormal1} size={14} />
       </span>
       <input
@@ -187,9 +187,9 @@ function Busca({ valor, aoMudar, resultados, className }: { valor: string; aoMud
         onChange={(evento) => aoMudar(evento.target.value)}
         placeholder="Buscar"
         aria-label="Buscar no design system"
-        className="ds-foco h-36 w-full rounded-ds-sm border border-ds-border bg-ds-bg-muted pr-32 pl-32 text-ds-legenda text-ds-fg placeholder:text-ds-fg-subtle"
+        className="ds-foco h-36 w-full rounded-ds-sm border border-ds-hairline bg-ds-recessed pr-32 pl-32 text-ds-legenda text-ds-strong placeholder:text-ds-subtle"
       />
-      <kbd className="pointer-events-none absolute top-1/2 right-8 hidden -translate-y-1/2 rounded-ds-xs border border-ds-border bg-ds-surface px-6 text-ds-pequeno text-ds-fg-subtle md:block">
+      <kbd className="pointer-events-none absolute top-1/2 right-8 hidden -translate-y-1/2 rounded-ds-xs border border-ds-hairline bg-ds-base px-6 text-ds-pequeno text-ds-subtle md:block">
         /
       </kbd>
     </form>
@@ -206,7 +206,7 @@ function BotaoTema() {
       aria-checked={escuro}
       aria-label="Tema escuro"
       onClick={alternarTema}
-      className="ds-foco flex size-36 cursor-pointer items-center justify-center rounded-ds-sm border border-ds-border bg-ds-surface text-ds-fg transition-colors duration-200 hover:bg-ds-bg-muted"
+      className="ds-foco flex size-36 cursor-pointer items-center justify-center rounded-ds-sm border border-ds-hairline bg-ds-base text-ds-strong transition-colors duration-200 hover:bg-ds-recessed"
     >
       <Icon icon={escuro ? Sun1 : Moon} size={16} />
     </button>
@@ -221,8 +221,8 @@ function Vizinha({ pagina, sentido }: { pagina?: PaginaDoc; sentido: 'anterior' 
       to={`${RAIZ}/${pagina.slug}`}
       className={cn('ds-foco group flex flex-col gap-2 rounded-ds-sm px-12 py-8 hover:bg-ds-hover', proxima && 'items-end text-right')}
     >
-      <span className="text-ds-pequeno text-ds-fg-subtle">{proxima ? 'Próxima' : 'Anterior'}</span>
-      <span className="flex items-center gap-4 text-ds-legenda font-medium text-ds-fg">
+      <span className="text-ds-pequeno text-ds-subtle">{proxima ? 'Próxima' : 'Anterior'}</span>
+      <span className="flex items-center gap-4 text-ds-legenda font-medium text-ds-strong">
         {!proxima && <Icon icon={ArrowLeft2} size={14} />}
         {pagina.titulo}
         {proxima && <Icon icon={ArrowRight2} size={14} />}
@@ -258,14 +258,14 @@ function NestaPagina({ chave }: { chave: string }) {
   return (
     <nav aria-label="Nesta página" className="sticky top-56 hidden h-[calc(100dvh-56px)] w-200 shrink-0 overflow-y-auto pt-48 pr-24 xl:block">
       <p className="ds-rotulo mb-10">Nesta página</p>
-      <ul role="list" className="flex flex-col border-l border-ds-border">
+      <ul role="list" className="flex flex-col border-l border-ds-hairline">
         {ancoras.map((ancora) => (
           <li key={ancora.id}>
             <a
               href={`#${ancora.id}`}
               className={cn(
                 'ds-foco -ml-px block border-l py-4 pl-12 text-ds-legenda transition-colors duration-200',
-                ancora.id === ativa ? 'border-ds-brand text-ds-fg' : 'border-transparent text-ds-fg-muted hover:text-ds-fg',
+                ancora.id === ativa ? 'border-ds-brand text-ds-strong' : 'border-transparent text-ds-subtle hover:text-ds-strong',
               )}
             >
               {ancora.texto}

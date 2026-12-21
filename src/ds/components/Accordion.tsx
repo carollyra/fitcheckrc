@@ -136,9 +136,9 @@ export function AccordionItem({ value, title, disabled = false, className, child
       className={cn(
         'group/item relative',
         emCartao
-          ? 'rounded-ds-md border border-ds-border bg-ds-surface transition-colors duration-200 ease-ds hover:border-ds-border-strong'
-          : divider === 'linha' && 'border-b border-ds-border last:border-b-0',
-        emCartao && aberto && 'border-ds-border-strong',
+          ? 'rounded-ds-md border border-ds-hairline bg-ds-base transition-colors duration-200 ease-ds hover:border-ds-line'
+          : divider === 'linha' && 'border-b border-ds-hairline last:border-b-0',
+        emCartao && aberto && 'border-ds-line',
         className,
       )}
     >
@@ -156,7 +156,7 @@ export function AccordionItem({ value, title, disabled = false, className, child
             medida.gatilho,
             medida.titulo,
             emCartao ? cn('rounded-ds-md', recuos[size]) : 'rounded-ds-xs',
-            disabled ? 'cursor-not-allowed text-ds-fg-disabled' : 'cursor-pointer text-ds-fg',
+            disabled ? 'cursor-not-allowed text-ds-placeholder' : 'cursor-pointer text-ds-strong',
           )}
         >
           <span className="min-w-0">{title}</span>
@@ -167,9 +167,9 @@ export function AccordionItem({ value, title, disabled = false, className, child
               'flex shrink-0 items-center justify-center rounded-ds-xs transition-colors duration-200 ease-ds',
               medida.caixa,
               disabled
-                ? 'text-ds-fg-disabled'
-                : 'text-ds-fg-subtle group-hover/gatilho:bg-ds-hover group-hover/gatilho:text-ds-fg group-active/gatilho:bg-ds-pressed',
-              aberto && !disabled && 'text-ds-fg',
+                ? 'text-ds-placeholder'
+                : 'text-ds-subtle group-hover/gatilho:bg-ds-hover group-hover/gatilho:text-ds-strong group-active/gatilho:bg-ds-pressed',
+              aberto && !disabled && 'text-ds-strong',
             )}
           >
             <Icon
@@ -193,9 +193,9 @@ export function AccordionItem({ value, title, disabled = false, className, child
         transition={reduzir ? { duration: 0 } : molaSuave}
         className="overflow-hidden"
       >
-        <div className={cn('text-ds-fg-secondary', medida.painel, emCartao && recuos[size])}>{children}</div>
+        <div className={cn('text-ds-default', medida.painel, emCartao && recuos[size])}>{children}</div>
       </motion.div>
-      {!emCartao && divider !== 'linha' && <div aria-hidden="true" className="ds-costura group-last/item:hidden" />}
+      {!emCartao && divider !== 'linha' && <div aria-hidden="true" className="ds-line group-last/item:hidden" />}
     </div>
   )
 }

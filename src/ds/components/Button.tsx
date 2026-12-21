@@ -14,20 +14,20 @@ const base =
 
 const variantes: Record<ButtonVariant, string> = {
   primary:
-    'rounded-ds-sm bg-ds-brand text-ds-on-brand hover:bg-ds-brand-hover active:bg-ds-brand-pressed aria-disabled:bg-ds-bg-muted aria-disabled:text-ds-fg-disabled',
+    'rounded-ds-sm bg-ds-brand text-ds-on-brand hover:bg-ds-brand-hover active:bg-ds-brand-hover aria-disabled:bg-ds-recessed aria-disabled:text-ds-placeholder',
   secondary:
-    'rounded-ds-sm bg-ds-fg text-ds-fg-inverse hover:bg-ds-fg-secondary active:bg-ds-fg-muted aria-disabled:bg-ds-bg-muted aria-disabled:text-ds-fg-disabled',
+    'rounded-ds-sm bg-ds-strong text-ds-inverse hover:bg-ds-default active:bg-ds-subtle aria-disabled:bg-ds-recessed aria-disabled:text-ds-placeholder',
   tertiary:
-    'rounded-ds-sm border border-ds-border-strong bg-ds-surface text-ds-fg hover:bg-ds-bg-muted active:bg-ds-border aria-disabled:border-ds-border aria-disabled:bg-ds-surface aria-disabled:text-ds-fg-disabled',
+    'rounded-ds-sm border border-ds-line bg-ds-base text-ds-strong hover:bg-ds-recessed active:bg-ds-hairline aria-disabled:border-ds-hairline aria-disabled:bg-ds-base aria-disabled:text-ds-placeholder',
   ghost:
-    'rounded-ds-sm text-ds-fg hover:bg-ds-hover active:bg-ds-pressed aria-disabled:bg-transparent aria-disabled:text-ds-fg-disabled',
+    'rounded-ds-sm text-ds-strong hover:bg-ds-hover active:bg-ds-pressed aria-disabled:bg-transparent aria-disabled:text-ds-placeholder',
   destructive:
-    'rounded-ds-sm bg-ds-danger-solid text-ds-gray-0 hover:bg-ds-danger-solid-hover active:bg-ds-danger-solid-hover aria-disabled:bg-ds-bg-muted aria-disabled:text-ds-fg-disabled',
+    'rounded-ds-sm bg-ds-erro text-ds-sobre-midia hover:bg-ds-brand-hover active:bg-ds-brand-hover aria-disabled:bg-ds-recessed aria-disabled:text-ds-placeholder',
   /* Para cima de foto, vídeo ou bloco de cor. */
   light:
-    'rounded-ds-sm bg-ds-gray-0 text-ds-tinta hover:bg-ds-papel active:bg-ds-creme aria-disabled:bg-ds-gray-0/60 aria-disabled:text-ds-pedra',
+    'rounded-ds-sm bg-ds-sobre-midia text-ds-sobre-midia-texto hover:bg-ds-sobre-midia-hover active:bg-ds-sobre-midia-hover aria-disabled:bg-ds-sobre-midia/60 aria-disabled:text-ds-sobre-midia-texto/60',
   link:
-    'rounded-ds-xs text-ds-brand-fg underline-offset-4 hover:underline aria-disabled:text-ds-fg-disabled aria-disabled:no-underline',
+    'rounded-ds-xs text-ds-link underline-offset-4 hover:underline aria-disabled:text-ds-placeholder aria-disabled:no-underline',
 }
 
 const tamanhos: Record<ButtonSize, { caixa: string; quadrado: string; link: string; icone: 14 | 16 | 20 }> = {

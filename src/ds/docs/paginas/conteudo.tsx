@@ -123,7 +123,7 @@ import { Card, CardBody, CardFooter, CardHeader } from '@/ds/components/Card'
         >
           <Card variant="destaque" padding="lg" className="w-full max-w-ds-prosa sm:w-3/5">
             <CardHeader title="Designer de produto sênior" description="Nubank, remoto">
-              <span className="text-ds-fg-muted">
+              <span className="text-ds-subtle">
                 <Icon icon={Briefcase} size={20} />
               </span>
             </CardHeader>
@@ -148,12 +148,12 @@ import { Card, CardBody, CardFooter, CardHeader } from '@/ds/components/Card'
             </Card>
           </Variante>
           <Variante rotulo="hover">
-            <Card variant="interativo" onClick={() => {}} className="w-full -translate-y-2 border-ds-border-strong shadow-ds-3">
+            <Card variant="interativo" onClick={() => {}} className="w-full -translate-y-2 border-ds-line shadow-ds-3">
               <CardHeader title="Experiência" description="5 ajustes sugeridos" />
             </Card>
           </Variante>
           <Variante rotulo="pressed">
-            <Card variant="interativo" onClick={() => {}} className="w-full scale-98 border-ds-border-strong bg-ds-bg-subtle">
+            <Card variant="interativo" onClick={() => {}} className="w-full scale-98 border-ds-line bg-ds-tint">
               <CardHeader title="Experiência" description="5 ajustes sugeridos" />
             </Card>
           </Variante>
@@ -171,7 +171,7 @@ import { Card, CardBody, CardFooter, CardHeader } from '@/ds/components/Card'
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-default">
           Com href, o cartão interativo é um link de verdade. Sem href, recebe role="button", entra na ordem do Tab e responde a Enter e Espaço. Desabilitado, continua
           alcançável pelo teclado e é anunciado como indisponível. Evite colocar outros controles dentro de um cartão interativo.
         </p>
@@ -328,14 +328,14 @@ const [aberto, setAberto] = useState<string | null>('aderencia')
           </Variante>
           <Variante rotulo="hover" className="items-start">
             <Accordion variant="card">
-              <AccordionItem value="a" title="Resumo profissional" className="border-ds-border-strong [&_[data-accordion-seta]]:bg-ds-hover [&_[data-accordion-seta]]:text-ds-fg">
+              <AccordionItem value="a" title="Resumo profissional" className="border-ds-line [&_[data-accordion-seta]]:bg-ds-hover [&_[data-accordion-seta]]:text-ds-strong">
                 Conteúdo
               </AccordionItem>
             </Accordion>
           </Variante>
           <Variante rotulo="pressed" className="items-start">
             <Accordion variant="card">
-              <AccordionItem value="a" title="Resumo profissional" className="border-ds-border-strong [&_[data-accordion-seta]]:bg-ds-pressed [&_[data-accordion-seta]]:text-ds-fg">
+              <AccordionItem value="a" title="Resumo profissional" className="border-ds-line [&_[data-accordion-seta]]:bg-ds-pressed [&_[data-accordion-seta]]:text-ds-strong">
                 Conteúdo
               </AccordionItem>
             </Accordion>
@@ -358,7 +358,7 @@ const [aberto, setAberto] = useState<string | null>('aderencia')
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-default">
           Cada título é um botão dentro de um heading, com aria-expanded e aria-controls apontando para a região do conteúdo. Setas para cima e para baixo, Home e End
           movem o foco entre os títulos. Com movimento reduzido, o painel abre sem animação.
         </p>
@@ -550,7 +550,7 @@ import { ChatBubble, ChatThread } from '@/ds/components/ChatBubble'
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-default">
           O ChatThread tem role="log" e aria-live educado: cada mensagem nova é lida sem interromper quem está digitando. Sem nome visível, o balão anuncia "Você" ou
           "Assistente" antes do texto. O estado typing é lido como "está digitando" e os pontos ficam parados com movimento reduzido. O balão ocupa no máximo 4/5 da largura da conversa.
         </p>
@@ -628,7 +628,7 @@ import { DiffTexto } from '@/ds/components/DiffTexto'
             onAccept={() => setDecisao('aceita')}
             onReject={() => setDecisao('recusada')}
           />
-          <p aria-live="polite" className="min-h-20 text-center text-ds-legenda text-ds-fg-muted">
+          <p aria-live="polite" className="min-h-20 text-center text-ds-legenda text-ds-subtle">
             {decisao === 'aceita' && 'Sugestão aceita. A linha nova entra no currículo.'}
             {decisao === 'recusada' && 'Sugestão recusada. A linha original foi mantida.'}
           </p>
@@ -678,7 +678,7 @@ import { DiffTexto } from '@/ds/components/DiffTexto'
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-default">
           O que sai usa o elemento del e o que entra usa ins, cada trecho precedido de um texto só para leitores de tela ("Removido", "Adicionado"). A diferença nunca
           depende só da cor: o que sai tem risco e tom mais apagado, o que entra tem fundo e peso maior. Os contadores ao lado dos rótulos são decorativos. Com movimento reduzido, o resultado aparece pronto.
         </p>
@@ -755,7 +755,7 @@ import { CartaoCurriculo3D } from '@/ds/components/CartaoCurriculo3D'
             <CartaoCurriculo3D finish={acabamento} size="lg" />
           </div>
           <Seletor rotulo="Acabamento" opcoes={ACABAMENTOS} valor={acabamento} aoMudar={setAcabamento} />
-          <p className="text-center text-ds-legenda text-ds-fg-muted">Passe o mouse sobre o cartão. No celular, role a página.</p>
+          <p className="text-center text-ds-legenda text-ds-subtle">Passe o mouse sobre o cartão. No celular, role a página.</p>
         </div>
       </Exemplo>
 
@@ -886,7 +886,7 @@ import { CartaoCurriculo3D } from '@/ds/components/CartaoCurriculo3D'
       </Secao>
 
       <Secao titulo="Comportamento">
-        <ul role="list" className="flex max-w-ds-prosa list-disc flex-col gap-6 pl-20 text-ds-legenda text-ds-fg-secondary">
+        <ul role="list" className="flex max-w-ds-prosa list-disc flex-col gap-6 pl-20 text-ds-legenda text-ds-default">
           <li>Com mouse, o cartão inclina até 15 graus na direção do cursor e volta ao repouso com mola suave quando o cursor sai.</li>
           <li>Um reflexo neutro acompanha o cursor por dentro da folha, e o chip aparece junto do primeiro trecho reescrito.</li>
           <li>A linha de leitura, um traço sólido, varre o documento de cima a baixo uma vez, quando o cartão entra na tela, e repete enquanto o mouse está em cima.</li>

@@ -13,10 +13,10 @@ const tamanhos: Record<AvatarMolduraSize, { lado: number; folga: number; ponto: 
 }
 
 const estados: Record<AvatarMolduraStatus, { cor: string; nome: string }> = {
-  online: { cor: 'bg-ds-success-solid', nome: 'online' },
-  busy: { cor: 'bg-ds-danger-solid', nome: 'ocupado' },
-  away: { cor: 'bg-ds-warning-solid', nome: 'ausente' },
-  offline: { cor: 'bg-ds-fg-disabled', nome: 'offline' },
+  online: { cor: 'bg-ds-sucesso', nome: 'online' },
+  busy: { cor: 'bg-ds-erro', nome: 'ocupado' },
+  away: { cor: 'bg-ds-alerta', nome: 'ausente' },
+  offline: { cor: 'bg-ds-placeholder', nome: 'offline' },
 }
 
 function iniciaisDe(nome: string) {
@@ -71,12 +71,12 @@ export function AvatarMoldura({
         {analyzing ? (
           <motion.span
             data-avatar-anel
-            className="absolute inset-0 rounded-ds-full border-[1.5px] border-ds-border-strong border-t-ds-brand-fg"
+            className="absolute inset-0 rounded-ds-full border-[1.5px] border-ds-line border-t-ds-link"
             animate={reduzir ? undefined : { rotate: 360 }}
             transition={{ duration: 6, ease: 'linear', repeat: Infinity }}
           />
         ) : (
-          <span className="absolute inset-0 rounded-ds-full border border-ds-border-strong" />
+          <span className="absolute inset-0 rounded-ds-full border border-ds-line" />
         )}
         <span className="absolute overflow-hidden rounded-ds-full" style={{ inset: medida.folga }}>
           <Placeholder src={src} initials={iniciaisDe(name)} tone={tone} pattern={size === 'sm' ? 'none' : 'hachura'} />
@@ -85,14 +85,14 @@ export function AvatarMoldura({
         {status && (
           <span
             className={cn('absolute right-0 bottom-0 rounded-ds-full', estados[status].cor)}
-            style={{ width: medida.ponto, height: medida.ponto, boxShadow: '0 0 0 2px var(--ds-bg)' }}
+            style={{ width: medida.ponto, height: medida.ponto, boxShadow: '0 0 0 2px var(--ds-canvas)' }}
           />
         )}
       </span>
       {!hideName && (
         <span aria-hidden="true" className="flex min-w-0 flex-col gap-2">
-          <span className={cn('truncate font-semibold text-ds-fg', medida.nome)}>{name}</span>
-          {meta && <span className="truncate text-ds-pequeno text-ds-fg-subtle">{meta}</span>}
+          <span className={cn('truncate font-semibold text-ds-strong', medida.nome)}>{name}</span>
+          {meta && <span className="truncate text-ds-pequeno text-ds-subtle">{meta}</span>}
         </span>
       )}
     </span>

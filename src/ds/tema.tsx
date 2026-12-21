@@ -14,16 +14,16 @@ function temaInicial(): Tema {
 }
 
 /**
- * Liga o tema do design system na página inteira (atributo data-ds-theme no <html>), para que
+ * Liga o tema do design system na página inteira (atributo data-mode no <html>), para que
  * modais, toasts e tudo o que é desenhado fora da árvore também troque de cor. Ao sair, desfaz.
  */
 export function TemaProvider({ children }: { children: ReactNode }) {
   const [tema, setTema] = useState<Tema>(temaInicial)
 
   useEffect(() => {
-    document.documentElement.dataset.dsTheme = tema
+    document.documentElement.dataset.mode = tema
     return () => {
-      delete document.documentElement.dataset.dsTheme
+      delete document.documentElement.dataset.mode
     }
   }, [tema])
 

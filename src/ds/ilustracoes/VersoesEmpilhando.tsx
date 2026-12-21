@@ -51,8 +51,8 @@ export function VersoesEmpilhando({ labels = ['v1 · Nubank', 'v2 · iFood', 'v3
                 <motion.g
                   variants={v(i === 0 ? undefined : { repouso: { opacity: 1, y: 0, rotate: 0, transition: volta }, vivo: queda(RITMO * (i - 1) + 0.15) })}
                 >
-                  <Folha x={0} y={0} w={FOLHA.w} h={FOLHA.h} stroke={deCima ? 'var(--ds-fg)' : 'var(--ds-fg-subtle)'} />
-                  <text {...legenda} fontSize={8.5} fill={deCima ? 'var(--ds-fg)' : 'var(--ds-fg-subtle)'} x={10} y={15}>
+                  <Folha x={0} y={0} w={FOLHA.w} h={FOLHA.h} stroke={deCima ? 'var(--ds-strong)' : 'var(--ds-subtle)'} />
+                  <text {...legenda} fontSize={8.5} fill={deCima ? 'var(--ds-strong)' : 'var(--ds-subtle)'} x={10} y={15}>
                     {etiqueta}
                   </text>
                   <path {...tracejado} d={`M10 22H${FOLHA.w - 14}`} />

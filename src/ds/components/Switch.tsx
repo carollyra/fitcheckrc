@@ -97,10 +97,10 @@ export function Switch({
           medida.trilho,
           cursor,
           disabled
-            ? 'bg-ds-border'
+            ? 'bg-ds-hairline'
             : ligado
               ? 'bg-ds-brand hover:bg-ds-brand-hover'
-              : 'bg-ds-fg-subtle hover:bg-ds-fg-muted',
+              : 'bg-ds-subtle hover:bg-ds-subtle',
           boxClassName,
         )}
         {...resto}
@@ -112,7 +112,7 @@ export function Switch({
           transition={reduzir ? { duration: 0 } : molaDoMiolo}
           style={{ height: medida.miolo, top: BORDA, left: BORDA }}
           className={cn(
-            'absolute flex items-center justify-center rounded-ds-full bg-ds-gray-0 text-ds-gray-600',
+            'absolute flex items-center justify-center rounded-ds-full bg-ds-sobre-midia text-ds-sobre-midia-texto',
             disabled ? 'opacity-60' : 'shadow-ds-1',
           )}
         >
@@ -123,12 +123,12 @@ export function Switch({
       {(children || description) && (
         <span className="flex min-w-0 flex-col gap-2">
           {children && (
-            <label htmlFor={id} className={cn(medida.rotulo, cursor, disabled ? 'text-ds-fg-disabled' : 'text-ds-fg')}>
+            <label htmlFor={id} className={cn(medida.rotulo, cursor, disabled ? 'text-ds-placeholder' : 'text-ds-strong')}>
               {children}
             </label>
           )}
           {description && (
-            <span id={`${id}-descricao`} className={cn(medida.descricao, disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-muted')}>
+            <span id={`${id}-descricao`} className={cn(medida.descricao, disabled ? 'text-ds-placeholder' : 'text-ds-subtle')}>
               {description}
             </span>
           )}

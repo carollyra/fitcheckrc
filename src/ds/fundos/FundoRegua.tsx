@@ -50,7 +50,7 @@ export function FundoRegua({ side = 'top', step = 8, numbers = false, intensity 
       <path
         key={indice}
         d={deitada ? `M${posicao} 0V${altura}` : `M0 ${posicao}H${altura}`}
-        stroke={indice === 0 ? 'var(--ds-fg-subtle)' : 'var(--ds-border-strong)'}
+        stroke={indice === 0 ? 'var(--ds-subtle)' : 'var(--ds-line)'}
         strokeWidth="1"
         shapeRendering="crispEdges"
       />
@@ -86,7 +86,7 @@ export function FundoRegua({ side = 'top', step = 8, numbers = false, intensity 
           <rect width="100%" height="100%" fill={`url(#${id})`} />
         </svg>
         {Array.from({ length: quantos }, (_, indice) => (
-          <span key={indice} className="absolute text-ds-fg-subtle" style={{ fontSize: 9, lineHeight: '12px', ...lugarDoNumero(indice) }}>
+          <span key={indice} className="absolute text-ds-subtle" style={{ fontSize: 9, lineHeight: '12px', ...lugarDoNumero(indice) }}>
             {indice * dezena}
           </span>
         ))}

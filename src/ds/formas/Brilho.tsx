@@ -5,7 +5,7 @@ export type BrilhoVariant = 'neutro' | 'vinho' | 'mostarda'
 
 const cores: Record<BrilhoVariant, string> = {
   neutro: 'currentColor',
-  vinho: 'var(--ds-brand-fg)',
+  vinho: 'var(--ds-link)',
   mostarda: 'var(--ds-mostarda)',
 }
 
@@ -35,7 +35,7 @@ export function Brilho({ size = 16, variant = 'neutro', twinkle = false, delay =
       viewBox="0 0 24 24"
       width={size}
       height={size}
-      className={cn('inline-block shrink-0 text-ds-fg-subtle', className)}
+      className={cn('inline-block shrink-0 text-ds-subtle', className)}
       animate={pisca ? { scale: [1, 0.55, 1], opacity: [1, 0.35, 1], rotate: [0, 45, 0] } : undefined}
       transition={pisca ? { duration: 2.8, ease: 'easeInOut', repeat: Infinity, repeatDelay: 0.6, delay } : undefined}
     >

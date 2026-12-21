@@ -21,7 +21,7 @@ function Blocos({ quantos = 3 }: { quantos?: number }) {
   return (
     <div className="grid gap-12 sm:grid-cols-3">
       {Array.from({ length: quantos }, (_, indice) => (
-        <div key={indice} className="flex h-96 items-center justify-center rounded-ds-md border border-dashed border-ds-border-strong bg-ds-surface">
+        <div key={indice} className="flex h-96 items-center justify-center rounded-ds-md border border-dashed border-ds-line bg-ds-base">
           <span className="ds-rotulo">Conteúdo {String(indice + 1).padStart(2, '0')}</span>
         </div>
       ))}
@@ -31,7 +31,7 @@ function Blocos({ quantos = 3 }: { quantos?: number }) {
 
 /** Moldura que mostra onde a seção começa e termina, para o respiro ficar visível. */
 function Moldura({ children }: { children: ReactNode }) {
-  return <div className="bg-ds-bg-muted p-8 *:bg-ds-bg">{children}</div>
+  return <div className="bg-ds-recessed p-8 *:bg-ds-canvas">{children}</div>
 }
 
 function Controle<T extends string>({ rotulo, valor, opcoes, aoMudar }: { rotulo: string; valor: T; opcoes: T[]; aoMudar: (valor: T) => void }) {
@@ -75,7 +75,7 @@ import { SecaoPagina } from '@/ds/patterns/SecaoPagina'
 </SecaoPagina>
 `}
       >
-        <div className="flex flex-wrap gap-x-24 gap-y-12 border-b border-ds-border p-16">
+        <div className="flex flex-wrap gap-x-24 gap-y-12 border-b border-ds-hairline p-16">
           <Controle rotulo="align" valor={align} opcoes={['center', 'left']} aoMudar={setAlign} />
           <Controle rotulo="width" valor={width} opcoes={['conteudo', 'cheia']} aoMudar={setWidth} />
           <Controle rotulo="spacing" valor={spacing} opcoes={['padrao', 'compacto', 'nenhum']} aoMudar={setSpacing} />
@@ -159,7 +159,7 @@ import { SecaoPagina } from '@/ds/patterns/SecaoPagina'
           </Exemplo>
           <Exemplo titulo="cheia" disposicao="livre" className="p-0!" codigo={`<SecaoPagina width="cheia" title="Como funciona">{palco}</SecaoPagina>`}>
             <SecaoPagina width="cheia" spacing="compacto" headingLevel={3} title="Como funciona">
-              <div className="flex h-128 items-center justify-center border-y border-ds-border bg-ds-surface">
+              <div className="flex h-128 items-center justify-center border-y border-ds-hairline bg-ds-base">
                 <span className="ds-rotulo">Palco de borda a borda</span>
               </div>
             </SecaoPagina>
@@ -171,9 +171,9 @@ import { SecaoPagina } from '@/ds/patterns/SecaoPagina'
         <Variantes colunas={3}>
           {(['padrao', 'compacto', 'nenhum'] as Respiro[]).map((respiro) => (
             <Variante key={respiro} rotulo={respiro}>
-              <div className="w-full bg-ds-bg-muted py-4 *:bg-ds-bg">
+              <div className="w-full bg-ds-recessed py-4 *:bg-ds-canvas">
                 <SecaoPagina spacing={respiro} headingLevel={3} eyebrow="Seção">
-                  <div className="flex h-48 items-center justify-center rounded-ds-sm border border-dashed border-ds-border-strong">
+                  <div className="flex h-48 items-center justify-center rounded-ds-sm border border-dashed border-ds-line">
                     <span className="ds-rotulo">Conteúdo</span>
                   </div>
                 </SecaoPagina>
@@ -192,10 +192,10 @@ import { SecaoPagina } from '@/ds/patterns/SecaoPagina'
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-muted">
-          A seção é um <code className="text-ds-fg">section</code>. Com <code className="text-ds-fg">id</code> e{' '}
-          <code className="text-ds-fg">title</code>, o título recebe o id <code className="text-ds-fg">{'{id}-titulo'}</code> e
-          nomeia a seção por <code className="text-ds-fg">aria-labelledby</code>. O título é um h2 por padrão; use headingLevel para manter a
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-subtle">
+          A seção é um <code className="text-ds-strong">section</code>. Com <code className="text-ds-strong">id</code> e{' '}
+          <code className="text-ds-strong">title</code>, o título recebe o id <code className="text-ds-strong">{'{id}-titulo'}</code> e
+          nomeia a seção por <code className="text-ds-strong">aria-labelledby</code>. O título é um h2 por padrão; use headingLevel para manter a
           hierarquia. A margem de rolagem de 80px impede que a barra fixa cubra o título quando um link leva à âncora.
         </p>
       </Secao>
@@ -267,7 +267,7 @@ import { CtaGigante } from '@/ds/patterns/CtaGigante'
 />
 `}
       >
-        <div className="flex flex-wrap gap-12 border-b border-ds-border p-16">
+        <div className="flex flex-wrap gap-12 border-b border-ds-hairline p-16">
           <SegmentedControl
             aria-label="Fundo"
             size="sm"
@@ -358,7 +358,7 @@ import { CtaGigante } from '@/ds/patterns/CtaGigante'
       </Secao>
 
       <Secao titulo="Comportamento">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-muted">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-subtle">
           A troca de coluna para linha segue a largura do próprio pattern: a partir de 768px a mídia fica ao lado, ocupando um terço; abaixo disso ela desce
           para baixo do texto, centralizada e limitada a 240px. Texto, ações e mídia entram com fade e 16px de deslocamento na primeira vez que aparecem. Com
           menos movimento, tudo já nasce no lugar e a mídia não flutua.
@@ -484,7 +484,7 @@ import { Marca } from '@/ds/components/Marca'
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-muted">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-subtle">
           O símbolo é decorativo e fica fora da leitura. O nome é texto de verdade; com symbolOnly ele continua na página, visível só para leitores de tela,
           então o link nunca fica sem nome. O símbolo usa as cores de texto e de fundo do tema e inverte sozinho no escuro.
         </p>

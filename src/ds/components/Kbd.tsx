@@ -10,7 +10,7 @@ const tamanhos: Record<KbdSize, string> = {
 }
 
 const tecla =
-  'inline-flex items-center justify-center rounded-ds-xs border border-ds-border-strong bg-ds-surface font-medium whitespace-nowrap text-ds-fg-secondary'
+  'inline-flex items-center justify-center rounded-ds-xs border border-ds-line bg-ds-base font-medium whitespace-nowrap text-ds-default'
 
 export type KbdProps = {
   size?: KbdSize
@@ -31,7 +31,7 @@ export function Kbd({ size = 'md', keys, separator, className, children }: KbdPr
       {keys.map((nome, indice) => (
         <Fragment key={`${nome}-${indice}`}>
           {indice > 0 && separator && (
-            <span aria-hidden="true" className="text-ds-pequeno text-ds-fg-subtle">
+            <span aria-hidden="true" className="text-ds-pequeno text-ds-subtle">
               {separator}
             </span>
           )}

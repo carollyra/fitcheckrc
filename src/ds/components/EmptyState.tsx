@@ -36,7 +36,7 @@ const varredura: Variants = { parado: { y: 0 }, vivo: { y: [0, 40, 0], transitio
 const procura: Variants = { parado: { x: 0, y: 0 }, vivo: { x: -18, y: -10, transition: molaSuave } }
 const pulso: Variants = { parado: { x: 0, opacity: 1 }, vivo: { x: [0, 10, 10, 0], opacity: [1, 1, 0, 1], transition: { duration: 1.2, ease: curvaVaiEVolta } } }
 
-const DETALHE = 'var(--ds-brand-fg)'
+const DETALHE = 'var(--ds-link)'
 
 /** Documento vazio em moldura tracejada, com marcas de registro e o feixe de leitura parado na primeira linha. */
 function DocumentoVazio() {
@@ -57,7 +57,7 @@ function BuscaSemMatch() {
       <path {...fraco} d="M16 20h6M16 40h6M16 60h6M16 80h6" />
       <path {...tracejado} d="M30 20h62M30 40h40M30 60h52M30 80h32" />
       <motion.g variants={procura}>
-        <circle cx="76" cy="52" r="17" fill="var(--ds-bg-subtle)" fillOpacity="0.7" stroke={DETALHE} strokeWidth="2" />
+        <circle cx="76" cy="52" r="17" fill="var(--ds-tint)" fillOpacity="0.7" stroke={DETALHE} strokeWidth="2" />
         <path {...traco} strokeWidth="2" d="m88.5 64.5 11 11" />
       </motion.g>
     </>
@@ -96,16 +96,16 @@ export function EmptyState({ variant = 'no-data', size = 'md', title, descriptio
     <motion.div
       initial="parado"
       whileHover={reduzir ? undefined : 'vivo'}
-      className={cn('flex w-full flex-col items-center text-center font-ds-sans text-ds-fg', medida.caixa, className)}
+      className={cn('flex w-full flex-col items-center text-center font-ds-sans text-ds-strong', medida.caixa, className)}
     >
       {illustration ?? (
-        <svg aria-hidden="true" viewBox="0 0 120 100" width={medida.desenho} height={(medida.desenho * 100) / 120} className="shrink-0 overflow-visible text-ds-fg-subtle">
+        <svg aria-hidden="true" viewBox="0 0 120 100" width={medida.desenho} height={(medida.desenho * 100) / 120} className="shrink-0 overflow-visible text-ds-subtle">
           <Desenho />
         </svg>
       )}
       <div style={{ maxWidth: 440 }} className="flex flex-col items-center gap-6">
-        <Titulo className={cn('text-ds-fg', medida.titulo)}>{title}</Titulo>
-        {description && <p className={cn('text-ds-fg-muted', medida.texto)}>{description}</p>}
+        <Titulo className={cn('text-ds-strong', medida.titulo)}>{title}</Titulo>
+        {description && <p className={cn('text-ds-subtle', medida.texto)}>{description}</p>}
       </div>
       {actions && <div className={cn('flex flex-wrap items-center justify-center gap-8', medida.vao)}>{actions}</div>}
     </motion.div>

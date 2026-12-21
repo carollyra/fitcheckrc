@@ -99,7 +99,7 @@ export function Comparacao() {
             content: (
               <Card padding="lg" className="md:p-48">
                 <div className="grid items-center gap-32 md:grid-cols-5 md:gap-64">
-                  <p className="text-ds-corpo font-semibold text-ds-fg md:col-span-2 md:text-ds-texto-grande md:font-semibold">{aba.leitura}</p>
+                  <p className="text-ds-corpo font-semibold text-ds-strong md:col-span-2 md:text-ds-texto-grande md:font-semibold">{aba.leitura}</p>
                   <BarrasComparacao
                     className="md:col-span-3"
                     label={aba.medida}

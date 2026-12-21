@@ -12,13 +12,13 @@ const preenchimentos: Record<CardPadding, string> = {
   lg: 'gap-20 p-32',
 }
 
-const superficie = 'relative flex flex-col rounded-ds-lg bg-ds-surface text-left text-ds-fg'
+const superficie = 'relative flex flex-col rounded-ds-lg bg-ds-base text-left text-ds-strong'
 
 /** Lado do brilho que segue o mouse no cartão interativo, em px. */
 const BRILHO = 280
 
 /** Contorno tracejado no lugar da borda contínua. */
-const tracejado = 'border-dashed border-ds-border-strong'
+const tracejado = 'border-dashed border-ds-line'
 
 export type CardProps = {
   variant?: CardVariant
@@ -99,7 +99,7 @@ export function Card({
 
   return (
     <div
-      className={cn(superficie, 'border border-ds-border', preenchimentos[padding], (dashed || costurado) && tracejado, className)}
+      className={cn(superficie, 'border border-ds-hairline', preenchimentos[padding], (dashed || costurado) && tracejado, className)}
       {...resto}
     >
       {children}
@@ -123,8 +123,8 @@ function CartaoInterativo({ padding, dashed, href, target, rel, onClick, disable
 
   const classes = cn(
     superficie,
-    'ds-foco group/cartao isolate border border-ds-border transition-colors duration-200 ease-ds',
-    parado ? 'cursor-not-allowed text-ds-fg-disabled' : 'cursor-pointer hover:border-ds-border-strong active:bg-ds-bg-subtle',
+    'ds-foco group/cartao isolate border border-ds-hairline transition-colors duration-200 ease-ds',
+    parado ? 'cursor-not-allowed text-ds-placeholder' : 'cursor-pointer hover:border-ds-line active:bg-ds-tint',
     preenchimentos[padding],
     dashed && tracejado,
     className,
@@ -230,7 +230,7 @@ export function CardHeader({ title, description, headingLevel = 3, children, cla
     <div className={cn('flex items-start justify-between gap-12', className)}>
       <div className="flex min-w-0 flex-col gap-4">
         <Titulo className="text-ds-corpo font-semibold">{title}</Titulo>
-        {description && <p className="text-ds-legenda text-ds-fg-muted">{description}</p>}
+        {description && <p className="text-ds-legenda text-ds-subtle">{description}</p>}
       </div>
       {children && <div className="shrink-0">{children}</div>}
     </div>
@@ -238,7 +238,7 @@ export function CardHeader({ title, description, headingLevel = 3, children, cla
 }
 
 export function CardBody({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cn('text-ds-legenda text-ds-fg-secondary', className)}>{children}</div>
+  return <div className={cn('text-ds-legenda text-ds-default', className)}>{children}</div>
 }
 
 export type CardFooterProps = {
@@ -253,7 +253,7 @@ export type CardFooterProps = {
 export function CardFooter({ divider = false, costura = false, className, children }: CardFooterProps) {
   return (
     <div className={cn('mt-auto flex flex-col gap-12', className)}>
-      {(divider || costura) && <div aria-hidden="true" className="ds-costura" />}
+      {(divider || costura) && <div aria-hidden="true" className="ds-line" />}
       <div className="flex flex-wrap items-center gap-8">{children}</div>
     </div>
   )

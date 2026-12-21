@@ -45,7 +45,7 @@ export function VazioSemVaga({ placeholder = 'https://', ...moldura }: VazioSemV
     <Moldura duracao={TOTAL} {...moldura}>
       {({ v }) => (
         <>
-          <rect {...traco} x={28} y={40} width={184} height={36} rx={8} fill="var(--ds-surface)" />
+          <rect {...traco} x={28} y={40} width={184} height={36} rx={8} fill="var(--ds-base)" />
           {/* Elo de link, à esquerda do campo. */}
           <path {...tracoSutil} d="M44.5 60.5l-1.6 1.6a3.2 3.2 0 0 1 -4.5 -4.5l3.2 -3.2a3.2 3.2 0 0 1 4.5 0M43.5 55.5l1.6 -1.6a3.2 3.2 0 0 1 4.5 4.5l-3.2 3.2a3.2 3.2 0 0 1 -4.5 0" />
 
@@ -54,7 +54,7 @@ export function VazioSemVaga({ placeholder = 'https://', ...moldura }: VazioSemV
               key={i}
               {...legenda}
               fontSize={10}
-              fill="var(--ds-fg)"
+              fill="var(--ds-strong)"
               x={X_TEXTO + i * LETRA}
               y={61.5}
               variants={v({ repouso: { opacity: 0, transition: volta }, vivo: janela(TOTAL, PRIMEIRA + (i + 1) * RITMO) })}
@@ -67,7 +67,7 @@ export function VazioSemVaga({ placeholder = 'https://', ...moldura }: VazioSemV
           {FANTASMAS.map((tag, i) => (
             <g key={i}>
               <rect {...tracejado} x={tag.x} y={tag.y} width={tag.w} height={20} rx={5} />
-              <circle cx={tag.x + 10} cy={tag.y + 10} r={2} fill="var(--ds-border-strong)" />
+              <circle cx={tag.x + 10} cy={tag.y + 10} r={2} fill="var(--ds-line)" />
               <path {...tracejado} strokeDasharray={undefined} strokeWidth={1.5} d={`M${tag.x + 17} ${tag.y + 10}H${tag.x + tag.w - 9}`} />
               {/* Depois da digitação, um contorno vinho percorre as tags, uma por vez. */}
               <motion.rect

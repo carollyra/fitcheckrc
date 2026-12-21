@@ -118,14 +118,14 @@ export function PreviewCurriculo({
   }
 
   return (
-    <div className={cn('flex w-full min-w-0 flex-col overflow-hidden rounded-ds-lg border border-ds-border bg-ds-bg-subtle', className)}>
-      <div className="flex flex-wrap items-center gap-x-12 gap-y-8 border-b border-ds-border bg-ds-surface px-16 py-10">
+    <div className={cn('flex w-full min-w-0 flex-col overflow-hidden rounded-ds-lg border border-ds-hairline bg-ds-tint', className)}>
+      <div className="flex flex-wrap items-center gap-x-12 gap-y-8 border-b border-ds-hairline bg-ds-base px-16 py-10">
         <span className="flex min-w-0 flex-1 items-center gap-8">
-          <span className="flex size-32 shrink-0 items-center justify-center rounded-ds-sm border border-ds-border bg-ds-bg-subtle text-ds-fg-secondary">
+          <span className="flex size-32 shrink-0 items-center justify-center rounded-ds-sm border border-ds-hairline bg-ds-tint text-ds-default">
             <Icon icon={DocumentText} size={16} />
           </span>
           <span className="flex min-w-0 flex-col">
-            <span className="truncate text-ds-pequeno font-medium text-ds-fg">{fileName}</span>
+            <span className="truncate text-ds-pequeno font-medium text-ds-strong">{fileName}</span>
             {metadados && <span className="ds-rotulo truncate">{metadados}</span>}
           </span>
         </span>
@@ -141,7 +141,7 @@ export function PreviewCurriculo({
         )}
       </div>
 
-      <div className="bg-ds-bg-subtle p-16 md:p-24">
+      <div className="bg-ds-tint p-16 md:p-24">
         {/* Mede-se a largura livre aqui fora: a caixa de dentro já depende da escala. */}
         {/* O palco é absoluto para a largura fixa da folha não empurrar o contêiner. */}
         <div ref={moldura} className="relative w-full" style={{ height: altura * escala || undefined }}>
@@ -157,17 +157,17 @@ export function PreviewCurriculo({
           >
             <article
               aria-label={`Currículo de ${data.name}`}
-              className="flex flex-col gap-20 rounded-ds-xs border border-ds-border bg-ds-surface text-ds-fg shadow-ds-2"
+              className="flex flex-col gap-20 rounded-ds-xs border border-ds-hairline bg-ds-base text-ds-strong shadow-ds-2"
               style={{ width: FOLHA, minHeight: 842, padding: `${RECUO}px ${RECUO}px` }}
             >
               <header className="flex flex-col gap-4">
-                <p className="ds-rotulo mb-12 flex justify-between gap-12 border-b border-ds-border pb-8">
+                <p className="ds-rotulo mb-12 flex justify-between gap-12 border-b border-ds-hairline pb-8">
                   <span>{docId ?? 'Currículo'}</span>
                   <span aria-hidden="true">A4 · 1/1</span>
                 </p>
-                <h3 className="text-ds-titulo-card text-ds-fg">{data.name}</h3>
-                <p className="text-ds-legenda font-medium text-ds-fg-secondary">{data.headline}</p>
-                <p className="flex flex-wrap gap-x-10 text-ds-pequeno text-ds-fg-muted">
+                <h3 className="text-ds-titulo-card text-ds-strong">{data.name}</h3>
+                <p className="text-ds-legenda font-medium text-ds-default">{data.headline}</p>
+                <p className="flex flex-wrap gap-x-10 text-ds-pequeno text-ds-subtle">
                   {data.contact.map((item, indice) => (
                     <span key={item} className="flex gap-10">
                       {indice > 0 && <span aria-hidden="true">·</span>}
@@ -178,7 +178,7 @@ export function PreviewCurriculo({
               </header>
 
               <Parte titulo="Resumo">
-                <p className="text-ds-pequeno text-ds-fg-secondary">{bloco(data.summary)}</p>
+                <p className="text-ds-pequeno text-ds-default">{bloco(data.summary)}</p>
               </Parte>
 
               <Parte titulo="Experiência">
@@ -186,15 +186,15 @@ export function PreviewCurriculo({
                   {data.experience.map((item) => (
                     <div key={`${item.role}-${item.company}`} className="flex flex-col gap-6">
                       <div className="flex items-baseline justify-between gap-12">
-                        <p className="text-ds-legenda font-semibold text-ds-fg">
-                          {item.role} <span className="font-normal text-ds-fg-muted">· {item.company}</span>
+                        <p className="text-ds-legenda font-semibold text-ds-strong">
+                          {item.role} <span className="font-normal text-ds-subtle">· {item.company}</span>
                         </p>
-                        <p className="shrink-0 text-ds-pequeno text-ds-fg-subtle">{item.period}</p>
+                        <p className="shrink-0 text-ds-pequeno text-ds-subtle">{item.period}</p>
                       </div>
-                      <ul role="list" className="flex flex-col gap-4 text-ds-pequeno text-ds-fg-secondary">
+                      <ul role="list" className="flex flex-col gap-4 text-ds-pequeno text-ds-default">
                         {item.bullets.map((linha, indice) => (
                           <li key={indice} className="flex gap-6">
-                            <span aria-hidden="true" className="text-ds-fg-subtle">
+                            <span aria-hidden="true" className="text-ds-subtle">
                               •
                             </span>
                             {/* Recuo maior: o número precisa passar por cima do marcador da lista até a margem. */}
@@ -211,10 +211,10 @@ export function PreviewCurriculo({
                 <div className="flex flex-col gap-6">
                   {data.education.map((item) => (
                     <div key={item.course} className="flex items-baseline justify-between gap-12">
-                      <p className="text-ds-pequeno text-ds-fg">
-                        <span className="font-semibold">{item.course}</span> <span className="text-ds-fg-muted">· {item.school}</span>
+                      <p className="text-ds-pequeno text-ds-strong">
+                        <span className="font-semibold">{item.course}</span> <span className="text-ds-subtle">· {item.school}</span>
                       </p>
-                      <p className="shrink-0 text-ds-pequeno text-ds-fg-subtle">{item.period}</p>
+                      <p className="shrink-0 text-ds-pequeno text-ds-subtle">{item.period}</p>
                     </div>
                   ))}
                 </div>
@@ -230,7 +230,7 @@ export function PreviewCurriculo({
                         key={text}
                         className={cn(
                           'flex h-20 items-center gap-4 rounded-ds-xs px-6 text-ds-pequeno font-medium',
-                          destacar ? 'border border-ds-brand bg-ds-brand-subtle text-ds-brand-fg' : 'border border-ds-border text-ds-fg-secondary',
+                          destacar ? 'border border-ds-brand bg-ds-brand-tint text-ds-link' : 'border border-ds-hairline text-ds-default',
                         )}
                       >
                         {destacar && <Mais />}
@@ -247,8 +247,8 @@ export function PreviewCurriculo({
       </div>
 
       {mudancas > 0 && mostrar && (
-        <p className="flex items-center gap-8 border-t border-ds-border bg-ds-surface px-16 py-10 text-ds-pequeno text-ds-fg-muted">
-          <span className="ds-marca-texto shrink-0 px-4 text-ds-pequeno font-medium text-ds-fg">Trecho reescrito</span>
+        <p className="flex items-center gap-8 border-t border-ds-hairline bg-ds-base px-16 py-10 text-ds-pequeno text-ds-subtle">
+          <span className="ds-marca-texto shrink-0 px-4 text-ds-pequeno font-medium text-ds-strong">Trecho reescrito</span>
           Só o que está marcado mudou. O resto é o seu texto original.
         </p>
       )}
@@ -261,7 +261,7 @@ function Parte({ titulo, children }: { titulo: string; children: ReactNode }) {
     <section className="flex flex-col gap-8">
       <div className="flex items-center gap-10">
         <h4 className="ds-rotulo">{titulo}</h4>
-        <span aria-hidden="true" className="ds-costura flex-1" />
+        <span aria-hidden="true" className="ds-line flex-1" />
       </div>
       {children}
     </section>
@@ -293,17 +293,17 @@ function Alterado({ destacar, posicao, origem, recuo, children }: AlteradoProps)
   if (!destacar) return <span>{children}</span>
 
   return (
-    <span className="relative block text-ds-fg">
-      <span aria-hidden="true" className="absolute top-2 text-ds-pequeno text-ds-fg-subtle" style={{ left: -recuo }}>
+    <span className="relative block text-ds-strong">
+      <span aria-hidden="true" className="absolute top-2 text-ds-pequeno text-ds-subtle" style={{ left: -recuo }}>
         {numero(posicao)}
       </span>
       <span className="sr-only">Trecho reescrito: </span>
       <span className="ds-marca-texto">{children}</span>
       {origem && (
         <span className="absolute top-0 left-full flex items-start" style={{ width: RECUO + MARGEM }}>
-          <span aria-hidden="true" className="ds-costura mt-10 shrink-0" style={{ width: RECUO + 12 }} />
-          <span className="ml-6 flex gap-6 rounded-ds-xs border border-ds-border bg-ds-surface px-8 py-4 text-ds-pequeno text-ds-fg-secondary">
-            <span aria-hidden="true" className="text-ds-fg-subtle">
+          <span aria-hidden="true" className="ds-line mt-10 shrink-0" style={{ width: RECUO + 12 }} />
+          <span className="ml-6 flex gap-6 rounded-ds-xs border border-ds-hairline bg-ds-base px-8 py-4 text-ds-pequeno text-ds-default">
+            <span aria-hidden="true" className="text-ds-subtle">
               {numero(posicao)}
             </span>
             <span>

@@ -174,13 +174,13 @@ export function Radio({
             'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ds-focus',
             disabled
               ? marcado
-                ? 'border-transparent bg-ds-fg-disabled text-ds-bg'
-                : 'border-ds-border-strong bg-ds-bg-muted'
+                ? 'border-transparent bg-ds-placeholder text-ds-canvas'
+                : 'border-ds-line bg-ds-recessed'
               : marcado
                 ? 'border-ds-brand bg-ds-brand text-ds-on-brand group-hover/marca:border-ds-brand-hover group-hover/marca:bg-ds-brand-hover'
                 : invalido
-                  ? 'border-ds-danger-solid bg-ds-surface'
-                  : 'border-ds-fg-subtle bg-ds-surface group-hover/marca:border-ds-fg-secondary',
+                  ? 'border-ds-erro bg-ds-base'
+                  : 'border-ds-subtle bg-ds-base group-hover/marca:border-ds-default',
             boxClassName,
           )}
         >
@@ -194,9 +194,9 @@ export function Radio({
       </span>
       {(children || description) && (
         <span className="flex min-w-0 flex-col gap-2">
-          {children && <span className={cn(medida.rotulo, disabled ? 'text-ds-fg-disabled' : 'text-ds-fg')}>{children}</span>}
+          {children && <span className={cn(medida.rotulo, disabled ? 'text-ds-placeholder' : 'text-ds-strong')}>{children}</span>}
           {description && (
-            <span id={`${id}-descricao`} className={cn(medida.descricao, disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-muted')}>
+            <span id={`${id}-descricao`} className={cn(medida.descricao, disabled ? 'text-ds-placeholder' : 'text-ds-subtle')}>
               {description}
             </span>
           )}

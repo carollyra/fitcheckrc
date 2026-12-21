@@ -26,7 +26,7 @@ function Cantos({ size, offset, className }: { size: number; offset: number; cla
   )
   // Cada marca é um "L" que abraça o canto, como no visor de recorte.
   return (
-    <span aria-hidden="true" className={cn('pointer-events-none absolute text-ds-fg-subtle', className)} style={{ inset: -offset }}>
+    <span aria-hidden="true" className={cn('pointer-events-none absolute text-ds-subtle', className)} style={{ inset: -offset }}>
       {canto({ top: 0, left: 0 }, 'border-t border-l')}
       {canto({ top: 0, right: 0 }, 'border-t border-r')}
       {canto({ bottom: 0, left: 0 }, 'border-b border-l')}
@@ -37,7 +37,7 @@ function Cantos({ size, offset, className }: { size: number; offset: number; cla
 
 function Mira({ size, className }: { size: number; className?: string }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} className={cn('inline-block shrink-0 text-ds-fg-subtle', className)}>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} className={cn('inline-block shrink-0 text-ds-subtle', className)}>
       <circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" />
       <path {...traco} vectorEffect="non-scaling-stroke" d="M12 0v9M12 15v9M0 12h9M15 12h9" />
     </svg>
@@ -61,7 +61,7 @@ function Cota({ label, orientation, className }: { label: ReactNode; orientation
   return (
     <span
       aria-hidden="true"
-      className={cn('flex items-center text-ds-fg-subtle', deitada ? 'w-full flex-row' : 'h-full flex-col', className)}
+      className={cn('flex items-center text-ds-subtle', deitada ? 'w-full flex-row' : 'h-full flex-col', className)}
     >
       {limite}
       <Seta giro={deitada ? 0 : 90} />

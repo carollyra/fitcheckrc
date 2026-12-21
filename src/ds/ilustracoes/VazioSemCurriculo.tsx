@@ -29,7 +29,7 @@ export function VazioSemCurriculo({ caption = 'pdf · docx', ...moldura }: Vazio
           <motion.g variants={v(marcas)}>
             <MarcasRegistro x={68} y={22} w={104} h={124} />
           </motion.g>
-          <Folha x={84} y={34} w={72} h={100} tracejada stroke="var(--ds-fg-subtle)" fill="none" />
+          <Folha x={84} y={34} w={72} h={100} tracejada stroke="var(--ds-subtle)" fill="none" />
 
           {/* No hover, as linhas do documento que vai chegar se desenham em volta da seta. */}
           <motion.path variants={v(linha(0))} {...tracoFraco} strokeWidth={1.5} d="M96 52H130" />
@@ -37,7 +37,7 @@ export function VazioSemCurriculo({ caption = 'pdf · docx', ...moldura }: Vazio
           <motion.path variants={v(linha(2))} {...tracoFraco} strokeWidth={1.5} d="M96 122H140" />
 
           <motion.g variants={v(seta)}>
-            <path {...traco} strokeWidth={1.5} stroke="var(--ds-fg-subtle)" d={SETA} />
+            <path {...traco} strokeWidth={1.5} stroke="var(--ds-subtle)" d={SETA} />
             <motion.path variants={v(setaViva)} {...traco} strokeWidth={1.5} stroke={DESTAQUE} d={SETA} />
           </motion.g>
           <path d="M110 112H130" stroke={DESTAQUE} strokeWidth={1.5} strokeLinecap="round" />

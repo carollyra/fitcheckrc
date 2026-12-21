@@ -12,13 +12,13 @@ export type FieldSize = 'sm' | 'md' | 'lg'
  * `data-campo`, e é o foco dele, não o de um botão vizinho, que acende a borda e o halo.
  */
 export const caixaBase =
-  'group/caixa relative flex w-full border text-ds-fg outline-4 outline-transparent transition-colors duration-200 ease-ds'
+  'group/caixa relative flex w-full border text-ds-strong outline-4 outline-transparent transition-colors duration-200 ease-ds'
 export const caixaNormal =
-  'border-ds-border-strong bg-ds-surface hover:border-ds-fg-subtle has-[[data-campo]:focus]:border-ds-focus has-[[data-campo]:focus]:outline-ds-focus/20'
+  'border-ds-line bg-ds-base hover:border-ds-subtle has-[[data-campo]:focus]:border-ds-focus has-[[data-campo]:focus]:outline-ds-focus/20'
 export const caixaErro =
-  'border-ds-danger-solid bg-ds-surface has-[[data-campo]:focus]:outline-ds-danger-solid/20'
-export const caixaSomenteLeitura = 'border-ds-border bg-ds-bg-subtle has-[[data-campo]:focus]:border-ds-border-strong'
-export const caixaDesabilitada = 'cursor-not-allowed border-ds-border bg-ds-bg-muted text-ds-fg-disabled'
+  'border-ds-erro bg-ds-base has-[[data-campo]:focus]:outline-ds-erro/20'
+export const caixaSomenteLeitura = 'border-ds-hairline bg-ds-tint has-[[data-campo]:focus]:border-ds-line'
+export const caixaDesabilitada = 'cursor-not-allowed border-ds-hairline bg-ds-recessed text-ds-placeholder'
 
 const rotulos: Record<FieldSize, string> = {
   sm: 'text-ds-legenda',
@@ -64,9 +64,9 @@ export function Field({
 }: FieldProps) {
   const reduzir = useReducedMotion()
   const mensagemDeErro = error && error !== true ? error : null
-  const classesDoRotulo = cn('font-medium', rotulos[size], disabled ? 'text-ds-fg-disabled' : 'text-ds-fg')
+  const classesDoRotulo = cn('font-medium', rotulos[size], disabled ? 'text-ds-placeholder' : 'text-ds-strong')
   const asterisco = required && (
-    <span aria-hidden="true" className="ml-2 text-ds-danger-fg">
+    <span aria-hidden="true" className="ml-2 text-ds-erro-texto">
       *
     </span>
   )
@@ -94,19 +94,19 @@ export function Field({
               initial={reduzir ? false : { opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
               transition={transicao(duracao.rapida)}
-              className="flex min-w-0 gap-4 text-ds-danger-fg"
+              className="flex min-w-0 gap-4 text-ds-erro-texto"
             >
               <Icon icon={InfoCircle} size={14} className="mt-2" />
               <span className="min-w-0">{mensagemDeErro}</span>
             </motion.p>
           ) : hint ? (
-            <p id={`${id}-dica`} className={cn('min-w-0', disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-muted')}>
+            <p id={`${id}-dica`} className={cn('min-w-0', disabled ? 'text-ds-placeholder' : 'text-ds-subtle')}>
               {hint}
             </p>
           ) : (
             <span />
           )}
-          {counter && <div className="shrink-0 text-ds-fg-muted">{counter}</div>}
+          {counter && <div className="shrink-0 text-ds-subtle">{counter}</div>}
         </div>
       )}
     </div>

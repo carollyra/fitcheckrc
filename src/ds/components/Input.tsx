@@ -81,7 +81,7 @@ export function Input({
           boxClassName,
         )}
       >
-        {leftIcon && <Icon icon={leftIcon} size={medida.icone} className={disabled ? undefined : 'text-ds-fg-muted'} />}
+        {leftIcon && <Icon icon={leftIcon} size={medida.icone} className={disabled ? undefined : 'text-ds-subtle'} />}
         <input
           id={id}
           data-campo=""
@@ -91,12 +91,12 @@ export function Input({
           aria-invalid={invalido || undefined}
           aria-busy={loading || undefined}
           aria-describedby={cn(descritoPor, mensagem) || undefined}
-          className="h-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-ds-fg-subtle disabled:cursor-not-allowed disabled:placeholder:text-ds-fg-disabled"
+          className="h-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-ds-subtle disabled:cursor-not-allowed disabled:placeholder:text-ds-placeholder"
           {...resto}
         />
-        {loading && <Spinner size={medida.icone === 20 ? 16 : medida.icone} className="text-ds-fg-muted" />}
+        {loading && <Spinner size={medida.icone === 20 ? 16 : medida.icone} className="text-ds-subtle" />}
         {suffix && (
-          <span className={cn('flex shrink-0 items-center', disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-muted')}>{suffix}</span>
+          <span className={cn('flex shrink-0 items-center', disabled ? 'text-ds-placeholder' : 'text-ds-subtle')}>{suffix}</span>
         )}
       </div>
     </Field>

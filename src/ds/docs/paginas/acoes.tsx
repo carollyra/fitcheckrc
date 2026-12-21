@@ -40,7 +40,7 @@ import { Button } from '@/ds/components/Button'
           <Variante rotulo="light" className="rounded-ds-md bg-ds-marinho p-16">
             <Button variant="light">Ajustar</Button>
           </Variante>
-          <Variante rotulo="light sobre vinho" className="rounded-ds-md bg-ds-vinho p-16">
+          <Variante rotulo="light sobre vinho" className="rounded-ds-md bg-ds-brand p-16">
             <Button variant="light">Ajustar</Button>
           </Variante>
         </Variantes>
@@ -89,7 +89,7 @@ import { Button } from '@/ds/components/Button'
             <Button className="bg-ds-brand-hover">Ajustar</Button>
           </Variante>
           <Variante rotulo="pressed">
-            <Button className="scale-97 bg-ds-brand-pressed">Ajustar</Button>
+            <Button className="scale-97 bg-ds-brand-hover">Ajustar</Button>
           </Variante>
           <Variante rotulo="focus-visible">
             <Button className="outline-2 outline-offset-2 outline-ds-focus">Ajustar</Button>

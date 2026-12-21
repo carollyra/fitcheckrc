@@ -13,10 +13,10 @@ const tamanhos: Record<ScoreRingSize, { lado: number; traco: number; numero: str
 
 const tons: Record<Exclude<ScoreRingTone, 'auto'>, string> = {
   brand: 'stroke-ds-brand',
-  neutral: 'stroke-ds-fg',
-  success: 'stroke-ds-success-solid',
-  warning: 'stroke-ds-warning-solid',
-  danger: 'stroke-ds-danger-solid',
+  neutral: 'stroke-ds-strong',
+  success: 'stroke-ds-sucesso',
+  warning: 'stroke-ds-alerta',
+  danger: 'stroke-ds-erro',
 }
 
 // Mais lenta que a mola dos controles: o arco precisa de tempo para ser lido.
@@ -83,7 +83,7 @@ export function ScoreRing({
     >
       <div className="relative" style={{ width: medida.lado, height: medida.lado }}>
         <svg aria-hidden="true" width={medida.lado} height={medida.lado} viewBox={`0 0 ${medida.lado} ${medida.lado}`} fill="none">
-          <circle cx={centro} cy={centro} r={raio} strokeWidth={medida.traco} className="stroke-ds-bg-muted" />
+          <circle cx={centro} cy={centro} r={raio} strokeWidth={medida.traco} className="stroke-ds-recessed" />
           <g transform={`rotate(-90 ${centro} ${centro})`}>
             <motion.circle
               cx={centro}
@@ -97,11 +97,11 @@ export function ScoreRing({
           </g>
         </svg>
         <span aria-hidden="true" className="absolute inset-0 flex flex-col items-center justify-center">
-          <motion.span className={cn('font-medium text-ds-fg tabular-nums', medida.numero)}>{contagem}</motion.span>
-          {showMax && size !== 'sm' && <span className={cn('text-ds-fg-subtle', medida.maximo)}>/100</span>}
+          <motion.span className={cn('font-medium text-ds-strong tabular-nums', medida.numero)}>{contagem}</motion.span>
+          {showMax && size !== 'sm' && <span className={cn('text-ds-subtle', medida.maximo)}>/100</span>}
         </span>
       </div>
-      {label && <span className={cn('text-center font-medium text-ds-fg-muted', medida.rotulo)}>{label}</span>}
+      {label && <span className={cn('text-center font-medium text-ds-subtle', medida.rotulo)}>{label}</span>}
     </div>
   )
 }

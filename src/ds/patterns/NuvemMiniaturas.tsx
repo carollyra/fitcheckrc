@@ -10,10 +10,10 @@ type Material = { folha: string; tinta: string; linha: string; suave: string; ma
 
 // Cores fixas da paleta: a folha é a mesma nos dois temas.
 const materiais: Record<MiniCurriculoFinish, Material> = {
-  papel: { folha: 'border border-ds-linha bg-ds-papel', tinta: 'text-ds-tinta', linha: 'bg-ds-linha', suave: 'text-ds-pedra', marca: 'bg-ds-mostarda' },
-  vinho: { folha: 'bg-ds-vinho', tinta: 'text-ds-on-vinho', linha: 'bg-ds-on-vinho/20', suave: 'text-ds-on-vinho/70', marca: 'bg-ds-mostarda' },
-  marinho: { folha: 'bg-ds-marinho', tinta: 'text-ds-on-marinho', linha: 'bg-ds-on-marinho/20', suave: 'text-ds-on-marinho/70', marca: 'bg-ds-mostarda' },
-  musgo: { folha: 'bg-ds-musgo', tinta: 'text-ds-on-musgo', linha: 'bg-ds-on-musgo/20', suave: 'text-ds-on-musgo/70', marca: 'bg-ds-mostarda' },
+  papel: { folha: 'border border-ds-hairline bg-ds-base', tinta: 'text-ds-strong', linha: 'bg-ds-hairline', suave: 'text-ds-subtle', marca: 'bg-ds-mostarda' },
+  vinho: { folha: 'bg-ds-brand', tinta: 'text-ds-on-apoio', linha: 'bg-ds-on-apoio/20', suave: 'text-ds-on-apoio/70', marca: 'bg-ds-mostarda' },
+  marinho: { folha: 'bg-ds-marinho', tinta: 'text-ds-on-apoio', linha: 'bg-ds-on-apoio/20', suave: 'text-ds-on-apoio/70', marca: 'bg-ds-mostarda' },
+  musgo: { folha: 'bg-ds-musgo', tinta: 'text-ds-on-apoio', linha: 'bg-ds-on-apoio/20', suave: 'text-ds-on-apoio/70', marca: 'bg-ds-mostarda' },
   mostarda: { folha: 'bg-ds-mostarda', tinta: 'text-ds-on-mostarda', linha: 'bg-ds-on-mostarda/20', suave: 'text-ds-on-mostarda/70', marca: 'bg-ds-on-mostarda' },
 }
 
@@ -69,10 +69,10 @@ export type MiniVagaProps = {
 /** Cartão de vaga só com texto, sem marca. */
 export function MiniVaga({ title, detail, className }: MiniVagaProps) {
   return (
-    <div className={cn('flex w-160 flex-col gap-6 rounded-ds-sm border border-ds-border bg-ds-surface p-12 shadow-ds-1', className)}>
+    <div className={cn('flex w-160 flex-col gap-6 rounded-ds-sm border border-ds-hairline bg-ds-base p-12 shadow-ds-1', className)}>
       <span className="ds-rotulo">Vaga</span>
-      <span className="text-ds-legenda font-medium text-ds-fg">{title}</span>
-      {detail && <span className="text-ds-pequeno text-ds-fg-muted">{detail}</span>}
+      <span className="text-ds-legenda font-medium text-ds-strong">{title}</span>
+      {detail && <span className="text-ds-pequeno text-ds-subtle">{detail}</span>}
     </div>
   )
 }
@@ -82,7 +82,7 @@ export function MiniChipAcao({ children, className }: { children: ReactNode; cla
   return (
     <span
       className={cn(
-        'inline-flex h-28 items-center gap-6 rounded-ds-full bg-ds-surface-inverse px-12 text-ds-pequeno font-medium whitespace-nowrap text-ds-fg-inverse shadow-ds-2',
+        'inline-flex h-28 items-center gap-6 rounded-ds-full bg-ds-contrast px-12 text-ds-pequeno font-medium whitespace-nowrap text-ds-inverse shadow-ds-2',
         className,
       )}
     >
@@ -99,11 +99,11 @@ export function MiniArquivo({ name, className }: { name: string; className?: str
   return (
     <span
       className={cn(
-        'inline-flex h-36 items-center gap-8 rounded-ds-sm border border-ds-border bg-ds-surface pr-12 pl-8 text-ds-pequeno whitespace-nowrap text-ds-fg shadow-ds-1',
+        'inline-flex h-36 items-center gap-8 rounded-ds-sm border border-ds-hairline bg-ds-base pr-12 pl-8 text-ds-pequeno whitespace-nowrap text-ds-strong shadow-ds-1',
         className,
       )}
     >
-      <span className="flex size-20 items-center justify-center rounded-ds-xs bg-ds-bg-muted text-ds-fg-secondary">
+      <span className="flex size-20 items-center justify-center rounded-ds-xs bg-ds-recessed text-ds-default">
         <Icon icon={DocumentText} size={14} />
       </span>
       {name}
@@ -116,7 +116,7 @@ export function MiniContagem({ children, className }: { children: ReactNode; cla
   return (
     <span
       className={cn(
-        'inline-flex h-24 items-center rounded-ds-full border border-ds-border-strong bg-ds-bg-subtle px-10 text-ds-pequeno font-medium whitespace-nowrap text-ds-fg-secondary',
+        'inline-flex h-24 items-center rounded-ds-full border border-ds-line bg-ds-tint px-10 text-ds-pequeno font-medium whitespace-nowrap text-ds-default',
         className,
       )}
     >
@@ -128,7 +128,7 @@ export function MiniContagem({ children, className }: { children: ReactNode; cla
 /** Anel de nota sobre uma base de papel, para ler bem em cima de qualquer fundo. */
 export function MiniNota({ value, className }: { value: number; className?: string }) {
   return (
-    <span className={cn('inline-flex rounded-ds-full border border-ds-border bg-ds-surface p-6 shadow-ds-2', className)}>
+    <span className={cn('inline-flex rounded-ds-full border border-ds-hairline bg-ds-base p-6 shadow-ds-2', className)}>
       <ScoreRing value={value} size="sm" />
     </span>
   )

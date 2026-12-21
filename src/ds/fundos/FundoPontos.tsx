@@ -4,8 +4,8 @@ import { cn } from '../../lib/cn'
 import { camadaDeFundo, mascara, useSemHover, type FundoComumProps, type FundoIntensity } from './comum'
 
 const tintas: Record<FundoIntensity, string> = {
-  sutil: 'var(--ds-border-strong)',
-  media: 'var(--ds-fg-disabled)',
+  sutil: 'var(--ds-line)',
+  media: 'var(--ds-placeholder)',
 }
 
 const MOLA_DO_FOCO = { stiffness: 180, damping: 24, mass: 0.6 }
@@ -124,7 +124,7 @@ export function FundoPontos({
           style={{ width: diametro, height: diametro, x: janelaX, y: janelaY, opacity: presenca, maskImage: recorte, WebkitMaskImage: recorte }}
         >
           <motion.div
-            className="absolute top-0 left-0 bg-ds-brand-fg"
+            className="absolute top-0 left-0 bg-ds-link"
             style={{
               width: '100cqw',
               height: '100cqh',

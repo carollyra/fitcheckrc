@@ -58,8 +58,8 @@ function comDestaque(titulo: string, destaque?: string): ReactNode {
 }
 
 const fundos: Record<CtaGiganteTone, string> = {
-  creme: 'bg-ds-bg',
-  vinho: 'bg-ds-vinho',
+  creme: 'bg-ds-canvas',
+  vinho: 'bg-ds-brand',
   marinho: 'bg-ds-marinho',
 }
 
@@ -108,16 +108,16 @@ export function CtaGigante({
       id={id}
       aria-labelledby={idTitulo}
       style={bloco ? papeisDoBloco(bloco) : undefined}
-      className={cn('@container relative isolate w-full scroll-mt-80 overflow-hidden font-ds-sans text-ds-fg', fundos[tone], className)}
+      className={cn('@container relative isolate w-full scroll-mt-80 overflow-hidden font-ds-sans text-ds-strong', fundos[tone], className)}
     >
       <div className="relative mx-auto flex w-full max-w-ds-conteudo flex-col gap-56 px-20 py-80 @tela-md:flex-row @tela-md:items-center @tela-md:justify-between @tela-md:gap-48 @tela-md:px-32 @tela-md:py-120">
         <div className="flex min-w-0 flex-col items-start gap-32 @tela-md:gap-40">
           <motion.div {...entrada(0)} className="flex flex-col gap-20">
             {eyebrow && <p className="ds-rotulo">{eyebrow}</p>}
-            <Titulo id={idTitulo} className={cn('text-balance text-ds-fg', escalas[titleSize])}>
+            <Titulo id={idTitulo} className={cn('text-balance text-ds-strong', escalas[titleSize])}>
               {comDestaque(title, highlight)}
             </Titulo>
-            {description && <p className="max-w-ds-prosa text-ds-corpo text-pretty text-ds-fg-muted @tela-md:text-ds-corpo">{description}</p>}
+            {description && <p className="max-w-ds-prosa text-ds-corpo text-pretty text-ds-subtle @tela-md:text-ds-corpo">{description}</p>}
           </motion.div>
 
           <motion.div {...entrada(0.08)} className="flex flex-col items-start gap-16">

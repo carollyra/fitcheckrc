@@ -81,9 +81,9 @@ const colunasMedias: Record<1 | 2, string> = {
 }
 
 const tons: Record<CelulaBentoTone, string> = {
-  papel: 'border-ds-border bg-ds-surface hover:border-ds-border-strong',
-  creme: 'border-ds-border bg-ds-bg-subtle hover:border-ds-border-strong',
-  vinho: 'border-transparent bg-ds-vinho',
+  papel: 'border-ds-hairline bg-ds-base hover:border-ds-line',
+  creme: 'border-ds-hairline bg-ds-tint hover:border-ds-line',
+  vinho: 'border-transparent bg-ds-brand',
   marinho: 'border-transparent bg-ds-marinho',
   musgo: 'border-transparent bg-ds-musgo',
   mostarda: 'border-transparent bg-ds-mostarda',
@@ -118,8 +118,8 @@ export function CelulaBento({
   const texto = (
     <div className="flex min-w-0 flex-col gap-6">
       {label && <p className="ds-rotulo">{label}</p>}
-      <Titulo className="text-ds-corpo font-semibold text-balance text-ds-fg">{title}</Titulo>
-      {description && <p className="text-ds-legenda text-pretty text-ds-fg-muted">{description}</p>}
+      <Titulo className="text-ds-corpo font-semibold text-balance text-ds-strong">{title}</Titulo>
+      {description && <p className="text-ds-legenda text-pretty text-ds-subtle">{description}</p>}
       {children && <div className="pt-8">{children}</div>}
     </div>
   )
@@ -248,8 +248,8 @@ export function BentoFitcheck({ onStart, className }: BentoFitcheckProps) {
         }
         description="Três análises por dia, sem cartão."
         visual={
-          <p aria-hidden="true" className="flex items-baseline gap-6 self-center text-ds-fg">
-            <span className="text-ds-legenda text-ds-fg-muted">R$</span>
+          <p aria-hidden="true" className="flex items-baseline gap-6 self-center text-ds-strong">
+            <span className="text-ds-legenda text-ds-subtle">R$</span>
             <span className="text-ds-secao font-medium">0</span>
           </p>
         }
@@ -265,7 +265,7 @@ export function BentoFitcheck({ onStart, className }: BentoFitcheckProps) {
         title="Edição por chat"
         description="Peça com as suas palavras. Você aplica ou recusa cada troca."
         visual={
-          <div aria-hidden="true" className="flex w-full flex-col gap-6 self-end rounded-ds-md border border-ds-border bg-ds-bg-subtle p-12">
+          <div aria-hidden="true" className="flex w-full flex-col gap-6 self-end rounded-ds-md border border-ds-hairline bg-ds-tint p-12">
             <ChatBubble author="user" avatar="/avatares/julia.webp" animated={false}>
               Deixa mais direto
             </ChatBubble>

@@ -16,7 +16,7 @@ import type { PaginaDoc, PropDoc } from '../tipos'
 const TAMANHOS = ['sm', 'md', 'lg'] as const
 
 /* Classes que forçam, na documentação, o visual de estados que só existem ao interagir. */
-const HOVER = 'border-ds-fg-subtle!'
+const HOVER = 'border-ds-subtle!'
 const FOCO = 'border-ds-focus! outline-ds-focus/20!'
 /* Campos com e sem mensagem lado a lado: alinhados pelo topo, os rótulos ficam na mesma linha. */
 const TOPO = 'items-start!'
@@ -34,7 +34,7 @@ function Coluna({ largura = 360, children }: { largura?: number; children: React
 function Acessibilidade({ children }: { children: ReactNode }) {
   return (
     <Secao titulo="Acessibilidade">
-      <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">{children}</p>
+      <p className="max-w-ds-prosa text-ds-legenda text-ds-default">{children}</p>
     </Secao>
   )
 }
@@ -790,7 +790,7 @@ const todas = marcadas.length === palavras.length
           >
             Incluir todas as palavras-chave
           </Checkbox>
-          <div className="ds-costura" />
+          <div className="ds-line" />
           {PALAVRAS.map((palavra) => (
             <Checkbox
               key={palavra}
@@ -863,7 +863,7 @@ const todas = marcadas.length === palavras.length
             <Checkbox error="Aceite para continuar.">Li os termos de uso</Checkbox>
           </Variante>
           <Variante rotulo="hover">
-            <Checkbox boxClassName="border-ds-fg-secondary!">Manter formatação</Checkbox>
+            <Checkbox boxClassName="border-ds-default!">Manter formatação</Checkbox>
           </Variante>
         </Variantes>
       </Secao>

@@ -94,7 +94,7 @@ export function SegmentedControl({
       role="radiogroup"
       aria-disabled={disabled || undefined}
       className={cn(
-        'relative isolate items-stretch rounded-ds-full bg-ds-bg-muted p-2',
+        'relative isolate items-stretch rounded-ds-full bg-ds-recessed p-2',
         fullWidth ? 'flex w-full' : 'inline-flex max-w-full',
         medida.trilho,
         className,
@@ -124,10 +124,10 @@ export function SegmentedControl({
               fullWidth && 'flex-1',
               opcao.iconOnly ? medida.quadrado : medida.item,
               parado
-                ? 'cursor-not-allowed text-ds-fg-disabled'
+                ? 'cursor-not-allowed text-ds-placeholder'
                 : ativo
-                  ? 'cursor-default text-ds-fg'
-                  : 'cursor-pointer text-ds-fg-muted hover:text-ds-fg',
+                  ? 'cursor-default text-ds-strong'
+                  : 'cursor-pointer text-ds-subtle hover:text-ds-strong',
             )}
           >
             {ativo && (
@@ -136,7 +136,7 @@ export function SegmentedControl({
                 aria-hidden="true"
                 transition={reduzir ? { duration: 0 } : molaSuave}
                 className={cn(
-                  'absolute inset-0 -z-10 rounded-ds-full border border-ds-border bg-ds-surface-raised',
+                  'absolute inset-0 -z-10 rounded-ds-full border border-ds-hairline bg-ds-elevated',
                   !parado && 'shadow-ds-1',
                 )}
               />

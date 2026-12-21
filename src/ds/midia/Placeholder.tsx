@@ -17,10 +17,10 @@ export type MidiaItem = {
 
 // Só neutros do tema: o bloco guarda o lugar da foto sem competir com ela nem com os blocos de cor.
 const tons: Record<PlaceholderTone, string> = {
-  claro: 'bg-ds-bg-subtle text-ds-fg-muted',
-  medio: 'bg-ds-bg-muted text-ds-fg-secondary',
-  escuro: 'bg-ds-border-strong text-ds-fg',
-  grafite: 'bg-ds-fg-muted text-ds-fg-inverse',
+  claro: 'bg-ds-tint text-ds-subtle',
+  medio: 'bg-ds-recessed text-ds-default',
+  escuro: 'bg-ds-line text-ds-strong',
+  grafite: 'bg-ds-subtle text-ds-inverse',
 }
 
 const tramas: Record<PlaceholderPattern, CSSProperties | undefined> = {
@@ -54,7 +54,7 @@ export function Placeholder({ src, alt, initials, meta, tone = 'medio', pattern 
 
   if (comFoto) {
     return (
-      <span className={cn(caixa, 'bg-ds-bg-muted')} style={proporcao}>
+      <span className={cn(caixa, 'bg-ds-recessed')} style={proporcao}>
         <img src={src} alt={alt ?? ''} draggable={false} onError={() => setFalhou(src ?? null)} className="absolute inset-0 size-full object-cover" />
       </span>
     )

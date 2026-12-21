@@ -93,10 +93,10 @@ export function ToggleGroup(props: ToggleGroupProps) {
               'transition-colors duration-200 ease-ds',
               opcao.iconOnly ? medida.quadrado : medida.caixa,
               parado
-                ? cn('cursor-not-allowed text-ds-fg-disabled', ligado ? 'border-ds-border bg-ds-bg-muted' : 'border-ds-border bg-ds-surface')
+                ? cn('cursor-not-allowed text-ds-placeholder', ligado ? 'border-ds-hairline bg-ds-recessed' : 'border-ds-hairline bg-ds-base')
                 : ligado
-                  ? 'cursor-pointer border-ds-brand bg-ds-brand-subtle text-ds-brand-fg hover:bg-ds-brand-subtle-hover'
-                  : 'cursor-pointer border-ds-border-strong bg-ds-surface text-ds-fg-secondary hover:bg-ds-bg-muted hover:text-ds-fg active:bg-ds-border',
+                  ? 'cursor-pointer border-ds-brand bg-ds-brand-tint text-ds-link hover:bg-ds-brand-tint'
+                  : 'cursor-pointer border-ds-line bg-ds-base text-ds-default hover:bg-ds-recessed hover:text-ds-strong active:bg-ds-hairline',
             )}
           >
             {opcao.icon && (

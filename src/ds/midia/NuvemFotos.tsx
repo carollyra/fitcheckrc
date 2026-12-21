@@ -71,7 +71,7 @@ export function NuvemFotos({ items, size = 148, ratio = '4 / 5', pattern, spread
           <div key={indice} className="pointer-events-none absolute inset-0 flex items-center justify-center" style={{ zIndex: indice }}>
             <motion.div
               data-nuvem-foto
-              className="rounded-ds-sm border border-ds-border bg-ds-surface p-4 shadow-ds-2"
+              className="rounded-ds-sm border border-ds-hairline bg-ds-base p-4 shadow-ds-2"
               style={{ width: `${(size / largura) * 100}%` }}
               initial={false}
               animate={

@@ -20,7 +20,7 @@ export type DepoimentoProps = {
 
 function Aspas({ size }: { size: number }) {
   return (
-    <svg aria-hidden="true" width={size} height={size * 0.75} viewBox="0 0 24 18" className="shrink-0 fill-ds-border-strong">
+    <svg aria-hidden="true" width={size} height={size * 0.75} viewBox="0 0 24 18" className="shrink-0 fill-ds-line">
       <path d="M0 18V9.6C0 4 3 .9 9 0v3.6C6.4 4.2 5.1 5.7 5.1 8H9v10H0Zm15 0V9.6C15 4 18 .9 24 0v3.6c-2.6.6-3.9 2.1-3.9 4.4H24v10h-9Z" />
     </svg>
   )
@@ -29,9 +29,9 @@ function Aspas({ size }: { size: number }) {
 function Resultado({ children, className }: { children: string; className?: string }) {
   return (
     <p className={cn('ds-rotulo flex items-center gap-8', className)}>
-      <span aria-hidden="true" className="size-6 shrink-0 rounded-ds-full bg-ds-success-solid" />
+      <span aria-hidden="true" className="size-6 shrink-0 rounded-ds-full bg-ds-sucesso" />
       <span className="sr-only">Resultado: </span>
-      <span className="text-ds-fg-muted">{children}</span>
+      <span className="text-ds-subtle">{children}</span>
     </p>
   )
 }
@@ -44,19 +44,19 @@ export function Depoimento({ variant = 'card', quote, name, role, avatar, result
     <figcaption className="flex items-center gap-12">
       <Avatar name={name} src={avatar} size={tamanho} />
       <span className="flex min-w-0 flex-col">
-        <span className={cn('text-ds-fg', tamanho === 'lg' ? 'text-ds-corpo font-semibold' : 'text-ds-legenda font-semibold')}>{name}</span>
-        <span className={cn('text-ds-fg-muted', tamanho === 'lg' ? 'text-ds-legenda' : 'text-ds-legenda')}>{role}</span>
+        <span className={cn('text-ds-strong', tamanho === 'lg' ? 'text-ds-corpo font-semibold' : 'text-ds-legenda font-semibold')}>{name}</span>
+        <span className={cn('text-ds-subtle', tamanho === 'lg' ? 'text-ds-legenda' : 'text-ds-legenda')}>{role}</span>
       </span>
     </figcaption>
   )
 
   if (variant === 'destaque') {
     return (
-      <figure className={cn('@container w-full rounded-ds-lg border border-ds-border bg-ds-surface', className)}>
+      <figure className={cn('@container w-full rounded-ds-lg border border-ds-hairline bg-ds-base', className)}>
         <div className="flex flex-col gap-24 px-24 py-32 @min-[640px]:gap-28 @min-[640px]:px-56 @min-[640px]:py-56">
           <Aspas size={32} />
-          <blockquote className="max-w-ds-conteudo text-ds-texto-grande font-semibold font-medium text-balance text-ds-fg @min-[640px]:text-ds-titulo-card">{quote}</blockquote>
-          <div aria-hidden="true" className="ds-costura w-full" />
+          <blockquote className="max-w-ds-conteudo text-ds-texto-grande font-semibold font-medium text-balance text-ds-strong @min-[640px]:text-ds-titulo-card">{quote}</blockquote>
+          <div aria-hidden="true" className="ds-line w-full" />
           <div className="flex flex-col gap-16 @min-[640px]:flex-row @min-[640px]:items-center @min-[640px]:justify-between">
             {autoria('lg')}
             {result && <Resultado>{result}</Resultado>}
@@ -71,17 +71,17 @@ export function Depoimento({ variant = 'card', quote, name, role, avatar, result
       whileHover={reduzir ? undefined : { y: -2 }}
       transition={molaSuave}
       className={cn(
-        'flex w-full flex-col gap-16 rounded-ds-lg border border-ds-border bg-ds-surface p-24',
-        'transition-[box-shadow,border-color] duration-200 ease-ds hover:border-ds-border-strong hover:shadow-ds-2',
+        'flex w-full flex-col gap-16 rounded-ds-lg border border-ds-hairline bg-ds-base p-24',
+        'transition-[box-shadow,border-color] duration-200 ease-ds hover:border-ds-line hover:shadow-ds-2',
         className,
       )}
     >
       <Aspas size={20} />
-      <blockquote className="text-ds-corpo text-pretty text-ds-fg-secondary">{quote}</blockquote>
+      <blockquote className="text-ds-corpo text-pretty text-ds-default">{quote}</blockquote>
       <div className="mt-auto flex flex-col gap-16 pt-4">
         {result && (
           <>
-            <div aria-hidden="true" className="ds-costura w-full" />
+            <div aria-hidden="true" className="ds-line w-full" />
             <Resultado>{result}</Resultado>
           </>
         )}

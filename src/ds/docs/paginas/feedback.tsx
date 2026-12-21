@@ -13,17 +13,17 @@ import type { PaginaDoc } from '../tipos'
 const TAMANHOS = ['sm', 'md', 'lg'] as const
 
 function Paragrafo({ children }: { children: ReactNode }) {
-  return <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">{children}</p>
+  return <p className="max-w-ds-prosa text-ds-legenda text-ds-default">{children}</p>
 }
 
 /** Campo de texto simples, só para os exemplos com formulário. */
 function CampoDeExemplo({ rotulo, ...resto }: { rotulo: string; defaultValue?: string; placeholder?: string; 'data-autofocus'?: boolean }) {
   return (
-    <label className="flex flex-col gap-6 text-ds-legenda font-medium text-ds-fg">
+    <label className="flex flex-col gap-6 text-ds-legenda font-medium text-ds-strong">
       {rotulo}
       <input
         type="text"
-        className="ds-foco h-40 rounded-ds-sm border border-ds-border-strong bg-ds-surface px-12 text-ds-legenda font-normal text-ds-fg placeholder:text-ds-fg-subtle"
+        className="ds-foco h-40 rounded-ds-sm border border-ds-line bg-ds-base px-12 text-ds-legenda font-normal text-ds-strong placeholder:text-ds-subtle"
         {...resto}
       />
     </label>
@@ -91,7 +91,7 @@ const { toast } = useToast()
         <Button variant="tertiary" onClick={() => dismiss()}>
           Fechar todos
         </Button>
-        <p className="w-full text-center text-ds-pequeno text-ds-fg-subtle">desfeitos: {desfeitos}</p>
+        <p className="w-full text-center text-ds-pequeno text-ds-subtle">desfeitos: {desfeitos}</p>
       </Exemplo>
 
       <Secao titulo="Variantes" descricao="O tom muda o ícone. Danger interrompe o leitor de tela, os outros esperam a vez.">
@@ -388,7 +388,7 @@ const [aberto, setAberto] = useState(false)
         <Button variant="destructive" onClick={() => setAberto('excluir')}>
           Excluir análise
         </Button>
-        <p className="w-full text-center text-ds-pequeno text-ds-fg-subtle">última resposta: {resposta}</p>
+        <p className="w-full text-center text-ds-pequeno text-ds-subtle">última resposta: {resposta}</p>
         <Modal
           open={aberto === 'excluir'}
           onOpenChange={fechar}
@@ -581,9 +581,9 @@ function ListaDeEtiquetas() {
   return (
     <ul role="list" className="flex flex-col">
       {etiquetasDaVaga.map((etiqueta, i) => (
-        <li key={etiqueta} className="flex items-center justify-between border-b border-ds-border py-12 last:border-b-0">
-          <span className="text-ds-fg">{etiqueta}</span>
-          <span className={i < 4 ? 'text-ds-legenda text-ds-success-fg' : 'text-ds-legenda text-ds-warning-fg'}>{i < 4 ? 'No currículo' : 'Faltando'}</span>
+        <li key={etiqueta} className="flex items-center justify-between border-b border-ds-hairline py-12 last:border-b-0">
+          <span className="text-ds-strong">{etiqueta}</span>
+          <span className={i < 4 ? 'text-ds-legenda text-ds-sucesso-texto' : 'text-ds-legenda text-ds-alerta-texto'}>{i < 4 ? 'No currículo' : 'Faltando'}</span>
         </li>
       ))}
     </ul>
@@ -711,9 +711,9 @@ const [aberto, setAberto] = useState(false)
       <Sheet open={aberto === 'longo'} onOpenChange={fechar} title="Histórico de versões" footer={<Button onClick={() => setAberto(null)}>Fechar</Button>}>
         <ul role="list" className="flex flex-col">
           {Array.from({ length: 24 }, (_, i) => (
-            <li key={i} className="flex items-center justify-between border-b border-ds-border py-12 last:border-b-0">
-              <span className="text-ds-fg">Versão {24 - i}</span>
-              <span className="text-ds-legenda text-ds-fg-muted">aderência de {86 - i}%</span>
+            <li key={i} className="flex items-center justify-between border-b border-ds-hairline py-12 last:border-b-0">
+              <span className="text-ds-strong">Versão {24 - i}</span>
+              <span className="text-ds-legenda text-ds-subtle">aderência de {86 - i}%</span>
             </li>
           ))}
         </ul>
@@ -752,8 +752,8 @@ const POSICOES: PopoverPlacement[] = ['top-start', 'top', 'top-end', 'right', 'l
 
 const explicacao = (
   <div style={{ width: 240 }} className="flex max-w-full flex-col gap-4">
-    <p className="font-semibold text-ds-fg">Aderência</p>
-    <p className="text-ds-legenda text-ds-fg-muted">Quanto do que a vaga pede aparece no seu currículo, de 0 a 100.</p>
+    <p className="font-semibold text-ds-strong">Aderência</p>
+    <p className="text-ds-legenda text-ds-subtle">Quanto do que a vaga pede aparece no seu currículo, de 0 a 100.</p>
   </div>
 )
 
@@ -796,7 +796,7 @@ const [aberto, setAberto] = useState(false)
           className="p-8"
           content={(close) => (
             <div style={{ width: 200 }} className="flex flex-col gap-2">
-              <p className="px-12 py-6 text-ds-pequeno font-medium text-ds-fg-subtle">Tom do texto</p>
+              <p className="px-12 py-6 text-ds-pequeno font-medium text-ds-subtle">Tom do texto</p>
               {['Formal', 'Direto', 'Descontraído'].map((opcao) => (
                 <Button
                   key={opcao}
@@ -820,7 +820,7 @@ const [aberto, setAberto] = useState(false)
             Tom: {tom}
           </Button>
         </Popover>
-        <p className="w-full text-center text-ds-pequeno text-ds-fg-subtle">open: {String(aberto)}</p>
+        <p className="w-full text-center text-ds-pequeno text-ds-subtle">open: {String(aberto)}</p>
       </Exemplo>
 
       <Secao titulo="Variantes" descricao="Lado e alinhamento em relação ao gatilho. Se faltar espaço, o popover vira para o lado oposto e desliza para não sair da tela.">
@@ -1014,7 +1014,7 @@ import { EmptyState } from '@/ds/components/EmptyState'
               title="Chat vazio"
               description="Peça o primeiro ajuste."
               illustration={
-                <span className="flex size-56 items-center justify-center rounded-ds-full bg-ds-brand-subtle text-ds-brand-fg">
+                <span className="flex size-56 items-center justify-center rounded-ds-full bg-ds-brand-tint text-ds-link">
                   <Magicpen size={24} color="currentColor" aria-hidden="true" />
                 </span>
               }
