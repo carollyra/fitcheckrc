@@ -63,7 +63,7 @@ export function BarrasSubindo({ bars = 7, value = 88, className }: BarrasSubindo
   return (
     <div ref={raiz} aria-hidden="true" className={cn('flex h-full min-h-76 w-full flex-col gap-4', className)}>
       <motion.span
-        className="self-end text-ds-caption1 font-medium text-ds-fg"
+        className="self-end text-ds-pequeno font-medium text-ds-fg"
         initial={false}
         animate={{ opacity: ciclo ? [0, 1, 1, 0] : 1 }}
         transition={ciclo ? { ...noCiclo, delay: (total - 1) * 0.09 } : { duration: 0.2 }}
@@ -195,7 +195,7 @@ export function FeixeLendo({ lines = [0.92, 0.74, 0.86, 0.6, 0.8], rewritten = [
         const reescrita = rewritten.includes(indice)
         return (
           <div key={indice} className="flex items-center gap-10">
-            <span className={cn('text-ds-caption2 transition-colors duration-200 ease-ds', lida ? 'text-ds-fg-muted' : 'text-ds-fg-disabled')}>
+            <span className={cn('text-ds-pequeno transition-colors duration-200 ease-ds', lida ? 'text-ds-fg-muted' : 'text-ds-fg-disabled')}>
               {numero(indice + 1)}
             </span>
             <span className="relative h-8 flex-1">
@@ -268,7 +268,7 @@ export function DiffReescrevendo({ swaps = TROCAS, interval = 1700, className }:
   const trocada = hover || !rodando || passo % 2 === 1
 
   return (
-    <p ref={raiz} aria-hidden="true" className={cn('min-h-40 text-ds-subheadline text-ds-fg', className)}>
+    <p ref={raiz} aria-hidden="true" className={cn('min-h-40 text-ds-legenda text-ds-fg', className)}>
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={troca.before}

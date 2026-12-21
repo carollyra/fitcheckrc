@@ -21,9 +21,9 @@ export const caixaSomenteLeitura = 'border-ds-border bg-ds-bg-subtle has-[[data-
 export const caixaDesabilitada = 'cursor-not-allowed border-ds-border bg-ds-bg-muted text-ds-fg-disabled'
 
 const rotulos: Record<FieldSize, string> = {
-  sm: 'text-ds-footnote',
-  md: 'text-ds-subheadline',
-  lg: 'text-ds-subheadline',
+  sm: 'text-ds-legenda',
+  md: 'text-ds-legenda',
+  lg: 'text-ds-legenda',
 }
 
 export type FieldProps = {
@@ -87,7 +87,7 @@ export function Field({
         ))}
       {children}
       {(mensagemDeErro || hint || counter) && (
-        <div className="flex items-start justify-between gap-12 text-ds-footnote">
+        <div className="flex items-start justify-between gap-12 text-ds-legenda">
           {mensagemDeErro ? (
             <motion.p
               id={`${id}-erro`}

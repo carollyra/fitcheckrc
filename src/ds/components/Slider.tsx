@@ -178,7 +178,7 @@ export function Slider({
                   exit={{ opacity: 0, scale: reduzir ? 1 : 0.9, transition: transicao(duracao.instante) }}
                   transition={reduzir ? { duration: 0 } : molaSuave}
                   style={{ x: '-50%' }}
-                  className="absolute bottom-full left-1/2 mb-8 flex h-24 origin-bottom items-center rounded-ds-xs bg-ds-surface-inverse px-8 text-ds-caption1 font-medium whitespace-nowrap text-ds-fg-inverse shadow-ds-2"
+                  className="absolute bottom-full left-1/2 mb-8 flex h-24 origin-bottom items-center rounded-ds-xs bg-ds-surface-inverse px-8 text-ds-pequeno font-medium whitespace-nowrap text-ds-fg-inverse shadow-ds-2"
                 >
                   {formatValue(atual)}
                   <span className="absolute top-full left-1/2 -mt-4 size-6 -translate-x-1/2 rotate-45 bg-ds-surface-inverse" />
@@ -197,7 +197,7 @@ export function Slider({
                     key={marca.value}
                     style={{ left: posicao(marca.value) }}
                     className={cn(
-                      'absolute top-0 -translate-x-1/2 text-ds-caption2 whitespace-nowrap',
+                      'absolute top-0 -translate-x-1/2 text-ds-pequeno whitespace-nowrap',
                       disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-muted',
                     )}
                   >

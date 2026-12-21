@@ -15,9 +15,9 @@ import { Spinner } from './Spinner'
 export type InputSize = FieldSize
 
 const tamanhos: Record<InputSize, { caixa: string; icone: 14 | 16 | 20 }> = {
-  sm: { caixa: 'h-32 gap-6 rounded-ds-sm px-10 text-ds-footnote', icone: 14 },
-  md: { caixa: 'h-40 gap-8 rounded-ds-sm px-12 text-ds-subheadline', icone: 16 },
-  lg: { caixa: 'h-48 gap-10 rounded-ds-md px-16 text-ds-callout', icone: 20 },
+  sm: { caixa: 'h-32 gap-6 rounded-ds-sm px-10 text-ds-legenda', icone: 14 },
+  md: { caixa: 'h-40 gap-8 rounded-ds-sm px-12 text-ds-legenda', icone: 16 },
+  lg: { caixa: 'h-48 gap-10 rounded-ds-md px-16 text-ds-corpo', icone: 20 },
 }
 
 export type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> & {

@@ -5,7 +5,7 @@ import { Roda } from './secoes/Roda'
 /** Página inicial: cada seção é montada só com tokens, componentes e patterns do design system. */
 export function Landing() {
   return (
-    <div className="ds relative min-h-dvh overflow-x-clip text-ds-body">
+    <div className="ds relative min-h-dvh overflow-x-clip text-ds-corpo">
       <Navegacao />
       <main>
         <Hero />

@@ -7,9 +7,9 @@ export type TagEtiquetaState = 'apagada' | 'acesa' | 'parcial' | 'faltando' | 's
 export type TagEtiquetaSize = 'sm' | 'md' | 'lg'
 
 const tamanhos: Record<TagEtiquetaSize, { caixa: string; ponto: string; meta: string; mais: number }> = {
-  sm: { caixa: 'h-24 gap-6 px-8 text-ds-caption1', ponto: 'size-6', meta: 'text-ds-caption2', mais: 8 },
-  md: { caixa: 'h-28 gap-6 px-10 text-ds-footnote', ponto: 'size-6', meta: 'text-ds-caption2', mais: 9 },
-  lg: { caixa: 'h-32 gap-8 px-12 text-ds-subheadline', ponto: 'size-8', meta: 'text-ds-caption1', mais: 10 },
+  sm: { caixa: 'h-24 gap-6 px-8 text-ds-pequeno', ponto: 'size-6', meta: 'text-ds-pequeno', mais: 8 },
+  md: { caixa: 'h-28 gap-6 px-10 text-ds-legenda', ponto: 'size-6', meta: 'text-ds-pequeno', mais: 9 },
+  lg: { caixa: 'h-32 gap-8 px-12 text-ds-legenda', ponto: 'size-8', meta: 'text-ds-pequeno', mais: 10 },
 }
 
 type Tom = { caixa: string; hover: string; ponto: string; leitura: string }

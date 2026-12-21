@@ -11,9 +11,9 @@ const molaDoMiolo = { type: 'spring', stiffness: 420, damping: 22, mass: 0.8 } a
 /* Medidas em px: o miolo anda `largura - miolo - 2 * BORDA` e estica `estica` ao ser pressionado. */
 const BORDA = 2
 const tamanhos: Record<SwitchSize, { trilho: string; largura: number; miolo: number; estica: number; rotulo: string; descricao: string; vao: string }> = {
-  sm: { trilho: 'h-20 w-32', largura: 32, miolo: 16, estica: 3, rotulo: 'text-ds-footnote pt-px', descricao: 'text-ds-caption1', vao: 'gap-8' },
-  md: { trilho: 'h-24 w-40', largura: 40, miolo: 20, estica: 4, rotulo: 'text-ds-subheadline pt-2', descricao: 'text-ds-footnote', vao: 'gap-10' },
-  lg: { trilho: 'h-32 w-52', largura: 52, miolo: 28, estica: 5, rotulo: 'text-ds-callout pt-6', descricao: 'text-ds-subheadline', vao: 'gap-12' },
+  sm: { trilho: 'h-20 w-32', largura: 32, miolo: 16, estica: 3, rotulo: 'text-ds-legenda pt-px', descricao: 'text-ds-pequeno', vao: 'gap-8' },
+  md: { trilho: 'h-24 w-40', largura: 40, miolo: 20, estica: 4, rotulo: 'text-ds-legenda pt-2', descricao: 'text-ds-legenda', vao: 'gap-10' },
+  lg: { trilho: 'h-32 w-52', largura: 52, miolo: 28, estica: 5, rotulo: 'text-ds-corpo pt-6', descricao: 'text-ds-legenda', vao: 'gap-12' },
 }
 
 export type SwitchProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'value' | 'onChange'> & {

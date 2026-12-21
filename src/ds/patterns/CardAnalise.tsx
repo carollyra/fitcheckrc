@@ -97,9 +97,9 @@ export function CardAnalise({
           <div className="flex items-center gap-16">
             <ScoreRing value={score} size="sm" aria-label={`Aderência à vaga de ${role}`} animateOnMount={animateOnMount} />
             <div className="flex min-w-0 flex-1 flex-col gap-2">
-              <h3 className="truncate text-ds-headline text-ds-fg">{role}</h3>
-              <p className="truncate text-ds-footnote text-ds-fg-muted">
-                {analysisId && <span className="text-ds-caption1 text-ds-fg-subtle">{analysisId} · </span>}
+              <h3 className="truncate text-ds-corpo font-semibold text-ds-fg">{role}</h3>
+              <p className="truncate text-ds-legenda text-ds-fg-muted">
+                {analysisId && <span className="text-ds-pequeno text-ds-fg-subtle">{analysisId} · </span>}
                 {company}
               </p>
             </div>
@@ -112,7 +112,7 @@ export function CardAnalise({
                 </li>
               ))}
             </ul>
-            <p className="shrink-0 text-ds-footnote font-medium text-ds-fg-secondary">
+            <p className="shrink-0 text-ds-legenda font-medium text-ds-fg-secondary">
               {contagem}
               <span className="sr-only"> palavras da vaga encontradas</span>
             </p>
@@ -129,9 +129,9 @@ export function CardAnalise({
           <div className="flex flex-col gap-24 @min-[600px]:flex-row @min-[600px]:items-center @min-[600px]:justify-between">
             <div className="flex min-w-0 flex-col gap-8">
               <p className="ds-rotulo">{['Análise', analysisId].filter(Boolean).join(' · ')}</p>
-              <h3 className="text-ds-title2 text-ds-fg @min-[600px]:text-ds-title1">{role}</h3>
-              <p className="text-ds-subheadline text-ds-fg-muted">{company}</p>
-              {updatedAt && <p className="text-ds-caption1 text-ds-fg-subtle">{updatedAt}</p>}
+              <h3 className="text-ds-texto-grande font-semibold text-ds-fg @min-[600px]:text-ds-titulo-card">{role}</h3>
+              <p className="text-ds-legenda text-ds-fg-muted">{company}</p>
+              {updatedAt && <p className="text-ds-pequeno text-ds-fg-subtle">{updatedAt}</p>}
             </div>
             <div className="flex shrink-0 justify-center @min-[600px]:justify-end">
               {meter === 'regua' ? (
@@ -188,12 +188,12 @@ export function CardAnalise({
                     )}
                   >
                     <div className="flex min-w-0 flex-1 gap-12">
-                      <span aria-hidden="true" className="w-20 shrink-0 pt-2 text-ds-footnote font-medium text-ds-fg-subtle">
+                      <span aria-hidden="true" className="w-20 shrink-0 pt-2 text-ds-legenda font-medium text-ds-fg-subtle">
                         {numero(indice + 1)}
                       </span>
                       <div className="flex min-w-0 flex-col gap-2">
-                        <p className="text-ds-subheadline font-medium text-ds-fg">{ponto.title}</p>
-                        {ponto.description && <p className="text-ds-footnote text-ds-fg-muted">{ponto.description}</p>}
+                        <p className="text-ds-legenda font-medium text-ds-fg">{ponto.title}</p>
+                        {ponto.description && <p className="text-ds-legenda text-ds-fg-muted">{ponto.description}</p>}
                       </div>
                     </div>
                     {onImprove && (

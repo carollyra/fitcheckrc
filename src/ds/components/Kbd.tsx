@@ -4,9 +4,9 @@ import { cn } from '../../lib/cn'
 export type KbdSize = 'sm' | 'md' | 'lg'
 
 const tamanhos: Record<KbdSize, string> = {
-  sm: 'h-20 min-w-20 px-4 text-ds-caption2',
-  md: 'h-24 min-w-24 px-6 text-ds-caption1',
-  lg: 'h-28 min-w-28 px-8 text-ds-footnote',
+  sm: 'h-20 min-w-20 px-4 text-ds-pequeno',
+  md: 'h-24 min-w-24 px-6 text-ds-pequeno',
+  lg: 'h-28 min-w-28 px-8 text-ds-legenda',
 }
 
 const tecla =
@@ -31,7 +31,7 @@ export function Kbd({ size = 'md', keys, separator, className, children }: KbdPr
       {keys.map((nome, indice) => (
         <Fragment key={`${nome}-${indice}`}>
           {indice > 0 && separator && (
-            <span aria-hidden="true" className="text-ds-caption1 text-ds-fg-subtle">
+            <span aria-hidden="true" className="text-ds-pequeno text-ds-fg-subtle">
               {separator}
             </span>
           )}

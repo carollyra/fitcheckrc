@@ -84,7 +84,7 @@ const [atual, setAtual] = useState(2)
             )}
           />
           <div className="flex flex-wrap items-center justify-center gap-8 px-24">
-            <p aria-live="polite" className="text-ds-footnote text-ds-fg-muted">
+            <p aria-live="polite" className="text-ds-legenda text-ds-fg-muted">
               onIndexChange({atual})
             </p>
             <Button variant="tertiary" size="sm" onClick={() => setAtual(0)}>
@@ -112,7 +112,7 @@ const [atual, setAtual] = useState(2)
   renderItem={(etapa, { index, active }) => (
     <div className="flex h-144 w-full flex-col justify-between rounded-ds-lg border border-ds-border bg-ds-surface p-20">
       <p className="ds-rotulo">{String(index + 1).padStart(2, '0')}</p>
-      <p className={active ? 'text-ds-headline text-ds-fg' : 'text-ds-headline text-ds-fg-muted'}>{etapa}</p>
+      <p className={active ? 'text-ds-corpo font-semibold text-ds-fg' : 'text-ds-corpo font-semibold text-ds-fg-muted'}>{etapa}</p>
     </div>
   )}
 />
@@ -127,7 +127,7 @@ const [atual, setAtual] = useState(2)
             renderItem={(etapa, { index, active }) => (
               <div className="flex h-144 w-full flex-col justify-between rounded-ds-lg border border-ds-border bg-ds-surface p-20">
                 <p className="ds-rotulo">{String(index + 1).padStart(2, '0')}</p>
-                <p className={active ? 'text-ds-headline text-ds-fg' : 'text-ds-headline text-ds-fg-muted'}>{etapa}</p>
+                <p className={active ? 'text-ds-corpo font-semibold text-ds-fg' : 'text-ds-corpo font-semibold text-ds-fg-muted'}>{etapa}</p>
               </div>
             )}
           />
@@ -148,7 +148,7 @@ const [atual, setAtual] = useState(2)
             renderItem={(etapa, { index }) => (
               <div className="flex h-144 w-full flex-col justify-between rounded-ds-lg border border-ds-border bg-ds-surface p-20">
                 <p className="ds-rotulo">{String(index + 1).padStart(2, '0')}</p>
-                <p className="text-ds-headline text-ds-fg">{etapa}</p>
+                <p className="text-ds-corpo font-semibold text-ds-fg">{etapa}</p>
               </div>
             )}
           />
@@ -156,7 +156,7 @@ const [atual, setAtual] = useState(2)
       </Secao>
 
       <Secao titulo="Estados">
-        <ul className="flex max-w-ds-prosa list-disc flex-col gap-8 pl-20 text-ds-subheadline text-ds-fg-secondary">
+        <ul className="flex max-w-ds-prosa list-disc flex-col gap-8 pl-20 text-ds-legenda text-ds-fg-secondary">
           <li>Central: reto, em tamanho e opacidade cheios, com a legenda visível e aria-current.</li>
           <li>Lateral: gira até o valor de rotation voltado para o centro, encolhe 10% e apaga um pouco. Clicar nele o traz ao centro.</li>
           <li>Arrastando: o cursor vira mão fechada, o encaixe é suspenso e, ao soltar, o impulso escolhe o item em que a mola encaixa.</li>
@@ -167,7 +167,7 @@ const [atual, setAtual] = useState(2)
       </Secao>
 
       <Secao titulo="Comportamento">
-        <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
           A rolagem é nativa, com scroll-snap no centro: toque e trackpad funcionam sem código. Giro, escala e opacidade saem da posição de
           rolagem e são escritos direto no estilo de cada item, só com transform e opacity, sem renderizar de novo. O will-change entra durante o
           movimento e sai quando o carrossel para. Em telas estreitas o item ocupa no máximo 72% da largura, para os vizinhos aparecerem nas
@@ -176,7 +176,7 @@ const [atual, setAtual] = useState(2)
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
           O carrossel é um grupo com nome (aria-label obrigatório) e cada item anuncia a posição e o nome dado por getItemLabel. O trilho é
           focável e responde às setas esquerda e direita, Home e End. As setas da tela são botões com rótulo, e a troca de item é anunciada
           numa região aria-live. O indicador "02 / 05" é visual, por isso fica fora da leitura de tela.

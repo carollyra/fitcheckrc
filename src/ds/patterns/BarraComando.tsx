@@ -40,7 +40,7 @@ export type BarraComandoProps = {
   className?: string
 }
 
-const texto = 'text-ds-callout text-ds-fg'
+const texto = 'text-ds-corpo text-ds-fg'
 
 /**
  * Barra de comando do chat de edição: campo de duas linhas com ícone, atalho e botão de enviar,
@@ -160,7 +160,7 @@ export function BarraComando({
                 data-sugestao={sugestao.value}
                 onClick={() => onSuggestionSelect?.(sugestao.value)}
                 className={cn(
-                  'ds-foco inline-flex h-32 cursor-pointer items-center gap-6 rounded-ds-full px-12 text-ds-footnote font-medium transition-colors duration-200 ease-ds select-none',
+                  'ds-foco inline-flex h-32 cursor-pointer items-center gap-6 rounded-ds-full px-12 text-ds-legenda font-medium transition-colors duration-200 ease-ds select-none',
                   'disabled:cursor-not-allowed disabled:text-ds-fg-disabled',
                   acesa
                     ? 'border border-ds-brand bg-ds-brand-subtle text-ds-brand-fg'

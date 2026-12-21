@@ -18,9 +18,9 @@ export type SelectOption = {
 }
 
 const tamanhos: Record<SelectSize, { botao: string; opcao: string; icone: 14 | 16 | 20 }> = {
-  sm: { botao: 'h-32 gap-6 rounded-ds-sm px-10 text-ds-footnote', opcao: 'min-h-32 gap-8 px-8 py-6 text-ds-footnote', icone: 14 },
-  md: { botao: 'h-40 gap-8 rounded-ds-sm px-12 text-ds-subheadline', opcao: 'min-h-36 gap-8 px-10 py-8 text-ds-subheadline', icone: 16 },
-  lg: { botao: 'h-48 gap-10 rounded-ds-md px-16 text-ds-callout', opcao: 'min-h-44 gap-10 px-12 py-10 text-ds-callout', icone: 20 },
+  sm: { botao: 'h-32 gap-6 rounded-ds-sm px-10 text-ds-legenda', opcao: 'min-h-32 gap-8 px-8 py-6 text-ds-legenda', icone: 14 },
+  md: { botao: 'h-40 gap-8 rounded-ds-sm px-12 text-ds-legenda', opcao: 'min-h-36 gap-8 px-10 py-8 text-ds-legenda', icone: 16 },
+  lg: { botao: 'h-48 gap-10 rounded-ds-md px-16 text-ds-corpo', opcao: 'min-h-44 gap-10 px-12 py-10 text-ds-corpo', icone: 20 },
 }
 
 const FOLGA = 6
@@ -315,7 +315,7 @@ export function Select({
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="truncate">{opcao.label}</span>
                       {opcao.description && (
-                        <span className={cn('text-ds-footnote font-normal', opcao.disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-muted')}>
+                        <span className={cn('text-ds-legenda font-normal', opcao.disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-muted')}>
                           {opcao.description}
                         </span>
                       )}

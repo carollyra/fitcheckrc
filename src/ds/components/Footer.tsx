@@ -68,7 +68,7 @@ function Metadados({ version, status }: Pick<FooterProps, 'version' | 'status'>)
 
 /** Rodapé da página, separado do conteúdo por um divisor tracejado, com os metadados na linha final. */
 export function Footer({ variant = 'completo', brand, tagline, columns = [], legal = [], copyright, version, status, extra, className }: FooterProps) {
-  const direitos = copyright && <p className="text-ds-caption1 text-ds-fg-subtle">{copyright}</p>
+  const direitos = copyright && <p className="text-ds-pequeno text-ds-fg-subtle">{copyright}</p>
   const metadados = <Metadados version={version} status={status} />
 
   if (variant === 'simples') {
@@ -101,7 +101,7 @@ export function Footer({ variant = 'completo', brand, tagline, columns = [], leg
         <div className="flex flex-col gap-40 @tela-md:flex-row @tela-md:gap-48">
           <div className="flex flex-col items-start gap-12 @tela-md:w-200 @tela-md:shrink-0">
             {brand}
-            {tagline && <p className="text-ds-footnote text-ds-fg-muted">{tagline}</p>}
+            {tagline && <p className="text-ds-legenda text-ds-fg-muted">{tagline}</p>}
           </div>
           {columns.length > 0 && (
             <nav aria-label="Rodapé" className="grid flex-1 grid-cols-2 gap-x-24 gap-y-32 @tela-sm:auto-cols-fr @tela-sm:grid-flow-col @tela-sm:grid-cols-none">

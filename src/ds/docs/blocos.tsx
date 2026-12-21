@@ -17,10 +17,10 @@ export function Secao({ titulo, descricao, children }: { titulo: string; descric
   return (
     <section className="flex flex-col gap-16">
       <div className="flex flex-col gap-6">
-        <h2 id={paraId(titulo)} data-doc-ancora className="scroll-mt-96 text-ds-title2 text-ds-fg">
+        <h2 id={paraId(titulo)} data-doc-ancora className="scroll-mt-96 text-ds-texto-grande font-semibold text-ds-fg">
           {titulo}
         </h2>
-        {descricao && <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-muted">{descricao}</p>}
+        {descricao && <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-muted">{descricao}</p>}
       </div>
       {children}
     </section>
@@ -77,7 +77,7 @@ export function Codigo({ codigo, className }: { codigo: string; className?: stri
 
   return (
     <div className={cn('group/codigo relative bg-ds-bg-subtle', className)}>
-      <pre className="overflow-x-auto p-16 pr-48 text-ds-footnote text-ds-fg-secondary [font-family:ui-monospace,Menlo,Consolas,monospace]">
+      <pre className="overflow-x-auto p-16 pr-48 text-ds-legenda text-ds-fg-secondary [font-family:ui-monospace,Menlo,Consolas,monospace]">
         <code>{realcar(texto)}</code>
       </pre>
       <button
@@ -113,8 +113,8 @@ type ExemploProps = {
 export function Exemplo({ titulo, descricao, codigo, disposicao = 'centro', fundo = 'liso', className, children }: ExemploProps) {
   return (
     <div className="flex flex-col gap-10">
-      {titulo && <h3 className="text-ds-headline text-ds-fg">{titulo}</h3>}
-      {descricao && <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-muted">{descricao}</p>}
+      {titulo && <h3 className="text-ds-corpo font-semibold text-ds-fg">{titulo}</h3>}
+      {descricao && <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-muted">{descricao}</p>}
       <div className="overflow-hidden rounded-ds-md border border-ds-border">
         <div
           className={cn(
@@ -148,7 +148,7 @@ export function Variante({ rotulo, className, children }: { rotulo: string; clas
   return (
     <div className="flex min-w-0 flex-col items-center justify-between gap-16 bg-ds-bg p-20 outline outline-ds-border">
       <div className={cn('flex min-h-48 w-full flex-1 items-center justify-center', className)}>{children}</div>
-      <span className="text-ds-caption1 text-ds-fg-subtle">{rotulo}</span>
+      <span className="text-ds-pequeno text-ds-fg-subtle">{rotulo}</span>
     </div>
   )
 }
@@ -157,9 +157,9 @@ export function Variante({ rotulo, className, children }: { rotulo: string; clas
 export function Props({ titulo, linhas }: { titulo?: string; linhas: PropDoc[] }) {
   return (
     <div className="flex flex-col gap-10">
-      {titulo && <h3 className="text-ds-subheadline text-ds-fg">{titulo}</h3>}
+      {titulo && <h3 className="text-ds-legenda text-ds-fg">{titulo}</h3>}
       <div className="overflow-x-auto rounded-ds-md border border-ds-border">
-        <table className="w-full min-w-ds-prosa border-collapse text-left text-ds-footnote">
+        <table className="w-full min-w-ds-prosa border-collapse text-left text-ds-legenda">
           <thead className="bg-ds-bg-subtle text-ds-fg-muted">
             <tr>
               {['Prop', 'Tipo', 'Padrão', 'Descrição'].map((coluna) => (
@@ -192,8 +192,8 @@ export function Props({ titulo, linhas }: { titulo?: string; linhas: PropDoc[] }
 export function Regras({ pode, naoPode }: { pode: string[]; naoPode: string[] }) {
   const coluna = (titulo: string, itens: string[], tom: string, marca: string) => (
     <div className={cn('flex flex-col gap-10 rounded-ds-md border p-20', tom)}>
-      <p className="text-ds-headline">{titulo}</p>
-      <ul role="list" className="flex flex-col gap-6 text-ds-subheadline">
+      <p className="text-ds-corpo font-semibold">{titulo}</p>
+      <ul role="list" className="flex flex-col gap-6 text-ds-legenda">
         {itens.map((item) => (
           <li key={item} className="flex gap-8">
             <span aria-hidden="true">{marca}</span>

@@ -76,11 +76,11 @@ export function BolhaFala({
         <Avatar name={name} src={perto ? avatarSrc : undefined} size="sm" className="relative" />
       )}
       <p className="relative flex min-w-0 flex-col gap-4 text-left">
-        <span className="text-ds-caption1">
+        <span className="text-ds-pequeno">
           <span className={cn('font-medium', estilo.nome)}>{name}</span>
           {detail && <span className={estilo.detalhe}> · {detail}</span>}
         </span>
-        <span className={cn('text-ds-subheadline', estilo.fala)}>{children}</span>
+        <span className={cn('text-ds-legenda', estilo.fala)}>{children}</span>
       </p>
     </div>
   )

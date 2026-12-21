@@ -30,8 +30,8 @@ export type BarrasComparacaoProps = {
 }
 
 const tamanhos: Record<BarrasComparacaoSize, { trilho: string; valor: string; vao: string }> = {
-  md: { trilho: 'h-8', valor: 'text-ds-title3', vao: 'gap-20' },
-  lg: { trilho: 'h-12', valor: 'text-ds-title2', vao: 'gap-28' },
+  md: { trilho: 'h-8', valor: 'text-ds-texto-grande font-semibold', vao: 'gap-20' },
+  lg: { trilho: 'h-12', valor: 'text-ds-texto-grande font-semibold', vao: 'gap-28' },
 }
 
 const tons: Record<BarraComparacaoTone, string> = {
@@ -109,7 +109,7 @@ function Barra({ item, teto, format, medida, ativa, reduzir }: BarraProps) {
   return (
     <div aria-hidden="true" data-barra={tone} data-valor={value} className="flex flex-col gap-10">
       <div className="flex items-baseline justify-between gap-16">
-        <span className="flex min-w-0 flex-wrap items-baseline gap-x-8 gap-y-2 text-ds-subheadline font-medium text-ds-fg">
+        <span className="flex min-w-0 flex-wrap items-baseline gap-x-8 gap-y-2 text-ds-legenda font-medium text-ds-fg">
           {item.label}
           {item.illustrative && <span className="ds-rotulo">Exemplo</span>}
         </span>

@@ -35,7 +35,7 @@ export function BlocoPorQue() {
 function Titulo() {
   const [linha1, linha2] = porque.titulo
   return (
-    <h2 id="porque-titulo" className="porque-titulo font-display text-h1-sm md:text-titulo-rolagem">
+    <h2 id="porque-titulo" className="porque-titulo text-h1-sm md:text-titulo-rolagem">
       <span className="block text-neutral-900">{linha1}</span>
       <span className="block text-neutral-400">{linha2}</span>
     </h2>
@@ -128,7 +128,7 @@ function Rolagem() {
                     <Ponto key={item.id} foco={foco} indice={indice} />
                   ))}
                 </div>
-                <div className="grid font-display text-title tracking-titulo text-grafite-900">
+                <div className="grid text-title tracking-titulo text-grafite-900">
                   {ETAPAS.map((item, indice) => (
                     <Passagem key={item.id} p={p} indice={indice} margem={0.04} className="col-start-1 row-start-1">
                       {item.titulo}
@@ -236,7 +236,7 @@ function BotaoEtapa({
 }) {
   const opacity = usePresenca(foco, indice)
   return (
-    <button type="button" aria-current={atual ? 'step' : undefined} onClick={onClick} className="porque-etapa font-display text-etapa tracking-titulo">
+    <button type="button" aria-current={atual ? 'step' : undefined} onClick={onClick} className="porque-etapa text-etapa tracking-titulo">
       {texto}
       <motion.span aria-hidden="true" style={{ opacity }} className="porque-etapa-ativa">
         {texto}
@@ -282,7 +282,7 @@ function Empilhada() {
       <ol role="list" className="porque-pilha">
         {ETAPAS.map((item, indice) => (
           <li key={item.id} className="porque-lado">
-            <p className="font-display text-title tracking-titulo text-grafite-900 md:text-h2">{item.titulo}</p>
+            <p className="text-title tracking-titulo text-grafite-900 md:text-h2">{item.titulo}</p>
             <div aria-hidden="true" className="porque-moldura">
               {indice < N - 1 && <span className="porque-borda" />}
               <div className="porque-card">

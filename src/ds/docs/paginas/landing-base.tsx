@@ -192,7 +192,7 @@ import { SecaoPagina } from '@/ds/patterns/SecaoPagina'
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-muted">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-muted">
           A seção é um <code className="text-ds-fg">section</code>. Com <code className="text-ds-fg">id</code> e{' '}
           <code className="text-ds-fg">title</code>, o título recebe o id <code className="text-ds-fg">{'{id}-titulo'}</code> e
           nomeia a seção por <code className="text-ds-fg">aria-labelledby</code>. O título é um h2 por padrão; use headingLevel para manter a
@@ -358,7 +358,7 @@ import { CtaGigante } from '@/ds/patterns/CtaGigante'
       </Secao>
 
       <Secao titulo="Comportamento">
-        <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-muted">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-muted">
           A troca de coluna para linha segue a largura do próprio pattern: a partir de 768px a mídia fica ao lado, ocupando um terço; abaixo disso ela desce
           para baixo do texto, centralizada e limitada a 240px. Texto, ações e mídia entram com fade e 16px de deslocamento na primeira vez que aparecem. Com
           menos movimento, tudo já nasce no lugar e a mídia não flutua.
@@ -484,7 +484,7 @@ import { Marca } from '@/ds/components/Marca'
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-muted">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-muted">
           O símbolo é decorativo e fica fora da leitura. O nome é texto de verdade; com symbolOnly ele continua na página, visível só para leitores de tela,
           então o link nunca fica sem nome. O símbolo usa as cores de texto e de fundo do tema e inverte sozinho no escuro.
         </p>

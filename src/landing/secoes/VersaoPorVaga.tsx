@@ -141,12 +141,12 @@ export function VersaoPorVaga() {
               <ScoreRing value={versao.nota} size="sm" aria-label={`${rotuloNota}: ${versao.nota} de 100`} />
               <div className="flex min-w-0 flex-col gap-2">
                 <p className="ds-rotulo text-ds-fg">{versao.empresa}</p>
-                <p className="text-ds-caption1 text-ds-fg-muted">{versao.cargo}</p>
+                <p className="text-ds-pequeno text-ds-fg-muted">{versao.cargo}</p>
               </div>
             </div>
           )}
         />
-        <p className="px-20 text-center text-ds-caption1 text-ds-fg-subtle">Currículos de exemplo, com notas ilustrativas.</p>
+        <p className="px-20 text-center text-ds-pequeno text-ds-fg-subtle">Currículos de exemplo, com notas ilustrativas.</p>
       </motion.div>
     </SecaoPagina>
   )

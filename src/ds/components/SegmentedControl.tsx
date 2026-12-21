@@ -15,9 +15,9 @@ export type SegmentedControlOption = {
 }
 
 const tamanhos: Record<SegmentedControlSize, { trilho: string; item: string; quadrado: string; icone: 14 | 16 | 20 }> = {
-  sm: { trilho: 'h-32', item: 'gap-6 px-12 text-ds-footnote', quadrado: 'w-28', icone: 14 },
-  md: { trilho: 'h-40', item: 'gap-6 px-16 text-ds-subheadline', quadrado: 'w-36', icone: 16 },
-  lg: { trilho: 'h-48', item: 'gap-8 px-20 text-ds-callout', quadrado: 'w-44', icone: 20 },
+  sm: { trilho: 'h-32', item: 'gap-6 px-12 text-ds-legenda', quadrado: 'w-28', icone: 14 },
+  md: { trilho: 'h-40', item: 'gap-6 px-16 text-ds-legenda', quadrado: 'w-36', icone: 16 },
+  lg: { trilho: 'h-48', item: 'gap-8 px-20 text-ds-corpo', quadrado: 'w-44', icone: 20 },
 }
 
 export type SegmentedControlProps = {

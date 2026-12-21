@@ -40,8 +40,8 @@ export type CtaGiganteProps = {
 }
 
 const escalas: Record<CtaGiganteTitleSize, string> = {
-  lg: 'text-ds-display-lg',
-  xl: 'text-ds-display-xl',
+  lg: 'text-ds-gigante',
+  xl: 'text-ds-gigante',
 }
 
 /** Separa o título em volta do trecho de destaque. */
@@ -117,7 +117,7 @@ export function CtaGigante({
             <Titulo id={idTitulo} className={cn('text-balance text-ds-fg', escalas[titleSize])}>
               {comDestaque(title, highlight)}
             </Titulo>
-            {description && <p className="max-w-ds-prosa text-ds-callout text-pretty text-ds-fg-muted @tela-md:text-ds-body">{description}</p>}
+            {description && <p className="max-w-ds-prosa text-ds-corpo text-pretty text-ds-fg-muted @tela-md:text-ds-corpo">{description}</p>}
           </motion.div>
 
           <motion.div {...entrada(0.08)} className="flex flex-col items-start gap-16">

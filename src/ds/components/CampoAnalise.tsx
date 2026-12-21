@@ -14,8 +14,8 @@ export type CampoAnaliseSubmission = {
 }
 
 const tamanhos: Record<CampoAnaliseSize, { caixa: string; texto: string; limite: number; botao: 'md' | 'lg' }> = {
-  md: { caixa: 'rounded-ds-lg p-8', texto: 'px-10 pt-8 text-ds-subheadline', limite: 128, botao: 'md' },
-  lg: { caixa: 'rounded-ds-xl p-10', texto: 'px-12 pt-10 text-ds-callout md:text-ds-body', limite: 160, botao: 'lg' },
+  md: { caixa: 'rounded-ds-lg p-8', texto: 'px-10 pt-8 text-ds-legenda', limite: 128, botao: 'md' },
+  lg: { caixa: 'rounded-ds-xl p-10', texto: 'px-12 pt-10 text-ds-corpo md:text-ds-corpo', limite: 160, botao: 'lg' },
 }
 
 export type CampoAnaliseProps = {
@@ -217,13 +217,13 @@ export function CampoAnalise({
       </div>
 
       {erro ? (
-        <p id={`${id}-erro`} role="alert" className="flex items-center justify-center gap-6 text-center text-ds-footnote text-ds-danger-fg">
+        <p id={`${id}-erro`} role="alert" className="flex items-center justify-center gap-6 text-center text-ds-legenda text-ds-danger-fg">
           <Icon icon={InfoCircle} size={14} />
           {erro}
         </p>
       ) : (
         hint && (
-          <p id={`${id}-dica`} className="text-center text-ds-footnote text-ds-fg-muted">
+          <p id={`${id}-dica`} className="text-center text-ds-legenda text-ds-fg-muted">
             {hint}
           </p>
         )

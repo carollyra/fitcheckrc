@@ -60,9 +60,9 @@ function Documentacao() {
         >
           <Icon icon={menuAberto ? CloseCircle : HambergerMenu} size={20} />
         </button>
-        <Link to={RAIZ} className="ds-foco flex items-baseline gap-8 rounded-ds-xs text-ds-headline text-ds-fg">
+        <Link to={RAIZ} className="ds-foco flex items-baseline gap-8 rounded-ds-xs text-ds-corpo font-semibold text-ds-fg">
           Fitcheck
-          <span className="text-ds-caption1 text-ds-fg-subtle">sob medida</span>
+          <span className="text-ds-pequeno text-ds-fg-subtle">sob medida</span>
         </Link>
         <div className="ml-auto flex items-center gap-8">
           <Busca valor={busca} aoMudar={setBusca} resultados={filtradas} className="hidden w-240 md:block" />
@@ -85,12 +85,12 @@ function Documentacao() {
         <main id="conteudo" className="min-w-0 flex-1 px-20 pt-40 pb-96 md:px-40 lg:px-56">
           <article className="mx-auto flex max-w-ds-conteudo flex-col gap-48 xl:mr-0 xl:ml-0">
             <header className="flex flex-col gap-10 border-b border-ds-border pb-32">
-              <p className="text-ds-footnote text-ds-fg-subtle">
+              <p className="text-ds-legenda text-ds-fg-subtle">
                 {pagina.grupo}
                 {pagina.secao ? ` · ${pagina.secao}` : ''}
               </p>
-              <h1 className="text-ds-large-title text-ds-fg md:text-ds-h3">{pagina.titulo}</h1>
-              <p className="max-w-ds-prosa text-ds-body text-ds-fg-muted">{pagina.descricao}</p>
+              <h1 className="text-ds-titulo-card font-semibold text-ds-fg md:text-ds-subtitulo">{pagina.titulo}</h1>
+              <p className="max-w-ds-prosa text-ds-corpo text-ds-fg-muted">{pagina.descricao}</p>
             </header>
 
             <div key={pagina.slug} className="flex flex-col gap-56">
@@ -111,7 +111,7 @@ function Documentacao() {
 }
 
 function Menu({ lista, atual, aoNavegar }: { lista: PaginaDoc[]; atual: string; aoNavegar: () => void }) {
-  if (lista.length === 0) return <p className="px-12 text-ds-footnote text-ds-fg-muted">Nada encontrado.</p>
+  if (lista.length === 0) return <p className="px-12 text-ds-legenda text-ds-fg-muted">Nada encontrado.</p>
 
   return (
     <nav aria-label="Design system" className="flex flex-col gap-24">
@@ -120,7 +120,7 @@ function Menu({ lista, atual, aoNavegar }: { lista: PaginaDoc[]; atual: string; 
         if (secoes.length === 0) return null
         return (
           <div key={grupo} className="flex flex-col gap-8">
-            <p className="px-12 text-ds-footnote font-semibold text-ds-fg">{grupo}</p>
+            <p className="px-12 text-ds-legenda font-semibold text-ds-fg">{grupo}</p>
             {secoes.map((secao) => (
               <div key={secao.titulo ?? grupo} className="flex flex-col">
                 {secao.titulo && <p className="ds-rotulo px-12 pt-8 pb-4">{secao.titulo}</p>}
@@ -132,7 +132,7 @@ function Menu({ lista, atual, aoNavegar }: { lista: PaginaDoc[]; atual: string; 
                         aria-current={item.slug === atual ? 'page' : undefined}
                         onClick={aoNavegar}
                         className={cn(
-                          'ds-foco block rounded-ds-sm px-12 py-6 text-ds-footnote transition-colors duration-200',
+                          'ds-foco block rounded-ds-sm px-12 py-6 text-ds-legenda transition-colors duration-200',
                           item.slug === atual ? 'bg-ds-bg-muted font-medium text-ds-fg' : 'text-ds-fg-muted hover:bg-ds-hover hover:text-ds-fg',
                         )}
                       >
@@ -187,9 +187,9 @@ function Busca({ valor, aoMudar, resultados, className }: { valor: string; aoMud
         onChange={(evento) => aoMudar(evento.target.value)}
         placeholder="Buscar"
         aria-label="Buscar no design system"
-        className="ds-foco h-36 w-full rounded-ds-sm border border-ds-border bg-ds-bg-muted pr-32 pl-32 text-ds-footnote text-ds-fg placeholder:text-ds-fg-subtle"
+        className="ds-foco h-36 w-full rounded-ds-sm border border-ds-border bg-ds-bg-muted pr-32 pl-32 text-ds-legenda text-ds-fg placeholder:text-ds-fg-subtle"
       />
-      <kbd className="pointer-events-none absolute top-1/2 right-8 hidden -translate-y-1/2 rounded-ds-xs border border-ds-border bg-ds-surface px-6 text-ds-caption2 text-ds-fg-subtle md:block">
+      <kbd className="pointer-events-none absolute top-1/2 right-8 hidden -translate-y-1/2 rounded-ds-xs border border-ds-border bg-ds-surface px-6 text-ds-pequeno text-ds-fg-subtle md:block">
         /
       </kbd>
     </form>
@@ -221,8 +221,8 @@ function Vizinha({ pagina, sentido }: { pagina?: PaginaDoc; sentido: 'anterior' 
       to={`${RAIZ}/${pagina.slug}`}
       className={cn('ds-foco group flex flex-col gap-2 rounded-ds-sm px-12 py-8 hover:bg-ds-hover', proxima && 'items-end text-right')}
     >
-      <span className="text-ds-caption1 text-ds-fg-subtle">{proxima ? 'Próxima' : 'Anterior'}</span>
-      <span className="flex items-center gap-4 text-ds-subheadline font-medium text-ds-fg">
+      <span className="text-ds-pequeno text-ds-fg-subtle">{proxima ? 'Próxima' : 'Anterior'}</span>
+      <span className="flex items-center gap-4 text-ds-legenda font-medium text-ds-fg">
         {!proxima && <Icon icon={ArrowLeft2} size={14} />}
         {pagina.titulo}
         {proxima && <Icon icon={ArrowRight2} size={14} />}
@@ -264,7 +264,7 @@ function NestaPagina({ chave }: { chave: string }) {
             <a
               href={`#${ancora.id}`}
               className={cn(
-                'ds-foco -ml-px block border-l py-4 pl-12 text-ds-footnote transition-colors duration-200',
+                'ds-foco -ml-px block border-l py-4 pl-12 text-ds-legenda transition-colors duration-200',
                 ancora.id === ativa ? 'border-ds-brand text-ds-fg' : 'border-transparent text-ds-fg-muted hover:text-ds-fg',
               )}
             >

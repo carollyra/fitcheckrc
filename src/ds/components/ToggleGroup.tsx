@@ -15,9 +15,9 @@ export type ToggleGroupOption = {
 }
 
 const tamanhos: Record<ToggleGroupSize, { grupo: string; caixa: string; quadrado: string; icone: 14 | 16 | 20 }> = {
-  sm: { grupo: 'gap-4', caixa: 'h-32 gap-6 px-12 text-ds-footnote', quadrado: 'size-32', icone: 14 },
-  md: { grupo: 'gap-6', caixa: 'h-40 gap-8 px-16 text-ds-subheadline', quadrado: 'size-40', icone: 16 },
-  lg: { grupo: 'gap-8', caixa: 'h-48 gap-8 px-20 text-ds-callout', quadrado: 'size-48', icone: 20 },
+  sm: { grupo: 'gap-4', caixa: 'h-32 gap-6 px-12 text-ds-legenda', quadrado: 'size-32', icone: 14 },
+  md: { grupo: 'gap-6', caixa: 'h-40 gap-8 px-16 text-ds-legenda', quadrado: 'size-40', icone: 16 },
+  lg: { grupo: 'gap-8', caixa: 'h-48 gap-8 px-20 text-ds-corpo', quadrado: 'size-48', icone: 20 },
 }
 
 type Comum = {

@@ -69,11 +69,11 @@ export function Modal({ open, onOpenChange, title, description, footer, size = '
           >
             <div className="flex items-start gap-16 px-24 pt-24 pb-4">
               <div className="flex min-w-0 flex-1 flex-col gap-6">
-                <h2 id={`${id}-titulo`} className="text-ds-title3 text-ds-fg">
+                <h2 id={`${id}-titulo`} className="text-ds-texto-grande font-semibold text-ds-fg">
                   {title}
                 </h2>
                 {description && (
-                  <p id={`${id}-descricao`} className="text-ds-subheadline text-ds-fg-muted">
+                  <p id={`${id}-descricao`} className="text-ds-legenda text-ds-fg-muted">
                     {description}
                   </p>
                 )}
@@ -89,7 +89,7 @@ export function Modal({ open, onOpenChange, title, description, footer, size = '
               </button>
             )}
             </div>
-            {children && <div className="min-h-0 flex-1 overflow-y-auto px-24 py-16 text-ds-subheadline text-ds-fg-secondary">{children}</div>}
+            {children && <div className="min-h-0 flex-1 overflow-y-auto px-24 py-16 text-ds-legenda text-ds-fg-secondary">{children}</div>}
             {footer && <div className="flex flex-col-reverse gap-8 px-24 pt-12 pb-24 sm:flex-row sm:justify-end">{footer}</div>}
             {!footer && <div className="h-8 shrink-0" />}
           </motion.div>

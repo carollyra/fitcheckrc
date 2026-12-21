@@ -138,8 +138,8 @@ function Lado({ meta, titulo, descricao, palavras, estado, encontradas, leitura,
     <div className="flex h-full flex-col gap-20">
       <div className="flex flex-col gap-6">
         <p className="ds-rotulo">{meta}</p>
-        <h3 className="text-ds-title3 text-ds-fg">{titulo}</h3>
-        <p className="text-ds-subheadline text-ds-fg-muted">{descricao}</p>
+        <h3 className="text-ds-texto-grande font-semibold text-ds-fg">{titulo}</h3>
+        <p className="text-ds-legenda text-ds-fg-muted">{descricao}</p>
       </div>
 
       <div className="flex flex-col gap-12">

@@ -14,8 +14,7 @@ import {
   papeis,
   raios,
   semanticas,
-  tiposInterface,
-  tiposMarketing,
+  tipos,
   vinho,
   type EstiloTexto,
 } from '../../tokens/valores'
@@ -56,7 +55,7 @@ function PaginaVisaoGeral() {
       titulo: 'Blocos de cor',
       texto: 'Vinho, marinho, musgo e mostarda entram em áreas inteiras: um card, uma seção. Sempre sólidos, nunca em gradiente.',
       desenho: (
-        <div aria-hidden="true" className="flex h-56 items-end rounded-ds-sm bg-ds-vinho p-10 text-ds-caption1 font-medium text-ds-on-vinho">
+        <div aria-hidden="true" className="flex h-56 items-end rounded-ds-sm bg-ds-vinho p-10 text-ds-pequeno font-medium text-ds-on-vinho">
           Vinho
         </div>
       ),
@@ -66,7 +65,7 @@ function PaginaVisaoGeral() {
       texto: 'Uma família para tudo. Títulos em peso 600 e bem fechados, rótulos pequenos em caixa alta, números tabulares.',
       desenho: (
         <div aria-hidden="true" className="flex h-56 flex-col justify-center gap-4">
-          <span className="text-ds-title2 text-ds-fg">Aa 92/100</span>
+          <span className="text-ds-texto-grande font-semibold text-ds-fg">Aa 92/100</span>
           <span className="ds-rotulo">Aderência</span>
         </div>
       ),
@@ -77,10 +76,10 @@ function PaginaVisaoGeral() {
     <>
       <div className="rounded-ds-xl border border-ds-border bg-ds-surface px-24 py-48 md:px-56 md:py-72">
         <p className="ds-rotulo">Design system Fitcheck · direção Inverno</p>
-        <h2 className="mt-12 text-ds-h4 text-ds-fg md:text-ds-h1">
+        <h2 className="mt-12 text-ds-titulo-card text-ds-fg md:text-ds-secao">
           O currículo, <span className="ds-destaque block">sob medida para a vaga.</span>
         </h2>
-        <p className="mt-16 max-w-ds-prosa text-ds-body text-ds-fg-muted">
+        <p className="mt-16 max-w-ds-prosa text-ds-corpo text-ds-fg-muted">
           O Fitcheck mede o quanto um currículo atende a uma vaga e ajusta o que falta. A direção Inverno é quente e editorial: base creme e
           papel, tinta quente no texto, quatro blocos de cor sólidos e uma única família tipográfica, a Inter.
         </p>
@@ -88,21 +87,21 @@ function PaginaVisaoGeral() {
           <div className="col-span-2 flex min-h-200 flex-col justify-between gap-24 rounded-ds-lg bg-ds-vinho p-24 text-ds-on-vinho">
             <p className="ds-rotulo text-current opacity-70">Aderência</p>
             <div className="flex flex-col gap-4">
-              <p className="text-ds-h2">92/100</p>
-              <p className="text-ds-subheadline opacity-80">Product Designer Pleno · Nubank</p>
+              <p className="text-ds-subtitulo">92/100</p>
+              <p className="text-ds-legenda opacity-80">Product Designer Pleno · Nubank</p>
             </div>
           </div>
           <div className="flex min-h-200 flex-col justify-between gap-24 rounded-ds-lg bg-ds-marinho p-24 text-ds-on-marinho">
             <p className="ds-rotulo text-current opacity-70">Versões</p>
-            <p className="text-ds-title3">Uma versão para cada vaga</p>
+            <p className="text-ds-texto-grande font-semibold">Uma versão para cada vaga</p>
           </div>
           <div className="flex min-h-200 flex-col justify-between gap-24 rounded-ds-lg bg-ds-musgo p-24 text-ds-on-musgo">
             <p className="ds-rotulo text-current opacity-70">Fidelidade</p>
-            <p className="text-ds-title3">Nada é inventado sobre você</p>
+            <p className="text-ds-texto-grande font-semibold">Nada é inventado sobre você</p>
           </div>
           <div className="col-span-2 flex min-h-200 flex-col justify-between gap-24 rounded-ds-lg bg-ds-mostarda p-24 text-ds-on-mostarda md:col-span-1">
             <p className="ds-rotulo text-current opacity-70">Ajustes</p>
-            <p className="text-ds-title3">3 trechos reescritos</p>
+            <p className="text-ds-texto-grande font-semibold">3 trechos reescritos</p>
           </div>
         </div>
       </div>
@@ -112,8 +111,8 @@ function PaginaVisaoGeral() {
           {pecas.map((peca) => (
             <div key={peca.titulo} className="flex flex-col gap-12 rounded-ds-lg border border-ds-border bg-ds-surface p-24">
               {peca.desenho}
-              <p className="text-ds-headline text-ds-fg">{peca.titulo}</p>
-              <p className="text-ds-subheadline text-ds-fg-muted">{peca.texto}</p>
+              <p className="text-ds-corpo font-semibold text-ds-fg">{peca.titulo}</p>
+              <p className="text-ds-legenda text-ds-fg-muted">{peca.texto}</p>
             </div>
           ))}
         </div>
@@ -130,8 +129,8 @@ function PaginaVisaoGeral() {
             ['Movimento com motivo', 'Mola para responder a um gesto. Nada se mexe sem explicar algo, e tudo para com movimento reduzido.'],
           ].map(([titulo, texto]) => (
             <li key={titulo} className="flex flex-col gap-4 border-t border-ds-border pt-16">
-              <p className="text-ds-headline text-ds-fg">{titulo}</p>
-              <p className="text-ds-subheadline text-ds-fg-muted">{texto}</p>
+              <p className="text-ds-corpo font-semibold text-ds-fg">{titulo}</p>
+              <p className="text-ds-legenda text-ds-fg-muted">{texto}</p>
             </li>
           ))}
         </ul>
@@ -147,7 +146,7 @@ import { Button } from '@/ds/components/Button'
 <TemaProvider>
   <main className="ds bg-ds-bg text-ds-fg">
     <p className="ds-rotulo">Análise do currículo</p>
-    <h1 className="text-ds-h1">
+    <h1 className="text-ds-secao">
       Seu currículo,
       <span className="ds-destaque block">sob medida para a vaga.</span>
     </h1>
@@ -209,9 +208,9 @@ function Amostra({ token, rotulo, uso }: { token: string; rotulo?: string; uso?:
         className="block h-56 w-full rounded-ds-md border border-ds-border transition-transform duration-200 ease-ds group-hover:-translate-y-2 group-active:translate-y-0 motion-reduce:transform-none"
       />
       <span className="flex min-w-0 flex-col">
-        <span className="truncate text-ds-footnote font-medium text-ds-fg">{foi ? 'Copiado' : (rotulo ?? token)}</span>
-        <span className="truncate text-ds-caption2 text-ds-fg-subtle">{valor.startsWith('#') ? valor : variavel}</span>
-        {uso && <span className="mt-4 text-ds-caption1 text-ds-fg-muted">{uso}</span>}
+        <span className="truncate text-ds-legenda font-medium text-ds-fg">{foi ? 'Copiado' : (rotulo ?? token)}</span>
+        <span className="truncate text-ds-pequeno text-ds-fg-subtle">{valor.startsWith('#') ? valor : variavel}</span>
+        {uso && <span className="mt-4 text-ds-pequeno text-ds-fg-muted">{uso}</span>}
       </span>
     </button>
   )
@@ -261,12 +260,12 @@ function BlocoCor({ bloco }: { bloco: (typeof blocos)[number] }) {
     >
       <span className="flex w-full items-baseline justify-between gap-12">
         <span className="ds-rotulo text-current opacity-70">{bloco.nome === 'vinho' ? 'Marca e bloco' : 'Bloco'}</span>
-        <span className="text-ds-caption1 opacity-70">{copiado ? 'Copiado' : bloco.valor}</span>
+        <span className="text-ds-pequeno opacity-70">{copiado ? 'Copiado' : bloco.valor}</span>
       </span>
       <span className="flex flex-col gap-8">
-        <span className="text-ds-h5">{NOME_COR[bloco.nome]}</span>
-        <span className="text-ds-subheadline opacity-80">{bloco.uso}</span>
-        <span className="text-ds-caption1 opacity-70">
+        <span className="text-ds-texto-grande font-semibold">{NOME_COR[bloco.nome]}</span>
+        <span className="text-ds-legenda opacity-80">{bloco.uso}</span>
+        <span className="text-ds-pequeno opacity-70">
           {classes.fundo} · {classes.texto}
         </span>
       </span>
@@ -309,7 +308,7 @@ function PaginaCores() {
           codigo={`
 <section className="rounded-ds-lg bg-ds-marinho p-24 text-ds-on-marinho">
   <p className="ds-rotulo text-current opacity-70">Versões</p>
-  <h3 className="text-ds-title3">Uma versão para cada vaga</h3>
+  <h3 className="text-ds-texto-grande font-semibold">Uma versão para cada vaga</h3>
 </section>
 `}
         />
@@ -348,7 +347,7 @@ function PaginaCores() {
 </p>
 `}
         >
-          <p className="max-w-ds-prosa text-ds-body text-ds-fg">
+          <p className="max-w-ds-prosa text-ds-corpo text-ds-fg">
             Liderei o redesenho do onboarding, <span className="ds-marca-texto">reduzindo o abandono em 18% em três meses</span>.
           </p>
         </Exemplo>
@@ -386,7 +385,7 @@ function PaginaCores() {
           className="overflow-hidden rounded-ds-md border border-ds-border"
           codigo={`
 <div className="border border-ds-border bg-ds-surface text-ds-fg">
-  <h3 className="text-ds-title2">
+  <h3 className="text-ds-texto-grande font-semibold">
     Aderência <span className="text-ds-fg-quiet">nesta vaga</span>
   </h3>
   <p className="text-ds-fg-muted">Product Designer Pleno</p>
@@ -401,12 +400,12 @@ function PaginaCores() {
         descricao="Na análise, a cor diz o estado de cada requisito: tem é musgo, parcial é mostarda, erro é vermelho. Marinho fica para informação neutra. Cada uma tem fundo, texto, borda e uma versão sólida."
       >
         <div className="flex flex-wrap gap-8">
-          <span className="rounded-ds-full bg-ds-success-solid px-12 py-4 text-ds-footnote font-medium text-ds-on-success">Tem</span>
-          <span className="rounded-ds-full bg-ds-warning-solid px-12 py-4 text-ds-footnote font-medium text-ds-on-warning">Parcial</span>
-          <span className="rounded-ds-full bg-ds-danger-solid px-12 py-4 text-ds-footnote font-medium text-ds-on-brand">Erro</span>
-          <span className="rounded-ds-full bg-ds-info-solid px-12 py-4 text-ds-footnote font-medium text-ds-on-brand">Informação</span>
+          <span className="rounded-ds-full bg-ds-success-solid px-12 py-4 text-ds-legenda font-medium text-ds-on-success">Tem</span>
+          <span className="rounded-ds-full bg-ds-warning-solid px-12 py-4 text-ds-legenda font-medium text-ds-on-warning">Parcial</span>
+          <span className="rounded-ds-full bg-ds-danger-solid px-12 py-4 text-ds-legenda font-medium text-ds-on-brand">Erro</span>
+          <span className="rounded-ds-full bg-ds-info-solid px-12 py-4 text-ds-legenda font-medium text-ds-on-brand">Informação</span>
         </div>
-        <p className="max-w-ds-prosa text-ds-footnote text-ds-fg-muted">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-muted">
           Sobre o sólido mostarda o texto é tinta (<code>text-ds-on-warning</code>). Sobre o musgo (<code>text-ds-on-success</code>), o vermelho e
           o marinho, branco.
         </p>
@@ -415,10 +414,10 @@ function PaginaCores() {
             <div key={nome} className="flex flex-col gap-12">
               <div
                 style={{ backgroundColor: `var(--ds-${nome}-bg)`, color: `var(--ds-${nome}-fg)`, borderColor: `var(--ds-${nome}-border)` }}
-                className="flex items-baseline justify-between gap-12 rounded-ds-md border px-16 py-12 text-ds-subheadline font-medium"
+                className="flex items-baseline justify-between gap-12 rounded-ds-md border px-16 py-12 text-ds-legenda font-medium"
               >
                 <span>{EXEMPLO_SEMANTICA[nome].texto}</span>
-                <span className="shrink-0 text-ds-caption2 uppercase">{EXEMPLO_SEMANTICA[nome].papel}</span>
+                <span className="shrink-0 text-ds-pequeno uppercase">{EXEMPLO_SEMANTICA[nome].papel}</span>
               </div>
               <Paleta colunas="grid-cols-4">
                 {['bg', 'fg', 'border', 'solid'].map((parte) => (
@@ -435,227 +434,114 @@ function PaginaCores() {
 
 /* ---------- Tipografia ---------- */
 
-function LinhaTipo({ estilo, amostra, empilhada = false }: { estilo: EstiloTexto; amostra: ReactNode; empilhada?: boolean }) {
+const classeDoTipo: Record<string, string> = {
+  gigante: 'text-ds-gigante',
+  hero: 'text-ds-hero',
+  secao: 'text-ds-secao',
+  subtitulo: 'text-ds-subtitulo',
+  'titulo-card': 'text-ds-titulo-card',
+  'texto-grande': 'text-ds-texto-grande',
+  corpo: 'text-ds-corpo',
+  legenda: 'text-ds-legenda',
+  pequeno: 'text-ds-pequeno',
+  rotulo: 'ds-rotulo',
+}
+
+const amostraDoTipo: Record<string, string> = {
+  gigante: 'Cada vaga',
+  hero: 'Na medida da vaga',
+  secao: 'Do genérico ao certo',
+  subtitulo: 'Uma versão por vaga',
+  'titulo-card': 'Aderência à vaga',
+  'texto-grande': 'Cole a vaga, envie o currículo e veja o que pesa na triagem.',
+  corpo: 'O Fitcheck mostra o que falta e ajusta com o que você já viveu, sem inventar nada.',
+  legenda: 'Product Designer Pleno · Nubank · há 2 min',
+  pequeno: '3 análises grátis por dia',
+  rotulo: 'Palavras da vaga',
+}
+
+function LinhaTipo({ estilo }: { estilo: EstiloTexto }) {
   return (
-    <div className={cn('grid gap-8 border-t border-ds-border py-20', empilhada ? 'gap-16' : 'md:grid-cols-[200px_1fr] md:gap-24')}>
-      <div className="flex flex-col gap-2">
-        <span className="text-ds-footnote text-ds-fg">text-ds-{estilo.nome}</span>
-        <span className="text-ds-caption2 text-ds-fg-subtle">
-          {estilo.tamanho} / {estilo.entrelinha} · {estilo.espacamento} · {estilo.peso}
+    <div className="flex flex-col gap-12 border-b border-ds-border py-24 last:border-b-0">
+      <div className="flex flex-wrap items-baseline gap-x-16 gap-y-4 text-ds-pequeno text-ds-fg-muted">
+        <span className="font-medium text-ds-fg">{estilo.uso}</span>
+        <span>{estilo.nome === 'rotulo' ? '.ds-rotulo' : `text-ds-${estilo.nome}`}</span>
+        <span>
+          {estilo.tamanho} / {estilo.entrelinha}
+          {estilo.mobile ? ` · celular ${estilo.mobile}` : ''} · peso {estilo.peso} · {estilo.espacamento}
         </span>
       </div>
-      <div className="min-w-0 overflow-x-clip pb-8 text-ds-fg">{amostra}</div>
+      <p className={cn('m-0 max-w-full truncate text-ds-fg', classeDoTipo[estilo.nome])}>{amostraDoTipo[estilo.nome]}</p>
     </div>
   )
 }
 
-/* As classes ficam escritas por extenso para o Tailwind encontrá-las. */
-const CLASSE_TIPO: Record<string, string> = {
-  'display-xl': 'text-ds-display-xl',
-  'display-lg': 'text-ds-display-lg',
-  display: 'text-ds-h3 md:text-ds-display',
-  h1: 'text-ds-h4 md:text-ds-h1',
-  h2: 'text-ds-h4 md:text-ds-h2',
-  h3: 'text-ds-h5 md:text-ds-h3',
-  h4: 'text-ds-h5 md:text-ds-h4',
-  h5: 'text-ds-h5',
-  eyebrow: 'text-ds-eyebrow',
-  'large-title': 'text-ds-large-title',
-  title1: 'text-ds-title1',
-  title2: 'text-ds-title2',
-  title3: 'text-ds-title3',
-  headline: 'text-ds-headline',
-  lead: 'text-ds-lead',
-  body: 'text-ds-body',
-  callout: 'text-ds-callout',
-  subheadline: 'text-ds-subheadline',
-  footnote: 'text-ds-footnote',
-  caption1: 'text-ds-caption1',
-  caption2: 'text-ds-caption2',
-}
-
-const FRASE_MARKETING: Record<string, ReactNode> = {
-  'display-xl': 'Sob medida',
-  'display-lg': 'Mede e ajusta',
-  display: (
-    <>
-      Currículo <span className="ds-destaque">sob medida</span>
-    </>
-  ),
-  h1: (
-    <>
-      Do genérico ao <span className="ds-destaque">feito para a vaga</span>
-    </>
-  ),
-  h2: 'Veja como seu currículo se sai',
-  h3: 'Ajuste o currículo conversando',
-  h4: 'Uma versão para cada vaga',
-  h5: 'Nada é inventado sobre você',
-  eyebrow: 'Por que o Fitcheck',
-}
-
-const FRASE_INTERFACE: Record<string, string> = {
-  'large-title': 'Análise do currículo',
-  title1: 'Aderência de 92 em 100',
-  title2: 'Pontos a melhorar',
-  title3: 'Palavras-chave da vaga',
-  headline: 'Product Designer Pleno · Nubank',
-  lead: 'Cole a vaga, anexe o currículo e veja em 10 segundos o que falta para ele ser lido até o fim.',
-  body: 'O Fitcheck compara seu currículo com a vaga e mostra exatamente o que ajustar, sem inventar nada sobre você.',
-  callout: 'Cole a vaga, anexe seu currículo e receba a análise em 10 segundos.',
-  subheadline: 'Dados pessoais removidos antes do envio.',
-  footnote: 'Atualizado há 2 minutos · 3 análises grátis por dia',
-  caption1: 'curriculo-ana-souza.pdf · 182 KB',
-  caption2: 'Versão 3 de 5',
-}
-
 function PaginaTipografia() {
-  const impacto = tiposMarketing.slice(0, 2)
-  const marketing = tiposMarketing.slice(2)
-
   return (
     <>
       <Secao
         titulo="Família"
-        descricao="Uma família só: Inter, em títulos, texto, rótulos e números. A hierarquia vem de tamanho, peso e cor, nunca de uma segunda fonte."
+        descricao="Uma família só: Inter variável, com o eixo de tamanho óptico ligado. Nos títulos grandes ela usa sozinha o desenho Display, mais fechado; no texto, o desenho de leitura."
       >
-        <div className="flex flex-col gap-12 rounded-ds-lg border border-ds-border bg-ds-surface p-24 md:flex-row md:items-end md:justify-between md:p-32">
-          <div className="flex flex-col gap-12">
-            <p className="text-ds-h1 text-ds-fg">Aa</p>
-            <p className="text-ds-headline text-ds-fg">Inter</p>
-            <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-muted">
-              Pesos 400 no texto, 500 em rótulos e controles, 600 em títulos. Algarismos tabulares em toda a interface.
-            </p>
-          </div>
-          <code className="text-ds-caption1 text-ds-fg-subtle">font-ds-sans</code>
-        </div>
-      </Secao>
-
-      <Secao
-        titulo="Títulos"
-        descricao="Peso 600 e espaçamento entre letras de -0.035em, do display ao title3. Quando o título tem duas linhas, a segunda vai em Cinza quente com a classe ds-destaque. O destaque é sempre esse cinza, nunca outra cor."
-      >
-        <Exemplo
-          codigo={`
-<h1 className="text-ds-h1">
-  Do currículo genérico
-  <span className="ds-destaque block">ao feito para a vaga.</span>
-</h1>
-`}
-        >
-          <p className="text-center text-ds-h4 text-ds-fg md:text-ds-h1">
-            Do currículo genérico
-            <span className="ds-destaque block">ao feito para a vaga.</span>
+        <div className="rounded-ds-lg border border-ds-border bg-ds-surface p-32">
+          <p className="m-0 text-ds-hero text-ds-fg">Aa</p>
+          <p className="mt-12 mb-0 text-ds-legenda text-ds-fg-muted">
+            Inter · pesos 400 no texto, 500 em rótulos e controles, 600 em títulos · font-optical-sizing: auto
           </p>
-        </Exemplo>
-      </Secao>
-
-      <Secao
-        titulo="Rótulos"
-        descricao="Rótulos pequenos vão em caixa alta, com espaçamento de 0.08em. A classe ds-rotulo já traz tamanho, peso, caixa e cor. Use acima de títulos, em cabeçalhos de grupo e em legendas de dado."
-      >
-        <Exemplo
-          codigo={`
-<p className="ds-rotulo">Experiência · 3 ajustes</p>
-<h3 className="text-ds-title2">Pontos a melhorar</h3>
-`}
-        >
-          <div className="flex flex-col gap-6">
-            <p className="ds-rotulo">Experiência · 3 ajustes</p>
-            <p className="text-ds-title2 text-ds-fg">Pontos a melhorar</p>
-          </div>
-        </Exemplo>
-      </Secao>
-
-      <Secao
-        titulo="Display de impacto"
-        descricao="Dois estilos para títulos que ocupam a tela: crescem com a largura da janela até 160px e 112px, com entrelinha de 0.92 e espaçamento de -0.035em. Um por página, com poucas palavras."
-      >
-        <div>
-          {impacto.map((estilo) => (
-            <LinhaTipo key={estilo.nome} empilhada estilo={estilo} amostra={<p className={CLASSE_TIPO[estilo.nome]}>{FRASE_MARKETING[estilo.nome]}</p>} />
-          ))}
         </div>
-        <Codigo
-          className="overflow-hidden rounded-ds-md border border-ds-border"
-          codigo={`
-<h1 className="text-ds-display-xl">Sob medida</h1>
-<h2 className="text-ds-display-lg">Mede e ajusta</h2>
-`}
-        />
       </Secao>
 
-      <Secao titulo="Marketing" descricao="Escala das páginas de apresentação. Todos os títulos em peso 600 e -0.035em; só o eyebrow é mais aberto.">
-        <div>
-          {marketing.map((estilo) => (
-            <LinhaTipo key={estilo.nome} estilo={estilo} amostra={<p className={CLASSE_TIPO[estilo.nome]}>{FRASE_MARKETING[estilo.nome]}</p>} />
+      <Secao titulo="Escala" descricao="Dez estilos. Tamanho, entrelinha, peso e espaçamento entre letras vêm juntos na classe; não se ajusta um deles por fora.">
+        <div className="rounded-ds-lg border border-ds-border bg-ds-surface px-32">
+          {tipos.map((estilo) => (
+            <LinhaTipo key={estilo.nome} estilo={estilo} />
           ))}
         </div>
       </Secao>
 
       <Secao
-        titulo="Interface"
-        descricao="Escala do produto. O corpo é 17px com entrelinha de 1.5. O lead, de 19px, é o parágrafo de abertura: vem logo depois de um título, uma vez por seção."
-      >
-        <div>
-          {tiposInterface.map((estilo) => (
-            <LinhaTipo key={estilo.nome} estilo={estilo} amostra={<p className={cn(CLASSE_TIPO[estilo.nome], 'max-w-ds-prosa')}>{FRASE_INTERFACE[estilo.nome]}</p>} />
-          ))}
-        </div>
-      </Secao>
-
-      <Secao
-        titulo="Números"
-        descricao="Números usam a própria Inter com tabular-nums: os algarismos têm a mesma largura e não pulam quando o valor muda. Já é o padrão dentro da raiz .ds, não precisa de classe."
+        titulo="Títulos em duas linhas"
+        descricao="Em títulos de seção, a primeira linha vai em texto forte e a segunda em texto inativo, com a classe ds-destaque."
       >
         <Exemplo
           codigo={`
-<span className="text-ds-h2">92</span>
-<span className="text-ds-h2 text-ds-fg-quiet">/100</span>
+<h2 className="text-ds-secao">
+  Cada vaga fala uma língua.
+  <br />
+  <span className="ds-destaque">Seu currículo precisa falar a mesma.</span>
+</h2>
 `}
         >
-          <div className="flex flex-wrap items-baseline justify-center gap-x-32 gap-y-12 text-ds-h4 text-ds-fg md:text-ds-h2">
-            <span>
-              92<span className="text-ds-fg-quiet">/100</span>
-            </span>
-            <span>+12</span>
-            <span>3/8</span>
-            <span>00:10</span>
-          </div>
+          <h3 className="m-0 text-center text-ds-secao text-ds-fg">
+            Cada vaga fala uma língua.
+            <br />
+            <span className="ds-destaque">Seu currículo precisa falar a mesma.</span>
+          </h3>
         </Exemplo>
       </Secao>
 
-      <Secao
-        titulo="Exceção: manuscrita"
-        descricao="A única fonte além da Inter é a manuscrita (Caveat 600, classe font-ds-manuscrita). Ela existe para um caso: anotações à mão sobre uma imagem ou um documento, como um comentário rabiscado ao lado do currículo."
-      >
-        <Exemplo
-          codigo={`
-<div className="relative">
-  <Documento />
-  <span className="absolute -right-8 -bottom-12 -rotate-6 font-ds-manuscrita text-ds-title1 text-ds-brand-fg">
-    agora sim!
-  </span>
-</div>
-`}
-        >
-          <div className="relative mb-16 w-full max-w-[320px] rounded-ds-md border border-ds-border bg-ds-surface p-20 shadow-ds-2">
-            <p className="ds-rotulo">Experiência</p>
-            <p className="mt-6 text-ds-headline text-ds-fg">Product Designer · Loft</p>
-            <p className="mt-4 text-ds-footnote text-ds-fg-muted">Liderei o redesenho do onboarding, reduzindo o abandono em 18% em três meses.</p>
-            <span className="absolute -right-8 -bottom-12 -rotate-6 font-ds-manuscrita text-ds-title1 tracking-[0] text-ds-brand-fg">agora sim!</span>
-          </div>
-        </Exemplo>
+      <Secao titulo="Números" descricao="Notas, preços e contadores usam algarismos tabulares, para não dançar quando o valor muda.">
+        <p className="m-0 text-ds-subtitulo text-ds-fg tabular-nums">86 / 100 · R$ 24 · 3 de 3</p>
+      </Secao>
+
+      <Secao titulo="Regras de uso">
         <Regras
-          pode={['Anotação curta sobre uma imagem ou um documento.', 'Poucas palavras, levemente inclinadas, como escritas à mão.']}
-          naoPode={['Títulos, botões, rótulos ou qualquer texto de interface.', 'Texto corrido ou informação que precisa ser lida para usar a tela.']}
+          pode={[
+            'Usar só os dez estilos da escala.',
+            'Marcar a segunda linha de um título de seção com ds-destaque.',
+            'Usar o rótulo em caixa alta para nomear grupos pequenos.',
+          ]}
+          naoPode={[
+            'Outra família além da Inter, nem fonte manuscrita ou serifada.',
+            'Itálico decorativo ou texto em gradiente.',
+            'Mudar o espaçamento entre letras de um estilo da escala.',
+            'Texto inativo em parágrafos ou textos pequenos.',
+          ]}
         />
       </Secao>
     </>
   )
 }
-
-/* ---------- Espaçamento ---------- */
 
 function PaginaEspacamento() {
   return (
@@ -664,7 +550,7 @@ function PaginaEspacamento() {
         <div className="flex flex-col gap-10">
           {espacos.map((valor) => (
             <div key={valor} className="grid grid-cols-[72px_1fr] items-center gap-16">
-              <span className="text-ds-footnote text-ds-fg">{valor}</span>
+              <span className="text-ds-legenda text-ds-fg">{valor}</span>
               <span style={{ width: valor }} className="block h-16 rounded-ds-xs bg-ds-brand" />
             </div>
           ))}
@@ -681,8 +567,8 @@ function PaginaEspacamento() {
             ['96 a 160', 'Entre seções de uma página de marketing.'],
           ].map(([faixa, uso]) => (
             <li key={faixa} className="flex gap-16 rounded-ds-md border border-ds-border p-16">
-              <span className="w-72 shrink-0 text-ds-footnote text-ds-brand-fg">{faixa}</span>
-              <span className="text-ds-subheadline text-ds-fg-secondary">{uso}</span>
+              <span className="w-72 shrink-0 text-ds-legenda text-ds-brand-fg">{faixa}</span>
+              <span className="text-ds-legenda text-ds-fg-secondary">{uso}</span>
             </li>
           ))}
         </ul>
@@ -723,10 +609,10 @@ function PaginaRaios() {
               <span style={{ borderTopLeftRadius: Math.min(raio.valor, 56) }} className="block size-56 border-t-2 border-l-2 border-ds-brand" />
             </div>
             <div className="flex flex-col">
-              <span className="text-ds-footnote text-ds-fg">
+              <span className="text-ds-legenda text-ds-fg">
                 rounded-ds-{raio.nome} · {raio.valor === 999 ? '999' : raio.valor}px
               </span>
-              <span className="text-ds-caption1 text-ds-fg-muted">{uso[raio.nome]}</span>
+              <span className="text-ds-pequeno text-ds-fg-muted">{uso[raio.nome]}</span>
             </div>
           </div>
         ))}
@@ -752,8 +638,8 @@ function PaginaElevacao() {
         <div className="grid grid-cols-2 gap-24 rounded-ds-lg bg-ds-bg-muted p-32 md:grid-cols-4">
           {niveis.map(([classe, uso], i) => (
             <div key={classe} className={cn('flex h-128 flex-col justify-end gap-2 rounded-ds-lg bg-ds-surface-raised p-16', sombras[i])}>
-              <span className="text-ds-footnote text-ds-fg">{classe}</span>
-              <span className="text-ds-caption1 text-ds-fg-muted">{uso}</span>
+              <span className="text-ds-legenda text-ds-fg">{classe}</span>
+              <span className="text-ds-pequeno text-ds-fg-muted">{uso}</span>
             </div>
           ))}
         </div>
@@ -767,8 +653,8 @@ function PaginaElevacao() {
             ))}
           </div>
           <div className="ds-vidro flex flex-col gap-4 rounded-ds-lg px-24 py-16 shadow-ds-2">
-            <span className="text-ds-headline text-ds-fg">curriculo-nubank.pdf</span>
-            <span className="text-ds-caption1 text-ds-fg-muted">Versão 3 · 92/100</span>
+            <span className="text-ds-corpo font-semibold text-ds-fg">curriculo-nubank.pdf</span>
+            <span className="text-ds-pequeno text-ds-fg-muted">Versão 3 · 92/100</span>
           </div>
         </div>
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -779,8 +665,8 @@ function PaginaElevacao() {
             ['blur-ds-aura', '80px', 'Mancha neutra bem sutil, em creme ou linha'],
           ].map(([classe, valor, uso]) => (
             <div key={classe} className="flex flex-col rounded-ds-md border border-ds-border p-16">
-              <span className="text-ds-footnote text-ds-fg">{classe}</span>
-              <span className="text-ds-caption1 text-ds-fg-muted">
+              <span className="text-ds-legenda text-ds-fg">{classe}</span>
+              <span className="text-ds-pequeno text-ds-fg-muted">
                 {valor} · {uso}
               </span>
             </div>
@@ -809,10 +695,10 @@ function PaginaElevacao() {
                 <div aria-hidden="true" style={item.estilo} className="ds-grade absolute inset-0 -z-10" />
                 <div className="flex flex-col gap-2 rounded-ds-md border border-ds-border bg-ds-surface px-16 py-12 shadow-ds-2">
                   <span className="ds-rotulo">Aderência</span>
-                  <span className="text-ds-title2 text-ds-fg">92/100</span>
+                  <span className="text-ds-texto-grande font-semibold text-ds-fg">92/100</span>
                 </div>
               </div>
-              <span className="text-ds-footnote text-ds-fg-muted">{item.nome}</span>
+              <span className="text-ds-legenda text-ds-fg-muted">{item.nome}</span>
             </div>
           ))}
         </div>
@@ -839,8 +725,8 @@ function PaginaElevacao() {
               style={{ marginLeft: i * 12 }}
               className="-mt-px flex items-center justify-between gap-16 rounded-ds-sm border border-ds-border bg-ds-surface px-16 py-10 shadow-ds-1"
             >
-              <span className="text-ds-footnote text-ds-fg">z-(--ds-z-{camada.nome})</span>
-              <span className="text-ds-footnote text-ds-fg-subtle">{camada.valor}</span>
+              <span className="text-ds-legenda text-ds-fg">z-(--ds-z-{camada.nome})</span>
+              <span className="text-ds-legenda text-ds-fg-subtle">{camada.valor}</span>
             </div>
           ))}
         </div>
@@ -900,7 +786,7 @@ function PaginaMovimento() {
   return (
     <>
       <div className="flex items-center justify-between gap-16 rounded-ds-md border border-ds-border bg-ds-bg-subtle px-16 py-12">
-        <p className="text-ds-subheadline text-ds-fg-muted">
+        <p className="text-ds-legenda text-ds-fg-muted">
           {reduzir ? 'Movimento reduzido está ligado no seu sistema: as demonstrações ficam paradas.' : 'Toque em repetir para ver tudo de novo.'}
         </p>
         <Button size="sm" variant="tertiary" leftIcon={Refresh} onClick={repetir}>
@@ -913,10 +799,10 @@ function PaginaMovimento() {
           {duracoes.map(([nome, segundos, uso]) => (
             <div key={nome} className="grid items-center gap-8 md:grid-cols-[200px_1fr] md:gap-24">
               <div className="flex flex-col">
-                <span className="text-ds-footnote text-ds-fg">
+                <span className="text-ds-legenda text-ds-fg">
                   {nome} · {segundos * 1000}ms
                 </span>
-                <span className="text-ds-caption1 text-ds-fg-muted">{uso}</span>
+                <span className="text-ds-pequeno text-ds-fg-muted">{uso}</span>
               </div>
               <div className="h-8 overflow-hidden rounded-ds-full bg-ds-bg-muted">
                 <motion.div
@@ -939,9 +825,9 @@ function PaginaMovimento() {
               <div className="flex items-start gap-20">
                 <GraficoCurva pontos={item.valor} />
                 <div className="flex min-w-0 flex-col gap-4">
-                  <span className="text-ds-footnote text-ds-fg">{item.nome}</span>
-                  <span className="text-ds-caption2 text-ds-fg-subtle">cubic-bezier({item.valor.join(', ')})</span>
-                  <span className="text-ds-subheadline text-ds-fg-muted">{item.uso}</span>
+                  <span className="text-ds-legenda text-ds-fg">{item.nome}</span>
+                  <span className="text-ds-pequeno text-ds-fg-subtle">cubic-bezier({item.valor.join(', ')})</span>
+                  <span className="text-ds-legenda text-ds-fg-muted">{item.uso}</span>
                 </div>
               </div>
               <div className="rounded-ds-full bg-ds-bg-muted p-4">
@@ -963,8 +849,8 @@ function PaginaMovimento() {
           {molas.map((item) => (
             <div key={item.nome} className="flex flex-col gap-16 rounded-ds-lg border border-ds-border p-24">
               <div className="flex flex-col gap-4">
-                <span className="text-ds-footnote text-ds-fg">{item.nome}</span>
-                <span className="text-ds-subheadline text-ds-fg-muted">{item.uso}</span>
+                <span className="text-ds-legenda text-ds-fg">{item.nome}</span>
+                <span className="text-ds-legenda text-ds-fg-muted">{item.uso}</span>
               </div>
               <div className="flex h-104 items-center justify-center rounded-ds-md bg-ds-bg-muted">
                 <motion.button
@@ -974,7 +860,7 @@ function PaginaMovimento() {
                   animate={reduzir ? undefined : { rotate: lado ? 8 : -8, y: lado ? -6 : 6 }}
                   whileTap={reduzir ? undefined : { scale: 0.9 }}
                   transition={item.mola}
-                  className="ds-foco cursor-pointer rounded-ds-md border border-ds-border bg-ds-surface px-16 py-10 text-ds-subheadline font-medium text-ds-fg shadow-ds-2"
+                  className="ds-foco cursor-pointer rounded-ds-md border border-ds-border bg-ds-surface px-16 py-10 text-ds-legenda font-medium text-ds-fg shadow-ds-2"
                 >
                   SQL
                 </motion.button>
@@ -1040,7 +926,7 @@ export const paginas: PaginaDoc[] = [
     slug: 'tipografia',
     titulo: 'Tipografia',
     grupo: 'Fundamentos',
-    descricao: 'Só Inter, em duas escalas: marketing e interface. E a única exceção, a manuscrita para anotações.',
+    descricao: 'Só Inter, numa escala única de dez estilos, no padrão Apple.',
     Conteudo: PaginaTipografia,
   },
   {

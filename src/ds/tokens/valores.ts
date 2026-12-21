@@ -76,31 +76,18 @@ export const camadas = [
   { nome: 'tooltip', valor: 600 },
 ] as const
 
-export type EstiloTexto = { nome: string; tamanho: string; entrelinha: string; espacamento: string; peso: number }
+export type EstiloTexto = { nome: string; uso: string; tamanho: string; mobile?: string; entrelinha: string; espacamento: string; peso: number }
 
-export const tiposMarketing: EstiloTexto[] = [
-  { nome: 'display-xl', tamanho: 'até 160px', entrelinha: '0.92', espacamento: '-0.035em', peso: 600 },
-  { nome: 'display-lg', tamanho: 'até 112px', entrelinha: '0.92', espacamento: '-0.035em', peso: 600 },
-  { nome: 'display', tamanho: '86px', entrelinha: '1', espacamento: '-0.035em', peso: 600 },
-  { nome: 'h1', tamanho: '56px', entrelinha: '1.05', espacamento: '-0.035em', peso: 600 },
-  { nome: 'h2', tamanho: '46px', entrelinha: '1.05', espacamento: '-0.035em', peso: 600 },
-  { nome: 'h3', tamanho: '40px', entrelinha: '44px', espacamento: '-0.035em', peso: 600 },
-  { nome: 'h4', tamanho: '32px', entrelinha: '36px', espacamento: '-0.035em', peso: 600 },
-  { nome: 'h5', tamanho: '24px', entrelinha: '28px', espacamento: '-0.035em', peso: 600 },
-  { nome: 'eyebrow', tamanho: '21px', entrelinha: '25px', espacamento: '-0.01em', peso: 600 },
-]
-
-export const tiposInterface: EstiloTexto[] = [
-  { nome: 'large-title', tamanho: '34px', entrelinha: '41px', espacamento: '-0.035em', peso: 600 },
-  { nome: 'title1', tamanho: '28px', entrelinha: '34px', espacamento: '-0.035em', peso: 600 },
-  { nome: 'title2', tamanho: '22px', entrelinha: '28px', espacamento: '-0.035em', peso: 600 },
-  { nome: 'title3', tamanho: '20px', entrelinha: '25px', espacamento: '-0.035em', peso: 600 },
-  { nome: 'headline', tamanho: '17px', entrelinha: '22px', espacamento: '-0.01em', peso: 600 },
-  { nome: 'lead', tamanho: '19px', entrelinha: '1.5', espacamento: '0', peso: 400 },
-  { nome: 'body', tamanho: '17px', entrelinha: '1.5', espacamento: '0', peso: 400 },
-  { nome: 'callout', tamanho: '16px', entrelinha: '21px', espacamento: '-0.008em', peso: 400 },
-  { nome: 'subheadline', tamanho: '15px', entrelinha: '20px', espacamento: '-0.006em', peso: 400 },
-  { nome: 'footnote', tamanho: '13px', entrelinha: '18px', espacamento: '0', peso: 400 },
-  { nome: 'caption1', tamanho: '12px', entrelinha: '16px', espacamento: '0', peso: 400 },
-  { nome: 'caption2', tamanho: '11px', entrelinha: '13px', espacamento: '0.01em', peso: 400 },
+/** A escala tipográfica inteira. Só Inter, com o desenho Display nos tamanhos grandes (eixo opsz). */
+export const tipos: EstiloTexto[] = [
+  { nome: 'gigante', uso: 'Título gigante de destaque', tamanho: '112px', mobile: '56px', entrelinha: '1.0', espacamento: '-0.02em', peso: 600 },
+  { nome: 'hero', uso: 'Título do hero', tamanho: '80px', mobile: '48px', entrelinha: '1.05', espacamento: '-0.015em', peso: 600 },
+  { nome: 'secao', uso: 'Título de seção', tamanho: '56px', mobile: '40px', entrelinha: '1.07', espacamento: '-0.005em', peso: 600 },
+  { nome: 'subtitulo', uso: 'Subtítulo', tamanho: '40px', mobile: '32px', entrelinha: '1.1', espacamento: '0', peso: 600 },
+  { nome: 'titulo-card', uso: 'Título de card', tamanho: '28px', entrelinha: '1.14', espacamento: '0.007em', peso: 600 },
+  { nome: 'texto-grande', uso: 'Texto grande', tamanho: '21px', entrelinha: '1.38', espacamento: '0.011em', peso: 400 },
+  { nome: 'corpo', uso: 'Corpo', tamanho: '17px', entrelinha: '1.47', espacamento: '-0.022em', peso: 400 },
+  { nome: 'legenda', uso: 'Legenda', tamanho: '14px', entrelinha: '1.43', espacamento: '-0.016em', peso: 400 },
+  { nome: 'pequeno', uso: 'Pequeno', tamanho: '12px', entrelinha: '1.33', espacamento: '-0.01em', peso: 400 },
+  { nome: 'rotulo', uso: 'Rótulo em caixa alta', tamanho: '12px', entrelinha: '1.33', espacamento: '0.08em', peso: 500 },
 ]

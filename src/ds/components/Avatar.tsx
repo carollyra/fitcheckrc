@@ -7,10 +7,10 @@ export type AvatarSize = 'sm' | 'md' | 'lg' | 'xl'
 export type AvatarStatus = 'online' | 'busy' | 'away' | 'offline'
 
 const tamanhos: Record<AvatarSize, { caixa: string; texto: string; status: string; sobra: string }> = {
-  sm: { caixa: 'size-32', texto: 'text-ds-caption1', status: 'size-8', sobra: 'text-ds-caption2' },
-  md: { caixa: 'size-40', texto: 'text-ds-footnote', status: 'size-10', sobra: 'text-ds-caption1' },
-  lg: { caixa: 'size-48', texto: 'text-ds-callout', status: 'size-12', sobra: 'text-ds-footnote' },
-  xl: { caixa: 'size-64', texto: 'text-ds-title3', status: 'size-14', sobra: 'text-ds-callout' },
+  sm: { caixa: 'size-32', texto: 'text-ds-pequeno', status: 'size-8', sobra: 'text-ds-pequeno' },
+  md: { caixa: 'size-40', texto: 'text-ds-legenda', status: 'size-10', sobra: 'text-ds-pequeno' },
+  lg: { caixa: 'size-48', texto: 'text-ds-corpo', status: 'size-12', sobra: 'text-ds-legenda' },
+  xl: { caixa: 'size-64', texto: 'text-ds-texto-grande font-semibold', status: 'size-14', sobra: 'text-ds-corpo' },
 }
 
 const status: Record<AvatarStatus, { cor: string; nome: string }> = {

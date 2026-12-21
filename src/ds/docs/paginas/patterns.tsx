@@ -27,7 +27,7 @@ function Composicao({ pecas }: { pecas: Peca[] }) {
           <Link to={`/design-system/${peca.slug}`} variant="standalone" size="sm" className="self-start">
             {peca.nome}
           </Link>
-          <span className="text-ds-footnote text-ds-fg-muted">{peca.papel}</span>
+          <span className="text-ds-legenda text-ds-fg-muted">{peca.papel}</span>
         </li>
       ))}
     </ul>
@@ -130,7 +130,7 @@ import { CardAnalise } from '@/ds/patterns/CardAnalise'
             onImprove={setUltimo}
             onKeywordAdd={incluir}
           />
-          <p aria-live="polite" className="min-h-20 text-ds-footnote text-ds-fg-muted">
+          <p aria-live="polite" className="min-h-20 text-ds-legenda text-ds-fg-muted">
             {ultimo ? `Ação disparada: onImprove("${ultimo}")` : ''}
           </p>
         </div>
@@ -324,7 +324,7 @@ import { PreviewCurriculo } from '@/ds/patterns/PreviewCurriculo'
             onDownload={baixar}
             downloading={baixando}
           />
-          <p aria-live="polite" className="min-h-20 text-ds-footnote text-ds-fg-muted">
+          <p aria-live="polite" className="min-h-20 text-ds-legenda text-ds-fg-muted">
             {baixado ? 'Download simulado: julia-andrade-nubank.pdf' : ''}
           </p>
         </div>
@@ -364,7 +364,7 @@ import { PreviewCurriculo } from '@/ds/patterns/PreviewCurriculo'
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
           A folha é texto de verdade, não uma imagem: leitores de tela percorrem títulos e listas. Cada trecho alterado é anunciado como "Trecho
           reescrito" seguido da sua origem, então a marcação não depende só da cor.
         </p>
@@ -538,7 +538,7 @@ const [digitando, setDigitando] = useState(false)
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
           Enter envia e Shift + Enter quebra a linha. A área de mensagens recebe foco para rolar pelo teclado e as mensagens novas são anunciadas sem
           interromper. Enquanto o assistente escreve, o envio fica bloqueado, mas o campo continua editável.
         </p>
@@ -716,7 +716,7 @@ const [periodo, setPeriodo] = useState<PeriodoPlano>('mensal')
       >
         <div className="flex flex-col gap-16">
           <GradePlanos period={periodo} onPeriodChange={setPeriodo} onSelect={(id, escolhido) => setEscolha(`${id}, ${escolhido}`)} />
-          <p aria-live="polite" className="min-h-20 text-center text-ds-footnote text-ds-fg-muted">
+          <p aria-live="polite" className="min-h-20 text-center text-ds-legenda text-ds-fg-muted">
             {escolha ? `Plano escolhido: ${escolha}` : ''}
           </p>
         </div>
@@ -902,7 +902,7 @@ import { FAQ } from '@/ds/patterns/FAQ'
             items={PERGUNTAS}
             contact={{ ...CONTATO, onAction: () => setChamado(true) }}
           />
-          <p aria-live="polite" className="min-h-20 text-ds-footnote text-ds-fg-muted">
+          <p aria-live="polite" className="min-h-20 text-ds-legenda text-ds-fg-muted">
             {chamado ? 'Ação disparada: contact.onAction()' : ''}
           </p>
         </div>
@@ -1277,7 +1277,7 @@ import { BentoFitcheck } from '@/ds/patterns/GridBento'
       >
         <div className="flex flex-col gap-12">
           <BentoFitcheck onStart={() => setComecou(true)} />
-          <p aria-live="polite" className="min-h-20 text-ds-footnote text-ds-fg-muted">
+          <p aria-live="polite" className="min-h-20 text-ds-legenda text-ds-fg-muted">
             {comecou ? 'Ação disparada: onStart()' : ''}
           </p>
         </div>
@@ -1341,7 +1341,7 @@ import { BarrasSubindo, ReguaMedindo } from '@/ds/patterns/bentoAnimacoes'
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
           As microanimações são decorativas e ficam fora da leitura de tela: o que conta está no título e na descrição de cada célula. Os loops param
           quando a célula sai da tela e não rodam com a preferência por menos movimento, caso em que a célula também não se eleva no hover.
         </p>

@@ -31,9 +31,9 @@ const variantes: Record<PillVariant, { base: string; clicavel: string; seleciona
 }
 
 const tamanhos: Record<PillSize, { caixa: string; comRemover: string; icone: 14 | 16; remover: string }> = {
-  sm: { caixa: 'h-28 gap-6 px-10 text-ds-caption1', comRemover: 'pr-4', icone: 14, remover: 'size-20' },
-  md: { caixa: 'h-32 gap-6 px-12 text-ds-footnote', comRemover: 'pr-6', icone: 14, remover: 'size-20' },
-  lg: { caixa: 'h-40 gap-8 px-16 text-ds-subheadline', comRemover: 'pr-8', icone: 16, remover: 'size-24' },
+  sm: { caixa: 'h-28 gap-6 px-10 text-ds-pequeno', comRemover: 'pr-4', icone: 14, remover: 'size-20' },
+  md: { caixa: 'h-32 gap-6 px-12 text-ds-legenda', comRemover: 'pr-6', icone: 14, remover: 'size-20' },
+  lg: { caixa: 'h-40 gap-8 px-16 text-ds-legenda', comRemover: 'pr-8', icone: 16, remover: 'size-24' },
 }
 
 // Mola curta e seca: o toque responde sem quicar.

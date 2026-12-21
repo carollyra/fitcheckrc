@@ -48,9 +48,9 @@ const pontos: Record<Tom, string> = {
 }
 
 const tamanhos: Record<BadgeSize, { caixa: string; ponto: string }> = {
-  sm: { caixa: 'h-20 gap-4 px-6 text-ds-caption2', ponto: 'size-4' },
-  md: { caixa: 'h-24 gap-6 px-8 text-ds-caption1', ponto: 'size-6' },
-  lg: { caixa: 'h-28 gap-6 px-10 text-ds-footnote', ponto: 'size-6' },
+  sm: { caixa: 'h-20 gap-4 px-6 text-ds-pequeno', ponto: 'size-4' },
+  md: { caixa: 'h-24 gap-6 px-8 text-ds-pequeno', ponto: 'size-6' },
+  lg: { caixa: 'h-28 gap-6 px-10 text-ds-legenda', ponto: 'size-6' },
 }
 
 export type BadgeProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {

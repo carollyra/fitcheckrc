@@ -7,9 +7,9 @@ export type EmptyStateVariant = 'no-data' | 'no-results' | 'error'
 export type EmptyStateSize = 'sm' | 'md' | 'lg'
 
 const tamanhos: Record<EmptyStateSize, { caixa: string; desenho: number; titulo: string; texto: string; vao: string }> = {
-  sm: { caixa: 'gap-12 px-16 py-24', desenho: 80, titulo: 'text-ds-subheadline font-semibold', texto: 'text-ds-footnote', vao: 'mt-4' },
-  md: { caixa: 'gap-16 px-24 py-40', desenho: 120, titulo: 'text-ds-title3', texto: 'text-ds-subheadline', vao: 'mt-8' },
-  lg: { caixa: 'gap-20 px-24 py-64', desenho: 160, titulo: 'text-ds-title1', texto: 'text-ds-body', vao: 'mt-12' },
+  sm: { caixa: 'gap-12 px-16 py-24', desenho: 80, titulo: 'text-ds-legenda font-semibold', texto: 'text-ds-legenda', vao: 'mt-4' },
+  md: { caixa: 'gap-16 px-24 py-40', desenho: 120, titulo: 'text-ds-texto-grande font-semibold', texto: 'text-ds-legenda', vao: 'mt-8' },
+  lg: { caixa: 'gap-20 px-24 py-64', desenho: 160, titulo: 'text-ds-titulo-card', texto: 'text-ds-corpo', vao: 'mt-12' },
 }
 
 export type EmptyStateProps = {

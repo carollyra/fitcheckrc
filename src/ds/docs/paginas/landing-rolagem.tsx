@@ -43,7 +43,7 @@ function CenaNota({ t }: { t: MotionValue<number> }) {
   return (
     <div className="flex h-full flex-col justify-center gap-12 p-20">
       <p className="ds-rotulo">Aderência</p>
-      <motion.p className="text-ds-h3 text-ds-fg tabular-nums">{nota}</motion.p>
+      <motion.p className="text-ds-subtitulo text-ds-fg tabular-nums">{nota}</motion.p>
       <div className="h-4 overflow-hidden rounded-ds-full bg-ds-bg-muted">
         <motion.div style={{ scaleX: cheio }} className="h-full origin-left bg-ds-brand" />
       </div>
@@ -69,7 +69,7 @@ const etapas: EtapaPalco[] = [
 function CenaNota({ t }: { t: MotionValue<number> }) {
   const cheio = useTrecho(t, 0.1, 0.8)
   const nota = useTransform(cheio, (v) => Math.round(v * 86))
-  return <motion.p className="text-ds-h3 tabular-nums">{nota}</motion.p>
+  return <motion.p className="text-ds-subtitulo tabular-nums">{nota}</motion.p>
 }
 
 <PalcoRolagem
@@ -109,7 +109,7 @@ function Demonstracao({ border }: { border: 'hairline' | 'destaque' }) {
     >
       <div className="flex h-200 flex-col items-center justify-center gap-8 text-center">
         <p className="ds-rotulo">Role dentro deste quadro</p>
-        <p className="text-ds-subheadline text-ds-fg-muted">O palco prende quando chega ao topo e solta depois da última etapa.</p>
+        <p className="text-ds-legenda text-ds-fg-muted">O palco prende quando chega ao topo e solta depois da última etapa.</p>
       </div>
       <PalcoRolagem steps={ETAPAS} renderCard={cenaDoExemplo} scrollContainer={rolavel} cardHeight={220} stepLength={90} border={border} label="Etapas do exemplo" />
       <div className="flex h-200 items-center justify-center">
@@ -172,7 +172,7 @@ function PaginaPalcoRolagem() {
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
           Os títulos são botões numa lista, com aria-current na etapa atual, e levam a rolagem até a etapa. As cenas fora de vista saem do teclado e dos leitores de
           tela. Com prefers-reduced-motion não há palco preso: as etapas aparecem empilhadas, cada cena recebe o progresso parado em 1 e static verdadeiro, para
           mostrar o estado final.

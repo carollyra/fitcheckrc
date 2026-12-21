@@ -167,7 +167,7 @@ export function Popover({ children, content, placement = 'bottom', arrow = false
               transition={reduzir ? transicao(0.12) : molaSuave}
               style={{ top: lugar?.top ?? 0, left: lugar?.left ?? 0, transformOrigin: origem[lado], maxWidth: 'calc(100vw - 16px)' }}
               className={cn(
-                'fixed w-max rounded-ds-md border border-ds-border bg-ds-surface-raised p-16 font-ds-sans text-ds-subheadline text-ds-fg shadow-ds-3 outline-none',
+                'fixed w-max rounded-ds-md border border-ds-border bg-ds-surface-raised p-16 font-ds-sans text-ds-legenda text-ds-fg shadow-ds-3 outline-none',
                 /* Aberto de dentro de um modal, precisa ficar na camada dele. */
                 sobreModal ? 'z-(--ds-z-modal)' : 'z-(--ds-z-dropdown)',
                 className,

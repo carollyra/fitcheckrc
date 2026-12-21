@@ -15,9 +15,9 @@ export type BreadcrumbItem = {
 export type BreadcrumbsSize = 'sm' | 'md' | 'lg'
 
 const tamanhos: Record<BreadcrumbsSize, { texto: string; vao: string; icone: 14 | 16; altura: string }> = {
-  sm: { texto: 'text-ds-caption1', vao: 'gap-4', icone: 14, altura: 'min-h-24' },
-  md: { texto: 'text-ds-footnote', vao: 'gap-6', icone: 14, altura: 'min-h-28' },
-  lg: { texto: 'text-ds-subheadline', vao: 'gap-8', icone: 16, altura: 'min-h-32' },
+  sm: { texto: 'text-ds-pequeno', vao: 'gap-4', icone: 14, altura: 'min-h-24' },
+  md: { texto: 'text-ds-legenda', vao: 'gap-6', icone: 14, altura: 'min-h-28' },
+  lg: { texto: 'text-ds-legenda', vao: 'gap-8', icone: 16, altura: 'min-h-32' },
 }
 
 export type BreadcrumbsProps = {

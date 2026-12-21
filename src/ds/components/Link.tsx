@@ -18,9 +18,9 @@ const variantes: Record<LinkVariant, string> = {
 }
 
 const tamanhos: Record<LinkSize, { texto: string; icone: 14 | 16 }> = {
-  sm: { texto: 'text-ds-footnote', icone: 14 },
-  md: { texto: 'text-ds-subheadline', icone: 14 },
-  lg: { texto: 'text-ds-body', icone: 16 },
+  sm: { texto: 'text-ds-legenda', icone: 14 },
+  md: { texto: 'text-ds-legenda', icone: 14 },
+  lg: { texto: 'text-ds-corpo', icone: 16 },
 }
 
 export type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & {

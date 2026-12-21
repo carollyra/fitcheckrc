@@ -35,21 +35,21 @@ function Cena({ children }: { children: ReactNode }) {
       <div className="relative flex flex-col gap-24 p-24 md:flex-row md:items-center md:justify-between md:p-48">
         <div className="flex max-w-ds-prosa flex-col gap-12">
           <span className="ds-rotulo">Análise · CV-0427</span>
-          <h3 className="text-ds-h5 text-ds-fg md:text-ds-h4">
+          <h3 className="text-ds-texto-grande font-semibold text-ds-fg md:text-ds-titulo-card">
             Seu currículo, <span className="ds-destaque">sob medida</span> para a vaga
           </h3>
-          <p className="text-ds-subheadline text-ds-fg-muted" style={{ maxWidth: 400 }}>
+          <p className="text-ds-legenda text-ds-fg-muted" style={{ maxWidth: 400 }}>
             O Fitcheck compara cada linha com o que a vaga pede e mostra onde ajustar.
           </p>
         </div>
         <div className="flex w-full shrink-0 flex-col gap-12 rounded-ds-md border border-ds-border bg-ds-surface p-16 shadow-ds-2 md:w-240">
           <span className="ds-rotulo">Aderência</span>
           <span className="flex items-baseline gap-4">
-            <span className="text-ds-h4 font-medium text-ds-fg">92</span>
-            <span className="text-ds-footnote text-ds-fg-subtle">/100</span>
+            <span className="text-ds-titulo-card font-medium text-ds-fg">92</span>
+            <span className="text-ds-legenda text-ds-fg-subtle">/100</span>
           </span>
           <div className="ds-costura" />
-          <span className="text-ds-footnote text-ds-fg-muted">14 de 16 palavras da vaga presentes.</span>
+          <span className="text-ds-legenda text-ds-fg-muted">14 de 16 palavras da vaga presentes.</span>
         </div>
       </div>
     </div>
@@ -445,7 +445,7 @@ import { FundoAura } from '@/ds/fundos/FundoAura'
       </Secao>
 
       <Secao titulo="Movimento">
-        <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-muted">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-muted">
           Cada mancha faz um percurso curto em 19 a 30 segundos, só com transform. Com movimento reduzido, ficam paradas.
         </p>
       </Secao>
@@ -490,7 +490,7 @@ import { Brilho } from '@/ds/formas/Brilho'
             ]}
           />
           <div className="relative flex items-center gap-12">
-            <span className="text-ds-title2 text-ds-fg">3 trechos reescritos</span>
+            <span className="text-ds-texto-grande font-semibold text-ds-fg">3 trechos reescritos</span>
             <Brilho size={24} variant="vinho" twinkle={pisca === 'sim'} />
             <Brilho size={12} twinkle={pisca === 'sim'} delay={0.8} className="-ml-6 self-start" />
           </div>
@@ -564,7 +564,7 @@ import { FormaPilula } from '@/ds/formas/FormaPilula'
           <div className="relative flex h-144 w-full items-center justify-center" style={{ maxWidth: 320 }}>
             <FormaPilula width={220} height={64} variant={variante} rotate={-8} className="absolute" />
             <FormaPilula width={160} height={48} filled rotate={4} className="absolute" />
-            <span className="relative text-ds-footnote text-ds-fg-muted">design system</span>
+            <span className="relative text-ds-legenda text-ds-fg-muted">design system</span>
           </div>
         </div>
       </Exemplo>
@@ -636,7 +636,7 @@ import { Marcador } from '@/ds/formas/Marcador'
               {forma === 'cantos' && <Marcador shape="cantos" offset={8} size={10} />}
               {forma === 'mira' && <Marcador shape="mira" className="absolute -top-12 -right-12" />}
               <span className="ds-rotulo">Resumo</span>
-              <p className="mt-4 text-ds-footnote text-ds-fg-muted">Designer de produto com 6 anos em fintechs, com foco em onboarding e métricas de ativação.</p>
+              <p className="mt-4 text-ds-legenda text-ds-fg-muted">Designer de produto com 6 anos em fintechs, com foco em onboarding e métricas de ativação.</p>
             </div>
             {forma === 'cota' && <Marcador shape="cota" label="320 px" />}
           </div>

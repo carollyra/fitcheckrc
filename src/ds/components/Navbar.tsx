@@ -31,7 +31,7 @@ export type NavbarProps = {
 }
 
 const classeLink =
-  'ds-foco inline-flex items-center whitespace-nowrap rounded-ds-xs text-ds-button transition-colors duration-200 ease-ds hover:text-ds-fg'
+  'ds-foco inline-flex items-center whitespace-nowrap rounded-ds-xs text-ds-legenda transition-colors duration-200 ease-ds hover:text-ds-fg'
 
 function ItemDeLink({ link, className, aoClicar }: { link: NavbarLink; className?: string; aoClicar?: () => void }) {
   const props = {
@@ -98,7 +98,7 @@ export function Navbar({ brand, links = [], actions, fixed = true, label = 'Prin
       )}
     >
       <div className="relative">
-        <div className="flex items-center gap-28 rounded-[16px] bg-ds-glass py-10 pr-10 pl-[22px] text-ds-button shadow-ds-2 backdrop-blur-[16px]">
+        <div className="flex items-center gap-28 rounded-[16px] bg-ds-glass py-10 pr-10 pl-[22px] text-ds-legenda shadow-ds-2 backdrop-blur-[16px]">
           <div className="flex shrink-0 items-center">{brand}</div>
 
           {links.length > 0 && (
@@ -145,7 +145,7 @@ export function Navbar({ brand, links = [], actions, fixed = true, label = 'Prin
                   <ul role="list" className="flex flex-col">
                     {links.map((link) => (
                       <li key={link.label}>
-                        <ItemDeLink link={link} className="h-44 w-full px-14 text-ds-callout" aoClicar={() => fechar(false)} />
+                        <ItemDeLink link={link} className="h-44 w-full px-14 text-ds-corpo" aoClicar={() => fechar(false)} />
                       </li>
                     ))}
                   </ul>

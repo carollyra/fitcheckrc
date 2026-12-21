@@ -19,9 +19,9 @@ export type TabItem = {
 }
 
 const tamanhos: Record<TabsSize, { underline: string; pill: string; icone: 14 | 16 | 20 }> = {
-  sm: { underline: 'h-32 gap-6 px-4 text-ds-footnote', pill: 'h-28 gap-6 px-12 text-ds-footnote', icone: 14 },
-  md: { underline: 'h-40 gap-8 px-4 text-ds-subheadline', pill: 'h-32 gap-6 px-14 text-ds-subheadline', icone: 16 },
-  lg: { underline: 'h-48 gap-8 px-4 text-ds-callout', pill: 'h-40 gap-8 px-20 text-ds-callout', icone: 20 },
+  sm: { underline: 'h-32 gap-6 px-4 text-ds-legenda', pill: 'h-28 gap-6 px-12 text-ds-legenda', icone: 14 },
+  md: { underline: 'h-40 gap-8 px-4 text-ds-legenda', pill: 'h-32 gap-6 px-14 text-ds-legenda', icone: 16 },
+  lg: { underline: 'h-48 gap-8 px-4 text-ds-corpo', pill: 'h-40 gap-8 px-20 text-ds-corpo', icone: 20 },
 }
 
 export type TabsProps = {
@@ -124,7 +124,7 @@ export function Tabs({ items, value, defaultValue, onValueChange, variant = 'und
                   {item.count !== undefined && (
                     <span
                       className={cn(
-                        'rounded-ds-xs px-6 text-ds-caption2 font-medium transition-colors duration-200 ease-ds',
+                        'rounded-ds-xs px-6 text-ds-pequeno font-medium transition-colors duration-200 ease-ds',
                         selecionada ? 'bg-ds-brand-subtle text-ds-brand-fg' : 'bg-ds-bg-muted text-ds-fg-muted',
                         variant === 'pill' && !selecionada && 'bg-ds-border',
                         item.disabled && 'text-ds-fg-disabled',
@@ -153,7 +153,7 @@ export function Tabs({ items, value, defaultValue, onValueChange, variant = 'und
           id={`${id}-painel-${ativa.value}`}
           aria-labelledby={`${id}-aba-${ativa.value}`}
           tabIndex={0}
-          className="ds-foco rounded-ds-sm text-ds-subheadline text-ds-fg-secondary"
+          className="ds-foco rounded-ds-sm text-ds-legenda text-ds-fg-secondary"
         >
           {ativa.content}
         </div>

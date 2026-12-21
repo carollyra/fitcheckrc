@@ -5,9 +5,9 @@ import { cn } from '../../lib/cn'
 export type MarcaSize = 'sm' | 'md' | 'lg'
 
 const tamanhos: Record<MarcaSize, { simbolo: number; texto: string; vao: string }> = {
-  sm: { simbolo: 18, texto: 'text-ds-subheadline', vao: 'gap-6' },
-  md: { simbolo: 22, texto: 'text-ds-headline', vao: 'gap-8' },
-  lg: { simbolo: 28, texto: 'text-ds-title3', vao: 'gap-10' },
+  sm: { simbolo: 18, texto: 'text-ds-legenda', vao: 'gap-6' },
+  md: { simbolo: 22, texto: 'text-ds-corpo font-semibold', vao: 'gap-8' },
+  lg: { simbolo: 28, texto: 'text-ds-texto-grande font-semibold', vao: 'gap-10' },
 }
 
 export type MarcaProps = {

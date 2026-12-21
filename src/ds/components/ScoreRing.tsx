@@ -6,9 +6,9 @@ export type ScoreRingSize = 'sm' | 'md' | 'lg'
 export type ScoreRingTone = 'auto' | 'brand' | 'neutral' | 'success' | 'warning' | 'danger'
 
 const tamanhos: Record<ScoreRingSize, { lado: number; traco: number; numero: string; maximo: string; rotulo: string }> = {
-  sm: { lado: 48, traco: 4, numero: 'text-ds-subheadline', maximo: 'text-ds-caption2', rotulo: 'text-ds-caption1' },
-  md: { lado: 80, traco: 6, numero: 'text-ds-title1', maximo: 'text-ds-caption2', rotulo: 'text-ds-footnote' },
-  lg: { lado: 120, traco: 8, numero: 'text-ds-h3', maximo: 'text-ds-caption1', rotulo: 'text-ds-footnote' },
+  sm: { lado: 48, traco: 4, numero: 'text-ds-legenda', maximo: 'text-ds-pequeno', rotulo: 'text-ds-pequeno' },
+  md: { lado: 80, traco: 6, numero: 'text-ds-titulo-card', maximo: 'text-ds-pequeno', rotulo: 'text-ds-legenda' },
+  lg: { lado: 120, traco: 8, numero: 'text-ds-subtitulo', maximo: 'text-ds-pequeno', rotulo: 'text-ds-legenda' },
 }
 
 const tons: Record<Exclude<ScoreRingTone, 'auto'>, string> = {

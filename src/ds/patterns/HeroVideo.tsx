@@ -15,7 +15,7 @@ export type HeroVideoProps = {
   description?: ReactNode
   /** Chamada abaixo do texto, normalmente um Button `light`. */
   action?: ReactNode
-  /** Legenda manuscrita que aparece quando o vídeo já virou card. */
+  /** Legenda que aparece abaixo do vídeo quando ele já virou card. */
   caption?: ReactNode
   /** Id do título, para `aria-labelledby` de fora. */
   titleId?: string
@@ -81,10 +81,10 @@ export function HeroVideo({ id, sources, poster, title, description, action, cap
 
   const texto = (
     <>
-      <h1 id={titleId} className="m-0 text-[36px] text-ds-gray-0 leading-none font-semibold tracking-[-0.035em] text-balance @tela-md:text-[64px] @tela-lg:text-ds-display">
+      <h1 id={titleId} className="m-0 text-[36px] text-ds-gray-0 leading-none font-semibold tracking-[-0.035em] text-balance @tela-md:text-[64px] @tela-lg:text-ds-hero">
         {title}
       </h1>
-      {description && <p className="mx-auto mt-[22px] mb-[30px] max-w-[560px] text-ds-body text-ds-gray-0 opacity-90 @tela-md:text-ds-lead">{description}</p>}
+      {description && <p className="mx-auto mt-[22px] mb-[30px] max-w-[560px] text-ds-corpo text-ds-gray-0 opacity-90 @tela-md:text-ds-texto-grande">{description}</p>}
       {action}
     </>
   )
@@ -122,7 +122,7 @@ export function HeroVideo({ id, sources, poster, title, description, action, cap
         {caption && (
           <motion.p
             style={{ opacity: opacidadeLegenda }}
-            className="absolute bottom-[7vh] left-1/2 z-3 m-0 w-max max-w-[calc(100%-48px)] -translate-x-1/2 text-center font-ds-manuscrita text-[22px] leading-normal font-semibold text-ds-fg @tela-md:text-[30px]"
+            className="absolute bottom-[7vh] left-1/2 z-3 m-0 w-max max-w-[calc(100%-48px)] -translate-x-1/2 text-center text-ds-corpo text-ds-fg-muted"
           >
             {caption}
           </motion.p>

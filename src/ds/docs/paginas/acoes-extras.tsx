@@ -52,7 +52,7 @@ const [visao, setVisao] = useState('curriculo')
       >
         <div className="flex flex-col items-center gap-16">
           <SegmentedControl aria-label="O que mostrar" options={VISOES} value={visao} onValueChange={setVisao} />
-          <p aria-live="polite" className="text-ds-footnote text-ds-fg-muted">
+          <p aria-live="polite" className="text-ds-legenda text-ds-fg-muted">
             Mostrando: {VISOES.find((opcao) => opcao.value === visao)?.label}
           </p>
         </div>
@@ -109,7 +109,7 @@ const [visao, setVisao] = useState('curriculo')
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
           É um radiogroup: Tab entra no item marcado, as setas trocam a escolha e dão a volta, Home e End vão às pontas. O grupo precisa
           de aria-label ou aria-labelledby. Em itens só de ícone, o label vira o nome acessível.
         </p>
@@ -178,7 +178,7 @@ const [modelos, setModelos] = useState<string[]>(['remoto'])
       >
         <div className="flex flex-col items-center gap-16">
           <ToggleGroup type="multiple" aria-label="Modelo de trabalho" options={MODELOS} value={modelos} onValueChange={setModelos} />
-          <p aria-live="polite" className="text-ds-footnote text-ds-fg-muted">
+          <p aria-live="polite" className="text-ds-legenda text-ds-fg-muted">
             {modelos.length === 0 ? 'Qualquer modelo de trabalho' : `${modelos.length} de ${MODELOS.length} modelos no filtro`}
           </p>
         </div>
@@ -244,7 +244,7 @@ const [modelos, setModelos] = useState<string[]>(['remoto'])
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
           O contêiner tem role group e cada botão informa o estado por aria-pressed. Tab passa por todos os botões, Espaço e Enter
           alternam. Itens desabilitados continuam alcançáveis e são anunciados como indisponíveis.
         </p>

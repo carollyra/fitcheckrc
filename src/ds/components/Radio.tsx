@@ -18,9 +18,9 @@ type Grupo = {
 const ContextoDoGrupo = createContext<Grupo | null>(null)
 
 const tamanhos: Record<RadioSize, { circulo: string; miolo: string; rotulo: string; descricao: string; vao: string }> = {
-  sm: { circulo: 'mt-px size-16', miolo: 'size-6', rotulo: 'text-ds-footnote', descricao: 'text-ds-caption1', vao: 'gap-8' },
-  md: { circulo: 'size-20', miolo: 'size-8', rotulo: 'text-ds-subheadline', descricao: 'text-ds-footnote', vao: 'gap-10' },
-  lg: { circulo: 'size-24', miolo: 'size-10', rotulo: 'text-ds-callout pt-px', descricao: 'text-ds-subheadline', vao: 'gap-12' },
+  sm: { circulo: 'mt-px size-16', miolo: 'size-6', rotulo: 'text-ds-legenda', descricao: 'text-ds-pequeno', vao: 'gap-8' },
+  md: { circulo: 'size-20', miolo: 'size-8', rotulo: 'text-ds-legenda', descricao: 'text-ds-legenda', vao: 'gap-10' },
+  lg: { circulo: 'size-24', miolo: 'size-10', rotulo: 'text-ds-corpo pt-px', descricao: 'text-ds-legenda', vao: 'gap-12' },
 }
 
 export type RadioGroupProps = {

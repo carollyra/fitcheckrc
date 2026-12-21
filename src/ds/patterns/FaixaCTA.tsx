@@ -85,10 +85,10 @@ export function FaixaCTA({
       >
         <div className={cn('flex flex-col gap-16', centro && 'items-center')}>
           {eyebrow && <p className="ds-rotulo">{eyebrow}</p>}
-          <Titulo id={idTitulo} className="max-w-ds-prosa text-ds-h4 text-balance text-ds-fg @min-[640px]:text-ds-h2">
+          <Titulo id={idTitulo} className="max-w-ds-prosa text-ds-titulo-card text-balance text-ds-fg @min-[640px]:text-ds-subtitulo">
             {comDestaque(title, highlight)}
           </Titulo>
-          {description && <p className="max-w-ds-prosa text-ds-body text-pretty text-ds-fg-muted">{description}</p>}
+          {description && <p className="max-w-ds-prosa text-ds-corpo text-pretty text-ds-fg-muted">{description}</p>}
         </div>
 
         <div className={cn('flex flex-col gap-14', centro && 'items-center')}>
@@ -102,7 +102,7 @@ export function FaixaCTA({
               </Button>
             )}
           </div>
-          {note && <p className="text-ds-caption1 text-ds-fg-subtle">{note}</p>}
+          {note && <p className="text-ds-pequeno text-ds-fg-subtle">{note}</p>}
         </div>
       </div>
     </section>

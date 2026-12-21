@@ -98,7 +98,7 @@ export function FotoFlutuante({
             <Placeholder src={src} alt={alt} initials={initials} meta={meta} tone={tone} pattern={pattern} bleed={parallax * 2} />
           </motion.div>
         </div>
-        {caption && <figcaption className="truncate px-4 pb-2 text-ds-caption2 text-ds-fg-subtle">{caption}</figcaption>}
+        {caption && <figcaption className="truncate px-4 pb-2 text-ds-pequeno text-ds-fg-subtle">{caption}</figcaption>}
       </motion.figure>
     </div>
   )

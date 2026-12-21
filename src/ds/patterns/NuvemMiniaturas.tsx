@@ -34,7 +34,7 @@ export function MiniCurriculo({ finish = 'papel', docId = 'CV-0427', score = 86,
   const material = materiais[finish]
   return (
     <div className={cn('flex h-160 w-112 flex-col gap-8 rounded-ds-sm p-10 shadow-ds-2', material.folha, material.tinta, className)}>
-      <div className={cn('flex items-center justify-between text-ds-caption2', material.suave)}>
+      <div className={cn('flex items-center justify-between text-ds-pequeno', material.suave)}>
         <span>{docId}</span>
         <span className={cn('font-medium', material.tinta)}>{score}</span>
       </div>
@@ -71,8 +71,8 @@ export function MiniVaga({ title, detail, className }: MiniVagaProps) {
   return (
     <div className={cn('flex w-160 flex-col gap-6 rounded-ds-sm border border-ds-border bg-ds-surface p-12 shadow-ds-1', className)}>
       <span className="ds-rotulo">Vaga</span>
-      <span className="text-ds-footnote font-medium text-ds-fg">{title}</span>
-      {detail && <span className="text-ds-caption2 text-ds-fg-muted">{detail}</span>}
+      <span className="text-ds-legenda font-medium text-ds-fg">{title}</span>
+      {detail && <span className="text-ds-pequeno text-ds-fg-muted">{detail}</span>}
     </div>
   )
 }
@@ -82,7 +82,7 @@ export function MiniChipAcao({ children, className }: { children: ReactNode; cla
   return (
     <span
       className={cn(
-        'inline-flex h-28 items-center gap-6 rounded-ds-full bg-ds-surface-inverse px-12 text-ds-caption1 font-medium whitespace-nowrap text-ds-fg-inverse shadow-ds-2',
+        'inline-flex h-28 items-center gap-6 rounded-ds-full bg-ds-surface-inverse px-12 text-ds-pequeno font-medium whitespace-nowrap text-ds-fg-inverse shadow-ds-2',
         className,
       )}
     >
@@ -99,7 +99,7 @@ export function MiniArquivo({ name, className }: { name: string; className?: str
   return (
     <span
       className={cn(
-        'inline-flex h-36 items-center gap-8 rounded-ds-sm border border-ds-border bg-ds-surface pr-12 pl-8 text-ds-caption1 whitespace-nowrap text-ds-fg shadow-ds-1',
+        'inline-flex h-36 items-center gap-8 rounded-ds-sm border border-ds-border bg-ds-surface pr-12 pl-8 text-ds-pequeno whitespace-nowrap text-ds-fg shadow-ds-1',
         className,
       )}
     >
@@ -116,7 +116,7 @@ export function MiniContagem({ children, className }: { children: ReactNode; cla
   return (
     <span
       className={cn(
-        'inline-flex h-24 items-center rounded-ds-full border border-ds-border-strong bg-ds-bg-subtle px-10 text-ds-caption1 font-medium whitespace-nowrap text-ds-fg-secondary',
+        'inline-flex h-24 items-center rounded-ds-full border border-ds-border-strong bg-ds-bg-subtle px-10 text-ds-pequeno font-medium whitespace-nowrap text-ds-fg-secondary',
         className,
       )}
     >

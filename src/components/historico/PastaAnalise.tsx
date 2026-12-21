@@ -78,7 +78,7 @@ export function PastaAnalise({ nota, tom = 'success', ilustracao = false, classN
               <rect x="27.82" y="66.62" width="102.12" height="9.76" rx="3" className={c.destaque} />
               <rect x="32.4" y="69.81" width="93.11" height="3.76" rx="0.75" className={c.linha} />
               {ilustracao ? (
-                <text x="116.84" y="49" fontSize="9" className="fill-primary-500 font-display">
+                <text x="116.84" y="49" fontSize="9" className="fill-primary-500">
                   ✦
                 </text>
               ) : (

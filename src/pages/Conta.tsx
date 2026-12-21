@@ -64,12 +64,12 @@ export function Conta() {
             <div className="flex flex-col items-center gap-12 text-center">
               <span
                 aria-hidden="true"
-                className="flex size-64 items-center justify-center rounded-full bg-primary-50 font-display text-title text-primary-500"
+                className="flex size-64 items-center justify-center rounded-full bg-primary-50 text-title text-primary-500"
               >
                 {nome[0].toUpperCase()}
               </span>
               <div className="flex min-w-0 flex-col gap-4">
-                <h1 className="truncate font-display text-title text-neutral-900">{nome}</h1>
+                <h1 className="truncate text-title text-neutral-900">{nome}</h1>
                 {usuario.email && <p className="truncate text-body-sm text-neutral-500">{usuario.email}</p>}
               </div>
             </div>
@@ -114,7 +114,7 @@ export function Conta() {
                         </p>
                         <p className="text-caption text-primary-600">Análises ilimitadas, todo dia</p>
                       </div>
-                      <Button size="xs" className="font-display font-normal" onClick={() => atualizar({ plano: 'pro', proDesde: new Date().toISOString() })}>
+                      <Button size="xs" className="font-normal" onClick={() => atualizar({ plano: 'pro', proDesde: new Date().toISOString() })}>
                         Assinar Pro
                       </Button>
                     </div>

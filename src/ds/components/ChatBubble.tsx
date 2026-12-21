@@ -61,9 +61,9 @@ export function ChatBubble({
       className={cn('flex w-full flex-col gap-6', doUsuario ? 'items-end' : 'items-start', className)}
     >
       {(name || time) && (
-        <p className={cn('flex items-baseline gap-6 text-ds-caption1 text-ds-fg-muted', recuo)}>
+        <p className={cn('flex items-baseline gap-6 text-ds-pequeno text-ds-fg-muted', recuo)}>
           {name && <span className="font-medium text-ds-fg-secondary">{name}</span>}
-          {time && <time className="text-ds-caption2 text-ds-fg-subtle">{time}</time>}
+          {time && <time className="text-ds-pequeno text-ds-fg-subtle">{time}</time>}
         </p>
       )}
 
@@ -77,7 +77,7 @@ export function ChatBubble({
             <span
               aria-hidden="true"
               className={cn(
-                'flex size-32 shrink-0 items-center justify-center rounded-ds-full text-ds-footnote font-medium text-ds-fg',
+                'flex size-32 shrink-0 items-center justify-center rounded-ds-full text-ds-legenda font-medium text-ds-fg',
                 doUsuario ? 'border border-ds-border bg-ds-bg-muted' : 'border border-ds-brand bg-ds-brand-subtle text-ds-brand-fg',
               )}
             >
@@ -100,7 +100,7 @@ export function ChatBubble({
           </div>
         ) : (
           children && (
-            <div data-chat-balao className={cn('max-w-4/5 min-w-0 rounded-ds-lg px-16 py-10 text-ds-subheadline wrap-break-word', baloes[author])}>
+            <div data-chat-balao className={cn('max-w-4/5 min-w-0 rounded-ds-lg px-16 py-10 text-ds-legenda wrap-break-word', baloes[author])}>
               {!name && <span className="sr-only">{quem}: </span>}
               {children}
             </div>
@@ -119,8 +119,8 @@ export function ChatBubble({
                 <Icon icon={DocumentText} size={16} />
               </span>
               <span className="flex min-w-0 flex-col">
-                <span className="truncate text-ds-footnote font-medium text-ds-fg">{anexo.name}</span>
-                {anexo.meta && <span className="text-ds-caption2 text-ds-fg-subtle">{anexo.meta}</span>}
+                <span className="truncate text-ds-legenda font-medium text-ds-fg">{anexo.name}</span>
+                {anexo.meta && <span className="text-ds-pequeno text-ds-fg-subtle">{anexo.meta}</span>}
               </span>
             </li>
           ))}

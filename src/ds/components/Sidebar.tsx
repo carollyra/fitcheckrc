@@ -48,7 +48,7 @@ export type SidebarProps = {
 type Dica = { texto: string; topo: number; esquerda: number }
 
 const classeItem =
-  'ds-foco group/item relative flex h-36 w-full cursor-pointer items-center gap-10 rounded-ds-sm text-left text-ds-footnote transition-colors duration-200 ease-ds select-none ' +
+  'ds-foco group/item relative flex h-36 w-full cursor-pointer items-center gap-10 rounded-ds-sm text-left text-ds-legenda transition-colors duration-200 ease-ds select-none ' +
   'aria-disabled:cursor-not-allowed aria-disabled:text-ds-fg-disabled aria-disabled:hover:bg-transparent'
 
 /** Navegação lateral agrupada, com grupos que recolhem e um modo estreito só com ícones. */
@@ -115,7 +115,7 @@ export function Sidebar({ groups, collapsed = false, onCollapsedChange, header, 
           <div
             aria-hidden="true"
             style={{ top: dica.topo, left: dica.esquerda }}
-            className="pointer-events-none fixed z-(--ds-z-tooltip) -translate-y-1/2 rounded-ds-xs bg-ds-surface-inverse px-8 py-4 font-ds-sans text-ds-caption1 font-medium whitespace-nowrap text-ds-fg-inverse shadow-ds-2"
+            className="pointer-events-none fixed z-(--ds-z-tooltip) -translate-y-1/2 rounded-ds-xs bg-ds-surface-inverse px-8 py-4 font-ds-sans text-ds-pequeno font-medium whitespace-nowrap text-ds-fg-inverse shadow-ds-2"
           >
             {dica.texto}
           </div>,
@@ -215,7 +215,7 @@ function Item({ item, recolhida, aoEntrar, aoSair }: ItemProps) {
       {item.badge !== undefined && (
         <span
           className={cn(
-            'shrink-0 rounded-ds-xs text-ds-caption2 font-medium',
+            'shrink-0 rounded-ds-xs text-ds-pequeno font-medium',
             recolhida && 'sr-only',
             numero ? 'min-w-20 bg-ds-border px-6 py-2 text-center text-ds-fg-secondary' : 'bg-ds-brand-subtle px-6 py-2 text-ds-brand-fg',
             item.disabled && 'bg-ds-bg-muted text-ds-fg-disabled',

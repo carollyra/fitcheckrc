@@ -100,11 +100,11 @@ export function Sheet({ open, onOpenChange, side = 'right', size = 'md', title, 
             )}
             <div className={cn('flex items-start gap-16 px-24 pb-4', embaixo ? 'pt-4' : 'pt-24')}>
               <div className="flex min-w-0 flex-1 flex-col gap-6">
-                <h2 id={`${id}-titulo`} className="text-ds-title3 text-ds-fg">
+                <h2 id={`${id}-titulo`} className="text-ds-texto-grande font-semibold text-ds-fg">
                   {title}
                 </h2>
                 {description && (
-                  <p id={`${id}-descricao`} className="text-ds-subheadline text-ds-fg-muted">
+                  <p id={`${id}-descricao`} className="text-ds-legenda text-ds-fg-muted">
                     {description}
                   </p>
                 )}
@@ -118,7 +118,7 @@ export function Sheet({ open, onOpenChange, side = 'right', size = 'md', title, 
                 <Icon icon={Add} size={24} className="rotate-45" />
               </button>
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto px-24 py-16 text-ds-subheadline text-ds-fg-secondary">{children}</div>
+            <div className="min-h-0 flex-1 overflow-y-auto px-24 py-16 text-ds-legenda text-ds-fg-secondary">{children}</div>
             {footer && <div className="flex flex-col-reverse gap-8 border-t border-ds-border px-24 py-16 sm:flex-row sm:justify-end">{footer}</div>}
           </motion.div>
         </div>

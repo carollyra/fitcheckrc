@@ -129,7 +129,7 @@ function BotaoDesfazer({ titulo, rotulo, onClick }: { titulo: string; rotulo: st
       data-item
       onClick={onClick}
       aria-label={`${rotulo}: ${titulo}`}
-      className="cursor-pointer whitespace-nowrap rounded-xs font-display text-label text-neutral-500 transition-colors duration-200 ease-apple hover:text-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-400"
+      className="cursor-pointer whitespace-nowrap rounded-xs text-label text-neutral-500 transition-colors duration-200 ease-apple hover:text-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-400"
     >
       Desfazer
     </button>

@@ -49,12 +49,12 @@ export function Progress({ value, max = 100, steps, size = 'md', tone = 'neutral
   return (
     <div className={cn('flex w-full flex-col gap-8', className)}>
       {(label || (showValue && !indeterminada)) && (
-        <div className="flex items-baseline justify-between gap-12 text-ds-footnote">
+        <div className="flex items-baseline justify-between gap-12 text-ds-legenda">
           <span id={idRotulo} className="font-medium text-ds-fg">
             {label}
           </span>
           {showValue && !indeterminada && (
-            <span aria-hidden="true" className="text-ds-caption1 text-ds-fg-muted tabular-nums">
+            <span aria-hidden="true" className="text-ds-pequeno text-ds-fg-muted tabular-nums">
               {texto}
             </span>
           )}

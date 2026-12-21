@@ -78,7 +78,7 @@ function Pedido() {
               setPedido(SUGESTOES.find((item) => item.value === valor)?.label ?? '')
             }}
           />
-          <p aria-live="polite" className="text-ds-caption1 text-ds-fg-subtle">
+          <p aria-live="polite" className="text-ds-pequeno text-ds-fg-subtle">
             {enviado ? `Último pedido: ${enviado}` : 'Escreva um pedido ou escolha uma sugestão, e envie com Enter.'}
           </p>
         </div>
@@ -122,7 +122,7 @@ function Pedido() {
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
           O campo tem nome próprio (`label`) e envia com Enter; Shift+Enter quebra a linha. O botão de enviar fica desabilitado enquanto o campo
           está vazio. As sugestões são botões com `aria-pressed`, agrupados com um nome. O cursor do modo `typing` é decorativo e para de piscar
           com movimento reduzido.
@@ -267,7 +267,7 @@ import { BarrasComparacao } from '@/ds/components/BarrasComparacao'
       </Secao>
 
       <Secao titulo="Movimento e acessibilidade">
-        <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
           As barras crescem quando entram na tela e, ao trocar os itens, vão do tamanho atual ao novo com a mola suave, enquanto os valores contam
           com algarismos tabulares. Com movimento reduzido já aparecem no tamanho final, sem contagem. O conjunto é uma imagem (`role="img"`) com um texto que diz
           a medida e o valor de cada barra, incluindo a marca de exemplo. Valores ilustrativos pedem `illustrative` no item e uma `note` dizendo
@@ -392,7 +392,7 @@ import { DemoAjuste } from '@/ds/patterns/DemoAjuste'
       </Secao>
 
       <Secao titulo="Estados" descricao="A demonstração passa sempre pelos mesmos passos.">
-        <ul role="list" className="flex max-w-ds-prosa flex-col gap-8 text-ds-subheadline text-ds-fg-secondary">
+        <ul role="list" className="flex max-w-ds-prosa flex-col gap-8 text-ds-legenda text-ds-fg-secondary">
           <li>
             <span className="text-ds-fg">espera</span>: barra vazia e currículo sem ajustes, até o pattern entrar na tela.
           </li>
@@ -413,7 +413,7 @@ import { DemoAjuste } from '@/ds/patterns/DemoAjuste'
       </Secao>
 
       <Secao titulo="Movimento e acessibilidade">
-        <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
           A demonstração só anda enquanto está visível e tem um botão para pausar, continuar ou repetir. Enviar pela barra no meio da digitação
           aplica o pedido na hora. Com movimento reduzido não há digitação nem ciclo: aparece o estado final da demonstração inicial, e clicar
           numa sugestão troca direto para o resultado dela. O resultado de um pedido escolhido pela pessoa é anunciado por uma região viva; o

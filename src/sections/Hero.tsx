@@ -21,7 +21,7 @@ export function Hero() {
 
       <div className="mx-auto flex max-w-prompt flex-col items-center gap-80">
         <div className="flex max-w-title flex-col items-center gap-12 text-center">
-          <h1 id="hero-title" className="font-display text-h2 font-medium text-neutral-900">
+          <h1 id="hero-title" className="text-h2 font-medium text-neutral-900">
             Veja como seu currículo se sai nessa vaga
           </h1>
           <p className="text-body-md text-neutral-500">

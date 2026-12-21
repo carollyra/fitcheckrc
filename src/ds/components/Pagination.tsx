@@ -6,9 +6,9 @@ import { Button } from './Button'
 export type PaginationSize = 'sm' | 'md' | 'lg'
 
 const tamanhos: Record<PaginationSize, { caixa: string; texto: string }> = {
-  sm: { caixa: 'h-32 min-w-32', texto: 'text-ds-footnote' },
-  md: { caixa: 'h-40 min-w-40', texto: 'text-ds-subheadline' },
-  lg: { caixa: 'h-48 min-w-48', texto: 'text-ds-callout' },
+  sm: { caixa: 'h-32 min-w-32', texto: 'text-ds-legenda' },
+  md: { caixa: 'h-40 min-w-40', texto: 'text-ds-legenda' },
+  lg: { caixa: 'h-48 min-w-48', texto: 'text-ds-corpo' },
 }
 
 export type PaginationProps = {

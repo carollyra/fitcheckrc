@@ -178,7 +178,7 @@ const pessoas = [
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-muted">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-muted">
           A nuvem é um grupo focável com nome (aria-label): Tab abre, sair do foco fecha. Cada foto usa o próprio alt. Como o espaço da nuvem aberta já está reservado, abrir não
           empurra o que está em volta.
         </p>
@@ -284,7 +284,7 @@ import { AvatarMoldura } from '@/ds/midia/AvatarMoldura'
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-muted">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-muted">
           O avatar é lido como uma imagem com o nome da pessoa, mais "em análise" e o status quando existem. O nome visível ao lado fica fora da leitura para não repetir.
         </p>
       </Secao>

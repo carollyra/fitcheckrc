@@ -71,7 +71,7 @@ export function MenuConta({ letra }: { letra: string }) {
           }
         }}
         className={cn(
-          'flex size-32 cursor-pointer items-center justify-center rounded-full bg-neutral-100 font-display text-label text-neutral-700 transition-colors duration-200 ease-apple hover:bg-neutral-200',
+          'flex size-32 cursor-pointer items-center justify-center rounded-full bg-neutral-100 text-label text-neutral-700 transition-colors duration-200 ease-apple hover:bg-neutral-200',
           foco,
         )}
       >

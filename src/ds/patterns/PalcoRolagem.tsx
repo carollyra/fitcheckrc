@@ -184,7 +184,7 @@ function Rolagem({
                     {doisDigitos(etapa + 1)} / {doisDigitos(n)}
                   </span>
                 </div>
-                <div className="grid text-ds-title2 text-ds-fg">
+                <div className="grid text-ds-texto-grande font-semibold text-ds-fg">
                   {steps.map((item, indice) => (
                     <Passagem key={item.id} p={p} indice={indice} total={n} margem={0.04} className="col-start-1 row-start-1">
                       {item.title}
@@ -244,8 +244,8 @@ function Legenda({ etapa, indice, total }: { etapa: EtapaPalco; indice: number; 
       <p className="sr-only">
         Etapa {indice + 1} de {total}: {etapa.title}
       </p>
-      {etapa.heading && <h3 className="text-ds-headline text-ds-fg @min-[800px]:text-ds-title3">{etapa.heading}</h3>}
-      {etapa.description && <p className="text-ds-subheadline text-ds-fg-muted @min-[800px]:text-ds-callout">{etapa.description}</p>}
+      {etapa.heading && <h3 className="text-ds-corpo font-semibold text-ds-fg @min-[800px]:text-ds-texto-grande @min-[800px]:font-semibold">{etapa.heading}</h3>}
+      {etapa.description && <p className="text-ds-legenda text-ds-fg-muted @min-[800px]:text-ds-corpo">{etapa.description}</p>}
     </div>
   )
 }
@@ -309,7 +309,7 @@ function BotaoEtapa({
       type="button"
       aria-current={atual ? 'step' : undefined}
       onClick={onClick}
-      className="ds-foco group/etapa relative flex h-44 cursor-pointer items-baseline gap-12 rounded-ds-sm text-left text-ds-title3 whitespace-nowrap text-ds-fg-disabled @min-[960px]:text-ds-title2 @min-[1200px]:text-ds-title1"
+      className="ds-foco group/etapa relative flex h-44 cursor-pointer items-baseline gap-12 rounded-ds-sm text-left text-ds-texto-grande font-semibold whitespace-nowrap text-ds-fg-disabled @min-[960px]:text-ds-texto-grande @min-[960px]:font-semibold @min-[1200px]:text-ds-titulo-card"
     >
       <span className="ds-rotulo w-20 shrink-0 tabular-nums">{doisDigitos(indice + 1)}</span>
       <span className="relative">
@@ -345,14 +345,14 @@ function Empilhado({ steps, renderCard, cardHeight = ALTURA_PADRAO, border = 'ha
               <span aria-hidden="true" className="ds-rotulo tabular-nums">
                 {doisDigitos(indice + 1)} / {doisDigitos(n)}
               </span>
-              <h3 className="text-ds-title2 text-ds-fg md:text-ds-title1">{item.title}</h3>
+              <h3 className="text-ds-texto-grande font-semibold text-ds-fg md:text-ds-titulo-card">{item.title}</h3>
             </div>
             <Moldura border={border} height={cardHeight}>
               <div className="absolute inset-0">{renderCard(item, indice, { progress: fim, active: false, static: true, goTo: () => {} })}</div>
             </Moldura>
             <div className="flex max-w-ds-prosa flex-col gap-6">
-              {item.heading && <p className="text-ds-headline text-ds-fg">{item.heading}</p>}
-              {item.description && <p className="text-ds-subheadline text-ds-fg-muted">{item.description}</p>}
+              {item.heading && <p className="text-ds-corpo font-semibold text-ds-fg">{item.heading}</p>}
+              {item.description && <p className="text-ds-legenda text-ds-fg-muted">{item.description}</p>}
             </div>
           </li>
         ))}

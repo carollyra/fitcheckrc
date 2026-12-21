@@ -98,10 +98,10 @@ function PaginaHeroVideo() {
         titulo="Como se comporta"
         descricao="O pattern ocupa a janela inteira e depende da rolagem da página, por isso não tem exemplo vivo aqui: veja na página inicial."
       >
-        <ol className="flex max-w-ds-prosa list-decimal flex-col gap-8 pl-20 text-ds-subheadline text-ds-fg-muted">
+        <ol className="flex max-w-ds-prosa list-decimal flex-col gap-8 pl-20 text-ds-legenda text-ds-fg-muted">
           <li>No topo, o vídeo cobre a tela, com o título em branco, o subtítulo e a chamada por cima.</li>
           <li>O trilho tem 230vh e o palco fica preso. Na rolagem, o vídeo encolhe até 70% e ganha cantos de 36px, enquanto o texto sobe 80px e some.</li>
-          <li>Com o vídeo já em card, aparece a legenda manuscrita abaixo dele.</li>
+          <li>Com o vídeo já em card, aparece a legenda abaixo dele.</li>
           <li>Tudo acompanha a rolagem, suavizado por mola, e volta igual ao subir. Só transform e opacity mudam, além do raio dos cantos.</li>
         </ol>
       </Secao>
@@ -131,13 +131,13 @@ import { HeroVideo } from '@/ds/patterns/HeroVideo'
 
       <Secao titulo="Regras de uso">
         <Regras
-          pode={['Usar uma vez por página, na abertura.', 'Usar o Button `light` como chamada sobre o vídeo.', 'Escrever a legenda como uma fala curta, na fonte manuscrita.']}
+          pode={['Usar uma vez por página, na abertura.', 'Usar o Button `light` como chamada sobre o vídeo.', 'Escrever a legenda como uma fala curta.']}
           naoPode={['Vídeo com som ou com controles.', 'Texto longo sobre o vídeo.', 'Outro conteúdo preso ao palco além do texto e da legenda.']}
         />
       </Secao>
 
       <Secao titulo="Acessibilidade e movimento reduzido">
-        <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-muted">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-muted">
           O vídeo é decorativo e fica escondido de leitores de tela; ele só roda enquanto o palco aparece. Com movimento reduzido, o vídeo não é
           carregado: fica o poster parado em tela cheia, com o texto por cima, sem palco preso nem legenda.
         </p>
@@ -151,7 +151,7 @@ import { HeroVideo } from '@/ds/patterns/HeroVideo'
             { nome: 'title', tipo: 'ReactNode', obrigatoria: true, descricao: 'Título em branco sobre o vídeo.' },
             { nome: 'description', tipo: 'ReactNode', descricao: 'Subtítulo curto.' },
             { nome: 'action', tipo: 'ReactNode', descricao: 'Chamada abaixo do texto.' },
-            { nome: 'caption', tipo: 'ReactNode', descricao: 'Legenda manuscrita que aparece quando o vídeo já virou card.' },
+            { nome: 'caption', tipo: 'ReactNode', descricao: 'Legenda que aparece quando o vídeo já virou card.' },
             { nome: 'id, titleId', tipo: 'string', descricao: 'Ids da seção e do título.' },
             { nome: 'className', tipo: 'string', descricao: 'Classes extras na seção.' },
           ]}
@@ -228,7 +228,7 @@ const itens: RodaItem[] = [
       </Secao>
 
       <Secao titulo="Comportamento">
-        <ul className="flex max-w-ds-prosa list-disc flex-col gap-8 pl-20 text-ds-subheadline text-ds-fg-muted">
+        <ul className="flex max-w-ds-prosa list-disc flex-col gap-8 pl-20 text-ds-legenda text-ds-fg-muted">
           <li>Uma volta a cada 30 segundos, em velocidade constante. Os cards de baixo ficam maiores e por cima dos de trás.</li>
           <li>Cada card é um objeto com espessura: inclina até 14 graus na direção do cursor, tem uma leve rotação própria e um reflexo que acompanha a inclinação.</li>
           <li>O movimento horizontal do cursor soma ao giro; parado, a roda volta sozinha à velocidade de base.</li>
@@ -238,7 +238,7 @@ const itens: RodaItem[] = [
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-muted">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-muted">
           Os cards são ilustração e ficam escondidos de leitores de tela; o que é lido é o título e o parágrafo. Só transform e opacity mudam a
           cada quadro.
         </p>

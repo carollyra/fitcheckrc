@@ -227,7 +227,7 @@ export function Dropzone({
               <Icon icon={DocumentUpload} size={20} />
             </motion.span>
             <span className="flex flex-col gap-2">
-              <span className={cn('text-ds-subheadline font-medium', disabled ? 'text-ds-fg-disabled' : 'text-ds-fg')}>
+              <span className={cn('text-ds-legenda font-medium', disabled ? 'text-ds-fg-disabled' : 'text-ds-fg')}>
                 {estado === 'dragging'
                   ? 'Pode soltar'
                   : (title ?? (
@@ -237,7 +237,7 @@ export function Dropzone({
                     ))}
               </span>
               {dica && (
-                <span id={`${id}-dica`} className={cn('text-ds-caption1', disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-muted')}>
+                <span id={`${id}-dica`} className={cn('text-ds-pequeno', disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-muted')}>
                   {dica}
                 </span>
               )}
@@ -253,8 +253,8 @@ export function Dropzone({
           </span>
           <div className="flex min-w-0 flex-1 flex-col gap-6">
             <div className="flex items-baseline justify-between gap-12">
-              <span className="truncate text-ds-footnote font-medium text-ds-fg">{arquivo?.name ?? 'Arquivo'}</span>
-              <span className="shrink-0 text-ds-caption1 text-ds-fg-muted">{porcento}%</span>
+              <span className="truncate text-ds-legenda font-medium text-ds-fg">{arquivo?.name ?? 'Arquivo'}</span>
+              <span className="shrink-0 text-ds-pequeno text-ds-fg-muted">{porcento}%</span>
             </div>
             <div
               role="progressbar"
@@ -271,7 +271,7 @@ export function Dropzone({
                 className="h-full rounded-ds-full bg-ds-brand"
               />
             </div>
-            <span className="text-ds-caption1 text-ds-fg-muted">
+            <span className="text-ds-pequeno text-ds-fg-muted">
               {arquivo ? `${tamanhoLegivel(arquivo.size)}, enviando…` : 'Enviando…'}
             </span>
           </div>
@@ -293,8 +293,8 @@ export function Dropzone({
             </motion.span>
           </span>
           <div className="flex min-w-0 flex-1 flex-col gap-2">
-            <span className="truncate text-ds-footnote font-medium text-ds-fg">{arquivo?.name ?? 'Arquivo'}</span>
-            <span role="status" className="text-ds-caption1 text-ds-fg-muted">
+            <span className="truncate text-ds-legenda font-medium text-ds-fg">{arquivo?.name ?? 'Arquivo'}</span>
+            <span role="status" className="text-ds-pequeno text-ds-fg-muted">
               {arquivo ? `${tamanhoLegivel(arquivo.size)}, enviado` : 'Enviado'}
             </span>
           </div>
@@ -315,8 +315,8 @@ export function Dropzone({
             <Icon icon={Danger} size={20} />
           </span>
           <div role="alert" className="flex min-w-144 flex-1 flex-col gap-2">
-            <span className="text-ds-subheadline font-medium text-ds-fg">Não deu para enviar</span>
-            <span className="text-ds-footnote text-ds-danger-fg">{falha ?? error ?? 'O envio falhou. Tente outra vez.'}</span>
+            <span className="text-ds-legenda font-medium text-ds-fg">Não deu para enviar</span>
+            <span className="text-ds-legenda text-ds-danger-fg">{falha ?? error ?? 'O envio falhou. Tente outra vez.'}</span>
           </div>
           <Button variant="tertiary" size="sm" leftIcon={Refresh2} disabled={disabled} onClick={tentarDeNovo}>
             Tentar de novo

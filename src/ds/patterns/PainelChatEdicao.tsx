@@ -124,10 +124,10 @@ export function PainelChatEdicao({
           <Icon icon={MessageEdit} size={16} />
         </span>
         <div className="flex min-w-0 flex-1 flex-col">
-          <h3 id={idTitulo} className="truncate text-ds-headline text-ds-fg">
+          <h3 id={idTitulo} className="truncate text-ds-corpo font-semibold text-ds-fg">
             {title}
           </h3>
-          {subtitle && <p className="truncate text-ds-footnote text-ds-fg-muted">{subtitle}</p>}
+          {subtitle && <p className="truncate text-ds-legenda text-ds-fg-muted">{subtitle}</p>}
         </div>
         {meta && <p className="ds-rotulo hidden shrink-0 @min-[420px]:block">{meta}</p>}
         {headerAction}
@@ -135,7 +135,7 @@ export function PainelChatEdicao({
 
       <div ref={rolagem} tabIndex={0} aria-label="Mensagens" className="ds-foco overflow-y-auto bg-ds-bg-subtle px-16 py-20" style={{ height }}>
         {messages.length === 0 && !typing && (
-          <p className="mx-auto flex h-full max-w-4/5 items-center text-center text-ds-subheadline text-pretty text-ds-fg-muted">{emptyText}</p>
+          <p className="mx-auto flex h-full max-w-4/5 items-center text-center text-ds-legenda text-pretty text-ds-fg-muted">{emptyText}</p>
         )}
         <ChatThread aria-label={title}>
           {messages.map((mensagem) => {

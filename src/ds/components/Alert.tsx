@@ -46,8 +46,8 @@ export function Alert({ tone = 'info', title, icon, actions, onClose, role, clas
         </span>
       )}
       <div className="flex min-w-0 flex-1 flex-col gap-2">
-        {title && <p className="text-ds-subheadline font-semibold text-ds-fg">{title}</p>}
-        {children && <div className="text-ds-subheadline text-ds-fg-secondary">{children}</div>}
+        {title && <p className="text-ds-legenda font-semibold text-ds-fg">{title}</p>}
+        {children && <div className="text-ds-legenda text-ds-fg-secondary">{children}</div>}
         {actions && <div className="mt-10 flex flex-wrap items-center gap-8">{actions}</div>}
       </div>
       {onClose && (

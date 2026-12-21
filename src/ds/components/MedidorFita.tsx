@@ -20,9 +20,9 @@ type Medida = {
 }
 
 const tamanhos: Record<MedidorFitaSize, Medida> = {
-  sm: { largura: 200, faixa: 4, marca: 8, passo: 5, numerar: 25, numero: 'text-ds-title1', apoio: 'text-ds-caption1', escala: 'text-ds-caption2' },
-  md: { largura: 280, faixa: 6, marca: 10, passo: 2, numerar: 20, numero: 'text-ds-h4', apoio: 'text-ds-footnote', escala: 'text-ds-caption2' },
-  lg: { largura: 360, faixa: 8, marca: 12, passo: 2, numerar: 10, numero: 'text-ds-h2', apoio: 'text-ds-footnote', escala: 'text-ds-caption2' },
+  sm: { largura: 200, faixa: 4, marca: 8, passo: 5, numerar: 25, numero: 'text-ds-titulo-card', apoio: 'text-ds-pequeno', escala: 'text-ds-pequeno' },
+  md: { largura: 280, faixa: 6, marca: 10, passo: 2, numerar: 20, numero: 'text-ds-titulo-card', apoio: 'text-ds-legenda', escala: 'text-ds-pequeno' },
+  lg: { largura: 360, faixa: 8, marca: 12, passo: 2, numerar: 10, numero: 'text-ds-subtitulo', apoio: 'text-ds-legenda', escala: 'text-ds-pequeno' },
 }
 
 const niveis: Record<Nivel, { texto: string; ponto: string }> = {

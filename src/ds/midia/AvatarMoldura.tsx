@@ -7,9 +7,9 @@ export type AvatarMolduraSize = 'sm' | 'md' | 'lg'
 export type AvatarMolduraStatus = 'online' | 'busy' | 'away' | 'offline'
 
 const tamanhos: Record<AvatarMolduraSize, { lado: number; folga: number; ponto: number; canto: number; nome: string; vao: string }> = {
-  sm: { lado: 40, folga: 3, ponto: 8, canto: 5, nome: 'text-ds-footnote', vao: 'gap-10' },
-  md: { lado: 56, folga: 4, ponto: 10, canto: 6, nome: 'text-ds-subheadline', vao: 'gap-12' },
-  lg: { lado: 88, folga: 5, ponto: 14, canto: 8, nome: 'text-ds-headline', vao: 'gap-16' },
+  sm: { lado: 40, folga: 3, ponto: 8, canto: 5, nome: 'text-ds-legenda', vao: 'gap-10' },
+  md: { lado: 56, folga: 4, ponto: 10, canto: 6, nome: 'text-ds-legenda', vao: 'gap-12' },
+  lg: { lado: 88, folga: 5, ponto: 14, canto: 8, nome: 'text-ds-corpo font-semibold', vao: 'gap-16' },
 }
 
 const estados: Record<AvatarMolduraStatus, { cor: string; nome: string }> = {
@@ -92,7 +92,7 @@ export function AvatarMoldura({
       {!hideName && (
         <span aria-hidden="true" className="flex min-w-0 flex-col gap-2">
           <span className={cn('truncate font-semibold text-ds-fg', medida.nome)}>{name}</span>
-          {meta && <span className="truncate text-ds-caption2 text-ds-fg-subtle">{meta}</span>}
+          {meta && <span className="truncate text-ds-pequeno text-ds-fg-subtle">{meta}</span>}
         </span>
       )}
     </span>

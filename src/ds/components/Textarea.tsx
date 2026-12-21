@@ -14,9 +14,9 @@ import { Spinner } from './Spinner'
 export type TextareaSize = FieldSize
 
 const tamanhos: Record<TextareaSize, { caixa: string; campo: string }> = {
-  sm: { caixa: 'rounded-ds-sm text-ds-footnote', campo: 'px-10 py-6' },
-  md: { caixa: 'rounded-ds-sm text-ds-subheadline', campo: 'px-12 py-10' },
-  lg: { caixa: 'rounded-ds-md text-ds-callout', campo: 'px-16 py-12' },
+  sm: { caixa: 'rounded-ds-sm text-ds-legenda', campo: 'px-10 py-6' },
+  md: { caixa: 'rounded-ds-sm text-ds-legenda', campo: 'px-12 py-10' },
+  lg: { caixa: 'rounded-ds-md text-ds-corpo', campo: 'px-16 py-12' },
 }
 
 export type TextareaProps = Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'value' | 'defaultValue'> & {

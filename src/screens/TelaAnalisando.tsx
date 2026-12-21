@@ -61,7 +61,7 @@ export function TelaAnalisando({ ativo = true, onConcluir, className }: TelaAnal
           <Titulo
             ref={tituloRef}
             tabIndex={demo ? undefined : -1}
-            className="font-display text-title text-neutral-900 outline-none"
+            className="text-title text-neutral-900 outline-none"
           >
             Analisando seu currículo
           </Titulo>

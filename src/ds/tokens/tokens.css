@@ -3,10 +3,14 @@
  * As variáveis --ds-* guardam os valores (claro por padrão, escuro com data-ds-theme="dark" no <html>)
  * e o bloco @theme as expõe como utilitários do Tailwind com o prefixo ds (bg-ds-surface, text-ds-body…).
  */
-@import "@fontsource/caveat/600.css";
-
 :root {
   color-scheme: light;
+
+  /* ---------- Tamanhos que mudam no celular ---------- */
+  --ds-tam-gigante: 112px;
+  --ds-tam-hero: 80px;
+  --ds-tam-secao: 56px;
+  --ds-tam-subtitulo: 40px;
 
   /* ---------- Paleta Inverno ---------- */
   --ds-creme: #f3eee4;
@@ -135,6 +139,15 @@
   --ds-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ds-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ds-ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --ds-tam-gigante: 56px;
+    --ds-tam-hero: 48px;
+    --ds-tam-secao: 40px;
+    --ds-tam-subtitulo: 32px;
+  }
 }
 
 [data-ds-theme="dark"] {
@@ -303,88 +316,45 @@
 
 @theme {
   /* Tipos */
-  --font-ds-sans: "Inter Variable", "Inter", -apple-system, "SF Pro Text", system-ui, sans-serif;
-  /* Só para anotações à mão sobre imagem ou documento. */
-  --font-ds-manuscrita: "Caveat", "Bradley Hand", cursive;
+  --font-ds-sans: "Inter Variable", "Inter", system-ui, sans-serif;
 
-  /* Marketing */
-  --text-ds-display-xl: clamp(64px, 12vw, 160px);
-  --text-ds-display-xl--line-height: 0.92;
-  --text-ds-display-xl--letter-spacing: -0.035em;
-  --text-ds-display-xl--font-weight: 600;
-  --text-ds-display-lg: clamp(52px, 9vw, 112px);
-  --text-ds-display-lg--line-height: 0.92;
-  --text-ds-display-lg--letter-spacing: -0.035em;
-  --text-ds-display-lg--font-weight: 600;
-  --text-ds-display: 86px;
-  --text-ds-display--line-height: 1;
-  --text-ds-display--letter-spacing: -0.035em;
-  --text-ds-display--font-weight: 600;
-  --text-ds-h1: 56px;
-  --text-ds-h1--line-height: 1.05;
-  --text-ds-h1--letter-spacing: -0.035em;
-  --text-ds-h1--font-weight: 600;
-  --text-ds-h2: 46px;
-  --text-ds-h2--line-height: 1.05;
-  --text-ds-h2--letter-spacing: -0.035em;
-  --text-ds-h2--font-weight: 600;
-  --text-ds-h3: 40px;
-  --text-ds-h3--line-height: 44px;
-  --text-ds-h3--letter-spacing: -0.035em;
-  --text-ds-h3--font-weight: 600;
-  --text-ds-h4: 32px;
-  --text-ds-h4--line-height: 36px;
-  --text-ds-h4--letter-spacing: -0.035em;
-  --text-ds-h4--font-weight: 600;
-  --text-ds-h5: 24px;
-  --text-ds-h5--line-height: 28px;
-  --text-ds-h5--letter-spacing: -0.035em;
-  --text-ds-h5--font-weight: 600;
-  --text-ds-eyebrow: 21px;
-  --text-ds-eyebrow--line-height: 25px;
-  --text-ds-eyebrow--letter-spacing: -0.01em;
-  --text-ds-eyebrow--font-weight: 600;
-
-  /* Interface */
-  --text-ds-large-title: 34px;
-  --text-ds-large-title--line-height: 41px;
-  --text-ds-large-title--letter-spacing: -0.035em;
-  --text-ds-large-title--font-weight: 600;
-  --text-ds-title1: 28px;
-  --text-ds-title1--line-height: 34px;
-  --text-ds-title1--letter-spacing: -0.035em;
-  --text-ds-title1--font-weight: 600;
-  --text-ds-title2: 22px;
-  --text-ds-title2--line-height: 28px;
-  --text-ds-title2--letter-spacing: -0.035em;
-  --text-ds-title2--font-weight: 600;
-  --text-ds-title3: 20px;
-  --text-ds-title3--line-height: 25px;
-  --text-ds-title3--letter-spacing: -0.035em;
-  --text-ds-title3--font-weight: 600;
-  --text-ds-headline: 17px;
-  --text-ds-headline--line-height: 22px;
-  --text-ds-headline--letter-spacing: -0.01em;
-  --text-ds-headline--font-weight: 600;
-  --text-ds-lead: 19px;
-  --text-ds-lead--line-height: 1.5;
-  --text-ds-body: 17px;
-  --text-ds-body--line-height: 1.5;
-  --text-ds-callout: 16px;
-  --text-ds-callout--line-height: 21px;
-  --text-ds-callout--letter-spacing: -0.008em;
-  --text-ds-subheadline: 15px;
-  --text-ds-subheadline--line-height: 20px;
-  --text-ds-subheadline--letter-spacing: -0.006em;
-  --text-ds-button: 14px;
-  --text-ds-button--line-height: 21px;
-  --text-ds-footnote: 13px;
-  --text-ds-footnote--line-height: 18px;
-  --text-ds-caption1: 12px;
-  --text-ds-caption1--line-height: 16px;
-  --text-ds-caption2: 11px;
-  --text-ds-caption2--line-height: 13px;
-  --text-ds-caption2--letter-spacing: 0.01em;
+  /* Escala tipográfica. Hero, seção e gigante encolhem no celular pelas variáveis --ds-tam-*. */
+  --text-ds-gigante: var(--ds-tam-gigante);
+  --text-ds-gigante--line-height: 1;
+  --text-ds-gigante--letter-spacing: -0.02em;
+  --text-ds-gigante--font-weight: 600;
+  --text-ds-hero: var(--ds-tam-hero);
+  --text-ds-hero--line-height: 1.05;
+  --text-ds-hero--letter-spacing: -0.015em;
+  --text-ds-hero--font-weight: 600;
+  --text-ds-secao: var(--ds-tam-secao);
+  --text-ds-secao--line-height: 1.07;
+  --text-ds-secao--letter-spacing: -0.005em;
+  --text-ds-secao--font-weight: 600;
+  --text-ds-subtitulo: var(--ds-tam-subtitulo);
+  --text-ds-subtitulo--line-height: 1.1;
+  --text-ds-subtitulo--letter-spacing: 0em;
+  --text-ds-subtitulo--font-weight: 600;
+  --text-ds-titulo-card: 28px;
+  --text-ds-titulo-card--line-height: 1.14;
+  --text-ds-titulo-card--letter-spacing: 0.007em;
+  --text-ds-titulo-card--font-weight: 600;
+  --text-ds-texto-grande: 21px;
+  --text-ds-texto-grande--line-height: 1.38;
+  --text-ds-texto-grande--letter-spacing: 0.011em;
+  --text-ds-texto-grande--font-weight: 400;
+  --text-ds-corpo: 17px;
+  --text-ds-corpo--line-height: 1.47;
+  --text-ds-corpo--letter-spacing: -0.022em;
+  --text-ds-corpo--font-weight: 400;
+  --text-ds-legenda: 14px;
+  --text-ds-legenda--line-height: 1.43;
+  --text-ds-legenda--letter-spacing: -0.016em;
+  --text-ds-legenda--font-weight: 400;
+  --text-ds-pequeno: 12px;
+  --text-ds-pequeno--line-height: 1.33;
+  --text-ds-pequeno--letter-spacing: -0.01em;
+  --text-ds-pequeno--font-weight: 400;
 
   /* Raios */
   --radius-ds-xs: 6px;
@@ -448,21 +418,17 @@
     background-color: var(--ds-bg);
     color: var(--ds-fg);
     font-family: var(--font-ds-sans);
+    font-optical-sizing: auto;
     font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
   }
 
   /* Títulos equilibram as linhas, para não sobrar uma palavra sozinha na última. */
-  [class*="text-ds-display"],
-  [class*="text-ds-h1"],
-  [class*="text-ds-h2"],
-  [class*="text-ds-h3"],
-  [class*="text-ds-h4"],
-  [class*="text-ds-h5"],
-  [class*="text-ds-large-title"],
-  [class*="text-ds-title1"],
-  [class*="text-ds-title2"],
-  [class*="text-ds-title3"] {
+  [class*="text-ds-gigante"],
+  [class*="text-ds-hero"],
+  [class*="text-ds-secao"],
+  [class*="text-ds-subtitulo"],
+  [class*="text-ds-titulo-card"] {
     text-wrap: balance;
   }
 
@@ -471,10 +437,10 @@
     color: var(--ds-fg-quiet);
   }
 
-  /* Rótulo pequeno: caixa alta, espaçado. */
+  /* Rótulo: 12px, peso 500, caixa alta, espaçado. */
   .ds-rotulo {
-    font-size: 10.5px;
-    line-height: 16px;
+    font-size: 12px;
+    line-height: 1.33;
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;

@@ -24,7 +24,7 @@ export function ModalPro({ aberto, onFechar, onAssinar, preco, anual, beneficios
       <div className="flex flex-col items-center gap-16 rounded-2xl bg-neutral-0 p-32 text-center shadow-lg">
         <span
           aria-hidden="true"
-          className="flex size-40 items-center justify-center rounded-full bg-primary-50 font-display text-subtitle text-primary-500"
+          className="flex size-40 items-center justify-center rounded-full bg-primary-50 text-subtitle text-primary-500"
         >
           ✦
         </span>

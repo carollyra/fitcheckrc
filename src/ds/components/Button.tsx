@@ -31,9 +31,9 @@ const variantes: Record<ButtonVariant, string> = {
 }
 
 const tamanhos: Record<ButtonSize, { caixa: string; quadrado: string; link: string; icone: 14 | 16 | 20 }> = {
-  sm: { caixa: 'h-36 gap-6 px-14 text-ds-footnote', quadrado: 'size-36', link: 'gap-4 text-ds-footnote', icone: 14 },
-  md: { caixa: 'h-[43px] gap-8 px-[18px] text-ds-button', quadrado: 'size-[43px]', link: 'gap-6 text-ds-subheadline', icone: 16 },
-  lg: { caixa: 'h-52 gap-8 px-24 text-ds-callout', quadrado: 'size-52', link: 'gap-6 text-ds-callout', icone: 20 },
+  sm: { caixa: 'h-36 gap-6 px-14 text-ds-legenda', quadrado: 'size-36', link: 'gap-4 text-ds-legenda', icone: 14 },
+  md: { caixa: 'h-[43px] gap-8 px-[18px] text-ds-legenda', quadrado: 'size-[43px]', link: 'gap-6 text-ds-legenda', icone: 16 },
+  lg: { caixa: 'h-52 gap-8 px-24 text-ds-corpo', quadrado: 'size-52', link: 'gap-6 text-ds-corpo', icone: 20 },
 }
 
 export type ButtonProps = Omit<HTMLMotionProps<'button'>, 'children' | 'ref'> & {

@@ -133,7 +133,7 @@ export function CarrosselProduto() {
         <Pill variant="palco" className={corPilula[slides[atual].id]}>
           Como funciona
         </Pill>
-        <h2 id="como-funciona-titulo" className="font-display text-h2 text-neutral-900">
+        <h2 id="como-funciona-titulo" className="text-h2 text-neutral-900">
           Do currículo à vaga, em poucos passos
         </h2>
         <p className="text-body-md text-neutral-700">
@@ -149,7 +149,7 @@ export function CarrosselProduto() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: reduzirMovimento ? 0 : -6 }}
             transition={reduzirMovimento ? semMovimento : transicaoFrase}
-            className="font-display text-title text-neutral-900"
+            className="text-title text-neutral-900"
           >
             {slides[atual].frase}
           </motion.p>

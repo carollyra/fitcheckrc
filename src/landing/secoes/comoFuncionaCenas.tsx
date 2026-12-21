@@ -145,7 +145,7 @@ export function CenaTriagem({ t }: PropsCena) {
       <div className="flex items-center justify-between gap-8">
         <div className="flex min-w-0 flex-col gap-2">
           <p className="ds-rotulo">{TRIAGEM.rotulo}</p>
-          <p className="truncate text-ds-footnote font-medium text-ds-fg @min-[520px]:text-ds-subheadline">{TRIAGEM.vaga}</p>
+          <p className="truncate text-ds-legenda font-medium text-ds-fg @min-[520px]:text-ds-legenda">{TRIAGEM.vaga}</p>
         </div>
         <Pill size="sm" className="">
           <span aria-hidden="true" className="relative size-6 rounded-ds-full bg-ds-warning-solid">
@@ -205,7 +205,7 @@ export function CenaValoriza({ t }: PropsCena) {
       <div>
         <div className={cn(painel, 'flex flex-col gap-6')}>
           <p className="ds-rotulo">{VALORIZA.antes.rotulo}</p>
-          <p className="text-ds-footnote font-medium text-ds-fg-secondary @min-[520px]:text-ds-subheadline">
+          <p className="text-ds-legenda font-medium text-ds-fg-secondary @min-[520px]:text-ds-legenda">
             <span className="relative inline-block whitespace-nowrap">
               {VALORIZA.antes.texto}
               <motion.span
@@ -226,7 +226,7 @@ export function CenaValoriza({ t }: PropsCena) {
             <span aria-hidden="true" className="size-6 shrink-0 rounded-ds-full bg-ds-brand" />
             {VALORIZA.depois.rotulo}
           </p>
-          <p className="text-ds-subheadline font-medium text-ds-fg @min-[520px]:text-ds-callout">
+          <p className="text-ds-legenda font-medium text-ds-fg @min-[520px]:text-ds-corpo">
             <span className="ds-marca-texto px-2">
               {PALAVRAS.map((palavra, ordem) => (
                 <Palavra key={ordem} t={t} texto={palavra} ordem={ordem} />
@@ -308,7 +308,7 @@ export function CenaVersoes({ t, estatico, irPara }: PropsCena & { estatico: boo
         />
         <p className="flex items-baseline gap-8">
           <span className="ds-rotulo">{VERSOES_DADOS.rotuloNota}</span>
-          <motion.span className="text-ds-title2 text-ds-fg tabular-nums">{nota}</motion.span>
+          <motion.span className="text-ds-texto-grande font-semibold text-ds-fg tabular-nums">{nota}</motion.span>
         </p>
       </div>
 
@@ -316,15 +316,15 @@ export function CenaVersoes({ t, estatico, irPara }: PropsCena & { estatico: boo
         <div className="flex items-center gap-12">
           <Avatar name={VERSOES_DADOS.pessoa.nome} size="sm" />
           <div className="min-w-0 flex-1">
-            <p className="text-ds-subheadline font-semibold text-ds-fg">{VERSOES_DADOS.pessoa.nome}</p>
-            <Troca posicao={posicao} className="text-ds-caption1 text-ds-fg-subtle">
+            <p className="text-ds-legenda font-semibold text-ds-fg">{VERSOES_DADOS.pessoa.nome}</p>
+            <Troca posicao={posicao} className="text-ds-pequeno text-ds-fg-subtle">
               {(versao) => versao.cargo}
             </Troca>
           </div>
         </div>
         <div className="flex flex-col gap-6">
           <p className="ds-rotulo">{VERSOES_DADOS.rotuloResumo}</p>
-          <Troca posicao={posicao} className="text-ds-footnote text-ds-fg-secondary @min-[520px]:text-ds-subheadline">
+          <Troca posicao={posicao} className="text-ds-legenda text-ds-fg-secondary @min-[520px]:text-ds-legenda">
             {(versao) =>
               versao.resumo.map((parte, i) =>
                 parte.destaque ? (
@@ -383,8 +383,8 @@ export function CenaEntrevista({ t }: PropsCena) {
           <Icon icon={TickCircle} size={20} />
         </span>
         <span className="flex min-w-0 flex-col">
-          <span className="truncate text-ds-footnote font-medium text-ds-fg">{ENTREVISTA.arquivo}</span>
-          <span className="truncate text-ds-caption1 text-ds-fg-muted tabular-nums">{ENTREVISTA.situacao}</span>
+          <span className="truncate text-ds-legenda font-medium text-ds-fg">{ENTREVISTA.arquivo}</span>
+          <span className="truncate text-ds-pequeno text-ds-fg-muted tabular-nums">{ENTREVISTA.situacao}</span>
         </span>
       </Surge>
     </div>

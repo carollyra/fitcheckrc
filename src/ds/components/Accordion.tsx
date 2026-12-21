@@ -13,9 +13,9 @@ export type AccordionDivider = 'linha' | 'tracejado' | 'costura'
 type Medida = { gatilho: string; titulo: string; painel: string; caixa: string; icone: 14 | 16 | 20 }
 
 const tamanhos: Record<AccordionSize, Medida> = {
-  sm: { gatilho: 'min-h-40 gap-12 py-10', titulo: 'text-ds-subheadline', painel: 'pb-12 text-ds-footnote', caixa: 'size-24', icone: 14 },
-  md: { gatilho: 'min-h-48 gap-16 py-12', titulo: 'text-ds-callout', painel: 'pb-16 text-ds-subheadline', caixa: 'size-28', icone: 16 },
-  lg: { gatilho: 'min-h-56 gap-16 py-16', titulo: 'text-ds-headline', painel: 'pb-20 text-ds-callout', caixa: 'size-32', icone: 20 },
+  sm: { gatilho: 'min-h-40 gap-12 py-10', titulo: 'text-ds-legenda', painel: 'pb-12 text-ds-legenda', caixa: 'size-24', icone: 14 },
+  md: { gatilho: 'min-h-48 gap-16 py-12', titulo: 'text-ds-corpo', painel: 'pb-16 text-ds-legenda', caixa: 'size-28', icone: 16 },
+  lg: { gatilho: 'min-h-56 gap-16 py-16', titulo: 'text-ds-corpo font-semibold', painel: 'pb-20 text-ds-corpo', caixa: 'size-32', icone: 20 },
 }
 
 const recuos: Record<AccordionSize, string> = { sm: 'px-12', md: 'px-16', lg: 'px-20' }

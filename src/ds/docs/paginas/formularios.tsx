@@ -34,7 +34,7 @@ function Coluna({ largura = 360, children }: { largura?: number; children: React
 function Acessibilidade({ children }: { children: ReactNode }) {
   return (
     <Secao titulo="Acessibilidade">
-      <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-secondary">{children}</p>
+      <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">{children}</p>
     </Secao>
   )
 }

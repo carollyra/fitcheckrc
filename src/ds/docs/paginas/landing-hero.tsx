@@ -108,7 +108,7 @@ import { CampoAnalise } from '@/ds/components/CampoAnalise'
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
           O campo é um formulário nativo: Enter envia, Shift + Enter quebra a linha e o botão é do tipo submit. O rótulo fica só para leitores de tela. A mensagem
           de erro usa role alert e fica ligada ao campo por aria-describedby, junto com aria-invalid. O anexo é um botão que abre o seletor de arquivos e passa a
           mostrar o nome do arquivo, com um botão próprio para remover.
@@ -160,7 +160,7 @@ function Centro({ texto }: { texto: string }) {
   return (
     <div className="flex flex-col items-center gap-8 px-20 text-center">
       <span className="ds-rotulo">Centro livre</span>
-      <span className="text-ds-title2 text-ds-fg md:text-ds-h4">{texto}</span>
+      <span className="text-ds-texto-grande font-semibold text-ds-fg md:text-ds-titulo-card">{texto}</span>
     </div>
   )
 }
@@ -248,7 +248,7 @@ const dispersao = useMotionValue(0) // ligue ao progresso da rolagem
                   </Nuvem3D>
                 </Palco>
               </div>
-              <span className="text-ds-caption1 text-ds-fg-subtle">{rotulo}</span>
+              <span className="text-ds-pequeno text-ds-fg-subtle">{rotulo}</span>
             </div>
           ))}
         </div>
@@ -293,12 +293,12 @@ const itens: NuvemItem[] = [
 <Nuvem3D items={itens}>…</Nuvem3D>
 `}
         >
-          <span className="text-ds-subheadline text-ds-fg-muted">A lista padrão é `itensDaNuvem`, com 36 objetos.</span>
+          <span className="text-ds-legenda text-ds-fg-muted">A lista padrão é `itensDaNuvem`, com 36 objetos.</span>
         </Exemplo>
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
           A nuvem é decorativa: fica fora da leitura de tela e não recebe cliques. Só transform e opacity se movem. Com movimento reduzido os objetos nascem no
           lugar, sem voo, flutuação, parallax nem dispersão.
         </p>
@@ -353,8 +353,8 @@ import { VideoVisivel } from '@/ds/midia/VideoVisivel'
           ].map(([numero, titulo, texto]) => (
             <li key={numero} className="flex flex-col gap-6 rounded-ds-md border border-ds-border bg-ds-surface p-16">
               <span className="ds-rotulo">{numero}</span>
-              <span className="text-ds-headline text-ds-fg">{titulo}</span>
-              <span className="text-ds-subheadline text-ds-fg-muted">{texto}</span>
+              <span className="text-ds-corpo font-semibold text-ds-fg">{titulo}</span>
+              <span className="text-ds-legenda text-ds-fg-muted">{texto}</span>
             </li>
           ))}
         </ol>
@@ -363,13 +363,13 @@ import { VideoVisivel } from '@/ds/midia/VideoVisivel'
       <Secao titulo="Variantes" descricao="A quantidade de objetos e a escala acompanham a largura da janela. No celular não há parallax de mouse; a dispersão pela rolagem continua.">
         <Variantes colunas={3}>
           <Variante rotulo="desktop, 1024px ou mais">
-            <span className="text-ds-title2 text-ds-fg">36</span>
+            <span className="text-ds-texto-grande font-semibold text-ds-fg">36</span>
           </Variante>
           <Variante rotulo="tablet, 768px ou mais">
-            <span className="text-ds-title2 text-ds-fg">20</span>
+            <span className="text-ds-texto-grande font-semibold text-ds-fg">20</span>
           </Variante>
           <Variante rotulo="celular">
-            <span className="text-ds-title2 text-ds-fg">12</span>
+            <span className="text-ds-texto-grande font-semibold text-ds-fg">12</span>
           </Variante>
         </Variantes>
       </Secao>
@@ -377,16 +377,16 @@ import { VideoVisivel } from '@/ds/midia/VideoVisivel'
       <Secao titulo="Estados" descricao="Com movimento reduzido não há trilho nem palco preso: a nuvem fica parada em volta do centro e a mídia vem logo abaixo, com a legenda.">
         <Variantes colunas={2}>
           <Variante rotulo="rolagem guiada">
-            <span className="text-ds-subheadline text-ds-fg-muted">Trilho de 280% da janela, palco preso de 100svh.</span>
+            <span className="text-ds-legenda text-ds-fg-muted">Trilho de 280% da janela, palco preso de 100svh.</span>
           </Variante>
           <Variante rotulo="movimento reduzido">
-            <span className="text-ds-subheadline text-ds-fg-muted">Bloco comum de 100svh e a mídia embaixo.</span>
+            <span className="text-ds-legenda text-ds-fg-muted">Bloco comum de 100svh e a mídia embaixo.</span>
           </Variante>
         </Variantes>
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
           O centro continua no teclado mesmo depois de sumir: ao receber foco com a abertura já rolada, a página volta ao começo, onde ele está visível. Invisível,
           o centro deixa de segurar cliques. A mídia recebe um sinal para só tocar enquanto aparece.
         </p>
@@ -469,7 +469,7 @@ import { VideoVisivel } from '@/ds/midia/VideoVisivel'
       </Secao>
 
       <Secao titulo="Acessibilidade">
-        <p className="max-w-ds-prosa text-ds-subheadline text-ds-fg-secondary">
+        <p className="max-w-ds-prosa text-ds-legenda text-ds-fg-secondary">
           O vídeo é mudo, sem controles e em laço, então serve só de ambiente: nada essencial pode estar nele. A descrição em `alt` vale para o vídeo e para a
           imagem. O carregamento é só de metadados até ele aparecer.
         </p>

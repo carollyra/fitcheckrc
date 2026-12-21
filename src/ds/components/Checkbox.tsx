@@ -6,9 +6,9 @@ import { duracao, molaSuave, transicao } from '../tokens/motion'
 export type CheckboxSize = 'sm' | 'md' | 'lg'
 
 const tamanhos: Record<CheckboxSize, { caixa: string; rotulo: string; descricao: string; vao: string }> = {
-  sm: { caixa: 'mt-px size-16', rotulo: 'text-ds-footnote', descricao: 'text-ds-caption1', vao: 'gap-8' },
-  md: { caixa: 'size-20', rotulo: 'text-ds-subheadline', descricao: 'text-ds-footnote', vao: 'gap-10' },
-  lg: { caixa: 'size-24', rotulo: 'text-ds-callout pt-px', descricao: 'text-ds-subheadline', vao: 'gap-12' },
+  sm: { caixa: 'mt-px size-16', rotulo: 'text-ds-legenda', descricao: 'text-ds-pequeno', vao: 'gap-8' },
+  md: { caixa: 'size-20', rotulo: 'text-ds-legenda', descricao: 'text-ds-legenda', vao: 'gap-10' },
+  lg: { caixa: 'size-24', rotulo: 'text-ds-corpo pt-px', descricao: 'text-ds-legenda', vao: 'gap-12' },
 }
 
 export type CheckboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'type' | 'children'> & {

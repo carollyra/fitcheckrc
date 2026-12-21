@@ -229,8 +229,8 @@ export function CardHeader({ title, description, headingLevel = 3, children, cla
   return (
     <div className={cn('flex items-start justify-between gap-12', className)}>
       <div className="flex min-w-0 flex-col gap-4">
-        <Titulo className="text-ds-headline">{title}</Titulo>
-        {description && <p className="text-ds-subheadline text-ds-fg-muted">{description}</p>}
+        <Titulo className="text-ds-corpo font-semibold">{title}</Titulo>
+        {description && <p className="text-ds-legenda text-ds-fg-muted">{description}</p>}
       </div>
       {children && <div className="shrink-0">{children}</div>}
     </div>
@@ -238,7 +238,7 @@ export function CardHeader({ title, description, headingLevel = 3, children, cla
 }
 
 export function CardBody({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cn('text-ds-subheadline text-ds-fg-secondary', className)}>{children}</div>
+  return <div className={cn('text-ds-legenda text-ds-fg-secondary', className)}>{children}</div>
 }
 
 export type CardFooterProps = {

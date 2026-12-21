@@ -50,14 +50,14 @@ export function Toast({ title, description, tone = 'neutral', action, onClose, c
         </span>
       )}
       <div className="flex min-w-0 flex-1 flex-col gap-2 py-px">
-        <p className="text-ds-footnote font-semibold text-ds-fg">{title}</p>
-        {description && <p className="text-ds-footnote text-ds-fg-muted">{description}</p>}
+        <p className="text-ds-legenda font-semibold text-ds-fg">{title}</p>
+        {description && <p className="text-ds-legenda text-ds-fg-muted">{description}</p>}
       </div>
       {action && (
         <button
           type="button"
           onClick={action.onClick}
-          className="ds-foco -my-4 flex h-28 shrink-0 cursor-pointer items-center rounded-ds-full px-10 text-ds-footnote font-medium text-ds-brand-fg transition-colors duration-200 ease-ds hover:bg-ds-brand-subtle active:bg-ds-brand-subtle-hover"
+          className="ds-foco -my-4 flex h-28 shrink-0 cursor-pointer items-center rounded-ds-full px-10 text-ds-legenda font-medium text-ds-brand-fg transition-colors duration-200 ease-ds hover:bg-ds-brand-subtle active:bg-ds-brand-subtle-hover"
         >
           {action.label}
         </button>

@@ -174,13 +174,13 @@ export function Tooltip({
                 exit={{ opacity: 0, transition: transicao(0.12) }}
                 transition={reduzir ? { duration: 0 } : molaSuave}
                 className={cn(
-                  'relative flex max-w-240 items-center gap-8 rounded-ds-xs bg-ds-surface-inverse px-8 py-4 text-ds-caption1 font-medium text-ds-fg-inverse shadow-ds-2',
+                  'relative flex max-w-240 items-center gap-8 rounded-ds-xs bg-ds-surface-inverse px-8 py-4 text-ds-pequeno font-medium text-ds-fg-inverse shadow-ds-2',
                   className,
                 )}
               >
                 <span className="min-w-0">{content}</span>
                 {shortcut && shortcut.length > 0 && (
-                  <kbd className="inline-flex shrink-0 items-center gap-2 text-ds-caption2">
+                  <kbd className="inline-flex shrink-0 items-center gap-2 text-ds-pequeno">
                     {shortcut.map((tecla, indice) => (
                       <kbd key={`${tecla}-${indice}`} className="inline-flex h-16 min-w-16 items-center justify-center border border-ds-fg-inverse/25 px-4 text-ds-fg-inverse/80" style={{ borderRadius: 4 }}>
                         {tecla}

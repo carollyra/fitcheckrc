@@ -58,11 +58,11 @@ export function SecaoPagina({
           <div className={cn('flex flex-col gap-16', align === 'center' && 'items-center')}>
             {eyebrow && <p className="ds-rotulo">{eyebrow}</p>}
             {title && (
-              <Titulo id={idTitulo} className="max-w-ds-prosa text-ds-h4 text-ds-fg md:text-ds-h2">
+              <Titulo id={idTitulo} className="max-w-ds-prosa text-ds-titulo-card text-ds-fg md:text-ds-subtitulo">
                 {title}
               </Titulo>
             )}
-            {description && <p className="max-w-ds-prosa text-ds-callout text-ds-fg-muted md:text-ds-body">{description}</p>}
+            {description && <p className="max-w-ds-prosa text-ds-corpo text-ds-fg-muted md:text-ds-corpo">{description}</p>}
           </div>
           {aside && align === 'left' && <div className="shrink-0">{aside}</div>}
         </div>

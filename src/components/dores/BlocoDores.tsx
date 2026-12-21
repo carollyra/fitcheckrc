@@ -129,7 +129,7 @@ export function BlocoDores() {
           </span>
           &nbsp;{dores.rotulo}
         </Pill>
-        <h2 id="dores-titulo" className="font-display text-h1-sm tracking-titulo md:text-h1">
+        <h2 id="dores-titulo" className="text-h1-sm tracking-titulo md:text-h1">
           <span className="block text-neutral-900">{linha1}</span>
           <span className="block text-neutral-400">{linha2}</span>
         </h2>

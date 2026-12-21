@@ -5,7 +5,7 @@ import { cn } from '../../lib/cn'
 export function MensagemAssistente({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <div className={cn('flex items-start gap-12 text-body-md font-normal', className)}>
-      <span aria-hidden="true" className="font-display font-semibold tracking-logo text-primary-500">
+      <span aria-hidden="true" className="font-semibold tracking-logo text-primary-500">
         ✦
       </span>
       <p className="min-w-0 flex-1 text-neutral-700">

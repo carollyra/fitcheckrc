@@ -136,7 +136,7 @@ export function CampoVaga({
       <div
         className={cn(
           caixaBase,
-          'flex-col rounded-ds-md text-ds-subheadline',
+          'flex-col rounded-ds-md text-ds-legenda',
           disabled ? caixaDesabilitada : invalido ? caixaErro : caixaNormal,
           boxClassName,
         )}
@@ -193,7 +193,7 @@ export function CampoVaga({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, transition: transicao(duracao.instante) }}
                   transition={transicao()}
-                  className="flex items-center gap-8 text-ds-footnote text-ds-fg-muted"
+                  className="flex items-center gap-8 text-ds-legenda text-ds-fg-muted"
                 >
                   <span className="size-6 rounded-ds-full bg-ds-brand-fg motion-safe:animate-ds-pulso" />
                   Lendo a vaga…
@@ -221,7 +221,7 @@ export function CampoVaga({
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0, transition: transicao(duracao.instante) }}
                   transition={transicao()}
-                  className={cn('text-ds-footnote', disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-subtle')}
+                  className={cn('text-ds-legenda', disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-subtle')}
                 >
                   Aceita link ou texto
                 </motion.span>
@@ -231,7 +231,7 @@ export function CampoVaga({
 
           <div className="flex shrink-0 items-center gap-8">
             {tipo === 'text' && (
-              <span aria-hidden="true" className={cn('text-ds-caption1', disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-muted')}>
+              <span aria-hidden="true" className={cn('text-ds-pequeno', disabled ? 'text-ds-fg-disabled' : 'text-ds-fg-muted')}>
                 {numero.format(texto.length)} / {numero.format(maxLength)}
               </span>
             )}

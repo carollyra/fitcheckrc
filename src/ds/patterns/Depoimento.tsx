@@ -44,8 +44,8 @@ export function Depoimento({ variant = 'card', quote, name, role, avatar, result
     <figcaption className="flex items-center gap-12">
       <Avatar name={name} src={avatar} size={tamanho} />
       <span className="flex min-w-0 flex-col">
-        <span className={cn('text-ds-fg', tamanho === 'lg' ? 'text-ds-headline' : 'text-ds-subheadline font-semibold')}>{name}</span>
-        <span className={cn('text-ds-fg-muted', tamanho === 'lg' ? 'text-ds-subheadline' : 'text-ds-footnote')}>{role}</span>
+        <span className={cn('text-ds-fg', tamanho === 'lg' ? 'text-ds-corpo font-semibold' : 'text-ds-legenda font-semibold')}>{name}</span>
+        <span className={cn('text-ds-fg-muted', tamanho === 'lg' ? 'text-ds-legenda' : 'text-ds-legenda')}>{role}</span>
       </span>
     </figcaption>
   )
@@ -55,7 +55,7 @@ export function Depoimento({ variant = 'card', quote, name, role, avatar, result
       <figure className={cn('@container w-full rounded-ds-lg border border-ds-border bg-ds-surface', className)}>
         <div className="flex flex-col gap-24 px-24 py-32 @min-[640px]:gap-28 @min-[640px]:px-56 @min-[640px]:py-56">
           <Aspas size={32} />
-          <blockquote className="max-w-ds-conteudo text-ds-title2 font-medium text-balance text-ds-fg @min-[640px]:text-ds-h4">{quote}</blockquote>
+          <blockquote className="max-w-ds-conteudo text-ds-texto-grande font-semibold font-medium text-balance text-ds-fg @min-[640px]:text-ds-titulo-card">{quote}</blockquote>
           <div aria-hidden="true" className="ds-costura w-full" />
           <div className="flex flex-col gap-16 @min-[640px]:flex-row @min-[640px]:items-center @min-[640px]:justify-between">
             {autoria('lg')}
@@ -77,7 +77,7 @@ export function Depoimento({ variant = 'card', quote, name, role, avatar, result
       )}
     >
       <Aspas size={20} />
-      <blockquote className="text-ds-callout text-pretty text-ds-fg-secondary">{quote}</blockquote>
+      <blockquote className="text-ds-corpo text-pretty text-ds-fg-secondary">{quote}</blockquote>
       <div className="mt-auto flex flex-col gap-16 pt-4">
         {result && (
           <>

@@ -173,13 +173,13 @@ export function DiffTexto({
           </span>
         )}
       </p>
-      <p className={cn('text-ds-subheadline', depois ? 'text-ds-fg' : 'text-ds-fg-secondary')}>{desenhar(mostrar)}</p>
+      <p className={cn('text-ds-legenda', depois ? 'text-ds-fg' : 'text-ds-fg-secondary')}>{desenhar(mostrar)}</p>
     </div>
   )
 
   let miolo: ReactNode
   if (mode === 'inline') {
-    miolo = <p className="p-16 text-ds-subheadline text-ds-fg">{desenhar(['igual', 'removido', 'adicionado'])}</p>
+    miolo = <p className="p-16 text-ds-legenda text-ds-fg">{desenhar(['igual', 'removido', 'adicionado'])}</p>
   } else {
     const ladoALado = mode === 'lado-a-lado'
     miolo = (

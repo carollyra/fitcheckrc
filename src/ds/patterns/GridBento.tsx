@@ -118,8 +118,8 @@ export function CelulaBento({
   const texto = (
     <div className="flex min-w-0 flex-col gap-6">
       {label && <p className="ds-rotulo">{label}</p>}
-      <Titulo className="text-ds-headline text-balance text-ds-fg">{title}</Titulo>
-      {description && <p className="text-ds-footnote text-pretty text-ds-fg-muted">{description}</p>}
+      <Titulo className="text-ds-corpo font-semibold text-balance text-ds-fg">{title}</Titulo>
+      {description && <p className="text-ds-legenda text-pretty text-ds-fg-muted">{description}</p>}
       {children && <div className="pt-8">{children}</div>}
     </div>
   )
@@ -249,8 +249,8 @@ export function BentoFitcheck({ onStart, className }: BentoFitcheckProps) {
         description="Três análises por dia, sem cartão."
         visual={
           <p aria-hidden="true" className="flex items-baseline gap-6 self-center text-ds-fg">
-            <span className="text-ds-subheadline text-ds-fg-muted">R$</span>
-            <span className="text-ds-h1 font-medium">0</span>
+            <span className="text-ds-legenda text-ds-fg-muted">R$</span>
+            <span className="text-ds-secao font-medium">0</span>
           </p>
         }
       >

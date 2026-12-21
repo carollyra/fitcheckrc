@@ -65,7 +65,7 @@ export function TopoApp({
         {demo ? (
           <span
             aria-hidden="true"
-            className="flex size-32 items-center justify-center rounded-full bg-neutral-100 font-display text-label text-neutral-700"
+            className="flex size-32 items-center justify-center rounded-full bg-neutral-100 text-label text-neutral-700"
           >
             {letra}
           </span>
