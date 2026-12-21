@@ -184,6 +184,12 @@ export type BentoFitcheckProps = {
   className?: string
 }
 
+/** Linhas do currículo da célula "Uma versão por vaga": sem números, para a página não prometer resultado. */
+const LINHAS_DO_CARTAO = [
+  { text: 'Designer de produto com foco em pesquisa com usuários', highlight: 'pesquisa com usuários' },
+  { text: 'Design system, criando experiências simples e acessíveis.', highlight: 'Design system' },
+]
+
 /** O produto contado em sete células: cada uma com o seu objeto em movimento. */
 export function BentoFitcheck({ onStart, className }: BentoFitcheckProps) {
   return (
@@ -214,7 +220,15 @@ export function BentoFitcheck({ onStart, className }: BentoFitcheckProps) {
         description="Cada candidatura ganha o seu currículo, guardado e pronto para baixar."
         visual={
           <div className="flex w-full justify-center self-center">
-            <CartaoCurriculo3D size="sm" finish="espectro" score={88} tags={['Figma', 'Pesquisa']} />
+            <CartaoCurriculo3D
+              size="sm"
+              finish="espectro"
+              name="Ana Souza"
+              role="Designer de produto"
+              score={86}
+              items={LINHAS_DO_CARTAO}
+              tags={['Design system', 'Pesquisa']}
+            />
           </div>
         }
       />
@@ -236,7 +250,7 @@ export function BentoFitcheck({ onStart, className }: BentoFitcheckProps) {
             <span className="sr-only">R$ 0 </span>para começar
           </>
         }
-        description="Três análises por mês, sem cartão."
+        description="Três análises por dia, sem cartão."
         visual={
           <p aria-hidden="true" className="flex items-baseline gap-6 self-center font-ds-mono text-ds-fg">
             <span className="text-ds-subheadline text-ds-fg-muted">R$</span>

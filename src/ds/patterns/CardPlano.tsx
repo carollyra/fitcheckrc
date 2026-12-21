@@ -165,7 +165,7 @@ const PLANOS_EXEMPLO: PlanoDaGrade[] = [
     priceYearly: 0,
     ctaLabel: 'Começar de graça',
     features: [
-      '3 análises por mês',
+      '3 análises por dia',
       'Palavras-chave da vaga com status',
       'Nota de aderência em 10 segundos',
       { label: 'Edição por chat', included: false },
