@@ -1,6 +1,6 @@
 import { createBrowserRouter, Navigate, Outlet, ScrollRestoration } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
-import { Home } from './pages/Home'
+import { Landing } from './landing/Landing'
 import { AuthProvider } from './state/AuthProvider'
 import { LimiteProvider } from './state/LimiteProvider'
 import { VagaProvider } from './state/VagaProvider'
@@ -19,9 +19,9 @@ const router = createBrowserRouter([
   {
     element: <Layout />,
     // Enquanto uma tela carregada sob demanda chega no primeiro acesso.
-    hydrateFallbackElement: <div className="min-h-dvh bg-neutral-0" />,
+    hydrateFallbackElement: <div className="min-h-dvh bg-ds-bg" />,
     children: [
-      { path: '/', element: <Home /> },
+      { path: '/', element: <Landing /> },
       // As telas do app carregam sob demanda.
       { path: '/analisando', lazy: async () => ({ Component: (await import('./pages/Analisando')).Analisando }) },
       { path: '/analise/:id?', lazy: async () => ({ Component: (await import('./pages/Analise')).Analise }) },

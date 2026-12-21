@@ -5,6 +5,13 @@ import { paginas as exibicao } from './paginas/exibicao'
 import { paginas as feedback } from './paginas/feedback'
 import { paginas as fundos } from './paginas/fundos'
 import { paginas as ilustracoes } from './paginas/ilustracoes'
+import { paginas as landingBase } from './paginas/landing-base'
+import { paginas as landingHero } from './paginas/landing-hero'
+import { paginas as landingDores } from './paginas/landing-dores'
+import { paginas as landingRolagem } from './paginas/landing-rolagem'
+import { paginas as landingAjuste } from './paginas/landing-ajuste'
+import { paginas as landingRecursos } from './paginas/landing-recursos'
+import { paginas as landingPlanos } from './paginas/landing-planos'
 import { paginas as midia } from './paginas/midia'
 import { paginas as formularios } from './paginas/formularios'
 import { paginas as fundamentos } from './paginas/fundamentos'
@@ -23,6 +30,13 @@ export const paginas: PaginaDoc[] = [
   ...feedback,
   ...conteudo,
   ...patterns,
+  ...landingBase,
+  ...landingHero,
+  ...landingDores,
+  ...landingRolagem,
+  ...landingAjuste,
+  ...landingRecursos,
+  ...landingPlanos,
   ...fundos,
   ...ilustracoes,
   ...midia,
