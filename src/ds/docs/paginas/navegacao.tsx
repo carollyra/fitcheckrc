@@ -185,7 +185,7 @@ import { Button } from '@/ds/components/Button'
           linhas={[
             { nome: 'brand', tipo: 'ReactNode', obrigatoria: true, descricao: 'Marca, à esquerda. Normalmente um link para a página inicial.' },
             { nome: 'links', tipo: '{ label: string; href?: string; to?: string; active?: boolean }[]', padrao: '[]', descricao: 'Links principais. Use to para rotas do app e href para o resto.' },
-            { nome: 'actions', tipo: 'ReactNode', descricao: 'Ações à direita. No menu mobile vão para o fim do painel, em largura total.' },
+            { nome: 'actions', tipo: 'ReactNode', descricao: 'Ações à direita. No menu mobile vão para o fim do painel, em largura total, e fecham o menu ao serem acionadas.' },
             { nome: 'scrolled', tipo: 'boolean', descricao: 'Força o estado. Sem a prop, a barra observa a rolagem sozinha.' },
             { nome: 'scrollContainer', tipo: 'RefObject<HTMLElement | null>', descricao: 'Elemento que rola. Sem a prop, usa o ancestral com rolagem mais próximo ou a janela.' },
             { nome: 'sticky', tipo: 'boolean', padrao: 'true', descricao: 'Gruda no topo do contêiner de rolagem.' },

@@ -21,7 +21,7 @@ export type NavbarProps = {
   /** Marca, à esquerda. Normalmente um link para a página inicial. */
   brand: ReactNode
   links?: NavbarLink[]
-  /** Ações à direita. No menu mobile, vão para o fim do painel e ocupam a largura toda. */
+  /** Ações à direita. No menu mobile, vão para o fim do painel, ocupam a largura toda e fecham o menu ao serem acionadas. */
   actions?: ReactNode
   /** Força o estado. Sem a prop, a barra observa a rolagem sozinha. */
   scrolled?: boolean
@@ -178,7 +178,13 @@ export function Navbar({ brand, links = [], actions, scrolled, scrollContainer, 
                 </nav>
               )}
               {actions && (
-                <div className={cn('flex flex-col gap-8 p-4 *:w-full', links.length > 0 && 'mt-8 border-t border-ds-border pt-12')}>{actions}</div>
+                // O clique sobe das ações até aqui: quem agiu não precisa mais do menu aberto.
+                <div
+                  onClick={() => fechar(false)}
+                  className={cn('flex flex-col gap-8 p-4 *:w-full', links.length > 0 && 'mt-8 border-t border-ds-border pt-12')}
+                >
+                  {actions}
+                </div>
               )}
             </motion.div>
           )}
