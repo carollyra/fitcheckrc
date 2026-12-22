@@ -1,11 +1,13 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 import { molaSuave } from '../tokens/motion'
 import { Icon, type Glifo } from './Icon'
 
 export type TabsVariant = 'underline' | 'pill'
 export type TabsSize = 'sm' | 'md' | 'lg'
+export type TabsOrientation = 'horizontal' | 'vertical'
+export type TabsActivation = 'automatic' | 'manual'
 
 export type TabItem = {
   value: string
@@ -30,7 +32,12 @@ export type TabsProps = {
   defaultValue?: string
   onValueChange?: (value: string) => void
   variant?: TabsVariant
+  /** `sm` é o tamanho das barras de filtro, dentro de cabeçalhos e cartões. */
   size?: TabsSize
+  /** Na vertical, as abas ficam empilhadas ao lado do painel e as setas para cima e para baixo andam entre elas. */
+  orientation?: TabsOrientation
+  /** `automatic` troca o painel junto com o foco; `manual` espera Enter ou Espaço, para painéis pesados. */
+  activation?: TabsActivation
   /** As abas dividem a largura disponível por igual. */
   fullWidth?: boolean
   /** Nome do grupo de abas para leitores de tela. */
@@ -39,10 +46,22 @@ export type TabsProps = {
 }
 
 /**
- * Abas com ativação automática: as setas movem o foco e já trocam o painel.
- * O indicador desliza de uma aba para a outra com a mola suave.
+ * Abas no padrão WAI-ARIA: as setas andam entre as abas, Home e End vão às pontas.
+ * O indicador desliza de uma aba para a outra com a mola suave; com menos movimento, só troca de lugar.
  */
-export function Tabs({ items, value, defaultValue, onValueChange, variant = 'underline', size = 'md', fullWidth = false, label, className }: TabsProps) {
+export function Tabs({
+  items,
+  value,
+  defaultValue,
+  onValueChange,
+  variant = 'underline',
+  size = 'md',
+  orientation = 'horizontal',
+  activation = 'automatic',
+  fullWidth = false,
+  label,
+  className,
+}: TabsProps) {
   const reduzir = useReducedMotion()
   const id = useId()
   const lista = useRef<HTMLDivElement>(null)
@@ -50,6 +69,19 @@ export function Tabs({ items, value, defaultValue, onValueChange, variant = 'und
   const atual = value ?? interno
   const medida = tamanhos[size]
   const ativa = items.find((item) => item.value === atual)
+  const vertical = orientation === 'vertical'
+
+  /* Em telas estreitas a lista rola de lado: a aba escolhida é trazida para dentro da área visível. */
+  useEffect(() => {
+    const rolavel = lista.current?.parentElement
+    const aba = atual === undefined ? null : lista.current?.querySelector<HTMLElement>(`[data-valor="${CSS.escape(atual)}"]`)
+    if (!rolavel || !aba || rolavel.scrollWidth <= rolavel.clientWidth) return
+    const area = rolavel.getBoundingClientRect()
+    const caixa = aba.getBoundingClientRect()
+    if (caixa.left >= area.left + 4 && caixa.right <= area.right - 4) return
+    const destino = rolavel.scrollLeft + (caixa.left - area.left) - (area.width - caixa.width) / 2
+    rolavel.scrollTo({ left: destino, behavior: reduzir ? 'auto' : 'smooth' })
+  }, [atual, reduzir])
 
   const escolher = (novo: string) => {
     if (value === undefined) setInterno(novo)
@@ -58,35 +90,50 @@ export function Tabs({ items, value, defaultValue, onValueChange, variant = 'und
 
   const aoTeclar = (evento: KeyboardEvent<HTMLDivElement>) => {
     const livres = items.filter((item) => !item.disabled)
-    const posicao = livres.findIndex((item) => item.value === atual)
-    const destino = {
-      ArrowRight: livres[(posicao + 1) % livres.length],
-      ArrowLeft: livres[(posicao - 1 + livres.length) % livres.length],
-      Home: livres[0],
-      End: livres[livres.length - 1],
-    }[evento.key]
+    if (livres.length === 0) return
+    /* Parte da aba com foco, que na ativação manual pode não ser a selecionada. */
+    const focada = (evento.target as HTMLElement).closest<HTMLElement>('[role="tab"]')?.dataset.valor ?? atual
+    const achada = livres.findIndex((item) => item.value === focada)
+    const posicao = achada >= 0 ? achada : livres.findIndex((item) => item.value === atual)
+    const proxima = livres[(posicao + 1) % livres.length]
+    const anterior = livres[(posicao - 1 + livres.length) % livres.length]
+    const teclas: Record<string, TabItem | undefined> = vertical
+      ? { ArrowDown: proxima, ArrowUp: anterior, Home: livres[0], End: livres[livres.length - 1] }
+      : { ArrowRight: proxima, ArrowLeft: anterior, Home: livres[0], End: livres[livres.length - 1] }
+    const destino = teclas[evento.key]
     if (!destino) return
     evento.preventDefault()
-    escolher(destino.value)
+    if (activation === 'automatic') escolher(destino.value)
     lista.current?.querySelector<HTMLElement>(`[data-valor="${CSS.escape(destino.value)}"]`)?.focus()
   }
 
   const transicao = reduzir ? { duration: 0 } : molaSuave
 
   return (
-    <div className={cn('flex min-w-0 flex-col gap-16 font-ds-sans', className)}>
+    <div className={cn('flex min-w-0 font-ds-sans', vertical ? 'flex-row items-start gap-24' : 'flex-col gap-16', className)}>
       {/* A folga de 4px deixa o anel de foco aparecer inteiro dentro da área que rola. */}
-      <div className={cn('-m-4 overflow-x-auto p-4', !fullWidth && variant === 'pill' && 'self-start', 'max-w-full')}>
+      <div
+        className={cn(
+          '-m-4 p-4',
+          vertical ? 'shrink-0' : 'max-w-full overflow-x-auto [scrollbar-width:none]',
+          !vertical && !fullWidth && variant === 'pill' && 'self-start',
+        )}
+      >
         <div
           ref={lista}
           role="tablist"
           aria-label={label}
-          aria-orientation="horizontal"
+          aria-orientation={orientation}
           onKeyDown={aoTeclar}
           className={cn(
             'relative flex',
-            variant === 'underline' ? 'gap-20 border-b border-ds-hairline' : 'w-fit gap-2 rounded-ds-full bg-ds-recessed p-4',
-            fullWidth && 'w-full',
+            vertical ? 'flex-col' : 'flex-row',
+            variant === 'underline'
+              ? vertical
+                ? 'gap-2 border-l border-ds-hairline'
+                : 'gap-20 border-b border-ds-hairline'
+              : cn('w-fit gap-2 bg-ds-recessed p-4', vertical ? 'rounded-ds-md' : 'rounded-ds-full'),
+            fullWidth && !vertical && 'w-full',
           )}
         >
           {items.map((item) => {
@@ -106,16 +153,18 @@ export function Tabs({ items, value, defaultValue, onValueChange, variant = 'und
                 className={cn(
                   'ds-foco group/aba relative inline-flex shrink-0 cursor-pointer items-center justify-center font-medium whitespace-nowrap transition-colors duration-200 ease-ds select-none',
                   'aria-disabled:cursor-not-allowed aria-disabled:text-ds-placeholder',
-                  variant === 'underline' ? cn('rounded-ds-xs', medida.underline) : cn('rounded-ds-full', medida.pill),
+                  variant === 'underline' ? cn('rounded-ds-xs', medida.underline) : cn(vertical ? 'rounded-ds-sm' : 'rounded-ds-full', medida.pill),
+                  vertical && 'justify-start',
+                  vertical && variant === 'underline' && 'px-14',
                   selecionada ? 'text-ds-strong' : 'text-ds-subtle hover:text-ds-strong aria-disabled:hover:text-ds-placeholder',
-                  fullWidth && 'flex-1',
+                  fullWidth && !vertical && 'flex-1',
                 )}
               >
                 {selecionada && variant === 'pill' && (
                   <motion.span
                     layoutId={`${id}-indicador`}
                     transition={transicao}
-                    className="absolute inset-0 rounded-ds-full bg-ds-elevated shadow-ds-1"
+                    className={cn('absolute inset-0 bg-ds-elevated shadow-ds-1', vertical ? 'rounded-ds-sm' : 'rounded-ds-full')}
                   />
                 )}
                 <span style={{ gap: 'inherit' }} className="relative inline-flex items-center">
@@ -138,7 +187,7 @@ export function Tabs({ items, value, defaultValue, onValueChange, variant = 'und
                   <motion.span
                     layoutId={`${id}-indicador`}
                     transition={transicao}
-                    className="absolute inset-x-0 -bottom-px h-2 rounded-ds-full bg-ds-strong"
+                    className={cn('absolute rounded-ds-full bg-ds-strong', vertical ? 'inset-y-4 -left-px w-2' : 'inset-x-0 -bottom-px h-2')}
                   />
                 )}
               </button>
@@ -153,7 +202,7 @@ export function Tabs({ items, value, defaultValue, onValueChange, variant = 'und
           id={`${id}-painel-${ativa.value}`}
           aria-labelledby={`${id}-aba-${ativa.value}`}
           tabIndex={0}
-          className="ds-foco rounded-ds-sm text-ds-legenda text-ds-default"
+          className={cn('ds-foco rounded-ds-sm text-ds-legenda text-ds-default', vertical && 'min-w-0 flex-1')}
         >
           {ativa.content}
         </div>
