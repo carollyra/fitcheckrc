@@ -31,8 +31,9 @@ export type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & 
   variant?: LinkVariant
   /** Sem tamanho, o link `inline` herda o do texto em volta; os outros usam `md`. */
   size?: LinkSize
-  /** Abre em nova aba, com ícone e aviso para leitores de tela. */
+  /** Abre em nova aba, com ícone, rel de segurança e aviso para leitores de tela. */
   external?: boolean
+  /** Tira o destino e marca `aria-disabled`. O link continua no caminho do Tab. */
   disabled?: boolean
   children: ReactNode
   ref?: Ref<HTMLAnchorElement>
@@ -66,27 +67,37 @@ export function Link({ href, to, variant = 'inline', size, external = false, dis
     </>
   )
 
-  /* Link desabilitado não tem destino: fica como texto com o papel de link, anunciado como indisponível. */
+  /* Link desabilitado não tem destino: fica como texto com o papel de link, anunciado como indisponível e ainda no caminho do Tab. */
   if (disabled) {
+    const semAcao = { ...resto }
+    delete semAcao.onClick
+    delete semAcao.target
+    delete semAcao.rel
     return (
-      <a role="link" aria-disabled="true" className={classes} {...resto}>
+      <a role="link" aria-disabled="true" tabIndex={0} className={classes} {...semAcao}>
         {conteudo}
       </a>
     )
   }
 
-  const nova = external ? { target: '_blank', rel: 'noopener noreferrer' } : undefined
+  /* Nova aba: o rel de segurança entra sempre, junto com o que quem usa tiver passado. */
+  const { rel, target, ...atributos } = resto
+  const novaAba = external || target === '_blank'
+  const destino = {
+    target: external ? '_blank' : target,
+    rel: novaAba ? Array.from(new Set(['noopener', 'noreferrer', ...(rel?.split(' ') ?? [])])).join(' ') : rel,
+  }
 
   if (to !== undefined) {
     return (
-      <LinkDeRota to={to} className={classes} {...nova} {...resto}>
+      <LinkDeRota to={to} className={classes} {...destino} {...atributos}>
         {conteudo}
       </LinkDeRota>
     )
   }
 
   return (
-    <a href={href} className={classes} {...nova} {...resto}>
+    <a href={href} className={classes} {...destino} {...atributos}>
       {conteudo}
     </a>
   )

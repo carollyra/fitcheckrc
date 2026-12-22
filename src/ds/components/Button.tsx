@@ -98,7 +98,7 @@ export function Button({
             <Spinner size={medida.icone === 14 ? 14 : 16} />
           </span>
         )}
-        <span style={{ gap: 'inherit' }} className={cn('inline-flex items-center', loading && 'invisible')}>
+        <span style={{ gap: 'inherit' }} className={cn('inline-flex items-center', loading && 'opacity-0')}>
           {iconOnly ? (
             <Icon icon={iconOnly} size={medida.icone} />
           ) : (

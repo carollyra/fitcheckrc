@@ -27,6 +27,8 @@ export type AlertProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
 }
 
 /**
+ * @deprecated Use Banner, que tem ação adaptada à variante, tamanho compacto e saída suave.
+ *
  * Aviso em linha, dentro do fluxo da página. `danger` e `warning` interrompem o leitor de tela
  * (`role="alert"`); os outros tons esperam a vez (`role="status"`).
  */

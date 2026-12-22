@@ -21,11 +21,11 @@ const aparencias: Record<BadgeAppearance, Record<Tom, string>> = {
   solid: {
     neutral: 'bg-ds-strong text-ds-inverse',
     brand: 'bg-ds-brand text-ds-on-brand',
-    // Verde e âmbar pedem texto escuro para manter o contraste.
+    // O texto sobre a cor cheia troca com o tema, para manter o contraste nos dois modos.
     success: 'bg-ds-sucesso text-ds-on-status',
     warning: 'bg-ds-alerta text-ds-on-alerta',
-    danger: 'bg-ds-erro text-ds-sobre-midia',
-    info: 'bg-ds-info text-ds-sobre-midia',
+    danger: 'bg-ds-erro text-ds-on-status',
+    info: 'bg-ds-info text-ds-on-status',
   },
   outline: {
     neutral: 'border border-ds-line text-ds-default',
@@ -53,7 +53,7 @@ const tamanhos: Record<BadgeSize, { caixa: string; ponto: string }> = {
   lg: { caixa: 'h-28 gap-6 px-10 text-ds-legenda', ponto: 'size-6' },
 }
 
-export type BadgeProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
+export type BadgeProps = Omit<HTMLAttributes<HTMLElement>, 'children'> & {
   variant?: BadgeVariant
   /** Peso visual: fundo suave, cor cheia ou só o contorno. */
   appearance?: BadgeAppearance
@@ -61,26 +61,58 @@ export type BadgeProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
   /** Ponto de status antes do texto. */
   dot?: boolean
   icon?: Glifo
+  /** Com `href`, o selo vira um link de verdade, com foco e sublinhado no hover. */
+  href?: string
+  target?: string
+  rel?: string
   children: ReactNode
 }
 
-/** Selo pequeno para status e contagens. Não é interativo: para filtros e rótulos clicáveis, use Pill. */
-export function Badge({ variant = 'neutral', appearance = 'soft', size = 'md', dot = false, icon, className, children, ...resto }: BadgeProps) {
+/**
+ * Selo pequeno para status e contagens. Sozinho não é interativo; com `href` vira um link.
+ * Para filtros e rótulos que ligam e desligam, use Pill.
+ */
+export function Badge({
+  variant = 'neutral',
+  appearance = 'soft',
+  size = 'md',
+  dot = false,
+  icon,
+  href,
+  target,
+  rel,
+  className,
+  children,
+  ...resto
+}: BadgeProps) {
   const medida = tamanhos[size]
   const tom: Tom = variant === 'accent' ? 'brand' : variant
-  return (
-    <span
-      className={cn(
-        'inline-flex shrink-0 items-center rounded-ds-xs font-medium whitespace-nowrap',
-        medida.caixa,
-        aparencias[appearance][tom],
-        className,
-      )}
-      {...resto}
-    >
+  const classes = cn(
+    'inline-flex shrink-0 items-center rounded-ds-xs font-medium whitespace-nowrap',
+    medida.caixa,
+    aparencias[appearance][tom],
+    href !== undefined && 'ds-foco cursor-pointer underline-offset-2 hover:underline',
+    className,
+  )
+  const conteudo = (
+    <>
       {dot && <span aria-hidden="true" className={cn('shrink-0 rounded-ds-full', medida.ponto, appearance === 'solid' ? 'bg-current' : pontos[tom])} />}
       {icon && <Icon icon={icon} size={14} className={size === 'sm' ? 'size-12' : undefined} />}
       {children}
+    </>
+  )
+
+  if (href !== undefined) {
+    return (
+      <a href={href} target={target} rel={rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined)} className={classes} {...resto}>
+        {conteudo}
+      </a>
+    )
+  }
+
+  return (
+    <span className={classes} {...resto}>
+      {conteudo}
     </span>
   )
 }
