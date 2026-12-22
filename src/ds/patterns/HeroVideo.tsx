@@ -19,6 +19,10 @@ export type HeroVideoProps = {
   caption?: ReactNode
   /** Id do título, para `aria-labelledby` de fora. */
   titleId?: string
+  /** Mostra só o poster parado com o texto, sem palco preso. É o que acontece sozinho com movimento reduzido. */
+  static?: boolean
+  /** Altura da versão parada. */
+  staticHeight?: string
   className?: string
 }
 
@@ -40,7 +44,7 @@ function alturaDaJanela() {
  * arredondados, o texto sobe e some, e a legenda aparece. Tudo acompanha a rolagem, com mola.
  * Com movimento reduzido, fica só o poster parado, com o texto por cima.
  */
-export function HeroVideo({ id, sources, poster, title, description, action, caption, titleId, className }: HeroVideoProps) {
+export function HeroVideo({ id, sources, poster, title, description, action, caption, titleId, static: parado = false, staticHeight = '100svh', className }: HeroVideoProps) {
   const reduzir = useReducedMotion()
   const trilho = useRef<HTMLElement>(null)
   const video = useRef<HTMLVideoElement>(null)
@@ -70,14 +74,14 @@ export function HeroVideo({ id, sources, poster, title, description, action, cap
   useEffect(() => {
     const elemento = video.current
     const alvo = trilho.current
-    if (!elemento || !alvo || reduzir) return
+    if (!elemento || !alvo || reduzir || parado) return
     const observador = new IntersectionObserver(([entrada]) => {
       if (entrada.isIntersecting) void elemento.play().catch(() => {})
       else elemento.pause()
     })
     observador.observe(alvo)
     return () => observador.disconnect()
-  }, [reduzir])
+  }, [reduzir, parado])
 
   const texto = (
     <>
@@ -96,9 +100,9 @@ export function HeroVideo({ id, sources, poster, title, description, action, cap
     />
   )
 
-  if (reduzir) {
+  if (reduzir || parado) {
     return (
-      <section id={id} aria-labelledby={titleId} className={cn('relative grid h-svh place-items-center overflow-hidden font-ds-sans', className)}>
+      <section id={id} aria-labelledby={titleId} style={{ height: staticHeight }} className={cn('relative grid place-items-center overflow-hidden font-ds-sans', className)}>
         <div className="absolute inset-0">
           <img src={poster} alt="" className="size-full object-cover" />
           {sombra}

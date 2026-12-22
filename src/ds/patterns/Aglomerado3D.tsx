@@ -25,6 +25,8 @@ export type Aglomerado3DProps = {
   /** O bloco e os cards reagem ao cursor. No toque e com movimento reduzido fica desligado. */
   interactive?: boolean
   headingLevel?: 'h2' | 'h3'
+  /** Sem o respiro de seção em cima e embaixo, para usar dentro de outra área. */
+  compact?: boolean
   className?: string
 }
 
@@ -187,7 +189,7 @@ function Card({ item, lugar, fator, celular, ponteiro, entrada, saida, meio, par
  * voando conforme a seção entra na tela e se afastam quando ela sai; com o cursor, o bloco gira em 3D,
  * as camadas deslocam em paralaxe e os cards mais próximos inclinam. Com movimento reduzido, fica parado.
  */
-export function Aglomerado3D({ id, title, description, items, interactive = true, headingLevel: Titulo = 'h2', className }: Aglomerado3DProps) {
+export function Aglomerado3D({ id, title, description, items, interactive = true, headingLevel: Titulo = 'h2', compact = false, className }: Aglomerado3DProps) {
   const reduzir = useReducedMotion()
   const secao = useRef<HTMLElement>(null)
   const palco = useRef<HTMLDivElement>(null)
@@ -241,16 +243,18 @@ export function Aglomerado3D({ id, title, description, items, interactive = true
 
   const texto = (
     <>
-      <Titulo style={celular ? undefined : { fontSize: `calc(var(--ds-tam-gigante) * ${fator})` }} className="m-0 text-ds-gigante text-balance text-ds-strong">
+      <Titulo className="m-0 text-ds-gigante text-balance text-ds-strong">
         {title}
       </Titulo>
       {description && <p className="mx-auto mt-24 mb-0 max-w-[520px] text-ds-texto-grande text-balance text-ds-subtle">{description}</p>}
     </>
   )
+  /* No desktop o texto encolhe junto com os cards, para a proporção do desenho não mudar. */
+  const escalaTexto = celular ? 1 : fator
   const cards = items.slice(0, lugares.length)
 
   return (
-    <section id={id} ref={secao} className={cn('relative overflow-clip py-96 font-ds-sans @tela-md:py-160', className)}>
+    <section id={id} ref={secao} className={cn('relative overflow-clip font-ds-sans', !compact && 'py-96 @tela-md:py-160', className)}>
       <div
         ref={palco}
         onPointerMove={mover}
@@ -276,8 +280,8 @@ export function Aglomerado3D({ id, title, description, items, interactive = true
             ))}
           </div>
           <motion.div
-            style={reduzir ? undefined : { opacity: opacidadeTexto, y: subidaTexto }}
-            className="absolute top-1/2 left-1/2 z-2 w-full max-w-[900px] -translate-x-1/2 -translate-y-1/2 px-24 text-center"
+            style={reduzir ? { scale: escalaTexto } : { opacity: opacidadeTexto, y: subidaTexto, scale: escalaTexto }}
+            className={cn('absolute top-1/2 left-1/2 z-2 -translate-x-1/2 -translate-y-1/2 px-24 text-center', celular ? 'w-full' : 'w-[900px]')}
           >
             {texto}
           </motion.div>
