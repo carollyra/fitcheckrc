@@ -1,13 +1,11 @@
 import { ArrowDown2 } from 'iconsax-react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode, type Ref } from 'react'
-import { createPortal } from 'react-dom'
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type Ref } from 'react'
 import { cn } from '../../lib/cn'
-import { duracao, molaSuave, transicao } from '../tokens/motion'
-import { Field, type FieldSize } from './Field'
+import { CampoDoControle, useAvisoSemRotulo, useCampoDoControle, type ControlSize, type FieldControlProps } from './Field'
+import { Flutuante, Visto, botaoDeCampo, ligarRefs, medidasDaLista, rotuloDeGrupo, semAcento } from './flutuante'
 import { Icon, type Glifo } from './Icon'
 
-export type SelectSize = FieldSize
+export type SelectSize = ControlSize
 export type SelectOption = {
   value: string
   label: string
@@ -16,24 +14,16 @@ export type SelectOption = {
   icon?: Glifo
   disabled?: boolean
 }
+/** Grupo de opções com um título que não é selecionável. */
+export type SelectGroup = { label: string; options: SelectOption[] }
 
-const tamanhos: Record<SelectSize, { botao: string; opcao: string; icone: 14 | 16 | 20 }> = {
-  sm: { botao: 'h-32 gap-6 rounded-ds-sm px-10 text-ds-legenda', opcao: 'min-h-32 gap-8 px-8 py-6 text-ds-legenda', icone: 14 },
-  md: { botao: 'h-40 gap-8 rounded-ds-sm px-12 text-ds-legenda', opcao: 'min-h-36 gap-8 px-10 py-8 text-ds-legenda', icone: 16 },
-  lg: { botao: 'h-48 gap-10 rounded-ds-md px-16 text-ds-corpo', opcao: 'min-h-44 gap-10 px-12 py-10 text-ds-corpo', icone: 20 },
-}
+const ehGrupo = (entrada: SelectOption | SelectGroup): entrada is SelectGroup => 'options' in entrada
 
-const FOLGA = 6
-const ALTURA_MAXIMA = 288
+type Bloco = { rotulo?: string; itens: { opcao: SelectOption; indice: number }[] }
 
-const semAcento = (texto: string) =>
-  texto
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-
-export type SelectProps = {
-  options: SelectOption[]
+type ControleProps = {
+  /** Opções soltas, grupos (`{ label, options }`) ou os dois misturados. */
+  options: Array<SelectOption | SelectGroup>
   value?: string
   defaultValue?: string
   onValueChange?: (value: string) => void
@@ -41,27 +31,22 @@ export type SelectProps = {
   onOpenChange?: (open: boolean) => void
   placeholder?: string
   size?: SelectSize
-  label?: ReactNode
-  hint?: ReactNode
-  /** Mensagem de erro. Com `true`, só marca o campo como inválido. */
-  error?: ReactNode
   disabled?: boolean
   required?: boolean
   /** Com `name`, o valor entra no envio do formulário por um input escondido. */
   name?: string
   id?: string
-  className?: string
-  /** Classes do botão que abre a lista. */
+  /** Altura máxima da lista em px. */
+  listMaxHeight?: number
+  /** Classes do botão que abre a lista. `className` vai para o contêiner do campo. */
   boxClassName?: string
   'aria-label'?: string
   ref?: Ref<HTMLButtonElement>
 }
 
-/**
- * Select com lista própria. O foco fica sempre no botão e a opção ativa é anunciada por
- * `aria-activedescendant`, então setas, Home, End, digitação e Esc funcionam sem tirar o foco do lugar.
- */
-export function Select({
+export type SelectProps = ControleProps & FieldControlProps & { className?: string }
+
+function Controle({
   options,
   value,
   defaultValue,
@@ -69,38 +54,51 @@ export function Select({
   open: abertoExterno,
   onOpenChange,
   placeholder = 'Selecione',
-  size = 'md',
-  label,
-  hint,
-  error,
-  disabled = false,
-  required,
+  size = 'base',
+  disabled: desabilitadoProprio = false,
+  required: obrigatorioProprio,
   name,
   id: idExterno,
-  className,
+  listMaxHeight = 288,
   boxClassName,
   'aria-label': rotuloAcessivel,
   ref,
-}: SelectProps) {
-  const reduzir = useReducedMotion()
-  const idGerado = useId()
-  const id = idExterno ?? idGerado
+}: ControleProps) {
+  const campo = useCampoDoControle()
+  const id = idExterno ?? campo.id
+  const disabled = desabilitadoProprio || campo.disabled
+  const required = obrigatorioProprio ?? campo.required
+  useAvisoSemRotulo('Select', campo.comRotulo || Boolean(rotuloAcessivel))
   const idLista = `${id}-lista`
-  const botao = useRef<HTMLButtonElement | null>(null)
-  const lista = useRef<HTMLDivElement>(null)
+  const [botao, setBotao] = useState<HTMLButtonElement | null>(null)
   const busca = useRef({ texto: '', relogio: 0 })
+  const ligar = useMemo(() => ligarRefs(setBotao, ref), [ref])
 
   const [interno, setInterno] = useState(defaultValue)
   const [abertoInterno, setAbertoInterno] = useState(false)
   const [ativo, setAtivo] = useState(-1)
-  const [lugar, setLugar] = useState<CSSProperties | null>(null)
+
+  /* Os grupos viram blocos, e cada opção ganha a sua posição na ordem do teclado. */
+  const { blocos, plano } = useMemo(() => {
+    const blocos: Bloco[] = []
+    const plano: SelectOption[] = []
+    for (const entrada of options) {
+      if (ehGrupo(entrada)) {
+        blocos.push({ rotulo: entrada.label, itens: entrada.options.map((opcao) => ({ opcao, indice: plano.push(opcao) - 1 })) })
+      } else {
+        const ultimo = blocos[blocos.length - 1]
+        const solto = ultimo && ultimo.rotulo === undefined ? ultimo : blocos[blocos.push({ itens: [] }) - 1]
+        solto.itens.push({ opcao: entrada, indice: plano.push(entrada) - 1 })
+      }
+    }
+    return { blocos, plano }
+  }, [options])
 
   const atual = value ?? interno
   const aberto = (abertoExterno ?? abertoInterno) && !disabled
-  const selecionado = options.findIndex((opcao) => opcao.value === atual)
-  const medida = tamanhos[size]
-  const invalido = Boolean(error)
-  const mensagem = error && error !== true ? `${id}-erro` : hint ? `${id}-dica` : undefined
+  const selecionado = plano.findIndex((opcao) => opcao.value === atual)
+  const medida = medidasDaLista[size]
+  const invalido = campo.invalido
 
   const definirAberto = (novo: boolean) => {
     setAbertoInterno(novo)
@@ -109,7 +107,7 @@ export function Select({
 
   /** Próxima opção habilitada a partir de `inicio`, andando em `passo`. */
   const habilitada = (inicio: number, passo: 1 | -1) => {
-    for (let i = inicio; i >= 0 && i < options.length; i += passo) if (!options[i].disabled) return i
+    for (let i = inicio; i >= 0 && i < plano.length; i += passo) if (!plano[i].disabled) return i
     return -1
   }
 
@@ -119,56 +117,21 @@ export function Select({
   }
 
   const escolher = (indice: number) => {
-    const opcao = options[indice]
+    const opcao = plano[indice]
     if (!opcao || opcao.disabled) return
     setInterno(opcao.value)
     onValueChange?.(opcao.value)
     definirAberto(false)
   }
 
-  // A lista vive num portal: acompanha o botão e sobe quando não cabe embaixo.
-  useLayoutEffect(() => {
-    if (!aberto) return
-    const posicionar = () => {
-      const caixa = botao.current?.getBoundingClientRect()
-      if (!caixa) return
-      const embaixo = window.innerHeight - caixa.bottom - FOLGA * 2
-      const emCima = caixa.top - FOLGA * 2
-      const altura = Math.min(lista.current?.scrollHeight ?? ALTURA_MAXIMA, ALTURA_MAXIMA)
-      const sobe = embaixo < altura && emCima > embaixo
-      setLugar({
-        left: caixa.left,
-        width: caixa.width,
-        maxHeight: Math.max(120, Math.min(ALTURA_MAXIMA, sobe ? emCima : embaixo)),
-        ...(sobe ? { bottom: window.innerHeight - caixa.top + FOLGA, transformOrigin: 'bottom' } : { top: caixa.bottom + FOLGA, transformOrigin: 'top' }),
-      })
-    }
-    posicionar()
-    window.addEventListener('resize', posicionar)
-    window.addEventListener('scroll', posicionar, true)
-    return () => {
-      window.removeEventListener('resize', posicionar)
-      window.removeEventListener('scroll', posicionar, true)
-    }
-  }, [aberto, options.length])
-
-  useEffect(() => {
-    if (!aberto) return
-    const fora = (evento: PointerEvent) => {
-      const alvo = evento.target as Node
-      if (botao.current?.contains(alvo) || lista.current?.contains(alvo)) return
-      setAbertoInterno(false)
-      onOpenChange?.(false)
-    }
-    document.addEventListener('pointerdown', fora)
-    return () => document.removeEventListener('pointerdown', fora)
-  }, [aberto, onOpenChange])
-
   useEffect(() => {
     if (aberto && ativo >= 0) document.getElementById(`${id}-opcao-${ativo}`)?.scrollIntoView({ block: 'nearest' })
-  }, [aberto, ativo, id, lugar])
+  }, [aberto, ativo, id])
 
-  useEffect(() => () => window.clearTimeout(busca.current.relogio), [])
+  useEffect(() => {
+    const estado = busca.current
+    return () => window.clearTimeout(estado.relogio)
+  }, [])
 
   /** Digitar procura pelo começo do rótulo; repetir a mesma letra passeia pelas opções que começam com ela. */
   const buscar = (letra: string) => {
@@ -179,8 +142,8 @@ export function Select({
     const repetida = [...estado.texto].every((caractere) => caractere === estado.texto[0])
     const termo = repetida ? estado.texto[0] : estado.texto
     const partida = repetida ? ativo + 1 : Math.max(ativo, 0)
-    const ordem = options.map((_, i) => (partida + i) % options.length)
-    const achada = ordem.find((i) => !options[i].disabled && semAcento(options[i].label).startsWith(termo))
+    const ordem = plano.map((_, i) => (partida + i) % plano.length)
+    const achada = ordem.find((i) => !plano[i].disabled && semAcento(plano[i].label).startsWith(termo))
     if (achada === undefined) return
     if (aberto) setAtivo(achada)
     else abrir(achada)
@@ -196,7 +159,7 @@ export function Select({
       if (proxima >= 0) setAtivo(proxima)
     } else if (key === 'Home' || key === 'End') {
       evento.preventDefault()
-      const ponta = key === 'Home' ? habilitada(0, 1) : habilitada(options.length - 1, -1)
+      const ponta = key === 'Home' ? habilitada(0, 1) : habilitada(plano.length - 1, -1)
       if (aberto) setAtivo(ponta)
       else abrir(ponta)
     } else if (key === 'Enter' || key === ' ') {
@@ -217,16 +180,41 @@ export function Select({
     }
   }
 
-  const ligar = (no: HTMLButtonElement | null) => {
-    botao.current = no
-    if (typeof ref === 'function') ref(no)
-    else if (ref) ref.current = no
+  const escolhida = plano[selecionado]
+
+  const desenharOpcao = ({ opcao, indice }: Bloco['itens'][number]) => {
+    const marcada = indice === selecionado
+    return (
+      <div
+        key={opcao.value}
+        id={`${id}-opcao-${indice}`}
+        role="option"
+        aria-selected={marcada}
+        aria-disabled={opcao.disabled || undefined}
+        onPointerMove={() => !opcao.disabled && ativo !== indice && setAtivo(indice)}
+        onClick={() => escolher(indice)}
+        className={cn(
+          'flex shrink-0 items-center rounded-ds-sm transition-colors duration-100 ease-ds',
+          medida.opcao,
+          opcao.disabled ? 'cursor-not-allowed text-ds-placeholder' : 'cursor-pointer',
+          !opcao.disabled && indice === ativo && 'bg-ds-hover',
+          marcada && 'font-medium',
+        )}
+      >
+        {opcao.icon && <Icon icon={opcao.icon} size={medida.icone} className={opcao.disabled ? undefined : 'text-ds-subtle'} />}
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="truncate">{opcao.label}</span>
+          {opcao.description && (
+            <span className={cn('text-ds-legenda font-normal', opcao.disabled ? 'text-ds-placeholder' : 'text-ds-subtle')}>{opcao.description}</span>
+          )}
+        </span>
+        {marcada && <Visto />}
+      </div>
+    )
   }
 
-  const escolhida = options[selecionado]
-
   return (
-    <Field id={id} label={label} hint={hint} error={error} required={required} disabled={disabled} size={size} className={className}>
+    <>
       <button
         ref={ligar}
         id={id}
@@ -239,26 +227,16 @@ export function Select({
         aria-label={rotuloAcessivel}
         aria-invalid={invalido || undefined}
         aria-required={required || undefined}
-        aria-describedby={mensagem}
+        aria-describedby={campo.descritoPor}
         disabled={disabled}
         onClick={() => {
           // O Safari não foca botões no clique, e sem foco o teclado não chega aqui.
-          botao.current?.focus()
+          botao?.focus()
           if (aberto) definirAberto(false)
           else abrir()
         }}
         onKeyDown={aoTeclar}
-        className={cn(
-          'flex w-full cursor-pointer items-center border text-left outline-4 outline-transparent transition-colors duration-200 ease-ds',
-          medida.botao,
-          disabled
-            ? 'cursor-not-allowed border-ds-hairline bg-ds-recessed text-ds-placeholder'
-            : invalido
-              ? 'border-ds-erro bg-ds-base focus-visible:outline-ds-erro/20'
-              : 'border-ds-line bg-ds-base hover:border-ds-subtle focus-visible:border-ds-focus focus-visible:outline-ds-focus/20',
-          aberto && (invalido ? 'outline-ds-erro/20' : 'border-ds-focus! outline-ds-focus/20'),
-          boxClassName,
-        )}
+        className={cn(botaoDeCampo({ disabled, invalido, aberto }), medida.caixa, medida.altura, boxClassName)}
       >
         {escolhida?.icon && <Icon icon={escolhida.icon} size={medida.icone} className={disabled ? undefined : 'text-ds-subtle'} />}
         <span className={cn('min-w-0 flex-1 truncate', !escolhida && (disabled ? 'text-ds-placeholder' : 'text-ds-subtle'))}>
@@ -273,75 +251,56 @@ export function Select({
 
       {name && <input type="hidden" name={name} value={atual ?? ''} />}
 
-      {createPortal(
-        <AnimatePresence>
-          {aberto && (
-            <motion.div
-              ref={lista}
-              id={idLista}
-              role="listbox"
-              aria-labelledby={label ? `${id}-rotulo` : undefined}
-              aria-label={label ? undefined : (rotuloAcessivel ?? placeholder)}
-              initial={reduzir ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, transition: transicao(duracao.instante) }}
-              transition={reduzir ? { duration: 0 } : molaSuave}
-              // Segurar o mousedown mantém o foco no botão enquanto a pessoa clica na lista.
-              onMouseDown={(evento) => evento.preventDefault()}
-              style={{ ...lugar, visibility: lugar ? undefined : 'hidden' }}
-              // Mesma camada do modal: aberto de dentro de um, o portal entra depois no DOM e fica por cima.
-              className="fixed z-(--ds-z-modal) flex flex-col gap-2 overflow-y-auto overscroll-contain rounded-ds-md border border-ds-hairline bg-ds-elevated p-4 font-ds-sans text-ds-strong shadow-ds-3"
-            >
-              {options.map((opcao, indice) => {
-                const marcada = indice === selecionado
-                return (
-                  <div
-                    key={opcao.value}
-                    id={`${id}-opcao-${indice}`}
-                    role="option"
-                    aria-selected={marcada}
-                    aria-disabled={opcao.disabled || undefined}
-                    onPointerMove={() => !opcao.disabled && ativo !== indice && setAtivo(indice)}
-                    onClick={() => escolher(indice)}
-                    className={cn(
-                      'flex shrink-0 items-center rounded-ds-sm transition-colors duration-100 ease-ds',
-                      medida.opcao,
-                      opcao.disabled ? 'cursor-not-allowed text-ds-placeholder' : 'cursor-pointer',
-                      !opcao.disabled && indice === ativo && 'bg-ds-hover',
-                      marcada && 'font-medium',
-                    )}
-                  >
-                    {opcao.icon && <Icon icon={opcao.icon} size={medida.icone} className={opcao.disabled ? undefined : 'text-ds-subtle'} />}
-                    <span className="flex min-w-0 flex-1 flex-col">
-                      <span className="truncate">{opcao.label}</span>
-                      {opcao.description && (
-                        <span className={cn('text-ds-legenda font-normal', opcao.disabled ? 'text-ds-placeholder' : 'text-ds-subtle')}>
-                          {opcao.description}
-                        </span>
-                      )}
-                    </span>
-                    {marcada && (
-                      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" className="shrink-0 text-ds-link">
-                        <motion.path
-                          d="M3.5 8.5l3 3 6-7"
-                          stroke="currentColor"
-                          strokeWidth="1.75"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          initial={reduzir ? false : { pathLength: 0 }}
-                          animate={{ pathLength: 1 }}
-                          transition={transicao(duracao.media)}
-                        />
-                      </svg>
-                    )}
-                  </div>
-                )
-              })}
-            </motion.div>
-          )}
-        </AnimatePresence>,
-        document.body,
-      )}
-    </Field>
+      <Flutuante
+        open={aberto}
+        anchor={botao}
+        matchWidth
+        maxHeight={listMaxHeight}
+        onClickOutside={() => definirAberto(false)}
+        id={idLista}
+        role="listbox"
+        aria-labelledby={campo.comRotulo ? `${campo.id}-rotulo` : undefined}
+        aria-label={campo.comRotulo ? undefined : (rotuloAcessivel ?? placeholder)}
+        // Segurar o mousedown mantém o foco no botão enquanto a pessoa clica na lista.
+        onMouseDown={(evento) => evento.preventDefault()}
+        className="flex flex-col gap-2 overflow-y-auto overscroll-contain p-4"
+      >
+        {blocos.map((bloco, posicao) =>
+          bloco.rotulo === undefined ? (
+            bloco.itens.map(desenharOpcao)
+          ) : (
+            <div key={bloco.rotulo} role="group" aria-labelledby={`${id}-grupo-${posicao}`} className="flex shrink-0 flex-col gap-2">
+              <div id={`${id}-grupo-${posicao}`} role="presentation" className={rotuloDeGrupo}>
+                {bloco.rotulo}
+              </div>
+              {bloco.itens.map(desenharOpcao)}
+            </div>
+          ),
+        )}
+      </Flutuante>
+    </>
+  )
+}
+
+/**
+ * Select com lista própria. O foco fica sempre no botão e a opção ativa é anunciada por
+ * `aria-activedescendant`, então setas, Home, End, digitação e Esc funcionam sem tirar o foco do lugar.
+ * Com `label`, já vem com o Field; sem ele, vai dentro de um Field ou recebe `aria-label`.
+ */
+export function Select({ label, description, error, labelTooltip, optional, className, ...controle }: SelectProps) {
+  return (
+    <CampoDoControle
+      id={controle.id}
+      label={label}
+      description={description}
+      error={error}
+      labelTooltip={labelTooltip}
+      optional={optional}
+      required={controle.required}
+      disabled={controle.disabled}
+      className={className}
+    >
+      <Controle {...controle} />
+    </CampoDoControle>
   )
 }
