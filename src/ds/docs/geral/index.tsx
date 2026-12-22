@@ -42,7 +42,7 @@ function PaginaInicio() {
       <Prosa>
         <p>
           O design system do Fitcheck reúne os tokens, os componentes e os blocos que montam o produto e a landing. A direção se chama
-          Inverno: fundo creme, superfícies de papel, texto em tinta quente, vinho como cor de marca e uma só família tipográfica, a Inter.
+          Inverno: fundo branco, linhas finas, texto em tinta quente, vinho como cor de marca e uma só família tipográfica, a Inter.
         </p>
         <p>Cada célula abaixo é o componente de verdade, funcionando. O nome leva à página dele.</p>
       </Prosa>
@@ -300,7 +300,8 @@ const VERSOES: { versao: string; data: string; titulo: string; itens: string[] }
     data: '21 de dezembro de 2026',
     titulo: 'Inverno',
     itens: [
-      'Paleta Inverno: creme, papel, tinta quente e vinho como cor de marca.',
+      'Paleta Inverno: fundo branco, tinta quente e vinho como cor de marca.',
+      'Cards e objetos da landing numa família só: branco, rosé claro, vinho e vinho escuro.',
       'Cores nomeadas pelo papel (canvas, base, elevated, strong, subtle, hairline…), com o modo trocado por data-mode.',
       'Tipografia só em Inter, com tamanho óptico automático e uma escala de dez estilos.',
       'Documentação refeita: um esqueleto único por componente, paleta de comandos e cópia da página em markdown.',

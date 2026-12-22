@@ -4,11 +4,11 @@ export type TokenCor = { nome: string; claro: string; escuro: string; uso: strin
 
 /** Todos os tokens de cor, nomeados pelo papel. Os mesmos valores do tokens.css. */
 export const cores: TokenCor[] = [
-  { nome: 'canvas', claro: '#F3EEE4', escuro: '#12100E', uso: 'Fundo da página', grupo: 'Superfícies' },
-  { nome: 'base', claro: '#FBF8F2', escuro: '#1A1715', uso: 'Superfície padrão: cards, painéis, campos', grupo: 'Superfícies' },
+  { nome: 'canvas', claro: '#FFFFFF', escuro: '#12100E', uso: 'Fundo da página', grupo: 'Superfícies' },
+  { nome: 'base', claro: '#FAFAF9', escuro: '#1A1715', uso: 'Superfície padrão: cards, painéis, campos', grupo: 'Superfícies' },
   { nome: 'elevated', claro: '#FFFFFF', escuro: '#221E1B', uso: 'Superfície elevada: menus, diálogos, popovers', grupo: 'Superfícies' },
-  { nome: 'recessed', claro: '#EFE8DC', escuro: '#0E0C0B', uso: 'Área rebaixada: trilhos, código, poços', grupo: 'Superfícies' },
-  { nome: 'tint', claro: '#F6F1E8', escuro: '#1E1A17', uso: 'Tom leve: linhas alternadas, hover de linha', grupo: 'Superfícies' },
+  { nome: 'recessed', claro: '#F5F4F2', escuro: '#0E0C0B', uso: 'Área rebaixada: trilhos, código, poços', grupo: 'Superfícies' },
+  { nome: 'tint', claro: '#F7F5F2', escuro: '#1E1A17', uso: 'Tom leve: linhas alternadas, hover de linha', grupo: 'Superfícies' },
   { nome: 'contrast', claro: '#161412', escuro: '#F3EEE4', uso: 'Seções e elementos invertidos', grupo: 'Superfícies' },
   { nome: 'strong', claro: '#161412', escuro: '#F3EEE4', uso: 'Títulos e texto de maior peso', grupo: 'Texto' },
   { nome: 'default', claro: '#2B2622', escuro: '#DDD5C8', uso: 'Texto corrido', grupo: 'Texto' },
@@ -18,16 +18,25 @@ export const cores: TokenCor[] = [
   { nome: 'faint', claro: '#C9C2B6', escuro: '#4A433D', uso: 'Itens fora de foco numa lista guiada pela rolagem; nunca texto que precisa ser lido', grupo: 'Texto' },
   { nome: 'inverse', claro: '#F3EEE4', escuro: '#161412', uso: 'Texto sobre contrast', grupo: 'Texto' },
   { nome: 'link', claro: '#5A1E2B', escuro: '#E0A3AF', uso: 'Links e texto de marca', grupo: 'Texto' },
-  { nome: 'hairline', claro: '#E4DED3', escuro: '#2A2521', uso: 'Borda de superfícies sem sombra, divisores', grupo: 'Bordas' },
-  { nome: 'line', claro: '#D8D0C2', escuro: '#3A332E', uso: 'Borda de superfícies elevadas, com sombra', grupo: 'Bordas' },
+  { nome: 'hairline', claro: '#ECE9E4', escuro: '#2A2521', uso: 'Borda de superfícies sem sombra, divisores', grupo: 'Bordas' },
+  { nome: 'line', claro: '#E2DED8', escuro: '#3A332E', uso: 'Borda de superfícies elevadas, com sombra', grupo: 'Bordas' },
   { nome: 'brand', claro: '#5A1E2B', escuro: '#7A2A3B', uso: 'Marca: botão primário, logo, seleção', grupo: 'Marca' },
   { nome: 'brand-hover', claro: '#4A1823', escuro: '#8C3347', uso: 'Marca em hover e pressionado', grupo: 'Marca' },
   { nome: 'brand-tint', claro: '#F3E4E6', escuro: '#2A1319', uso: 'Fundo leve de marca: selecionado, sugerido', grupo: 'Marca' },
   { nome: 'on-brand', claro: '#FFFFFF', escuro: '#FFFFFF', uso: 'Texto e ícone sobre brand', grupo: 'Marca' },
-  { nome: 'marinho', claro: '#14213D', escuro: '#14213D', uso: 'Bloco de cor sólido', grupo: 'Apoio' },
-  { nome: 'musgo', claro: '#2F3B2A', escuro: '#2F3B2A', uso: 'Bloco de cor sólido', grupo: 'Apoio' },
-  { nome: 'mostarda', claro: '#B8862B', escuro: '#B8862B', uso: 'Bloco de cor e detalhe: nota, pontos, marca-texto', grupo: 'Apoio' },
-  { nome: 'tinta-quente', claro: '#2A2320', escuro: '#2A2320', uso: 'Bloco escuro quente', grupo: 'Apoio' },
+  { nome: 'rose', claro: '#F6ECEC', escuro: '#F6ECEC', uso: 'Card e objeto rosé claro', grupo: 'Família vinho' },
+  { nome: 'rose-borda', claro: '#EBDADB', escuro: '#EBDADB', uso: 'Borda do rosé claro', grupo: 'Família vinho' },
+  { nome: 'rose-texto', claro: '#4A1823', escuro: '#4A1823', uso: 'Texto sobre o rosé claro', grupo: 'Família vinho' },
+  { nome: 'rose-subtle', claro: '#8A5A62', escuro: '#8A5A62', uso: 'Texto secundário sobre o rosé claro', grupo: 'Família vinho' },
+  { nome: 'rose-tag', claro: '#F1E4E5', escuro: '#F1E4E5', uso: 'Fundo de tag em card claro', grupo: 'Família vinho' },
+  { nome: 'rose-ponto', claro: '#E9C6CB', escuro: '#E9C6CB', uso: 'Ponto de tag e detalhe em card escuro', grupo: 'Família vinho' },
+  { nome: 'vinho', claro: '#5A1E2B', escuro: '#5A1E2B', uso: 'Card e objeto vinho; ponto e texto de tag em card claro', grupo: 'Família vinho' },
+  { nome: 'vinho-escuro', claro: '#2E1016', escuro: '#2E1016', uso: 'Card e objeto vinho escuro', grupo: 'Família vinho' },
+  { nome: 'on-vinho', claro: '#FFFFFF', escuro: '#FFFFFF', uso: 'Texto sobre vinho e vinho escuro', grupo: 'Família vinho' },
+  { nome: 'marinho', claro: '#14213D', escuro: '#14213D', uso: 'Reserva: a mesma cor do status, fora de cards e objetos da landing', grupo: 'Apoio' },
+  { nome: 'musgo', claro: '#2F3B2A', escuro: '#2F3B2A', uso: 'Reserva: a mesma cor do status, fora de cards e objetos da landing', grupo: 'Apoio' },
+  { nome: 'mostarda', claro: '#B8862B', escuro: '#B8862B', uso: 'Reserva: a cor do alerta e do marca-texto, fora de cards e objetos da landing', grupo: 'Apoio' },
+  { nome: 'tinta-quente', claro: '#2A2320', escuro: '#2A2320', uso: 'Reserva: bloco escuro neutro, fora de cards e objetos da landing', grupo: 'Apoio' },
   { nome: 'on-apoio', claro: '#F3EEE4', escuro: '#F3EEE4', uso: 'Texto sobre marinho, musgo, tinta quente e brand em bloco', grupo: 'Apoio' },
   { nome: 'on-mostarda', claro: '#161412', escuro: '#161412', uso: 'Texto sobre mostarda', grupo: 'Apoio' },
   { nome: 'info', claro: '#14213D', escuro: '#9DB2DC', uso: 'Informação: ícones e pontos', grupo: 'Status' },
@@ -59,7 +68,7 @@ export const cores: TokenCor[] = [
   { nome: 'sobre-midia-hover', claro: '#F3EEE4', escuro: '#F3EEE4', uso: 'Hover do botão claro sobre mídia', grupo: 'Mídia' },
 ]
 
-export const gruposDeCor = ['Superfícies', 'Texto', 'Bordas', 'Marca', 'Apoio', 'Status', 'Interação', 'Mídia'] as const
+export const gruposDeCor = ['Superfícies', 'Texto', 'Bordas', 'Marca', 'Família vinho', 'Apoio', 'Status', 'Interação', 'Mídia'] as const
 
 export const espacos = [4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80, 96, 120, 160] as const
 

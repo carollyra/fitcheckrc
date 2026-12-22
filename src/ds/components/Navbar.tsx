@@ -98,7 +98,7 @@ export function Navbar({ brand, links = [], actions, fixed = true, label = 'Prin
       )}
     >
       <div className="relative">
-        <div className="flex items-center gap-28 rounded-[16px] bg-ds-glass py-10 pr-10 pl-[22px] text-ds-legenda shadow-ds-2 backdrop-blur-[16px]">
+        <div className="flex items-center gap-28 rounded-[16px] border border-ds-hairline bg-ds-glass py-10 pr-10 pl-[22px] text-ds-legenda shadow-ds-2 backdrop-blur-[16px]">
           <div className="flex shrink-0 items-center">{brand}</div>
 
           {links.length > 0 && (
@@ -138,7 +138,7 @@ export function Navbar({ brand, links = [], actions, fixed = true, label = 'Prin
               exit={reduzir ? { opacity: 0 } : { opacity: 0, y: -4, scale: 0.98, transition: transicao(0.12) }}
               transition={reduzir ? transicao(0.12) : molaSuave}
               style={{ transformOrigin: 'top center' }}
-              className="absolute inset-x-0 top-full mt-8 flex flex-col rounded-[16px] bg-ds-glass p-8 shadow-ds-2 backdrop-blur-[16px] @tela-md:hidden"
+              className="absolute inset-x-0 top-full mt-8 flex flex-col rounded-[16px] border border-ds-hairline bg-ds-glass p-8 shadow-ds-2 backdrop-blur-[16px] @tela-md:hidden"
             >
               {links.length > 0 && (
                 <nav aria-label={label}>

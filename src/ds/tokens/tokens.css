@@ -44,11 +44,11 @@
 :root,
 [data-mode="light"] {
   color-scheme: light;
-  --ds-canvas: #f3eee4;
-  --ds-base: #fbf8f2;
+  --ds-canvas: #ffffff;
+  --ds-base: #fafaf9;
   --ds-elevated: #ffffff;
-  --ds-recessed: #efe8dc;
-  --ds-tint: #f6f1e8;
+  --ds-recessed: #f5f4f2;
+  --ds-tint: #f7f5f2;
   --ds-contrast: #161412;
   --ds-strong: #161412;
   --ds-default: #2b2622;
@@ -58,8 +58,8 @@
   --ds-faint: #c9c2b6;
   --ds-inverse: #f3eee4;
   --ds-link: #5a1e2b;
-  --ds-hairline: #e4ded3;
-  --ds-line: #d8d0c2;
+  --ds-hairline: #ece9e4;
+  --ds-line: #e2ded8;
   --ds-brand: #5a1e2b;
   --ds-brand-hover: #4a1823;
   --ds-brand-tint: #f3e4e6;
@@ -70,6 +70,15 @@
   --ds-tinta-quente: #2a2320;
   --ds-on-apoio: #f3eee4;
   --ds-on-mostarda: #161412;
+  --ds-rose: #f6ecec;
+  --ds-rose-borda: #ebdadb;
+  --ds-rose-texto: #4a1823;
+  --ds-rose-subtle: #8a5a62;
+  --ds-rose-tag: #f1e4e5;
+  --ds-rose-ponto: #e9c6cb;
+  --ds-vinho: #5a1e2b;
+  --ds-vinho-escuro: #2e1016;
+  --ds-on-vinho: #ffffff;
   --ds-info: #14213d;
   --ds-info-tint: #eaedf3;
   --ds-info-texto: #14213d;
@@ -92,7 +101,7 @@
   --ds-hover: rgb(22 20 18 / 0.05);
   --ds-pressed: rgb(22 20 18 / 0.09);
   --ds-overlay: rgb(22 20 18 / 0.45);
-  --ds-glass: rgb(250 247 241 / 0.92);
+  --ds-glass: rgb(255 255 255 / 0.85);
   --ds-marca-texto: rgb(184 134 43 / 0.35);
   --ds-sobre-midia: #ffffff;
   --ds-sobre-midia-texto: #161412;
@@ -195,6 +204,15 @@
   --color-ds-tinta-quente: var(--ds-tinta-quente);
   --color-ds-on-apoio: var(--ds-on-apoio);
   --color-ds-on-mostarda: var(--ds-on-mostarda);
+  --color-ds-rose: var(--ds-rose);
+  --color-ds-rose-borda: var(--ds-rose-borda);
+  --color-ds-rose-texto: var(--ds-rose-texto);
+  --color-ds-rose-subtle: var(--ds-rose-subtle);
+  --color-ds-rose-tag: var(--ds-rose-tag);
+  --color-ds-rose-ponto: var(--ds-rose-ponto);
+  --color-ds-vinho: var(--ds-vinho);
+  --color-ds-vinho-escuro: var(--ds-vinho-escuro);
+  --color-ds-on-vinho: var(--ds-on-vinho);
   --color-ds-info: var(--ds-info);
   --color-ds-info-tint: var(--ds-info-tint);
   --color-ds-info-texto: var(--ds-info-texto);

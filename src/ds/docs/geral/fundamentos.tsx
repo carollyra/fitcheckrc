@@ -102,7 +102,8 @@ const DESCRICAO_GRUPO: Record<string, string> = {
   Texto: 'Cinco pesos de texto, mais o inverso e o de link. Use com text-ds-*.',
   Bordas: 'Duas linhas finas. Elas fazem a separação que a sombra não faz.',
   Marca: 'O vinho da marca, em ações primárias, no logo e na seleção.',
-  Apoio: 'Quatro cores de apoio, sempre como blocos sólidos e inteiros.',
+  'Família vinho': 'Os quatro tons dos cards e objetos da landing: branco (elevated com hairline), rosé claro, vinho e vinho escuro.',
+  Apoio: 'Cores de reserva. Mostarda, marinho e musgo aparecem só como status: alerta, informação e sucesso.',
   Status: 'Cada status tem a cor sólida, o tint de fundo, o texto mais escuro sobre o tint e a borda.',
   Interação: 'Véus e camadas que funcionam sobre qualquer superfície.',
   Mídia: 'Para o que fica por cima de foto ou vídeo, onde o modo da página não vale.',
@@ -159,29 +160,31 @@ export function PaginaCores() {
       <Secao titulo="Regras: superfícies e bordas">
         <Regras
           pode={[
-            'Usar canvas no fundo da página e base nos cards e painéis sobre ele.',
+            'Usar canvas, que é branco, no fundo de todas as páginas e seções; base nos cards e painéis sobre ele.',
+            'Separar seções, no máximo, com tint em blocos alternados.',
             'Separar áreas com hairline; guardar line para o que tem sombra (menus, diálogos).',
             'Usar contrast para uma seção invertida inteira, com o texto em inverse.',
           ]}
           naoPode={[
             'Usar valor hexadecimal direto num componente.',
             'Empilhar sombra forte para separar áreas: a separação vem das linhas finas.',
-            'Usar elevated como fundo de página.',
+            'Usar creme ou qualquer fundo colorido numa página ou seção.',
           ]}
         />
       </Secao>
 
-      <Secao titulo="Regras: marca e cores de apoio">
+      <Secao titulo="Regras: marca e família vinho">
         <Regras
           pode={[
             'Usar brand no botão primário, no logo, em links e na seleção.',
-            'Usar marinho, musgo, mostarda e tinta-quente como blocos sólidos: um card ou uma área inteira.',
-            'Usar mostarda como detalhe: o número da nota, pontos de 6px, marca-texto.',
+            'Usar a família vinho nos cards e objetos: cerca de 40% branco, 25% rosé, 20% vinho e 15% vinho escuro.',
+            'Nos cards claros, tag em rose-tag com texto e ponto vinho; nos escuros, tag translúcida com ponto rose-ponto.',
+            'Escrever o número da nota em strong nos cards claros e em on-vinho nos escuros.',
           ]}
           naoPode={[
-            'Juntar as cores de apoio em gradiente.',
-            'Colocar dois blocos escuros iguais lado a lado.',
-            'Usar cor de apoio em texto corrido ou em borda fina.',
+            'Usar marinho, musgo, mostarda ou tinta-quente em cards e objetos: essas cores ficam só nos status.',
+            'Colocar dois cards escuros lado a lado.',
+            'Juntar os tons em gradiente.',
           ]}
         />
       </Secao>
@@ -434,7 +437,7 @@ export function PaginaElevacao() {
             ['blur-ds-sm', '8px', 'Desfoque leve em detalhes'],
             ['blur-ds-md', '20px', 'Vidro (backdrop)'],
             ['blur-ds-lg', '40px', 'Fundo desfocado atrás de uma folha'],
-            ['blur-ds-aura', '80px', 'Mancha neutra bem sutil, em creme ou linha'],
+            ['blur-ds-aura', '80px', 'Mancha neutra bem sutil, em tint ou linha'],
           ].map(([classe, valor, uso]) => (
             <div key={classe} className="flex flex-col rounded-ds-md border border-ds-hairline p-16">
               <span className="text-ds-legenda text-ds-strong">{classe}</span>
