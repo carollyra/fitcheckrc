@@ -1,35 +1,28 @@
-import { useId, type InputHTMLAttributes, type MouseEvent, type ReactNode, type Ref } from 'react'
+import type { InputHTMLAttributes, MouseEvent, ReactNode, Ref } from 'react'
 import { cn } from '../../lib/cn'
 import {
-  Field,
+  CampoDoControle,
   caixaBase,
   caixaDesabilitada,
   caixaErro,
   caixaNormal,
   caixaSomenteLeitura,
-  type FieldSize,
+  medidasDoControle,
+  useAvisoSemRotulo,
+  useCampoDoControle,
+  type ControlSize,
+  type FieldControlProps,
 } from './Field'
 import { Icon, type Glifo } from './Icon'
 import { Spinner } from './Spinner'
 
-export type InputSize = FieldSize
+export type InputSize = ControlSize
 
-const tamanhos: Record<InputSize, { caixa: string; icone: 14 | 16 | 20 }> = {
-  sm: { caixa: 'h-32 gap-6 rounded-ds-sm px-10 text-ds-legenda', icone: 14 },
-  md: { caixa: 'h-40 gap-8 rounded-ds-sm px-12 text-ds-legenda', icone: 16 },
-  lg: { caixa: 'h-48 gap-10 rounded-ds-md px-16 text-ds-corpo', icone: 20 },
-}
-
-export type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> & {
+type ControleProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> & {
   size?: InputSize
-  label?: ReactNode
-  /** Texto de apoio embaixo do campo. */
-  hint?: ReactNode
-  /** Mensagem de erro. Com `true`, só marca o campo como inválido. */
-  error?: ReactNode
   /** Ícone decorativo à esquerda. */
   leftIcon?: Glifo
-  /** Texto curto (unidade, domínio) ou uma ação à direita. */
+  /** Texto curto (unidade, domínio) à direita. Para botões e peças maiores, use InputGroup. */
   suffix?: ReactNode
   /** Mostra o indicador à direita, por exemplo enquanto valida o valor. */
   loading?: boolean
@@ -38,67 +31,81 @@ export type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> & {
   ref?: Ref<HTMLInputElement>
 }
 
-/** Campo de texto de uma linha, com rótulo, dica e erro já ligados ao input. */
-export function Input({
-  size = 'md',
-  label,
-  hint,
-  error,
+export type InputProps = ControleProps & FieldControlProps
+
+/** Clicar no ícone ou na folga da caixa leva o foco ao controle, como se a caixa inteira fosse o campo. */
+export function focarCampo(evento: MouseEvent<HTMLElement>) {
+  if ((evento.target as HTMLElement).closest('input, textarea, button, a')) return
+  evento.preventDefault()
+  evento.currentTarget.querySelector<HTMLElement>('[data-campo]')?.focus()
+}
+
+function Controle({
+  size = 'base',
   leftIcon,
   suffix,
   loading = false,
-  disabled = false,
+  disabled: desabilitadoProprio = false,
   readOnly = false,
   required,
-  id: idExterno,
-  className,
+  id,
   boxClassName,
   'aria-describedby': descritoPor,
   ...resto
-}: InputProps) {
-  const idGerado = useId()
-  const id = idExterno ?? idGerado
-  const medida = tamanhos[size]
-  const invalido = Boolean(error)
-  const mensagem = error && error !== true ? `${id}-erro` : hint ? `${id}-dica` : undefined
-
-  // Clicar no ícone ou na folga da caixa leva o foco ao input, como se a caixa inteira fosse o campo.
-  const focarCampo = (evento: MouseEvent<HTMLDivElement>) => {
-    if ((evento.target as HTMLElement).closest('input, button, a')) return
-    evento.preventDefault()
-    evento.currentTarget.querySelector<HTMLInputElement>('[data-campo]')?.focus()
-  }
+}: ControleProps) {
+  const campo = useCampoDoControle()
+  const medida = medidasDoControle[size]
+  const disabled = desabilitadoProprio || campo.disabled
+  useAvisoSemRotulo('Input', campo.comRotulo || Boolean(resto['aria-label'] || resto['aria-labelledby']))
 
   return (
-    <Field id={id} label={label} hint={hint} error={error} required={required} disabled={disabled} size={size} className={className}>
-      <div
-        onMouseDown={disabled ? undefined : focarCampo}
-        className={cn(
-          caixaBase,
-          'items-center',
-          medida.caixa,
-          disabled ? caixaDesabilitada : invalido ? caixaErro : readOnly ? caixaSomenteLeitura : caixaNormal,
-          boxClassName,
-        )}
-      >
-        {leftIcon && <Icon icon={leftIcon} size={medida.icone} className={disabled ? undefined : 'text-ds-subtle'} />}
-        <input
-          id={id}
-          data-campo=""
-          disabled={disabled}
-          readOnly={readOnly}
-          required={required}
-          aria-invalid={invalido || undefined}
-          aria-busy={loading || undefined}
-          aria-describedby={cn(descritoPor, mensagem) || undefined}
-          className="h-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-ds-subtle disabled:cursor-not-allowed disabled:placeholder:text-ds-placeholder"
-          {...resto}
-        />
-        {loading && <Spinner size={medida.icone === 20 ? 16 : medida.icone} className="text-ds-subtle" />}
-        {suffix && (
-          <span className={cn('flex shrink-0 items-center', disabled ? 'text-ds-placeholder' : 'text-ds-subtle')}>{suffix}</span>
-        )}
-      </div>
-    </Field>
+    <div
+      onMouseDown={disabled ? undefined : focarCampo}
+      className={cn(
+        caixaBase,
+        'items-center',
+        medida.caixa,
+        disabled ? caixaDesabilitada : campo.invalido ? caixaErro : readOnly ? caixaSomenteLeitura : caixaNormal,
+        boxClassName,
+      )}
+    >
+      {leftIcon && <Icon icon={leftIcon} size={medida.icone} className={disabled ? undefined : 'text-ds-subtle'} />}
+      <input
+        id={id ?? campo.id}
+        data-campo=""
+        disabled={disabled}
+        readOnly={readOnly}
+        required={required ?? campo.required}
+        aria-invalid={campo.invalido || undefined}
+        aria-busy={loading || undefined}
+        aria-describedby={cn(descritoPor, campo.descritoPor) || undefined}
+        className="h-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-ds-subtle disabled:cursor-not-allowed disabled:placeholder:text-ds-placeholder"
+        {...resto}
+      />
+      {loading && <Spinner size={medida.icone === 20 ? 16 : medida.icone} className="text-ds-subtle" />}
+      {suffix && <span className={cn('flex shrink-0 items-center', disabled ? 'text-ds-placeholder' : 'text-ds-subtle')}>{suffix}</span>}
+    </div>
+  )
+}
+
+/**
+ * Campo de texto de uma linha. Com `label`, já vem com o Field: rótulo, descrição e erro ligados ao input.
+ * Sem `label`, vai dentro de um Field ou recebe `aria-label`.
+ */
+export function Input({ label, description, error, labelTooltip, optional, className, ...controle }: InputProps) {
+  return (
+    <CampoDoControle
+      id={controle.id}
+      label={label}
+      description={description}
+      error={error}
+      labelTooltip={labelTooltip}
+      optional={optional}
+      required={controle.required}
+      disabled={controle.disabled}
+      className={className}
+    >
+      <Controle {...controle} />
+    </CampoDoControle>
   )
 }
