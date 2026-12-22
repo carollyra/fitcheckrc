@@ -6,19 +6,19 @@ const foto = (nome: string) => `/avatares/${nome}.webp`
 
 const itens: AglomeradoItem[] = [
   { kind: 'vaga', color: 'vinho', title: 'Product Designer · Pleno', tags: ['Figma', 'Pesquisa', 'Métricas'] },
-  { kind: 'nota', color: 'tinta', score: 92, caption: 'Product Designer · v3' },
+  { kind: 'nota', color: 'vinho-escuro', score: 92, caption: 'Product Designer · v3' },
   { kind: 'curriculo', name: 'Júlia Ramos', role: 'UX Designer', photo: foto('julia') },
-  { kind: 'vaga', color: 'tinta', title: 'Analista de Dados · Jr', tags: ['SQL', 'Python', 'Dashboards'] },
-  { kind: 'nota', color: 'papel', score: 86, caption: 'Analista de Dados · v2' },
+  { kind: 'vaga', color: 'vinho-escuro', title: 'Analista de Dados · Jr', tags: ['SQL', 'Python', 'Dashboards'] },
+  { kind: 'nota', color: 'branco', score: 86, caption: 'Analista de Dados · v2' },
   { kind: 'curriculo', name: 'Lucas Melo', role: 'Transição para Produto', photo: foto('lucas') },
   { kind: 'nota', color: 'vinho', score: 88, caption: 'Customer Success · v1' },
   { kind: 'curriculo', name: 'Marina Alves', role: 'Product Designer', photo: foto('marina') },
-  { kind: 'vaga', color: 'papel', title: 'UX Writer · Júnior', tags: ['Conteúdo', 'Testes'] },
-  { kind: 'nota', color: 'tinta', score: 74, caption: 'antes do ajuste' },
-  { kind: 'vaga', color: 'tinta', title: 'Customer Success', tags: ['Atendimento', 'CRM', 'Retenção'] },
+  { kind: 'vaga', color: 'branco', title: 'UX Writer · Júnior', tags: ['Conteúdo', 'Testes'] },
+  { kind: 'nota', color: 'vinho-escuro', score: 74, caption: 'antes do ajuste' },
+  { kind: 'vaga', color: 'vinho-escuro', title: 'Customer Success', tags: ['Atendimento', 'CRM', 'Retenção'] },
   { kind: 'curriculo', name: 'Pedro Lima', role: 'Dev Front-end', photo: foto('pedro') },
   { kind: 'vaga', color: 'vinho', title: 'Desenvolvedor · Pleno', tags: ['React', 'Testes', 'APIs'] },
-  { kind: 'nota', color: 'papel', score: 90, caption: 'Desenvolvedor · v2' },
+  { kind: 'nota', color: 'branco', score: 90, caption: 'Desenvolvedor · v2' },
 ]
 
 function Demo({ interativo = true }: { interativo?: boolean }) {
@@ -55,7 +55,7 @@ export const doc: ComponenteDoc = {
   description="A triagem procura palavras, resultados e contexto."
   items={[
     { kind: 'vaga', color: 'vinho', title: 'Product Designer · Pleno', tags: ['Figma', 'Pesquisa', 'Métricas'] },
-    { kind: 'nota', color: 'tinta', score: 92, caption: 'Product Designer · v3' },
+    { kind: 'nota', color: 'vinho-escuro', score: 92, caption: 'Product Designer · v3' },
     { kind: 'curriculo', name: 'Júlia Ramos', role: 'UX Designer', photo: '/avatares/julia.webp' },
   ]}
 />
@@ -63,7 +63,7 @@ export const doc: ComponenteDoc = {
   },
   Vitrine: () => (
     <div className="relative h-[130px] w-[230px]">
-      <CartaoMini kind="nota" color="tinta" score={92} caption="Product Designer · v3" className="absolute top-0 left-0 origin-top-left scale-[0.62] -rotate-3 opacity-70 blur-[2px]" />
+      <CartaoMini kind="nota" color="vinho-escuro" score={92} caption="Product Designer · v3" className="absolute top-0 left-0 origin-top-left scale-[0.62] -rotate-3 opacity-70 blur-[2px]" />
       <CartaoMini kind="vaga" color="vinho" title="Product Designer · Pleno" tags={['Figma', 'Pesquisa']} className="absolute right-0 bottom-0 origin-bottom-right scale-[0.7] rotate-3" />
     </div>
   ),
@@ -76,7 +76,7 @@ import { Aglomerado3D, type AglomeradoItem } from '@/ds'
 
 const itens: AglomeradoItem[] = [
   { kind: 'vaga', color: 'vinho', title: 'Product Designer · Pleno', tags: ['Figma', 'Pesquisa', 'Métricas'] },
-  { kind: 'nota', color: 'tinta', score: 92, caption: 'Product Designer · v3' },
+  { kind: 'nota', color: 'vinho-escuro', score: 92, caption: 'Product Designer · v3' },
 ]
 
 export function Lingua() {
@@ -126,7 +126,7 @@ export function Lingua() {
     },
   ],
   diretrizes: [
-    { titulo: 'Cores dos cards', texto: 'Só papel, vinho e tinta. A mostarda fica no número da nota e nos pontos das tags.' },
+    { titulo: 'Cores dos cards', texto: 'Uma família só: branco, rosé claro, vinho e vinho escuro, perto de 40%, 25%, 20% e 15%. Nunca dois escuros lado a lado.' },
     { titulo: 'Vizinhança', texto: 'Alterne as superfícies na lista para duas escuras iguais não ficarem lado a lado.' },
     { titulo: 'Quantidade', texto: 'Até 21 cards no desktop. No celular entram os 10 primeiros, sem reação ao cursor.' },
   ],
@@ -152,7 +152,7 @@ export function Lingua() {
       descricao: 'O mesmo conteúdo do CartaoMini.',
       props: [
         { nome: 'kind', tipo: "'vaga' | 'curriculo' | 'nota'", obrigatoria: true, descricao: 'Tipo do card.' },
-        { nome: 'color', tipo: "'papel' | 'vinho' | 'tinta'", padrao: "'papel'", descricao: 'Superfície. O currículo é sempre papel.' },
+        { nome: 'color', tipo: "'branco' | 'rose' | 'vinho' | 'vinho-escuro'", padrao: "'branco'", descricao: 'Tom do card. O currículo só usa branco ou rosé.' },
       ],
     },
   ],

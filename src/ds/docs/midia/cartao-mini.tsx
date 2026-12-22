@@ -6,8 +6,9 @@ import type { ComponenteDoc } from '../tipos'
 const FOTO = '/avatares/julia.webp'
 const fileira = 'flex w-full flex-wrap items-center justify-center gap-16'
 
-const CORES: CartaoMiniCor[] = ['papel', 'vinho', 'tinta']
-const escura = (cor: CartaoMiniCor) => cor !== 'papel'
+const CORES: CartaoMiniCor[] = ['branco', 'rose', 'vinho', 'vinho-escuro']
+const NOMES: Record<CartaoMiniCor, string> = { branco: 'branco', rose: 'rosé', vinho: 'vinho', 'vinho-escuro': 'vinho escuro' }
+const escura = (cor: CartaoMiniCor) => cor === 'vinho' || cor === 'vinho-escuro'
 
 const VIZINHOS = [
   { titulo: 'Product Designer', tags: ['Figma', 'Pesquisa'] },
@@ -16,9 +17,9 @@ const VIZINHOS = [
 ]
 
 function Vizinhanca() {
-  const [cores, setCores] = useState<CartaoMiniCor[]>(['vinho', 'papel', 'tinta'])
+  const [cores, setCores] = useState<CartaoMiniCor[]>(['vinho', 'branco', 'vinho-escuro'])
   const trocar = (indice: number) => setCores((atuais) => atuais.map((cor, posicao) => (posicao === indice ? CORES[(CORES.indexOf(cor) + 1) % CORES.length] : cor)))
-  const repetida = cores.findIndex((cor, indice) => indice > 0 && escura(cor) && cor === cores[indice - 1])
+  const repetida = cores.findIndex((cor, indice) => indice > 0 && escura(cor) && escura(cores[indice - 1]))
 
   return (
     <div className="flex w-full flex-col items-center gap-16">
@@ -26,7 +27,7 @@ function Vizinhanca() {
         {VIZINHOS.map((vaga, indice) => (
           <li key={vaga.titulo} className="flex flex-col items-center gap-8">
             <CartaoMini kind="vaga" title={vaga.titulo} tags={vaga.tags} color={cores[indice]} />
-            <Button size="sm" variant="tertiary" onClick={() => trocar(indice)} aria-label={`Trocar a cor do cartão ${indice + 1}, hoje ${cores[indice]}`}>
+            <Button size="sm" variant="tertiary" onClick={() => trocar(indice)} aria-label={`Trocar a cor do cartão ${indice + 1}, hoje ${NOMES[cores[indice]]}`}>
               Trocar cor
             </Button>
           </li>
@@ -41,8 +42,8 @@ function Vizinhanca() {
         }
       >
         {repetida > 0
-          ? `Os cartões ${repetida} e ${repetida + 1} são ${cores[repetida]} lado a lado. Troque um deles.`
-          : 'Regra respeitada: nenhuma cor escura se repete lado a lado.'}
+          ? `Os cartões ${repetida} e ${repetida + 1} são escuros lado a lado. Troque um deles.`
+          : 'Regra respeitada: nenhum cartão escuro ao lado de outro.'}
       </p>
     </div>
   )
@@ -59,16 +60,16 @@ export const doc: ComponenteDoc = {
       <div className={fileira}>
         <CartaoMini kind="vaga" title="Product Designer Pleno" tags={['Figma', 'Pesquisa']} color="vinho" />
         <CartaoMini kind="curriculo" name="Júlia Andrade" role="Product Designer" photo={FOTO} />
-        <CartaoMini kind="nota" score={86} caption="Product Designer Pleno · Nubank" color="tinta" />
+        <CartaoMini kind="nota" score={86} caption="Product Designer Pleno · Nubank" color="vinho-escuro" />
       </div>
     ),
     codigo: `
 <CartaoMini kind="vaga" title="Product Designer Pleno" tags={['Figma', 'Pesquisa']} color="vinho" />
 <CartaoMini kind="curriculo" name="Júlia Andrade" role="Product Designer" photo="/avatares/julia.webp" />
-<CartaoMini kind="nota" score={86} caption="Product Designer Pleno · Nubank" color="tinta" />
+<CartaoMini kind="nota" score={86} caption="Product Designer Pleno · Nubank" color="vinho-escuro" />
 `,
   },
-  Vitrine: () => <CartaoMini kind="nota" score={86} caption="Product Designer Pleno · Nubank" color="tinta" />,
+  Vitrine: () => <CartaoMini kind="nota" score={86} caption="Product Designer Pleno · Nubank" color="vinho-escuro" />,
   instalacao: {
     principal: `import { CartaoMini } from '@/ds'`,
     granular: `import { CartaoMini } from '@/ds/components/CartaoMini'`,
@@ -77,7 +78,7 @@ export const doc: ComponenteDoc = {
 import { CartaoMini } from '@/ds'
 
 export function Nota() {
-  return <CartaoMini kind="nota" score={86} caption="Product Designer Pleno · Nubank" color="tinta" />
+  return <CartaoMini kind="nota" score={86} caption="Product Designer Pleno · Nubank" color="vinho-escuro" />
 }
 `,
   quandoUsar: [
@@ -108,11 +109,12 @@ export function Nota() {
     },
     {
       titulo: 'Cores',
-      descricao: 'Papel, vinho e tinta. O currículo é sempre em papel: a prop color não muda esse tipo.',
+      descricao: 'Uma família só, em quatro tons: branco, rosé claro, vinho e vinho escuro. O currículo só usa os claros: em vinho ou vinho escuro ele volta ao branco.',
       codigo: `
-<CartaoMini kind="vaga" title="UX Researcher" tags={['Pesquisa', 'Métricas']} color="papel" />
+<CartaoMini kind="vaga" title="UX Researcher" tags={['Pesquisa', 'Métricas']} color="branco" />
+<CartaoMini kind="vaga" title="UX Researcher" tags={['Pesquisa', 'Métricas']} color="rose" />
 <CartaoMini kind="vaga" title="UX Researcher" tags={['Pesquisa', 'Métricas']} color="vinho" />
-<CartaoMini kind="vaga" title="UX Researcher" tags={['Pesquisa', 'Métricas']} color="tinta" />
+<CartaoMini kind="vaga" title="UX Researcher" tags={['Pesquisa', 'Métricas']} color="vinho-escuro" />
 `,
       Preview: () => (
         <div className={fileira}>
@@ -137,32 +139,32 @@ export function Nota() {
       ),
     },
     {
-      titulo: 'Detalhe em mostarda',
-      descricao: 'A mostarda entra só como detalhe: no número da nota, em papel e em tinta, e no ponto antes de cada tag. No vinho, o número é claro, porque a mostarda perde contraste sobre ele.',
+      titulo: 'Nota e tags',
+      descricao: 'O número da nota usa a cor do texto do cartão: tinta nos claros, branco nos escuros. Nos claros a tag é rosada com texto e ponto vinho; nos escuros, translúcida com ponto rosé.',
       codigo: `
-<CartaoMini kind="nota" score={86} caption="Product Designer Pleno · Nubank" color="papel" />
-<CartaoMini kind="nota" score={86} caption="Product Designer Pleno · Nubank" color="tinta" />
-<CartaoMini kind="nota" score={86} caption="Product Designer Pleno · Nubank" color="vinho" />
-<CartaoMini kind="vaga" title="Product Designer Pleno" tags={['Figma', 'Acessibilidade']} color="tinta" />
+<CartaoMini kind="nota" score={86} caption="Product Designer Pleno · Nubank" color="branco" />
+<CartaoMini kind="nota" score={86} caption="Product Designer Pleno · Nubank" color="vinho-escuro" />
+<CartaoMini kind="nota" score={86} caption="Product Designer Pleno · Nubank" color="rose" />
+<CartaoMini kind="vaga" title="Product Designer Pleno" tags={['Figma', 'Acessibilidade']} color="vinho" />
 `,
       Preview: () => (
         <div className={fileira}>
-          <CartaoMini kind="nota" score={86} caption="Product Designer Pleno · Nubank" color="papel" />
-          <CartaoMini kind="nota" score={86} caption="Product Designer Pleno · Nubank" color="tinta" />
-          <CartaoMini kind="nota" score={86} caption="Product Designer Pleno · Nubank" color="vinho" />
-          <CartaoMini kind="vaga" title="Product Designer Pleno" tags={['Figma', 'Acessibilidade']} color="tinta" />
+          <CartaoMini kind="nota" score={86} caption="Product Designer Pleno · Nubank" color="branco" />
+          <CartaoMini kind="nota" score={86} caption="Product Designer Pleno · Nubank" color="vinho-escuro" />
+          <CartaoMini kind="nota" score={86} caption="Product Designer Pleno · Nubank" color="rose" />
+          <CartaoMini kind="vaga" title="Product Designer Pleno" tags={['Figma', 'Acessibilidade']} color="vinho" />
         </div>
       ),
     },
     {
       titulo: 'Regra de vizinhança',
-      descricao: 'Nunca duas escuras iguais lado a lado: vinho ao lado de vinho, ou tinta ao lado de tinta, viram uma mancha só. Troque as cores para ver a regra avisar.',
+      descricao: 'Nunca dois cartões escuros lado a lado: vinho e vinho escuro juntos viram uma mancha só. Troque as cores para ver a regra avisar.',
       disposicao: 'livre',
       codigo: `
-// Certo: as escuras se alternam ou têm um papel entre elas
+// Certo: sempre um cartão claro entre dois escuros
 <CartaoMini kind="vaga" title="Product Designer" tags={['Figma', 'Pesquisa']} color="vinho" />
-<CartaoMini kind="vaga" title="UX Researcher" tags={['Pesquisa', 'Métricas']} color="papel" />
-<CartaoMini kind="vaga" title="Designer de Produto" tags={['Acessibilidade']} color="tinta" />
+<CartaoMini kind="vaga" title="UX Researcher" tags={['Pesquisa', 'Métricas']} color="branco" />
+<CartaoMini kind="vaga" title="Designer de Produto" tags={['Acessibilidade']} color="vinho-escuro" />
 `,
       Preview: Vizinhanca,
     },
@@ -171,14 +173,14 @@ export function Nota() {
     {
       titulo: 'Vizinhança',
       lista: [
-        'Duas escuras iguais nunca ficam lado a lado.',
-        'Vinho ao lado de tinta pode: as duas se distinguem.',
-        'Papel pode repetir, mas uma fileira só de papel perde o ritmo. Intercale.',
+        'Dois cartões escuros nunca ficam lado a lado.',
+        'A proporção de um conjunto fica perto de 40% branco, 25% rosé, 20% vinho e 15% vinho escuro.',
+        'Branco pode repetir, mas uma fileira só de branco perde o ritmo. Intercale com rosé.',
       ],
     },
     {
-      titulo: 'Mostarda é detalhe',
-      texto: 'Não existe cartão mostarda. A cor aparece no número da nota e nos pontos das tags, e só.',
+      titulo: 'Uma família só',
+      texto: 'Os cartões usam só os quatro tons do vinho. Mostarda, marinho e musgo ficam para os status do design system.',
     },
     {
       titulo: 'Textos curtos',
@@ -196,7 +198,7 @@ export function Nota() {
     },
     {
       titulo: 'Contraste',
-      texto: 'O texto principal passa de 4,5:1 nas três cores. O número em mostarda sobre papel é texto grande (34px ou mais) e passa de 3:1.',
+      texto: 'O texto principal e o secundário passam de 4,5:1 nos quatro tons.',
     },
     {
       titulo: 'Sem interação',
@@ -209,7 +211,7 @@ export function Nota() {
       descricao: 'As props de conteúdo mudam conforme kind.',
       props: [
         { nome: 'kind', tipo: "'vaga' | 'nota' | 'curriculo'", obrigatoria: true, descricao: 'Tipo de conteúdo.' },
-        { nome: 'color', tipo: "'papel' | 'vinho' | 'tinta'", padrao: "'papel'", descricao: 'Superfície do cartão. O currículo é sempre papel.' },
+        { nome: 'color', tipo: "'branco' | 'rose' | 'vinho' | 'vinho-escuro'", padrao: "'branco'", descricao: 'Tom do cartão. O currículo só usa branco ou rosé.' },
         { nome: 'size', tipo: "'sm' | 'md'", padrao: "'sm'", descricao: '192×126px ou 248×164px.' },
         { nome: 'title', tipo: 'string', descricao: 'Só em vaga: o título da vaga.' },
         { nome: 'tags', tipo: 'string[]', descricao: 'Só em vaga: as palavras-chave.' },

@@ -150,7 +150,7 @@ function Card({ item, lugar, fator, celular, ponteiro, entrada, saida, meio, par
   const luzY = useTransform(giroX, (v) => `${50 - v * 3}%`)
   const reflexo = useMotionTemplate`radial-gradient(circle at ${luzX} ${luzY}, color-mix(in srgb, var(--ds-sobre-midia) 34%, transparent), transparent 62%)`
 
-  const cor = item.kind === 'curriculo' ? 'papel' : (item.color ?? 'papel')
+  const cor = item.color ?? 'branco'
   const tamanho = celular ? 'sm' : 'md'
   const base = { left: `calc(50% + ${cx}px)`, top: `calc(50% + ${cy}px)` }
 
@@ -172,7 +172,7 @@ function Card({ item, lugar, fator, celular, ponteiro, entrada, saida, meio, par
               style={{ x: bordaX, y: bordaY }}
               className={cn(
                 'absolute inset-0 rounded-[18px] brightness-75',
-                cor === 'papel' ? 'bg-ds-line' : cor === 'vinho' ? 'bg-ds-brand-hover' : 'bg-ds-tinta-quente',
+                cor === 'branco' ? 'bg-ds-line' : cor === 'rose' ? 'bg-ds-rose-borda' : cor === 'vinho' ? 'bg-ds-vinho' : 'bg-ds-vinho-escuro',
               )}
             />
             <CartaoMini {...item} size={tamanho} className={cn('relative', camada.sombra)} />

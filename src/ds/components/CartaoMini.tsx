@@ -1,7 +1,7 @@
 import type { CSSProperties, Ref } from 'react'
 import { cn } from '../../lib/cn'
 
-export type CartaoMiniCor = 'papel' | 'vinho' | 'tinta'
+export type CartaoMiniCor = 'branco' | 'rose' | 'vinho' | 'vinho-escuro'
 export type CartaoMiniSize = 'sm' | 'md'
 
 export type CartaoMiniConteudo =
@@ -10,7 +10,7 @@ export type CartaoMiniConteudo =
   | { kind: 'curriculo'; name: string; role: string; photo: string }
 
 export type CartaoMiniProps = CartaoMiniConteudo & {
-  /** Superfície do card. O currículo é sempre em papel. */
+  /** Superfície do card, num dos quatro tons da família vinho. O currículo só usa os claros: branco ou rosé. */
   color?: CartaoMiniCor
   /** `sm` 192×126, para a roda; `md` 248×164, para faixas. */
   size?: CartaoMiniSize
@@ -19,27 +19,41 @@ export type CartaoMiniProps = CartaoMiniConteudo & {
   ref?: Ref<HTMLDivElement>
 }
 
-type Superficie = { caixa: string; secundario: string; tag: string; nota: string }
+type Superficie = { caixa: string; secundario: string; tag: string; ponto: string; linha: string; nota: string }
 
-/* A mostarda entra só como detalhe: o número da nota em papel e tinta, e o ponto antes das tags. */
+/* Uma família só, o vinho, em quatro tons. Os claros levam tag rosada com ponto vinho; os escuros, tag translúcida com ponto rosé. */
 const superficies: Record<CartaoMiniCor, Superficie> = {
-  papel: {
-    caixa: 'border border-ds-hairline bg-ds-base text-ds-strong',
+  branco: {
+    caixa: 'border border-ds-hairline bg-ds-elevated text-ds-strong',
     secundario: 'text-ds-subtle',
-    tag: 'bg-ds-recessed text-ds-subtle',
-    nota: 'text-ds-mostarda',
+    tag: 'bg-ds-rose-tag text-ds-vinho',
+    ponto: 'bg-ds-vinho',
+    linha: 'bg-ds-recessed',
+    nota: 'text-ds-strong',
+  },
+  rose: {
+    caixa: 'border border-ds-rose-borda bg-ds-rose text-ds-rose-texto',
+    secundario: 'text-ds-rose-subtle',
+    tag: 'bg-ds-rose-tag text-ds-vinho',
+    ponto: 'bg-ds-vinho',
+    linha: 'bg-ds-rose-borda',
+    nota: 'text-ds-sobre-midia-texto',
   },
   vinho: {
-    caixa: 'bg-ds-brand text-ds-on-apoio',
-    secundario: 'text-ds-on-apoio/65',
-    tag: 'bg-ds-on-apoio/12 text-ds-on-apoio',
-    nota: 'text-ds-on-apoio',
+    caixa: 'bg-ds-vinho text-ds-on-vinho',
+    secundario: 'text-ds-on-vinho/70',
+    tag: 'bg-ds-on-vinho/12 text-ds-on-vinho',
+    ponto: 'bg-ds-rose-ponto',
+    linha: 'bg-ds-on-vinho/20',
+    nota: 'text-ds-on-vinho',
   },
-  tinta: {
-    caixa: 'bg-ds-tinta-quente text-ds-on-apoio',
-    secundario: 'text-ds-on-apoio/60',
-    tag: 'bg-ds-on-apoio/12 text-ds-on-apoio',
-    nota: 'text-ds-mostarda',
+  'vinho-escuro': {
+    caixa: 'bg-ds-vinho-escuro text-ds-on-vinho',
+    secundario: 'text-ds-on-vinho/65',
+    tag: 'bg-ds-on-vinho/12 text-ds-on-vinho',
+    ponto: 'bg-ds-rose-ponto',
+    linha: 'bg-ds-on-vinho/20',
+    nota: 'text-ds-on-vinho',
   },
 }
 
@@ -51,10 +65,10 @@ const tamanhos: Record<CartaoMiniSize, { caixa: string; titulo: string; tag: str
 const classeRotulo = 'text-[10.5px] leading-normal font-medium tracking-[0.08em] uppercase'
 const classeTitulo = 'leading-tight font-semibold tracking-[-0.01em]'
 
-/** Card pequeno numa das três superfícies (papel, vinho ou tinta): uma vaga, uma nota de aderência ou um currículo com foto. */
-export function CartaoMini({ color = 'papel', size = 'sm', className, style, ref, ...conteudo }: CartaoMiniProps) {
+/** Card pequeno num dos quatro tons da família vinho (branco, rosé, vinho ou vinho escuro): uma vaga, uma nota de aderência ou um currículo com foto. */
+export function CartaoMini({ color = 'branco', size = 'sm', className, style, ref, ...conteudo }: CartaoMiniProps) {
   const medida = tamanhos[size]
-  const superficie = superficies[conteudo.kind === 'curriculo' ? 'papel' : color]
+  const superficie = superficies[conteudo.kind === 'curriculo' && color !== 'rose' ? 'branco' : color]
 
   return (
     <div
@@ -74,7 +88,7 @@ export function CartaoMini({ color = 'papel', size = 'sm', className, style, ref
           <div className="flex flex-wrap gap-6">
             {conteudo.tags.map((tag) => (
               <span key={tag} className={cn('inline-flex items-center gap-[5px] rounded-[6px] px-8 py-[3px]', medida.tag, superficie.tag)}>
-                <i aria-hidden="true" className="size-6 shrink-0 rounded-full bg-ds-mostarda" />
+                <i aria-hidden="true" className={cn('size-6 shrink-0 rounded-full', superficie.ponto)} />
                 {tag}
               </span>
             ))}
@@ -103,9 +117,9 @@ export function CartaoMini({ color = 'papel', size = 'sm', className, style, ref
             </div>
           </div>
           <div aria-hidden="true">
-            <i className="mt-[7px] block h-[5px] rounded-[3px] bg-ds-recessed" />
-            <i className="mt-[7px] block h-[5px] w-[78%] rounded-[3px] bg-ds-recessed" />
-            <i className="mt-[7px] block h-[5px] w-[56%] rounded-[3px] bg-ds-recessed" />
+            <i className={cn('mt-[7px] block h-[5px] rounded-[3px]', superficie.linha)} />
+            <i className={cn('mt-[7px] block h-[5px] w-[78%] rounded-[3px]', superficie.linha)} />
+            <i className={cn('mt-[7px] block h-[5px] w-[56%] rounded-[3px]', superficie.linha)} />
           </div>
         </>
       )}
