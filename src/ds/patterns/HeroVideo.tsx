@@ -13,7 +13,7 @@ export type HeroVideoProps = {
   /** Título, em branco sobre o vídeo. Use <br /> para quebrar a linha. */
   title: ReactNode
   description?: ReactNode
-  /** Chamada abaixo do texto, normalmente um Button `light`. */
+  /** Chamada abaixo do texto, normalmente um Button `light` no tamanho `lg`. */
   action?: ReactNode
   /** Legenda que aparece abaixo do vídeo quando ele já virou card. */
   caption?: ReactNode
@@ -81,14 +81,20 @@ export function HeroVideo({ id, sources, poster, title, description, action, cap
 
   const texto = (
     <>
-      <h1 id={titleId} className="m-0 text-[36px] text-ds-sobre-midia leading-none font-semibold tracking-[-0.035em] text-balance @tela-md:text-[64px] @tela-lg:text-ds-hero">
+      <h1 id={titleId} className="m-0 text-ds-hero text-balance text-ds-sobre-midia">
         {title}
       </h1>
-      {description && <p className="mx-auto mt-[22px] mb-[30px] max-w-[560px] text-ds-corpo text-ds-sobre-midia opacity-90 @tela-md:text-ds-texto-grande">{description}</p>}
+      {description && <p className="mx-auto mt-20 mb-32 max-w-[600px] text-ds-texto-grande text-ds-sobre-midia">{description}</p>}
       {action}
     </>
   )
-  const sombra = <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_0/0.25),rgb(0_0_0/0.45))]" />
+  /* Camada de leitura: um véu geral e um degradê que escurece da metade para baixo, para o título ter contraste em qualquer quadro. */
+  const sombra = (
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 bg-[linear-gradient(rgb(0_0_0/0.15),rgb(0_0_0/0.15)),linear-gradient(180deg,rgb(0_0_0/0.25)_0%,rgb(0_0_0/0.55)_50%,rgb(0_0_0/0.55)_100%)]"
+    />
+  )
 
   if (reduzir) {
     return (

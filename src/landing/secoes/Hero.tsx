@@ -26,11 +26,11 @@ export function Hero() {
       }
       description="Cole a vaga, envie seu currículo e veja o que pesa na triagem. Depois ajuste conversando, sem inventar nada."
       action={
-        <Button variant="light" onClick={() => navigate(ROTA_ANALISE)}>
+        <Button variant="light" size="lg" onClick={() => navigate(ROTA_ANALISE)}>
           Analisar meu currículo grátis
         </Button>
       }
-      caption="↳ “recebemos seu currículo e gostaríamos de conversar.”"
+      caption="“Recebemos seu currículo e gostaríamos de conversar.”"
     />
   )
 }
