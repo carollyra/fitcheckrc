@@ -143,7 +143,7 @@ function Rolagem({
             ref={conteudo}
             className="pointer-events-auto relative mx-auto flex w-full max-w-ds-conteudo items-start gap-48 px-20 md:px-32 @min-[1200px]:gap-64"
           >
-            <div className="relative hidden w-1/3 shrink-0 flex-col gap-32 @min-[800px]:flex">
+            <div className="relative hidden w-[38%] shrink-0 flex-col gap-32 @min-[800px]:flex">
               <div
                 className="overflow-hidden"
                 style={{
@@ -309,7 +309,7 @@ function BotaoEtapa({
       type="button"
       aria-current={atual ? 'step' : undefined}
       onClick={onClick}
-      className="ds-foco group/etapa relative flex h-44 cursor-pointer items-baseline gap-12 rounded-ds-sm text-left text-ds-texto-grande font-semibold whitespace-nowrap text-ds-placeholder @min-[960px]:text-ds-texto-grande @min-[960px]:font-semibold @min-[1200px]:text-ds-titulo-card"
+      className="ds-foco group/etapa relative flex h-44 cursor-pointer items-baseline gap-12 rounded-ds-sm text-left text-ds-texto-grande font-semibold whitespace-nowrap text-ds-faint @min-[960px]:text-ds-texto-grande @min-[960px]:font-semibold @min-[1200px]:text-ds-titulo-card"
     >
       <span className="ds-rotulo w-20 shrink-0 tabular-nums">{doisDigitos(indice + 1)}</span>
       <span className="relative">

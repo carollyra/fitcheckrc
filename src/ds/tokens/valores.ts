@@ -15,6 +15,7 @@ export const cores: TokenCor[] = [
   { nome: 'subtle', claro: '#6E675E', escuro: '#A8A094', uso: 'Texto secundário', grupo: 'Texto' },
   { nome: 'inactive', claro: '#9A9286', escuro: '#857D72', uso: 'Segunda linha de títulos, itens inativos', grupo: 'Texto' },
   { nome: 'placeholder', claro: '#A8A094', escuro: '#6E675E', uso: 'Placeholder de campos, texto desabilitado', grupo: 'Texto' },
+  { nome: 'faint', claro: '#C9C2B6', escuro: '#4A433D', uso: 'Itens fora de foco numa lista guiada pela rolagem; nunca texto que precisa ser lido', grupo: 'Texto' },
   { nome: 'inverse', claro: '#F3EEE4', escuro: '#161412', uso: 'Texto sobre contrast', grupo: 'Texto' },
   { nome: 'link', claro: '#5A1E2B', escuro: '#E0A3AF', uso: 'Links e texto de marca', grupo: 'Texto' },
   { nome: 'hairline', claro: '#E4DED3', escuro: '#2A2521', uso: 'Borda de superfícies sem sombra, divisores', grupo: 'Bordas' },
