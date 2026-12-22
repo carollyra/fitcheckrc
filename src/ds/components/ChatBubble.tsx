@@ -5,13 +5,15 @@ import { cn } from '../../lib/cn'
 import { molaSuave } from '../tokens/motion'
 import { Icon } from './Icon'
 
-export type ChatAuthor = 'user' | 'assistant'
+/** `fitcheck` é o lado do produto. `assistant` é o nome antigo desse lado e continua valendo. */
+export type ChatAuthor = 'user' | 'fitcheck' | 'assistant'
+type Lado = 'user' | 'fitcheck'
 export type ChatAttachment = { name: string; /** Detalhe curto, como tamanho ou tipo do arquivo. */ meta?: string }
 
-const baloes: Record<ChatAuthor, string> = {
+const baloes: Record<Lado, string> = {
   user: 'rounded-br-ds-xs border border-transparent bg-ds-contrast text-ds-inverse',
   // Tom e borda próprios, para o balão não sumir sobre uma superfície no tema escuro.
-  assistant: 'rounded-bl-ds-xs border border-ds-hairline bg-ds-elevated text-ds-strong',
+  fitcheck: 'rounded-bl-ds-xs border border-ds-hairline bg-ds-elevated text-ds-strong',
 }
 
 export type ChatBubbleProps = {
@@ -24,9 +26,9 @@ export type ChatBubbleProps = {
   /** Hora já formatada, como "14:32". */
   time?: string
   attachments?: ChatAttachment[]
-  /** Ações ligadas à mensagem, como um botão "Aplicar". */
+  /** Ações ligadas à mensagem, como os botões "Aplicar ajuste" e "Desfazer". */
   actions?: ReactNode
-  /** Entrada com mola ao montar: o usuário vem da direita, o assistente da esquerda. */
+  /** Entrada com mola ao montar: quem usa vem da direita, o Fitcheck da esquerda. */
   animated?: boolean
   className?: string
   children?: ReactNode
@@ -46,9 +48,10 @@ export function ChatBubble({
   children,
 }: ChatBubbleProps) {
   const reduzir = useReducedMotion()
-  const doUsuario = author === 'user'
+  const lado: Lado = author === 'user' ? 'user' : 'fitcheck'
+  const doUsuario = lado === 'user'
   const temFoto = avatar !== undefined || name !== undefined
-  const quem = name ?? (doUsuario ? 'Você' : 'Assistente')
+  const quem = name ?? (doUsuario ? 'Você' : 'Fitcheck')
   // Nome, anexos e ações alinham com o balão: pulam a foto (32 + 8) quando ela existe.
   const recuo = temFoto ? (doUsuario ? 'pr-40' : 'pl-40') : undefined
 
@@ -63,7 +66,12 @@ export function ChatBubble({
       {(name || time) && (
         <p className={cn('flex items-baseline gap-6 text-ds-pequeno text-ds-subtle', recuo)}>
           {name && <span className="font-medium text-ds-default">{name}</span>}
-          {time && <time className="text-ds-pequeno text-ds-subtle">{time}</time>}
+          {time && (
+            <time className="text-ds-pequeno text-ds-subtle">
+              <span className="sr-only">às </span>
+              {time}
+            </time>
+          )}
         </p>
       )}
 
@@ -86,7 +94,7 @@ export function ChatBubble({
           ))}
 
         {typing ? (
-          <div data-chat-balao className={cn('flex h-40 items-center gap-4 rounded-ds-lg px-16', baloes[author])}>
+          <div data-chat-balao className={cn('flex h-40 items-center gap-4 rounded-ds-lg px-16', baloes[lado])}>
             <span className="sr-only">{quem} está digitando</span>
             {[0, 1, 2].map((ponto) => (
               <motion.span
@@ -100,7 +108,7 @@ export function ChatBubble({
           </div>
         ) : (
           children && (
-            <div data-chat-balao className={cn('max-w-4/5 min-w-0 rounded-ds-lg px-16 py-10 text-ds-legenda wrap-break-word', baloes[author])}>
+            <div data-chat-balao className={cn('max-w-4/5 min-w-0 rounded-ds-lg px-16 py-10 text-ds-legenda wrap-break-word', baloes[lado])}>
               {!name && <span className="sr-only">{quem}: </span>}
               {children}
             </div>
@@ -129,6 +137,19 @@ export function ChatBubble({
 
       {actions && <div className={cn('flex flex-wrap items-center gap-6', doUsuario && 'justify-end', recuo)}>{actions}</div>}
     </motion.div>
+  )
+}
+
+export type ChatHighlightProps = { className?: string; children: ReactNode }
+
+/** Trecho reescrito dentro do balão, com o marca-texto mostarda. O leitor de tela anuncia onde o trecho começa e termina. */
+export function ChatHighlight({ className, children }: ChatHighlightProps) {
+  return (
+    <mark className={cn('ds-marca-texto bg-transparent font-medium text-inherit', className)}>
+      <span className="sr-only">Trecho reescrito: </span>
+      {children}
+      <span className="sr-only"> (fim do trecho)</span>
+    </mark>
   )
 }
 

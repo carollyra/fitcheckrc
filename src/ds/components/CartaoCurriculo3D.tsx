@@ -3,8 +3,8 @@ import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, 
 import { cn } from '../../lib/cn'
 import { curvaVaiEVolta, duracao, molaSuave } from '../tokens/motion'
 
-/** `papel` é a folha clara com borda de linha; os outros são blocos sólidos da paleta. */
-export type CartaoFinish = 'papel' | 'vinho' | 'marinho' | 'musgo' | 'mostarda'
+/** `papel` é a folha clara com borda de linha; os outros são blocos sólidos da paleta Inverno. `tinta` é a tinta quente, quase preta. */
+export type CartaoFinish = 'papel' | 'vinho' | 'tinta' | 'marinho' | 'musgo' | 'mostarda'
 export type CartaoSize = 'sm' | 'md' | 'lg'
 export type CartaoTagStatus = 'tem' | 'parcial' | 'adicionada'
 export type CartaoTag = string | { label: string; status?: CartaoTagStatus }
@@ -105,11 +105,16 @@ type Material = {
 
 const sobre = (cor: string, forca: number) => `color-mix(in srgb, ${cor} ${forca}%, transparent)`
 
+/** Tinta quente e papel claro que não mudam com o tema: servem de sombra, de reflexo e de chip sobre os blocos de cor. */
+const TINTA = 'var(--ds-tinta-quente)'
+const CLARO = 'var(--ds-on-apoio)'
+const LUZ = 'var(--ds-sobre-midia)'
+
 /** Bloco de cor sólido: toda a tinta sai da cor de texto do bloco, em forças diferentes. */
 const bloco = (fundo: string, tinta: string, extras: Pick<Material, 'chip' | 'chipTinta' | 'destaque' | 'marcaTexto' | 'luz'>): Material => ({
   fundo,
   borda: sobre(tinta, 14),
-  verso: `color-mix(in srgb, ${fundo} 78%, var(--ds-strong))`,
+  verso: `color-mix(in srgb, ${fundo} 78%, var(--ds-on-mostarda))`,
   tinta,
   tintaSuave: sobre(tinta, 82),
   tintaSutil: sobre(tinta, 66),
@@ -119,13 +124,13 @@ const bloco = (fundo: string, tinta: string, extras: Pick<Material, 'chip' | 'ch
   etiquetaBorda: sobre(tinta, 24),
   pontoTem: { background: tinta },
   pontoParcial: { background: 'transparent', boxShadow: `inset 0 0 0 1px ${tinta}` },
-  sombra: 'rgb(40 25 15 / 0.28)',
+  sombra: sobre(TINTA, 28),
   ...extras,
 })
 
-const noEscuro = { chip: 'var(--ds-canvas)', chipTinta: 'var(--ds-strong)', marcaTexto: 'rgb(184 134 43 / 0.6)', luz: 'rgb(255 255 255 / 0.1)' }
+const noEscuro = { chip: CLARO, chipTinta: 'var(--ds-on-mostarda)', marcaTexto: sobre('var(--ds-mostarda)', 60), luz: sobre(LUZ, 10) }
 
-/** As cores são as da paleta, fixas: o cartão não muda com o tema da página. */
+/** As cores são as da paleta no modo claro, fixas: o cartão é um documento e não muda com o tema da página. */
 const materiais: Record<CartaoFinish, Material> = {
   papel: {
     fundo: 'var(--ds-base)',
@@ -141,21 +146,23 @@ const materiais: Record<CartaoFinish, Material> = {
     chip: 'var(--ds-strong)',
     chipTinta: 'var(--ds-canvas)',
     destaque: 'var(--ds-brand)',
-    marcaTexto: 'rgb(184 134 43 / 0.35)',
-    luz: 'rgb(255 255 255 / 0.7)',
+    marcaTexto: 'var(--ds-marca-texto)',
+    luz: sobre(LUZ, 70),
     pontoTem: { background: 'var(--ds-sucesso)' },
     pontoParcial: { background: 'var(--ds-alerta)' },
-    sombra: 'rgb(40 25 15 / 0.16)',
+    sombra: sobre(TINTA, 16),
   },
-  vinho: bloco('var(--ds-brand)', 'var(--ds-on-apoio)', { ...noEscuro, destaque: 'var(--ds-on-apoio)' }),
-  marinho: bloco('var(--ds-marinho)', 'var(--ds-on-apoio)', { ...noEscuro, destaque: 'var(--ds-on-apoio)' }),
-  musgo: bloco('var(--ds-musgo)', 'var(--ds-on-apoio)', { ...noEscuro, destaque: 'var(--ds-on-apoio)' }),
+  vinho: bloco('var(--ds-brand)', CLARO, { ...noEscuro, destaque: CLARO }),
+  // Na tinta, o anel da nota e a linha de leitura saem em mostarda, o detalhe da paleta.
+  tinta: bloco(TINTA, CLARO, { ...noEscuro, destaque: 'var(--ds-mostarda)' }),
+  marinho: bloco('var(--ds-marinho)', CLARO, { ...noEscuro, destaque: CLARO }),
+  musgo: bloco('var(--ds-musgo)', CLARO, { ...noEscuro, destaque: CLARO }),
   mostarda: bloco('var(--ds-mostarda)', 'var(--ds-on-mostarda)', {
-    chip: 'var(--ds-strong)',
-    chipTinta: 'var(--ds-canvas)',
+    chip: 'var(--ds-on-mostarda)',
+    chipTinta: CLARO,
     destaque: 'var(--ds-on-mostarda)',
-    marcaTexto: 'rgb(243 238 228 / 0.55)',
-    luz: 'rgb(255 255 255 / 0.18)',
+    marcaTexto: sobre(CLARO, 55),
+    luz: sobre(LUZ, 18),
   }),
 }
 
@@ -186,7 +193,7 @@ const TAGS: CartaoTag[] = [
 ]
 
 export type CartaoCurriculo3DProps = {
-  /** Acabamento: `papel` ou um bloco sólido da paleta. É o mesmo nos dois temas da página. */
+  /** Acabamento: `papel` ou um bloco sólido da paleta (vinho, tinta, marinho, musgo, mostarda). */
   finish?: CartaoFinish
   /** Largura máxima de 200, 280 ou 360px. O cartão encolhe junto se o contêiner for menor. */
   size?: CartaoSize
@@ -220,6 +227,8 @@ export type CartaoCurriculo3DProps = {
   hovered?: boolean
   /** Fixa a linha de leitura numa altura, de 0 (topo) a 1 (base). Para documentação e capturas. */
   scan?: number
+  /** Desliga a inclinação, a linha de leitura e o reflexo, como na preferência do sistema por menos movimento. */
+  reducedMotion?: boolean
   className?: string
   /** Substitui o documento. Fica numa camada à frente da folha, dentro de um contexto 3D. */
   children?: ReactNode
@@ -250,10 +259,12 @@ export function CartaoCurriculo3D({
   tilt,
   hovered,
   scan,
+  reducedMotion = false,
   className,
   children,
 }: CartaoCurriculo3DProps) {
-  const reduzir = useReducedMotion()
+  const reduzirDoSistema = useReducedMotion()
+  const reduzir = reducedMotion || Boolean(reduzirDoSistema)
   const semHover = useSyncExternalStore(assinarSemHover, lerSemHover, () => false)
   const palco = useRef<HTMLDivElement>(null)
   const naTela = useInView(palco, { once: true, amount: 0.6 })
@@ -363,6 +374,8 @@ export function CartaoCurriculo3D({
   return (
     <div
       ref={palco}
+      // Prende os tokens no modo claro, para o papel continuar papel numa página escura.
+      data-mode="light"
       role={children ? undefined : 'img'}
       aria-label={children ? undefined : `Currículo de ${name}, ${role}, na versão para ${company}. Aderência de ${Math.round(score)} em 100.`}
       onPointerEnter={entrar}
@@ -438,7 +451,7 @@ export function CartaoCurriculo3D({
                 tagsTotal={tagsTotal}
                 chip={chip}
                 chipVisivel={chipVisivel}
-                reduzir={Boolean(reduzir)}
+                reduzir={reduzir}
                 updatedAt={updatedAt}
                 fileName={fileName}
               />
@@ -624,7 +637,7 @@ function Documento({
                     transformOrigin: 'bottom right',
                     background: material.chip,
                     color: material.chipTinta,
-                    boxShadow: '0 4px 12px rgb(40 25 15 / 0.2)',
+                    boxShadow: `0 4px 12px ${sobre(TINTA, 20)}`,
                   }}
                 >
                   <span style={{ opacity: 0.6 }}>↳</span>

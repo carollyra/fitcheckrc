@@ -30,15 +30,15 @@ const superficies: Record<CartaoMiniCor, Superficie> = {
     nota: 'text-ds-mostarda',
   },
   vinho: {
-    caixa: 'bg-ds-brand text-ds-canvas',
-    secundario: 'text-ds-canvas/65',
-    tag: 'bg-ds-canvas/12 text-ds-canvas',
-    nota: 'text-ds-canvas',
+    caixa: 'bg-ds-brand text-ds-on-apoio',
+    secundario: 'text-ds-on-apoio/65',
+    tag: 'bg-ds-on-apoio/12 text-ds-on-apoio',
+    nota: 'text-ds-on-apoio',
   },
   tinta: {
-    caixa: 'bg-ds-tinta-quente text-ds-canvas',
-    secundario: 'text-ds-canvas/60',
-    tag: 'bg-ds-canvas/12 text-ds-canvas',
+    caixa: 'bg-ds-tinta-quente text-ds-on-apoio',
+    secundario: 'text-ds-on-apoio/60',
+    tag: 'bg-ds-on-apoio/12 text-ds-on-apoio',
     nota: 'text-ds-mostarda',
   },
 }

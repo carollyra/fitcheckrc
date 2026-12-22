@@ -63,6 +63,10 @@ export type DiffTextoProps = {
   tone?: DiffTone
   /** O risco se desenha sobre o que sai e as palavras novas entram em sequência. */
   animated?: boolean
+  /** Mostra só o que mudou: os trechos iguais mais longos encolhem para reticências, com duas palavras de contexto de cada lado. */
+  onlyChanges?: boolean
+  /** Faixa no topo com o número de palavras que saem e que entram. */
+  showCount?: boolean
   /** Rótulos dos painéis nos modos `lado-a-lado` e `empilhado`. */
   labels?: { before: string; after: string }
   /** Com `onAccept` ou `onReject` o rodapé de ações aparece. */
@@ -70,8 +74,14 @@ export type DiffTextoProps = {
   onReject?: () => void
   acceptLabel?: string
   rejectLabel?: string
+  /** Nome do grupo para leitores de tela. */
+  'aria-label'?: string
   className?: string
 }
+
+/** Palavras de contexto mantidas de cada lado de um trecho igual, no modo `onlyChanges`. */
+const CONTEXTO = 2
+const palavras = (quantas: number, uma: string, varias: string) => `${quantas} ${quantas === 1 ? uma : varias}`
 
 /** Antes e depois de uma linha do currículo, com as palavras que saem riscadas e as que entram realçadas. */
 export function DiffTexto({
@@ -80,11 +90,14 @@ export function DiffTexto({
   mode = 'lado-a-lado',
   tone = 'destaque',
   animated = false,
+  onlyChanges = false,
+  showCount = false,
   labels = { before: 'Antes', after: 'Depois' },
   onAccept,
   onReject,
   acceptLabel = 'Aceitar',
   rejectLabel = 'Recusar',
+  'aria-label': rotuloDoGrupo = 'Alteração sugerida',
   className,
 }: DiffTextoProps) {
   const reduzir = useReducedMotion()
@@ -98,9 +111,23 @@ export function DiffTexto({
   const desenhar = (mostrar: Tipo[]) =>
     trechos
       .filter((trecho) => mostrar.includes(trecho.tipo))
-      .map((trecho, indice) => {
+      .map((trecho, indice, visiveis) => {
         const chave = `${trecho.tipo}-${indice}`
-        if (trecho.tipo === 'igual') return <span key={chave}>{trecho.palavras.join(' ')} </span>
+        if (trecho.tipo === 'igual') {
+          if (!onlyChanges || trecho.palavras.length <= CONTEXTO * 2 + 1) return <span key={chave}>{trecho.palavras.join(' ')} </span>
+          // Nas pontas não há mudança vizinha de um dos lados, então esse lado não precisa de contexto.
+          const inicio = indice === 0 ? [] : trecho.palavras.slice(0, CONTEXTO)
+          const fim = indice === visiveis.length - 1 ? [] : trecho.palavras.slice(-CONTEXTO)
+          return (
+            <span key={chave} data-diff-encolhido>
+              {inicio.length > 0 && `${inicio.join(' ')} `}
+              <span aria-hidden="true" className="text-ds-inactive">
+                …
+              </span>
+              <span className="sr-only">trecho sem mudança</span> {fim.length > 0 && `${fim.join(' ')} `}
+            </span>
+          )
+        }
 
         if (trecho.tipo === 'removido') {
           return (
@@ -167,7 +194,7 @@ export function DiffTexto({
         />
         <span className="min-w-0 truncate">{rotulo}</span>
         {/* Contador de palavras que saem ou entram. */}
-        {(depois ? adicionadas : removidas) > 0 && (
+        {!showCount && (depois ? adicionadas : removidas) > 0 && (
           <span aria-hidden="true" className="ml-auto shrink-0">
             {depois ? `+${adicionadas}` : `−${removidas}`}
           </span>
@@ -196,9 +223,27 @@ export function DiffTexto({
   return (
     <div
       role="group"
-      aria-label="Alteração sugerida"
+      aria-label={rotuloDoGrupo}
       className={cn('@container w-full overflow-hidden rounded-ds-lg border border-ds-hairline bg-ds-base', className)}
     >
+      {showCount && (
+        <p data-diff-contagem className="flex flex-wrap items-center gap-x-12 gap-y-2 border-b border-ds-hairline bg-ds-tint px-16 py-8 text-ds-pequeno text-ds-subtle">
+          {removidas + adicionadas === 0 ? (
+            'Nenhuma mudança'
+          ) : (
+            <>
+              <span className="flex items-center gap-6">
+                <span aria-hidden="true" className="size-6 shrink-0 rounded-ds-full border border-ds-subtle" />
+                {palavras(removidas, 'palavra removida', 'palavras removidas')}
+              </span>
+              <span className="flex items-center gap-6">
+                <span aria-hidden="true" className={cn('size-6 shrink-0 rounded-ds-full', tone === 'destaque' ? 'bg-ds-mostarda' : 'bg-ds-sucesso')} />
+                {palavras(adicionadas, 'palavra adicionada', 'palavras adicionadas')}
+              </span>
+            </>
+          )}
+        </p>
+      )}
       {miolo}
       {(onAccept || onReject) && (
         <div className="flex items-center justify-end gap-8 border-t border-ds-hairline bg-ds-tint px-16 py-10">
