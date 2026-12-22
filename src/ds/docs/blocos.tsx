@@ -13,17 +13,72 @@ const paraId = (texto: string) =>
     .replace(/^-|-$/g, '')
 
 /** Seção de uma página: o título vira âncora e entra no índice "Nesta página". */
-export function Secao({ titulo, descricao, children }: { titulo: string; descricao?: ReactNode; children: ReactNode }) {
+export function Secao({ titulo, descricao, children }: { titulo: string; descricao?: ReactNode; children?: ReactNode }) {
   return (
     <section className="flex flex-col gap-16">
       <div className="flex flex-col gap-6">
-        <h2 id={paraId(titulo)} data-doc-ancora className="scroll-mt-96 text-ds-texto-grande font-semibold text-ds-strong">
+        <h2 id={paraId(titulo)} data-doc-ancora="2" className="scroll-mt-80 text-ds-texto-grande font-semibold text-ds-strong">
           {titulo}
         </h2>
         {descricao && <p className="max-w-ds-prosa text-ds-legenda text-ds-subtle">{descricao}</p>}
       </div>
       {children}
     </section>
+  )
+}
+
+/** Subtítulo dentro de uma seção. Também entra no índice, um nível abaixo. */
+export function Subtitulo({ children, prefixo }: { children: string; prefixo?: string }) {
+  return (
+    <h3 id={paraId(prefixo ? `${prefixo} ${children}` : children)} data-doc-ancora="3" className="scroll-mt-80 text-ds-corpo font-semibold text-ds-strong">
+      {children}
+    </h3>
+  )
+}
+
+/** Parágrafos de texto corrido da documentação. */
+export function Prosa({ children }: { children: ReactNode }) {
+  return <div className="flex max-w-ds-prosa flex-col gap-10 text-ds-legenda text-ds-default [&_code]:rounded-ds-xs [&_code]:bg-ds-recessed [&_code]:px-4 [&_code]:py-2 [&_code]:text-ds-pequeno [&_code]:[font-family:ui-monospace,monospace]">{children}</div>
+}
+
+/** Lista simples da documentação. */
+export function Lista({ itens }: { itens: string[] }) {
+  return (
+    <ul className="flex max-w-ds-prosa list-disc flex-col gap-6 pl-20 text-ds-legenda text-ds-default marker:text-ds-inactive">
+      {itens.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  )
+}
+
+/** Tabela simples da documentação. */
+export function Tabela({ colunas, linhas }: { colunas: string[]; linhas: string[][] }) {
+  return (
+    <div className="overflow-x-auto rounded-ds-md border border-ds-hairline">
+      <table className="w-full min-w-[520px] border-collapse text-left text-ds-legenda">
+        <thead className="bg-ds-tint text-ds-subtle">
+          <tr>
+            {colunas.map((coluna) => (
+              <th key={coluna} scope="col" className="px-16 py-10 font-medium">
+                {coluna}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {linhas.map((linha) => (
+            <tr key={linha.join('|')} className="border-t border-ds-hairline align-top">
+              {linha.map((celula, indice) => (
+                <td key={indice} className={cn('px-16 py-10', indice === 0 ? 'text-ds-strong' : 'text-ds-default')}>
+                  {celula}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 
@@ -113,10 +168,11 @@ type ExemploProps = {
 export function Exemplo({ titulo, descricao, codigo, disposicao = 'centro', fundo = 'liso', className, children }: ExemploProps) {
   return (
     <div className="flex flex-col gap-10">
-      {titulo && <h3 className="text-ds-corpo font-semibold text-ds-strong">{titulo}</h3>}
+      {titulo && <Subtitulo>{titulo}</Subtitulo>}
       {descricao && <p className="max-w-ds-prosa text-ds-legenda text-ds-subtle">{descricao}</p>}
       <div className="overflow-hidden rounded-ds-md border border-ds-hairline">
         <div
+          data-doc-preview
           className={cn(
             'min-w-0 p-24 md:p-32',
             fundo === 'suave' ? 'bg-ds-recessed' : 'bg-ds-canvas',
@@ -154,10 +210,11 @@ export function Variante({ rotulo, className, children }: { rotulo: string; clas
 }
 
 /** Tabela de props: Prop, Tipo, Padrão e Descrição. */
-export function Props({ titulo, linhas }: { titulo?: string; linhas: PropDoc[] }) {
+export function Props({ titulo, descricao, linhas }: { titulo?: string; descricao?: string; linhas: PropDoc[] }) {
   return (
     <div className="flex flex-col gap-10">
-      {titulo && <h3 className="text-ds-legenda text-ds-strong">{titulo}</h3>}
+      {titulo && <Subtitulo prefixo="api">{titulo}</Subtitulo>}
+      {descricao && <p className="max-w-ds-prosa text-ds-legenda text-ds-subtle">{descricao}</p>}
       <div className="overflow-x-auto rounded-ds-md border border-ds-hairline">
         <table className="w-full min-w-ds-prosa border-collapse text-left text-ds-legenda">
           <thead className="bg-ds-tint text-ds-subtle">
@@ -170,6 +227,13 @@ export function Props({ titulo, linhas }: { titulo?: string; linhas: PropDoc[] }
             </tr>
           </thead>
           <tbody>
+            {linhas.length === 0 && (
+              <tr className="border-t border-ds-hairline">
+                <td colSpan={4} className="px-16 py-10 text-ds-subtle">
+                  Sem props próprias. Aceita os atributos HTML padrão.
+                </td>
+              </tr>
+            )}
             {linhas.map((linha) => (
               <tr key={linha.nome} className="border-t border-ds-hairline align-top">
                 <th scope="row" className="px-16 py-10 font-normal whitespace-nowrap text-ds-strong">
@@ -204,7 +268,7 @@ export function Regras({ pode, naoPode }: { pode: string[]; naoPode: string[] })
     </div>
   )
   return (
-    <div className="grid gap-16 md:grid-cols-2">
+    <div data-doc-regras className="grid gap-16 md:grid-cols-2">
       {coluna('Pode', pode, 'border-ds-sucesso-borda bg-ds-sucesso-tint text-ds-sucesso-texto', '✓')}
       {coluna('Não pode', naoPode, 'border-ds-erro-borda bg-ds-erro-tint text-ds-erro-texto', '✕')}
     </div>

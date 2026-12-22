@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { Refresh } from 'iconsax-react'
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { cn } from '../../../lib/cn'
 import { Button } from '../../components/Button'
 import { curva, curvaVaiEVolta, duracao, molaBrincalhona, molaSuave } from '../../tokens/motion'
@@ -15,146 +15,11 @@ import {
   type TokenCor,
 } from '../../tokens/valores'
 import { Codigo, Exemplo, Regras, Secao } from '../blocos'
-import type { PaginaDoc } from '../tipos'
-
-/* ---------- Visão geral ---------- */
 
 /** Dissolve um fundo (a grade, por exemplo) a partir de um canto, para ele não disputar com o conteúdo. */
 function mascara(origem: string): CSSProperties {
   const imagem = `radial-gradient(ellipse at ${origem}, black 20%, transparent 80%)`
   return { maskImage: imagem, WebkitMaskImage: imagem }
-}
-
-function PaginaVisaoGeral() {
-  const pecas: Array<{ titulo: string; texto: string; desenho: ReactNode }> = [
-    {
-      titulo: 'Creme e papel',
-      texto: 'A página é creme e as superfícies são papel, um tom acima. A borda é uma linha de 1px, sem sombra pesada.',
-      desenho: (
-        <div aria-hidden="true" className="flex h-56 items-center rounded-ds-sm border border-ds-hairline bg-ds-canvas p-8">
-          <div className="h-full w-2/3 rounded-ds-xs border border-ds-hairline bg-ds-base" />
-        </div>
-      ),
-    },
-    {
-      titulo: 'Tinta quente',
-      texto: 'O texto é tinta, um preto puxado para o marrom. Pedra no texto secundário e cinza quente na segunda linha dos títulos.',
-      desenho: (
-        <div aria-hidden="true" className="flex h-56 flex-col justify-center gap-8">
-          <span className="h-8 w-5/6 rounded-ds-full bg-ds-strong" />
-          <span className="h-8 w-2/3 rounded-ds-full bg-ds-subtle" />
-          <span className="h-8 w-1/2 rounded-ds-full bg-ds-inactive" />
-        </div>
-      ),
-    },
-    {
-      titulo: 'Blocos de cor',
-      texto: 'Vinho, marinho, musgo e mostarda entram em áreas inteiras: um card, uma seção. Sempre sólidos, nunca em gradiente.',
-      desenho: (
-        <div aria-hidden="true" className="flex h-56 items-end rounded-ds-sm bg-ds-brand p-10 text-ds-pequeno font-medium text-ds-on-apoio">
-          Vinho
-        </div>
-      ),
-    },
-    {
-      titulo: 'Só Inter',
-      texto: 'Uma família para tudo. Títulos em peso 600 e bem fechados, rótulos pequenos em caixa alta, números tabulares.',
-      desenho: (
-        <div aria-hidden="true" className="flex h-56 flex-col justify-center gap-4">
-          <span className="text-ds-texto-grande font-semibold text-ds-strong">Aa 92/100</span>
-          <span className="ds-rotulo">Aderência</span>
-        </div>
-      ),
-    },
-  ]
-
-  return (
-    <>
-      <div className="rounded-ds-xl border border-ds-hairline bg-ds-base px-24 py-48 md:px-56 md:py-72">
-        <p className="ds-rotulo">Design system Fitcheck · direção Inverno</p>
-        <h2 className="mt-12 text-ds-titulo-card text-ds-strong md:text-ds-secao">
-          O currículo, <span className="ds-destaque block">sob medida para a vaga.</span>
-        </h2>
-        <p className="mt-16 max-w-ds-prosa text-ds-corpo text-ds-subtle">
-          O Fitcheck mede o quanto um currículo atende a uma vaga e ajusta o que falta. A direção Inverno é quente e editorial: base creme e
-          papel, tinta quente no texto, quatro blocos de cor sólidos e uma única família tipográfica, a Inter.
-        </p>
-        <div className="mt-40 grid grid-cols-2 gap-12 md:grid-cols-5">
-          <div className="col-span-2 flex min-h-200 flex-col justify-between gap-24 rounded-ds-lg bg-ds-brand p-24 text-ds-on-apoio">
-            <p className="ds-rotulo text-current opacity-70">Aderência</p>
-            <div className="flex flex-col gap-4">
-              <p className="text-ds-subtitulo">92/100</p>
-              <p className="text-ds-legenda opacity-80">Product Designer Pleno · Nubank</p>
-            </div>
-          </div>
-          <div className="flex min-h-200 flex-col justify-between gap-24 rounded-ds-lg bg-ds-marinho p-24 text-ds-on-apoio">
-            <p className="ds-rotulo text-current opacity-70">Versões</p>
-            <p className="text-ds-texto-grande font-semibold">Uma versão para cada vaga</p>
-          </div>
-          <div className="flex min-h-200 flex-col justify-between gap-24 rounded-ds-lg bg-ds-musgo p-24 text-ds-on-apoio">
-            <p className="ds-rotulo text-current opacity-70">Fidelidade</p>
-            <p className="text-ds-texto-grande font-semibold">Nada é inventado sobre você</p>
-          </div>
-          <div className="col-span-2 flex min-h-200 flex-col justify-between gap-24 rounded-ds-lg bg-ds-mostarda p-24 text-ds-on-mostarda md:col-span-1">
-            <p className="ds-rotulo text-current opacity-70">Ajustes</p>
-            <p className="text-ds-texto-grande font-semibold">3 trechos reescritos</p>
-          </div>
-        </div>
-      </div>
-
-      <Secao titulo="Quatro decisões" descricao="É o que dá cara à direção Inverno. Cada uma tem a sua página nos fundamentos.">
-        <div className="grid gap-16 sm:grid-cols-2 xl:grid-cols-4">
-          {pecas.map((peca) => (
-            <div key={peca.titulo} className="flex flex-col gap-12 rounded-ds-lg border border-ds-hairline bg-ds-base p-24">
-              {peca.desenho}
-              <p className="text-ds-corpo font-semibold text-ds-strong">{peca.titulo}</p>
-              <p className="text-ds-legenda text-ds-subtle">{peca.texto}</p>
-            </div>
-          ))}
-        </div>
-      </Secao>
-
-      <Secao titulo="Princípios">
-        <ul role="list" className="grid gap-16 md:grid-cols-2">
-          {[
-            ['Base quente', 'Creme no fundo, papel nas superfícies e linha de 1px nas bordas. Muito respiro, pouca sombra.'],
-            ['Vinho é a marca', 'Botões primários, logo e links. É a única cor que aparece em controles.'],
-            ['Cor em bloco', 'Vinho, marinho, musgo e mostarda preenchem cards e grandes áreas, sólidos. Sem gradiente e sem brilho colorido.'],
-            ['Uma família', 'Inter em tudo. A hierarquia vem de tamanho, peso e da segunda linha do título em cinza quente.'],
-            ['Marca-texto só no que mudou', 'O traço mostarda marca o trecho que o Fitcheck reescreveu. Não é enfeite nem ênfase.'],
-            ['Movimento com motivo', 'Mola para responder a um gesto. Nada se mexe sem explicar algo, e tudo para com movimento reduzido.'],
-          ].map(([titulo, texto]) => (
-            <li key={titulo} className="flex flex-col gap-4 border-t border-ds-hairline pt-16">
-              <p className="text-ds-corpo font-semibold text-ds-strong">{titulo}</p>
-              <p className="text-ds-legenda text-ds-subtle">{texto}</p>
-            </li>
-          ))}
-        </ul>
-      </Secao>
-
-      <Secao titulo="Como usar" descricao="Os tokens são variáveis CSS e também utilitários do Tailwind com o prefixo ds. O tema escuro liga com um atributo no html.">
-        <Codigo
-          className="overflow-hidden rounded-ds-md border border-ds-hairline"
-          codigo={`
-import { TemaProvider } from '@/ds/tema'
-import { Button } from '@/ds/components/Button'
-
-<TemaProvider>
-  <main className="ds bg-ds-canvas text-ds-strong">
-    <p className="ds-rotulo">Análise do currículo</p>
-    <h1 className="text-ds-secao">
-      Seu currículo,
-      <span className="ds-destaque block">sob medida para a vaga.</span>
-    </h1>
-    <Button variant="primary">Analisar grátis</Button>
-    <section className="rounded-ds-lg bg-ds-marinho p-24 text-ds-on-apoio">…</section>
-  </main>
-</TemaProvider>
-`}
-        />
-      </Secao>
-    </>
-  )
 }
 
 /* ---------- Cores ---------- */
@@ -243,7 +108,7 @@ const DESCRICAO_GRUPO: Record<string, string> = {
   Mídia: 'Para o que fica por cima de foto ou vídeo, onde o modo da página não vale.',
 }
 
-function PaginaCores() {
+export function PaginaCores() {
   return (
     <>
       <Secao
@@ -383,7 +248,7 @@ function LinhaTipo({ estilo }: { estilo: EstiloTexto }) {
   )
 }
 
-function PaginaTipografia() {
+export function PaginaTipografia() {
   return (
     <>
       <Secao
@@ -450,7 +315,7 @@ function PaginaTipografia() {
   )
 }
 
-function PaginaEspacamento() {
+export function PaginaEspacamento() {
   return (
     <>
       <Secao titulo="Escala" descricao="Base 4, de 4 a 160. A classe leva o valor em px: p-16 são 16px, gap-24 são 24px.">
@@ -494,7 +359,7 @@ function PaginaEspacamento() {
 
 /* ---------- Raios ---------- */
 
-function PaginaRaios() {
+export function PaginaRaios() {
   const uso: Record<string, string> = {
     xs: 'Teclas, selos pequenos',
     sm: 'Campos, itens de menu',
@@ -530,7 +395,7 @@ function PaginaRaios() {
 
 /* ---------- Sombras, vidro e camadas ---------- */
 
-function PaginaElevacao() {
+export function PaginaElevacao() {
   const niveis = [
     ['shadow-ds-1', 'Controles e selos'],
     ['shadow-ds-2', 'Cards em repouso'],
@@ -590,7 +455,7 @@ function PaginaElevacao() {
 
       <Secao
         titulo="Grade fina"
-        descricao="Fundo opcional: uma grade de 32px em traço fino, na cor da linha (token grade). Use em áreas de apresentação e estados vazios, de preferência dissolvida com uma máscara para não disputar com o conteúdo."
+        descricao="Fundo opcional: uma grade de 32px em traço fino, na cor hairline. Use em áreas de apresentação e estados vazios, de preferência dissolvida com uma máscara para não disputar com o conteúdo."
       >
         <div className="grid gap-16 md:grid-cols-2">
           {[
@@ -663,7 +528,7 @@ function GraficoCurva({ pontos }: { pontos: readonly [number, number, number, nu
   )
 }
 
-function PaginaMovimento() {
+export function PaginaMovimento() {
   const reduzir = useReducedMotion()
   const [vez, setVez] = useState(0)
   const [lado, setLado] = useState(false)
@@ -814,54 +679,3 @@ const reduzir = useReducedMotion()
   )
 }
 
-export const paginas: PaginaDoc[] = [
-  {
-    slug: 'visao-geral',
-    titulo: 'Visão geral',
-    grupo: 'Fundamentos',
-    descricao: 'A direção Inverno: base creme e papel, tinta quente, quatro blocos de cor sólidos e tipografia só em Inter.',
-    Conteudo: PaginaVisaoGeral,
-  },
-  {
-    slug: 'cores',
-    titulo: 'Cores',
-    grupo: 'Fundamentos',
-    descricao: 'A paleta Inverno: seis cores de base, quatro blocos sólidos e suas regras, a escala vinho, papéis e semânticas, em claro e escuro.',
-    Conteudo: PaginaCores,
-  },
-  {
-    slug: 'tipografia',
-    titulo: 'Tipografia',
-    grupo: 'Fundamentos',
-    descricao: 'Só Inter, numa escala única de dez estilos, no padrão Apple.',
-    Conteudo: PaginaTipografia,
-  },
-  {
-    slug: 'espacamento',
-    titulo: 'Espaçamento',
-    grupo: 'Fundamentos',
-    descricao: 'Escala em base 4 e o papel de cada faixa.',
-    Conteudo: PaginaEspacamento,
-  },
-  {
-    slug: 'raios',
-    titulo: 'Raios',
-    grupo: 'Fundamentos',
-    descricao: 'Sete raios de canto, de 6px ao círculo completo.',
-    Conteudo: PaginaRaios,
-  },
-  {
-    slug: 'elevacao',
-    titulo: 'Sombras, vidro e camadas',
-    grupo: 'Fundamentos',
-    descricao: 'Quatro níveis de sombra, o material de vidro, a grade fina e a ordem das camadas.',
-    Conteudo: PaginaElevacao,
-  },
-  {
-    slug: 'movimento',
-    titulo: 'Movimento',
-    grupo: 'Fundamentos',
-    descricao: 'Durações, curvas, as duas molas e as regras de movimento reduzido.',
-    Conteudo: PaginaMovimento,
-  },
-]
