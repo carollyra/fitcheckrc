@@ -318,7 +318,7 @@ export function PaginaTipografia() {
 export function PaginaEspacamento() {
   return (
     <>
-      <Secao titulo="Escala" descricao="Base 4, de 4 a 160. A classe leva o valor em px: p-16 são 16px, gap-24 são 24px.">
+      <Secao titulo="Escala de espaçamento" descricao="Base 4, de 4 a 160. A classe leva o valor em px: p-16 são 16px, gap-24 são 24px.">
         <div className="flex flex-col gap-10">
           {espacos.map((valor) => (
             <div key={valor} className="grid grid-cols-[72px_1fr] items-center gap-16">
@@ -370,7 +370,7 @@ export function PaginaRaios() {
     full: 'Botões, pílulas, avatares',
   }
   return (
-    <Secao titulo="Escala" descricao="Sete raios. Peças aninhadas usam o raio de fora menos o respiro entre elas, para as curvas ficarem concêntricas.">
+    <Secao titulo="Escala de raios" descricao="Sete raios. Peças aninhadas usam o raio de fora menos o respiro entre elas, para as curvas ficarem concêntricas.">
       <div className="grid grid-cols-2 gap-16 md:grid-cols-4">
         {raios.map((raio) => (
           <div key={raio.nome} className="flex flex-col gap-10">
