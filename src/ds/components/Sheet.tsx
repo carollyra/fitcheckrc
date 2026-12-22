@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom'
 import { cn } from '../../lib/cn'
 import { molaSuave, transicao } from '../tokens/motion'
 import { Icon } from './Icon'
-import { useDialogoModal } from './sobreposicao'
+import { useDialogoModal, useRaizDeCamada } from './sobreposicao'
 
 export type SheetSide = 'right' | 'left' | 'bottom'
 export type SheetSize = 'sm' | 'md' | 'lg'
@@ -48,6 +48,7 @@ export function Sheet({ open, onOpenChange, side = 'right', size = 'md', title, 
   const arraste = useDragControls()
   const fechar = () => onOpenChange(false)
   const painel = useDialogoModal(open, fechar, dismissible)
+  const raiz = useRaizDeCamada(open)
   const lado = lados[side]
   const embaixo = side === 'bottom'
   const arrastavel = embaixo && dismissible
@@ -56,10 +57,12 @@ export function Sheet({ open, onOpenChange, side = 'right', size = 'md', title, 
     if (info.offset.y > ARRASTE.distancia || info.velocity.y > ARRASTE.velocidade) fechar()
   }
 
+  if (!raiz) return null
+
   return createPortal(
     <AnimatePresence>
       {open && (
-        <div key="sheet" className={cn('fixed inset-0 z-(--ds-z-modal) flex overflow-hidden font-ds-sans text-ds-strong', lado.moldura)}>
+        <div key="sheet" className={cn('ds fixed inset-0 z-(--ds-z-modal) flex overflow-hidden bg-transparent text-ds-strong', lado.moldura)}>
           <motion.div
             aria-hidden="true"
             initial={{ opacity: 0 }}
@@ -124,6 +127,6 @@ export function Sheet({ open, onOpenChange, side = 'right', size = 'md', title, 
         </div>
       )}
     </AnimatePresence>,
-    document.body,
+    raiz,
   )
 }

@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom'
 import { cn } from '../../lib/cn'
 import { molaSuave, transicao } from '../tokens/motion'
 import { Icon, type Glifo } from './Icon'
-import { useEsc, usePrenderFoco } from './sobreposicao'
+import { useEsc, usePrenderFoco, useTravarRolagem } from './sobreposicao'
 
 export type CommandItem = {
   id: string
@@ -79,16 +79,26 @@ export function CommandPalette({
   const fechar = () => onOpenChange(false)
   useEsc(open, fechar)
   usePrenderFoco(caixa, open)
+  useTravarRolagem(open)
 
-  useEffect(() => {
-    if (!open) return
-    setTermo('')
-    setAtivo(0)
-  }, [open])
+  /* A opção ativa nunca começa num item desabilitado. */
+  const primeiroLivre = Math.max(0, plano.findIndex((item) => !item.disabled))
+  const ultimoLivre = Math.max(0, plano.findLastIndex((item) => !item.disabled))
+  const marcado = plano[ativo]?.disabled ? primeiroLivre : ativo
+
+  /* Cada abertura começa com a busca limpa. */
+  const [eraAberta, setEraAberta] = useState(open)
+  if (eraAberta !== open) {
+    setEraAberta(open)
+    if (open) {
+      setTermo('')
+      setAtivo(0)
+    }
+  }
 
   useEffect(() => {
     lista.current?.querySelector('[data-ativo="true"]')?.scrollIntoView({ block: 'nearest' })
-  }, [ativo, termo])
+  }, [marcado, termo])
 
   const escolher = (item: CommandItem | undefined) => {
     if (!item || item.disabled) return
@@ -98,7 +108,7 @@ export function CommandPalette({
 
   const mover = (passo: number) => {
     if (plano.length === 0) return
-    let proximo = ativo
+    let proximo = marcado
     for (let i = 0; i < plano.length; i++) {
       proximo = (proximo + passo + plano.length) % plano.length
       if (!plano[proximo].disabled) break
@@ -115,13 +125,13 @@ export function CommandPalette({
       mover(-1)
     } else if (evento.key === 'Home') {
       evento.preventDefault()
-      setAtivo(0)
+      setAtivo(primeiroLivre)
     } else if (evento.key === 'End') {
       evento.preventDefault()
-      setAtivo(Math.max(0, plano.length - 1))
+      setAtivo(ultimoLivre)
     } else if (evento.key === 'Enter') {
       evento.preventDefault()
-      escolher(plano[ativo])
+      escolher(plano[marcado])
     }
   }
 
@@ -148,7 +158,7 @@ export function CommandPalette({
             tabIndex={-1}
             initial={reduzir ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
             animate={reduzir ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
-            exit={reduzir ? { opacity: 0 } : { opacity: 0, y: -4, scale: 0.99 }}
+            exit={reduzir ? { opacity: 0 } : { opacity: 0, y: -4, scale: 0.99, transition: transicao(0.12) }}
             transition={reduzir ? transicao() : molaSuave}
             className={cn(
               'relative flex max-h-[min(480px,70vh)] w-full max-w-[560px] flex-col overflow-hidden rounded-ds-lg border border-ds-line bg-ds-elevated shadow-ds-4 outline-none',
@@ -162,7 +172,7 @@ export function CommandPalette({
                 role="combobox"
                 aria-expanded="true"
                 aria-controls={`${id}-lista`}
-                aria-activedescendant={plano[ativo] ? `${id}-${plano[ativo].id}` : undefined}
+                aria-activedescendant={plano[marcado] && !plano[marcado].disabled ? `${id}-${plano[marcado].id}` : undefined}
                 aria-autocomplete="list"
                 aria-label={label}
                 value={termo}
@@ -180,7 +190,11 @@ export function CommandPalette({
             </div>
 
             <div ref={lista} id={`${id}-lista`} role="listbox" aria-label={label} className="min-h-0 flex-1 overflow-y-auto p-8">
-              {plano.length === 0 && <p className="px-12 py-24 text-center text-ds-legenda text-ds-subtle">{emptyText}</p>}
+              {plano.length === 0 && (
+                <p role="status" className="px-12 py-24 text-center text-ds-legenda text-ds-subtle">
+                  {emptyText}
+                </p>
+              )}
               {filtrados.map((grupo) => (
                 <div key={grupo.label} role="group" aria-label={grupo.label} className="flex flex-col">
                   <p aria-hidden="true" className="ds-rotulo px-10 pt-10 pb-6">
@@ -188,7 +202,7 @@ export function CommandPalette({
                   </p>
                   {grupo.items.map((item) => {
                     const indice = plano.indexOf(item)
-                    const selecionado = indice === ativo
+                    const selecionado = indice === marcado && !item.disabled
                     return (
                       <div
                         key={item.id}
@@ -210,8 +224,8 @@ export function CommandPalette({
                         {item.description && <span className="min-w-0 flex-1 truncate text-ds-subtle">{item.description}</span>}
                         {item.shortcut && (
                           <span className="ml-auto flex shrink-0 gap-4">
-                            {item.shortcut.map((parte) => (
-                              <kbd key={parte} className="rounded-ds-xs border border-ds-hairline bg-ds-tint px-6 py-2 text-ds-pequeno text-ds-subtle">
+                            {item.shortcut.map((parte, posicao) => (
+                              <kbd key={`${parte}-${posicao}`} className="rounded-ds-xs border border-ds-hairline bg-ds-tint px-6 py-2 text-ds-pequeno text-ds-subtle">
                                 {parte}
                               </kbd>
                             ))}

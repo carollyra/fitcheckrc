@@ -1,10 +1,13 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
   cloneElement,
+  createContext,
   useCallback,
+  useContext,
   useEffect,
   useId,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
@@ -23,7 +26,7 @@ export type TooltipProps = {
   /** Atalho de teclado mostrado depois do texto: `['⌘', 'K']`. */
   shortcut?: string[]
   placement?: TooltipPlacement
-  /** Espera, em ms, antes de abrir no hover. No foco abre na hora. */
+  /** Espera, em ms, antes de abrir no hover. No foco abre na hora. Sem valor, usa o do `TooltipProvider` ou 400. */
   delay?: number
   open?: boolean
   defaultOpen?: boolean
@@ -33,6 +36,44 @@ export type TooltipProps = {
   className?: string
   /** O elemento que recebe a dica. Precisa aceitar `aria-describedby`. */
   children: ReactElement<{ 'aria-describedby'?: string }>
+}
+
+type GrupoDeDicas = {
+  delay: number | undefined
+  /** Diz se a próxima dica pode abrir sem esperar: há outra aberta ou uma acabou de fechar. */
+  aquecido: () => boolean
+  avisar: (aberta: boolean) => void
+}
+
+const Grupo = createContext<GrupoDeDicas | null>(null)
+
+export type TooltipProviderProps = {
+  /** Espera padrão, em ms, das dicas do grupo. Cada `Tooltip` pode trocar a sua com `delay`. */
+  delay?: number
+  /** Janela, em ms, depois de uma dica fechar em que a vizinha abre sem atraso. */
+  timeout?: number
+  children: ReactNode
+}
+
+/**
+ * Agrupa dicas vizinhas, como as de uma barra de ferramentas: a primeira espera o atraso normal
+ * e, enquanto o ponteiro passeia pelo grupo, as seguintes abrem na hora.
+ */
+export function TooltipProvider({ delay, timeout = 400, children }: TooltipProviderProps) {
+  const abertas = useRef(0)
+  const fechouEm = useRef(0)
+  const valor = useMemo<GrupoDeDicas>(
+    () => ({
+      delay,
+      aquecido: () => abertas.current > 0 || Date.now() - fechouEm.current < timeout,
+      avisar: (aberta) => {
+        abertas.current = Math.max(0, abertas.current + (aberta ? 1 : -1))
+        if (!aberta) fechouEm.current = Date.now()
+      },
+    }),
+    [delay, timeout],
+  )
+  return <Grupo.Provider value={valor}>{children}</Grupo.Provider>
 }
 
 const DISTANCIA = 8
@@ -76,7 +117,7 @@ export function Tooltip({
   content,
   shortcut,
   placement = 'top',
-  delay = 400,
+  delay: atrasoProprio,
   open: controlado,
   defaultOpen = false,
   onOpenChange,
@@ -91,7 +132,15 @@ export function Tooltip({
   const ancora = useRef<HTMLSpanElement>(null)
   const dica = useRef<HTMLDivElement>(null)
   const espera = useRef(0)
+  const grupo = useContext(Grupo)
+  const delay = atrasoProprio ?? grupo?.delay ?? 400
   const aberto = !disabled && (controlado ?? interno)
+
+  useEffect(() => {
+    if (!aberto || !grupo) return
+    grupo.avisar(true)
+    return () => grupo.avisar(false)
+  }, [aberto, grupo])
 
   const mudar = useCallback(
     (valor: boolean, atraso = 0) => {
@@ -148,7 +197,7 @@ export function Tooltip({
       <span
         ref={ancora}
         className="inline-flex"
-        onMouseEnter={() => mudar(true, delay)}
+        onMouseEnter={() => mudar(true, grupo?.aquecido() ? 0 : delay)}
         onMouseLeave={() => mudar(false, 80)}
         onFocus={() => mudar(true)}
         onBlur={() => mudar(false)}
@@ -161,7 +210,7 @@ export function Tooltip({
             <div
               ref={dica}
               style={{ left: posicao?.left ?? 0, top: posicao?.top ?? 0, visibility: posicao ? 'visible' : 'hidden' }}
-              className="fixed z-(--ds-z-tooltip) w-max font-ds-sans"
+              className="ds fixed z-(--ds-z-tooltip) w-max bg-transparent"
               // A dica continua aberta com o ponteiro sobre ela.
               onMouseEnter={() => mudar(true)}
               onMouseLeave={() => mudar(false, 80)}

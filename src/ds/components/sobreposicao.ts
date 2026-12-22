@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 
 const FOCAVEIS =
   'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -51,11 +51,14 @@ export function useEsc(ativo: boolean, aoFechar: () => void) {
   }, [ativo])
 }
 
+const pilhaFoco: symbol[] = []
+
 /**
  * Prende o foco dentro do contêiner enquanto ativo e o devolve a quem o tinha quando desativa.
  * Ao abrir, foca o elemento com `data-autofocus` ou, na falta dele, o próprio contêiner.
  */
 export function usePrenderFoco(contenedor: RefObject<HTMLElement | null>, ativo: boolean) {
+  const [chave] = useState(() => Symbol('foco'))
   useEffect(() => {
     if (!ativo) return
     const raiz = contenedor.current
@@ -63,9 +66,11 @@ export function usePrenderFoco(contenedor: RefObject<HTMLElement | null>, ativo:
     const anterior = document.activeElement as HTMLElement | null
     const inicial = raiz.querySelector<HTMLElement>('[data-autofocus]') ?? raiz
     inicial.focus({ preventScroll: true })
+    pilhaFoco.push(chave)
 
     const tecla = (evento: KeyboardEvent) => {
-      if (evento.key !== 'Tab') return
+      /* Com um diálogo aberto por cima de outro, só o de cima prende o foco. */
+      if (evento.key !== 'Tab' || pilhaFoco[pilhaFoco.length - 1] !== chave) return
       const atual = document.activeElement as HTMLElement | null
       if (atual?.closest(`[${CAMADA}]`)) return
       const lista = focaveis(raiz)
@@ -88,9 +93,11 @@ export function usePrenderFoco(contenedor: RefObject<HTMLElement | null>, ativo:
     document.addEventListener('keydown', tecla)
     return () => {
       document.removeEventListener('keydown', tecla)
+      const posicao = pilhaFoco.indexOf(chave)
+      if (posicao >= 0) pilhaFoco.splice(posicao, 1)
       if (anterior?.isConnected) anterior.focus({ preventScroll: true })
     }
-  }, [ativo, contenedor])
+  }, [ativo, contenedor, chave])
 }
 
 let travas = 0
@@ -126,6 +133,62 @@ export function useDialogoModal(aberto: boolean, aoFechar: () => void, fechaComE
   usePrenderFoco(painel, aberto)
   useEsc(aberto && fechaComEsc, aoFechar)
   return painel
+}
+
+/** Estado aberto/fechado que funciona controlado (`open`) ou por conta própria (`defaultOpen`). */
+export function useAberto(open: boolean | undefined, defaultOpen: boolean, onOpenChange?: (aberto: boolean) => void) {
+  const [interno, setInterno] = useState(defaultOpen)
+  const aviso = useRef(onOpenChange)
+  useEffect(() => {
+    aviso.current = onOpenChange
+  })
+  const controlado = open !== undefined
+  const definir = useCallback(
+    (novo: boolean) => {
+      if (!controlado) setInterno(novo)
+      aviso.current?.(novo)
+    },
+    [controlado],
+  )
+  return [open ?? interno, definir] as const
+}
+
+/**
+ * Nó próprio no fim do body para o portal de um diálogo. Existe desde a montagem e vai para o fim do body
+ * a cada abertura: assim o diálogo fica acima dos que abriram antes dele e abaixo dos menus, listas e
+ * diálogos que nascem de dentro dele, mesmo quando todos dividem a mesma camada de z-index.
+ */
+export function useRaizDeCamada(aberto: boolean) {
+  const [raiz] = useState(() => {
+    if (typeof document === 'undefined') return null
+    const no = document.createElement('div')
+    no.className = 'ds contents'
+    return no
+  })
+  const [eraAberto, setEraAberto] = useState(false)
+  if (eraAberto !== aberto) {
+    setEraAberto(aberto)
+    /* Precisa acontecer antes de o conteúdo montar: os portais de dentro entram no body logo depois deste. */
+    if (aberto && raiz) document.body.appendChild(raiz)
+  }
+  useLayoutEffect(() => {
+    if (!raiz) return
+    if (!raiz.isConnected) document.body.appendChild(raiz)
+    return () => raiz.remove()
+  }, [raiz])
+  return raiz
+}
+
+/** Acompanha uma media query da janela. */
+export function useMidia(consulta: string) {
+  const [bate, setBate] = useState(() => typeof window !== 'undefined' && window.matchMedia(consulta).matches)
+  useEffect(() => {
+    const midia = window.matchMedia(consulta)
+    const ouvir = () => setBate(midia.matches)
+    midia.addEventListener('change', ouvir)
+    return () => midia.removeEventListener('change', ouvir)
+  }, [consulta])
+  return bate
 }
 
 export type Lado = 'top' | 'bottom' | 'left' | 'right'
