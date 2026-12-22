@@ -1,13 +1,13 @@
-import { ArrowUp, CloseCircle, MessageEdit, TickCircle } from 'iconsax-react'
+import { ArrowUp, CloseCircle, MessageEdit, RotateLeft, TickCircle } from 'iconsax-react'
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 import { Badge } from '../components/Badge'
 import { Button } from '../components/Button'
 import { ChatBubble, ChatThread } from '../components/ChatBubble'
 import { DiffTexto } from '../components/DiffTexto'
+import { Empty } from '../components/Empty'
 import { Icon } from '../components/Icon'
-import { Pill } from '../components/Pill'
-import { Textarea } from '../components/Textarea'
+import { InputArea } from '../components/InputArea'
 
 export type SugestaoChat = {
   /** Linha como está no currículo. */
@@ -19,7 +19,8 @@ export type SugestaoChat = {
 
 export type MensagemChat = {
   id: string
-  author: 'user' | 'assistant'
+  /** `fitcheck` é o lado do produto. `assistant` é o nome antigo e cai no mesmo lado. */
+  author: 'user' | 'fitcheck' | 'assistant'
   text?: ReactNode
   /** Hora já formatada, como "14:32". */
   time?: string
@@ -34,20 +35,27 @@ export type PainelChatEdicaoProps = {
   /** Metadado à direita do cabeçalho, como "CV-0427 · v3". */
   meta?: string
   messages: MensagemChat[]
-  /** O assistente está escrevendo: mostra os três pontos e segura o envio. */
+  /** O Fitcheck está escrevendo: mostra os três pontos e segura o envio. */
   typing?: boolean
-  /** Atalhos de mensagem. O clique envia o texto direto. */
+  /** Sugestões rápidas de pedido. O clique envia o texto direto. */
+  suggestions?: string[]
+  /** Nome antigo de `suggestions`. */
   shortcuts?: string[]
   onSend: (texto: string) => void
+  /** Aplica o ajuste proposto na mensagem. */
   onApply?: (id: string) => void
   onReject?: (id: string) => void
+  /** Desfaz um ajuste já aplicado. Sem ele, o botão "Desfazer" não aparece. */
+  onUndo?: (id: string) => void
   /** Foto de quem escreve, usada nos balões do usuário. */
   userAvatar?: string
   userName?: string
   placeholder?: string
-  /** Texto mostrado no meio do painel enquanto a conversa está vazia. */
+  /** Título do estado vazio, enquanto não há mensagens. */
+  emptyTitle?: ReactNode
+  /** Texto do estado vazio. */
   emptyText?: ReactNode
-  /** Bloqueia o campo e os atalhos. */
+  /** Bloqueia o campo e as sugestões. */
   disabled?: boolean
   /** Altura da área de mensagens, em px. */
   height?: number
@@ -57,8 +65,8 @@ export type PainelChatEdicaoProps = {
 }
 
 /**
- * Painel de conversa para ajustar o currículo: o usuário pede, o assistente propõe uma troca
- * e nada muda no currículo antes do Aplicar.
+ * Painel de conversa para ajustar o currículo: a pessoa pede, o Fitcheck propõe uma troca
+ * e nada muda no currículo antes do Aplicar. O que foi aplicado pode ser desfeito.
  */
 export function PainelChatEdicao({
   title = 'Edição por chat',
@@ -66,14 +74,17 @@ export function PainelChatEdicao({
   meta,
   messages,
   typing = false,
-  shortcuts = [],
+  suggestions,
+  shortcuts,
   onSend,
   onApply,
   onReject,
+  onUndo,
   userAvatar,
   userName,
   placeholder = 'Peça um ajuste no currículo',
-  emptyText = 'Peça um ajuste com as suas palavras, como "deixe o resumo mais curto". Você vê o antes e o depois e decide se aplica.',
+  emptyTitle = 'Peça um ajuste com as suas palavras',
+  emptyText = 'Você vê o antes e o depois de cada mudança e decide se aplica.',
   disabled = false,
   height = 440,
   headerAction,
@@ -83,6 +94,8 @@ export function PainelChatEdicao({
   const [rascunho, setRascunho] = useState('')
   const rolagem = useRef<HTMLDivElement>(null)
   const parado = disabled || typing
+  const rapidas = suggestions ?? shortcuts ?? []
+  const vazio = messages.length === 0 && !typing
 
   // A conversa acompanha a última mensagem, como em qualquer chat.
   useEffect(() => {
@@ -111,16 +124,25 @@ export function PainelChatEdicao({
     }
   }
 
+  const listaDeSugestoes = (centro: boolean) => (
+    <ul role="list" aria-label="Sugestões de pedido" className={cn('flex flex-wrap gap-6', centro && 'justify-center')}>
+      {rapidas.map((sugestao) => (
+        <li key={sugestao} className="flex max-w-full">
+          <Button variant="tertiary" size="sm" disabled={parado} onClick={() => enviar(sugestao)}>
+            {sugestao}
+          </Button>
+        </li>
+      ))}
+    </ul>
+  )
+
   return (
     <section
       aria-labelledby={idTitulo}
-      className={cn('@container flex w-full min-w-0 flex-col overflow-hidden rounded-ds-lg border border-ds-hairline bg-ds-base text-ds-strong', className)}
+      className={cn('@container flex w-full min-w-0 flex-col overflow-hidden rounded-ds-lg border border-ds-hairline bg-ds-base font-ds-sans text-ds-strong', className)}
     >
       <header className="flex items-center gap-12 border-b border-ds-hairline px-16 py-12">
-        <span
-          aria-hidden="true"
-          className="flex size-36 shrink-0 items-center justify-center rounded-ds-sm border border-ds-hairline bg-ds-tint text-ds-default"
-        >
+        <span aria-hidden="true" className="flex size-36 shrink-0 items-center justify-center rounded-ds-sm border border-ds-hairline bg-ds-tint text-ds-default">
           <Icon icon={MessageEdit} size={16} />
         </span>
         <div className="flex min-w-0 flex-1 flex-col">
@@ -133,9 +155,11 @@ export function PainelChatEdicao({
         {headerAction}
       </header>
 
-      <div ref={rolagem} tabIndex={0} aria-label="Mensagens" className="ds-foco overflow-y-auto bg-ds-tint px-16 py-20" style={{ height }}>
-        {messages.length === 0 && !typing && (
-          <p className="mx-auto flex h-full max-w-4/5 items-center text-center text-ds-legenda text-pretty text-ds-subtle">{emptyText}</p>
+      <div ref={rolagem} tabIndex={0} role="group" aria-label="Mensagens" className="ds-foco overflow-y-auto bg-ds-tint px-16 py-20" style={{ height }}>
+        {vazio && (
+          <div className="flex min-h-full items-center justify-center">
+            <Empty size="sm" illustration={null} titleAs="h4" title={emptyTitle} description={emptyText} actions={rapidas.length > 0 ? listaDeSugestoes(true) : undefined} />
+          </div>
         )}
         <ChatThread aria-label={title}>
           {messages.map((mensagem) => {
@@ -145,7 +169,7 @@ export function PainelChatEdicao({
             return (
               <div key={mensagem.id} className="flex flex-col gap-8">
                 <ChatBubble
-                  author={mensagem.author}
+                  author={doUsuario ? 'user' : 'fitcheck'}
                   time={mensagem.time}
                   avatar={doUsuario ? userAvatar : undefined}
                   name={doUsuario ? userName : 'Fitcheck'}
@@ -153,26 +177,32 @@ export function PainelChatEdicao({
                   {mensagem.text}
                 </ChatBubble>
                 {sugestao && (
-                  <div className="flex flex-col items-start gap-8 pl-40">
+                  <div className="flex flex-col items-start gap-8 @min-[420px]:pl-40">
                     <DiffTexto
                       mode="empilhado"
                       before={sugestao.before}
                       after={sugestao.after}
-                      labels={{ before: 'No currículo', after: 'Sugestão' }}
-                      acceptLabel="Aplicar"
+                      labels={{ before: 'No currículo', after: estado === 'aplicada' ? 'Aplicado' : 'Sugestão' }}
+                      acceptLabel="Aplicar ajuste"
                       rejectLabel="Recusar"
                       onAccept={estado === 'pendente' && onApply ? () => onApply(mensagem.id) : undefined}
                       onReject={estado === 'pendente' && onReject ? () => onReject(mensagem.id) : undefined}
-                      className={estado === 'recusada' ? 'opacity-60' : undefined}
                     />
                     {estado === 'aplicada' && (
-                      <Badge variant="success" icon={TickCircle}>
-                        Aplicada ao currículo
-                      </Badge>
+                      <div className="flex flex-wrap items-center gap-8">
+                        <Badge variant="success" icon={TickCircle}>
+                          Aplicado ao currículo
+                        </Badge>
+                        {onUndo && (
+                          <Button variant="ghost" size="sm" leftIcon={RotateLeft} onClick={() => onUndo(mensagem.id)}>
+                            Desfazer
+                          </Button>
+                        )}
+                      </div>
                     )}
                     {estado === 'recusada' && (
                       <Badge variant="neutral" icon={CloseCircle}>
-                        Recusada, nada mudou
+                        Recusado, nada mudou
                       </Badge>
                     )}
                   </div>
@@ -180,28 +210,19 @@ export function PainelChatEdicao({
               </div>
             )
           })}
-          {typing && <ChatBubble author="assistant" name="Fitcheck" typing />}
+          {typing && <ChatBubble author="fitcheck" name="Fitcheck" typing />}
         </ChatThread>
       </div>
 
       <div className="flex flex-col gap-10 border-t border-ds-hairline p-12">
-        {shortcuts.length > 0 && (
-          <ul role="list" aria-label="Atalhos de mensagem" className="-mx-12 flex gap-6 overflow-x-auto px-12 py-2 contain-inline-size">
-            {shortcuts.map((atalho) => (
-              <li key={atalho} className="flex shrink-0">
-                <Pill size="sm" variant="muted" disabled={parado} onClick={() => enviar(atalho)}>
-                  {atalho}
-                </Pill>
-              </li>
-            ))}
-          </ul>
-        )}
+        {/* Com a conversa vazia, as sugestões já estão no meio do painel. */}
+        {rapidas.length > 0 && !vazio && listaDeSugestoes(false)}
         <form onSubmit={aoEnviar} className="flex items-end gap-8">
-          <Textarea
+          <InputArea
             aria-label="Mensagem"
             placeholder={placeholder}
-            rows={1}
-            autoGrow
+            autoResize
+            minRows={1}
             maxRows={5}
             value={rascunho}
             onChange={(evento) => setRascunho(evento.target.value)}
